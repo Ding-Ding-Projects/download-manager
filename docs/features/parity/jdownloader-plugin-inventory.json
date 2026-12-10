@@ -18,8 +18,8 @@
     "total": 1792,
     "hoster": 1132,
     "decrypter": 660,
-    "not ported": 1784,
-    "partially ported": 8,
+    "not ported": 1780,
+    "partially ported": 12,
     "ported": 0
   },
   "excludedSourceFiles": [
@@ -387,8 +387,8 @@
         "https?://(?:www\\\\.)?archive\\\\.org/((?:details|download|stream|embed)/.+|search\\\\?query=.+)",
         "https?://[^/]+\\\\.archive\\\\.org/view_archive\\\\.php\\\\?archive=[^\\\\&]+(?:\\\\&file=[^\\\\&]+)?"
       ],
-      "productStatus": "not ported",
-      "statusBasis": "The C# product has no implementation of this upstream hoster or decrypter plugin."
+      "productStatus": "partially ported",
+      "statusBasis": "The LinkGrabber site rule expands a public item page into its original files through the metadata API. Collections, search pages, book readers, and restricted items remain incomplete."
     },
     {
       "class": "ArdaudiothekDe",
@@ -16994,8 +16994,8 @@
       "sourceRevision": "54297",
       "aliases": [],
       "urlPatterns": [],
-      "productStatus": "not ported",
-      "statusBasis": "The C# product has no implementation of this upstream hoster or decrypter plugin."
+      "productStatus": "partially ported",
+      "statusBasis": "The LinkGrabber site rule downloads public pastes through the raw endpoint. Password-protected pastes and crawler extraction of embedded links remain incomplete."
     },
     {
       "class": "PbsOrg",
@@ -19192,8 +19192,8 @@
       "urlPatterns": [
         "https?://(www\\\\.)?sourceforgedecrypted\\\\.net/.+"
       ],
-      "productStatus": "not ported",
-      "statusBasis": "The C# product has no implementation of this upstream hoster or decrypter plugin."
+      "productStatus": "partially ported",
+      "statusBasis": "The LinkGrabber site rule turns project file links into the mirror-redirecting download address. Folder listings and mirror selection remain incomplete."
     },
     {
       "class": "SpankBangCom",
@@ -21870,8 +21870,8 @@
       "urlPatterns": [
         "https?://wetransferdecrypted/[a-f0-9]{46}/[a-f0-9]{4,12}/[a-f0-9]{46}"
       ],
-      "productStatus": "not ported",
-      "statusBasis": "The C# product has no implementation of this upstream hoster or decrypter plugin."
+      "productStatus": "partially ported",
+      "statusBasis": "The LinkGrabber site rule follows we.tl short links and asks the transfer download API for a link to the whole transfer. Single-file picks, password-protected transfers, and collections remain incomplete."
     },
     {
       "class": "WhatBoysWantCom",

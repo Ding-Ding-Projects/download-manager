@@ -10,7 +10,8 @@ public sealed record ResolvedLink(string Rule, Uri? Direct, string? FileName, IR
 /// <summary>
 /// Site rules that turn share pages into direct file links. They follow the behaviour of the
 /// matching JDownloader plugins (DropboxCom, GoogleDrive, OneDriveLiveCom, PixeldrainCom,
-/// MediafireCom and the GitHub release handling) for public items that need no account.
+/// MediafireCom, WeTransferCom, ArchiveOrgCrawler, PastebinCom, SourceForgeNet and the GitHub
+/// release handling) for public items that need no account.
 /// They are independent C# implementations, not copies of the Java sources.
 /// </summary>
 public static class SiteRules
@@ -32,6 +33,13 @@ public static class SiteRules
 
     private static readonly Regex GoogleFileId = new(@"(?:/file/d/|[?&]id=|/open\?id=)([A-Za-z0-9_-]{20,})", RegexOptions.Compiled);
     private static readonly Regex GitHubRepo = new(@"^/([^/]+)/([^/]+)/releases(?:/(latest|tag/([^/]+)))?/?$", RegexOptions.Compiled);
+    private static readonly Regex GitHubBlob = new(@"^/([^/]+)/([^/]+)/(?:blob|raw)/(.+)$", RegexOptions.Compiled);
+    private static readonly Regex GitLabBlob = new(@"^/(.+?)/-/(?:blob|raw)/(.+)$", RegexOptions.Compiled);
+    private static readonly Regex ArchiveItem = new(@"^/details/([A-Za-z0-9._-]+)/?$", RegexOptions.Compiled);
+    private static readonly Regex PastebinId = new(@"^/(?:raw/)?([A-Za-z0-9]{8})/?$", RegexOptions.Compiled);
+    private static readonly Regex SourceForgeFile = new(@"^/projects/([^/]+)/files/(.+?)(?:/download)?/?$", RegexOptions.Compiled);
+    private static readonly Regex WeTransferPath = new(@"^/downloads/([0-9a-f]{20,})/(?:[0-9a-f]{20,}/)?([0-9a-f]{6,})", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+
     private static readonly Regex MediaFireButton = new(
         @"href\s*=\s*""(https?://download\d*\.mediafire\.com/[^""]+)""", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
@@ -45,6 +53,12 @@ public static class SiteRules
         if (host is "pixeldrain.com" or "www.pixeldrain.com" && Regex.IsMatch(link.AbsolutePath, @"^/(u|api/file)/[A-Za-z0-9]+")) return "Pixeldrain";
         if (host is "www.mediafire.com" or "mediafire.com" && link.AbsolutePath.StartsWith("/file/")) return "MediaFire";
         if (host == "github.com" && GitHubRepo.IsMatch(link.AbsolutePath)) return "GitHub release";
+        if (host == "github.com" && GitHubBlob.IsMatch(link.AbsolutePath)) return "GitHub file";
+        if (host == "gitlab.com" && GitLabBlob.IsMatch(link.AbsolutePath)) return "GitLab file";
+        if (host is "archive.org" or "www.archive.org" && ArchiveItem.IsMatch(link.AbsolutePath)) return "Internet Archive";
+        if (host is "pastebin.com" or "www.pastebin.com" && PastebinId.IsMatch(link.AbsolutePath)) return "Pastebin";
+        if (host is "sourceforge.net" or "www.sourceforge.net" && SourceForgeFile.IsMatch(link.AbsolutePath)) return "SourceForge";
+        if (host is "we.tl" || (host is "wetransfer.com" or "www.wetransfer.com" && link.AbsolutePath.StartsWith("/downloads/"))) return "WeTransfer";
         return null;
     }
 
@@ -59,8 +73,87 @@ public static class SiteRules
             "Pixeldrain" => Pixeldrain(link),
             "MediaFire" => await MediaFireAsync(link, token).ConfigureAwait(false),
             "GitHub release" => await GitHubAsync(link, token).ConfigureAwait(false),
+            "GitHub file" => GitHubFile(link),
+            "GitLab file" => GitLabFile(link),
+            "Internet Archive" => await ArchiveAsync(link, token).ConfigureAwait(false),
+            "Pastebin" => Pastebin(link),
+            "SourceForge" => SourceForge(link),
+            "WeTransfer" => await WeTransferAsync(link, token).ConfigureAwait(false),
             _ => null
         };
+    }
+
+    private static ResolvedLink GitHubFile(Uri link)
+    {
+        // blob/<ref>/<path> pages show the file; raw.githubusercontent.com serves it.
+        var match = GitHubBlob.Match(link.AbsolutePath);
+        var direct = new Uri($"https://raw.githubusercontent.com/{match.Groups[1].Value}/{match.Groups[2].Value}/{match.Groups[3].Value}");
+        return new ResolvedLink("GitHub file", direct, Uri.UnescapeDataString(Path.GetFileName(direct.AbsolutePath)), []);
+    }
+
+    private static ResolvedLink GitLabFile(Uri link)
+    {
+        var match = GitLabBlob.Match(link.AbsolutePath);
+        var direct = new Uri($"https://gitlab.com/{match.Groups[1].Value}/-/raw/{match.Groups[2].Value}");
+        return new ResolvedLink("GitLab file", direct, Uri.UnescapeDataString(Path.GetFileName(direct.AbsolutePath)), []);
+    }
+
+    private static ResolvedLink Pastebin(Uri link)
+    {
+        var id = PastebinId.Match(link.AbsolutePath).Groups[1].Value;
+        return new ResolvedLink("Pastebin", new Uri($"https://pastebin.com/raw/{id}"), id + ".txt", []);
+    }
+
+    private static ResolvedLink SourceForge(Uri link)
+    {
+        // downloads.sourceforge.net redirects to a mirror that serves the file.
+        var match = SourceForgeFile.Match(link.AbsolutePath);
+        var direct = new Uri($"https://downloads.sourceforge.net/project/{match.Groups[1].Value}/{match.Groups[2].Value}");
+        return new ResolvedLink("SourceForge", direct, Uri.UnescapeDataString(Path.GetFileName(direct.AbsolutePath)), []);
+    }
+
+    private static async Task<ResolvedLink?> ArchiveAsync(Uri link, CancellationToken token)
+    {
+        // An item page expands into the item's original files, read from the public metadata API.
+        var id = ArchiveItem.Match(link.AbsolutePath).Groups[1].Value;
+        using var response = await Client.GetAsync($"https://archive.org/metadata/{Uri.EscapeDataString(id)}", token).ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode) return null;
+        using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync(token).ConfigureAwait(false));
+        if (!document.RootElement.TryGetProperty("files", out var files)) return null;
+        var found = new List<Uri>();
+        foreach (var file in files.EnumerateArray())
+        {
+            if (!file.TryGetProperty("name", out var name) || name.GetString() is not { Length: > 0 } fileName) continue;
+            if (file.TryGetProperty("source", out var source) && source.GetString() != "original") continue;
+            var path = string.Join('/', fileName.Split('/').Select(Uri.EscapeDataString));
+            found.Add(new Uri($"https://archive.org/download/{Uri.EscapeDataString(id)}/{path}"));
+        }
+        return found.Count == 0 ? null : new ResolvedLink("Internet Archive", null, null, found);
+    }
+
+    private static async Task<ResolvedLink?> WeTransferAsync(Uri link, CancellationToken token)
+    {
+        // Short we.tl links redirect to /downloads/<transfer>/<hash>; the download API returns a link to the whole transfer.
+        var page = link;
+        if (link.Host == "we.tl")
+        {
+            using var redirect = await Client.GetAsync(link, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
+            page = redirect.RequestMessage?.RequestUri ?? link;
+        }
+        var match = WeTransferPath.Match(page.AbsolutePath);
+        if (!match.Success) return null;
+        using var request = new HttpRequestMessage(HttpMethod.Post, $"https://wetransfer.com/api/v4/transfers/{match.Groups[1].Value}/download")
+        {
+            Content = new StringContent(JsonSerializer.Serialize(new { security_hash = match.Groups[2].Value, intent = "entire_transfer" }),
+                System.Text.Encoding.UTF8, "application/json")
+        };
+        request.Headers.Referrer = page;
+        using var response = await Client.SendAsync(request, token).ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode) return null;
+        using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync(token).ConfigureAwait(false));
+        if (!document.RootElement.TryGetProperty("direct_link", out var direct) || !Uri.TryCreate(direct.GetString(), UriKind.Absolute, out var uri))
+            return null;
+        return new ResolvedLink("WeTransfer", uri, null, []);
     }
 
     private static ResolvedLink Dropbox(Uri link)

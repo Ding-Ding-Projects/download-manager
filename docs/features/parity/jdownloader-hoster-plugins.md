@@ -1,6 +1,6 @@
 # JDownloader hoster plugin inventory
 
-Complete source-derived list: 1132 annotated classes from SVN revision `54297`. It contains 8 partial port and 1124 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
+Complete source-derived list: 1132 annotated classes from SVN revision `54297`. It contains 11 partial port and 1121 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
 
 | Class | Source path | Declared aliases | Port status |
 | --- | --- | --- | --- |
@@ -669,7 +669,7 @@ Complete source-derived list: 1132 annotated classes from SVN revision `54297`. 
 | `PanBaiduCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PanBaiduCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PanBaiduCom.java) | `pan.baidu.com` | Not ported |
 | `ParteeeyDe` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ParteeeyDe.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ParteeeyDe.java) | `parteeey.de` | Not ported |
 | `Paste2Org` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/Paste2Org.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/Paste2Org.java) | None declared | Partially ported |
-| `PastebinCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PastebinCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PastebinCom.java) | None declared | Not ported |
+| `PastebinCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PastebinCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PastebinCom.java) | None declared | Partially ported |
 | `PbsOrg` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PbsOrg.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PbsOrg.java) | `pbs.org` | Not ported |
 | `PCloudCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PCloudCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PCloudCom.java) | None declared | Not ported |
 | `PdfdriveCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PdfdriveCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PdfdriveCom.java) | None declared | Not ported |
@@ -838,7 +838,7 @@ Complete source-derived list: 1132 annotated classes from SVN revision `54297`. 
 | `SoundcloudCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SoundcloudCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SoundcloudCom.java) | `soundcloud.com` | Not ported |
 | `SoundGasmNet` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SoundGasmNet.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SoundGasmNet.java) | `soundgasm.net` | Not ported |
 | `SoundSnapCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SoundSnapCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SoundSnapCom.java) | `soundsnap.com` | Not ported |
-| `SourceForgeNet` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SourceForgeNet.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SourceForgeNet.java) | `sourceforge.net` | Not ported |
+| `SourceForgeNet` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SourceForgeNet.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SourceForgeNet.java) | `sourceforge.net` | Partially ported |
 | `SpankBangCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SpankBangCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SpankBangCom.java) | None declared | Not ported |
 | `SproutVideoCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SproutVideoCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SproutVideoCom.java) | `sproutvideo.com` | Not ported |
 | `SqzfileCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SqzfileCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SqzfileCom.java) | None declared | Not ported |
@@ -1056,7 +1056,7 @@ Complete source-derived list: 1132 annotated classes from SVN revision `54297`. 
 | `WeltDeMediathek` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/WeltDeMediathek.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/WeltDeMediathek.java) | None declared | Not ported |
 | `WesenditCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/WesenditCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/WesenditCom.java) | None declared | Not ported |
 | `WetafilesCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/WetafilesCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/WetafilesCom.java) | None declared | Not ported |
-| `WeTransferCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/WeTransferCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/WeTransferCom.java) | `wetransfer.com` | Not ported |
+| `WeTransferCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/WeTransferCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/WeTransferCom.java) | `wetransfer.com` | Partially ported |
 | `WhatBoysWantCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/WhatBoysWantCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/WhatBoysWantCom.java) | None declared | Not ported |
 | `WhoreshubCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/WhoreshubCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/WhoreshubCom.java) | None declared | Not ported |
 | `WickedsickTv` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/WickedsickTv.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/WickedsickTv.java) | `wickedsick.tv` | Not ported |

@@ -1,6 +1,6 @@
 # JDownloader decrypter plugin inventory
 
-Complete source-derived list: 660 annotated classes from SVN revision `54297`. It contains 0 partial port and 660 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
+Complete source-derived list: 660 annotated classes from SVN revision `54297`. It contains 1 partial port and 659 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
 
 | Class | Source path | Declared aliases | Port status |
 | --- | --- | --- | --- |
@@ -31,7 +31,7 @@ Complete source-derived list: 660 annotated classes from SVN revision `54297`. I
 | `AnotepadComCrawler` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/AnotepadComCrawler.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/AnotepadComCrawler.java) | None declared | Not ported |
 | `AppFrameIo` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/AppFrameIo.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/AppFrameIo.java) | `app.frame.io` | Not ported |
 | `ArchivebateComCrawler` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/ArchivebateComCrawler.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/ArchivebateComCrawler.java) | None declared | Not ported |
-| `ArchiveOrgCrawler` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/ArchiveOrgCrawler.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/ArchiveOrgCrawler.java) | `archive.org`, `subdomain.archive.org` | Not ported |
+| `ArchiveOrgCrawler` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/ArchiveOrgCrawler.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/ArchiveOrgCrawler.java) | `archive.org`, `subdomain.archive.org` | Partially ported |
 | `ArdaudiothekDe` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/ArdaudiothekDe.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/ArdaudiothekDe.java) | None declared | Not ported |
 | `ARDMediathekCrawler` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/ARDMediathekCrawler.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/ARDMediathekCrawler.java) | `ardmediathek.de`, `daserste.de`, `sandmann.de`, `sportschau.de`, `wdrmaus.de`, `eurovision.de`, `sputnik.de`, `mdr.de`, `ndr.de`, `tagesschau.de` | Not ported |
 | `ArdmediathekEmbed` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/ArdmediathekEmbed.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/ArdmediathekEmbed.java) | None declared | Not ported |

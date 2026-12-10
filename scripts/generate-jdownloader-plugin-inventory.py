@@ -38,6 +38,22 @@ PORT_STATUS_OVERRIDES = {
     ('hoster', 'MediafireCom'): (
         'partially ported',
         'The LinkGrabber site rule reads the public file page and follows its download button. Folders, password-protected files, and premium features remain incomplete.'
+    ),
+    ('hoster', 'WeTransferCom'): (
+        'partially ported',
+        'The LinkGrabber site rule follows we.tl short links and asks the transfer download API for a link to the whole transfer. Single-file picks, password-protected transfers, and collections remain incomplete.'
+    ),
+    ('decrypter', 'ArchiveOrgCrawler'): (
+        'partially ported',
+        'The LinkGrabber site rule expands a public item page into its original files through the metadata API. Collections, search pages, book readers, and restricted items remain incomplete.'
+    ),
+    ('hoster', 'PastebinCom'): (
+        'partially ported',
+        'The LinkGrabber site rule downloads public pastes through the raw endpoint. Password-protected pastes and crawler extraction of embedded links remain incomplete.'
+    ),
+    ('hoster', 'SourceForgeNet'): (
+        'partially ported',
+        'The LinkGrabber site rule turns project file links into the mirror-redirecting download address. Folder listings and mirror selection remain incomplete.'
     )
 }
 ANNOTATION_START = re.compile(r'@(HostPlugin|DecrypterPlugin)\s*\(')

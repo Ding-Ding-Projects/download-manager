@@ -46,6 +46,12 @@ Site rules resolve share pages from these hosts to direct files before the check
 | Pixeldrain | `/u/` links download through the file API |
 | MediaFire | the file page's download button is followed |
 | GitHub | a `releases`, `releases/latest` or `releases/tag/<name>` page expands into that release's assets |
+| GitHub file | a `blob/<ref>/<path>` page downloads from `raw.githubusercontent.com` |
+| GitLab file | a `/-/blob/` page downloads from the matching `/-/raw/` address |
+| Internet Archive | a `details/<item>` page expands into the item's original files, read from the metadata API |
+| Pastebin | a paste downloads as text through `/raw/<id>` |
+| SourceForge | a project file link downloads through `downloads.sourceforge.net`, which picks a mirror |
+| WeTransfer | `we.tl` and `/downloads/` links ask the transfer download API for a link to the whole transfer |
 
 Resolved rows carry a chip with the rule's name. The download uses the direct address and sends the share page as its referrer. Folders, password-protected items and account features of these hosts are not supported yet.
 
