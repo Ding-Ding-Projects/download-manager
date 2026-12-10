@@ -2,7 +2,7 @@
  "v": 3,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-10T16:46:10Z"
+  "at": "2026-12-10T16:53:46Z"
  },
  "title": "Download Manager redesign",
  "launch": {
@@ -60,7 +60,7 @@
   },
   {
    "id": "accounts",
-   "name": "Accounts and reconnect"
+   "name": "Accounts, proxies and reconnect"
   },
   {
    "id": "site",
@@ -523,7 +523,7 @@
    "y": 0,
    "w": 900,
    "h": 800,
-   "title": "Accounts and reconnect",
+   "title": "Accounts, proxies and reconnect",
    "page": "accounts",
    "is_interactive": true
   },
@@ -554,9 +554,18 @@
    "page": "accounts",
    "is_interactive": true
   },
+  "ProxiesRules.dc.html": {
+   "x": 0,
+   "y": 920,
+   "w": 900,
+   "h": 800,
+   "title": "Proxies",
+   "page": "accounts",
+   "is_interactive": true
+  },
   "ReconnectQueue.dc.html": {
-   "x": 5280,
-   "y": 0,
+   "x": 1320,
+   "y": 920,
    "w": 1260,
    "h": 780,
    "title": "Queue — reconnect",
@@ -664,6 +673,7 @@
   "AccountsProblem.dc.html",
   "ReconnectProgram.dc.html",
   "ReconnectRouterPage.dc.html",
+  "ProxiesRules.dc.html",
   "ReconnectQueue.dc.html",
   "SiteHome.dc.html",
   "SiteGuide.dc.html",
@@ -1172,7 +1182,7 @@
    "x": 940,
    "y": 0,
    "w": 300,
-   "text": "Three accounts: files.example.com with user name and password, api.example.net with an API token, media.example.org with a browser cookie; secrets masked; reconnect off and dimmed below. Try kind (changes the last card: user name, header name and secret label follow), search and .*, Add account, switches. Tweaks: accent, motion, theme, density, stage, kind, method. Built: Accounts/AccountsWindow, AccountRow.cs, AccountSecrets.cs, Core/Accounts/HostAccount.cs and Core/Reconnect/Reconnector.cs; runtime unverified. Design board; Windows runtime unverified.",
+   "text": "Three accounts: files.example.com with user name and password, api.example.net with an API token, media.example.org with a browser cookie; secrets masked; reconnect off and dimmed below. Try kind (changes the last card: user name, header name and secret label follow), search and .*, Add account, switches. Tweaks: accent, motion, theme, density, stage, kind, method. Built: Accounts/AccountsWindow (titled Accounts, proxies and reconnect), AccountRow.cs, AccountSecrets.cs, Core/Accounts/HostAccount.cs and Core/Reconnect/Reconnector.cs; runtime unverified. Design board; Windows runtime unverified.",
    "fill": "teal",
    "page": "accounts"
   },
@@ -1180,7 +1190,7 @@
    "x": 2260,
    "y": 0,
    "w": 300,
-   "text": "A new Account 4 with no host: its host field is outlined warm and the footer shakes with “Account 4” needs a host, such as example.com. Scrolled so the new card shows. Try typing a host, then Save. Tweaks: accent, motion, theme, density, stage, kind, method. Built: Accounts/AccountsWindow, AccountRow.cs, AccountSecrets.cs, Core/Accounts/HostAccount.cs and Core/Reconnect/Reconnector.cs; runtime unverified. Design board; Windows runtime unverified.",
+   "text": "A new Account 4 with no host: its host field is outlined warm and the footer shakes with “Account 4” needs a host, such as example.com. Scrolled so the new card shows. Try typing a host, then Save. Tweaks: accent, motion, theme, density, stage, kind, method. Built: Accounts/AccountsWindow (titled Accounts, proxies and reconnect), AccountRow.cs, AccountSecrets.cs, Core/Accounts/HostAccount.cs and Core/Reconnect/Reconnector.cs; runtime unverified. Design board; Windows runtime unverified.",
    "fill": "teal",
    "page": "accounts"
   },
@@ -1188,7 +1198,7 @@
    "x": 3580,
    "y": 0,
    "w": 300,
-   "text": "Reconnect on, reconnect when a host makes downloads wait on, How: Run a program or script with C:\\Tools\\router-reconnect.exe and arguments, wait 30 s, at most 4 per hour; status Last reconnect 11:04: Reconnected. Waiting downloads retry now. Try Save and reconnect now, method, the switches. Tweaks: accent, motion, theme, density, stage, kind, method. Built: Accounts/AccountsWindow, AccountRow.cs, AccountSecrets.cs, Core/Accounts/HostAccount.cs and Core/Reconnect/Reconnector.cs; runtime unverified. Design board; Windows runtime unverified.",
+   "text": "Reconnect on, reconnect when a host makes downloads wait on, How: Run a program or script with C:\\Tools\\router-reconnect.exe and arguments, wait 30 s, at most 4 per hour; status Last reconnect 11:04: Reconnected. Waiting downloads retry now. Try Save and reconnect now, method, the switches. Tweaks: accent, motion, theme, density, stage, kind, method. Built: Accounts/AccountsWindow (titled Accounts, proxies and reconnect), AccountRow.cs, AccountSecrets.cs, Core/Accounts/HostAccount.cs and Core/Reconnect/Reconnector.cs; runtime unverified. Design board; Windows runtime unverified.",
    "fill": "teal",
    "page": "accounts"
   },
@@ -1196,24 +1206,32 @@
    "x": 4900,
    "y": 0,
    "w": 300,
-   "text": "Reconnect by router page: POST http://192.168.1.1/reconnect (an account for the router address signs it); status Skipped: already reconnected 4 times in the last hour. Try method GET, the limits (out-of-range values give the real validation text). Tweaks: accent, motion, theme, density, stage, kind, method. Built: Accounts/AccountsWindow, AccountRow.cs, AccountSecrets.cs, Core/Accounts/HostAccount.cs and Core/Reconnect/Reconnector.cs; runtime unverified. Design board; Windows runtime unverified.",
+   "text": "Reconnect by router page: POST http://192.168.1.1/reconnect (an account for the router address signs it); status Skipped: already reconnected 4 times in the last hour. Try method GET, the limits (out-of-range values give the real validation text). Tweaks: accent, motion, theme, density, stage, kind, method. Built: Accounts/AccountsWindow (titled Accounts, proxies and reconnect), AccountRow.cs, AccountSecrets.cs, Core/Accounts/HostAccount.cs and Core/Reconnect/Reconnector.cs; runtime unverified. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "accounts"
+  },
+  "n_ProxiesRules": {
+   "x": 940,
+   "y": 920,
+   "w": 300,
+   "text": "Same window scrolled to Proxies: Connect = Use the proxies below; Office proxy (HTTP proxy.example.com 8080, user maria, masked password, hosts *) and Media SOCKS (SOCKS5 10.0.0.5 1080, hosts media.example.org and *.cdn.example). The first enabled proxy whose hosts match is used; other hosts connect directly. Try stage rules/windows (Use the Windows proxy settings, cards still listed but dimmed)/problem (port 99999, footer shakes “Media SOCKS” needs a port from 1 to 65535.). Tweaks: accent, motion, theme, density, stage. Built: Core/Network/AppProxy.cs, Accounts/ProxyRow.cs and the Proxies section of AccountsWindow; runtime unverified. Design board; Windows runtime unverified.",
    "fill": "teal",
    "page": "accounts"
   },
   "n_ReconnectQueue": {
-   "x": 6580,
-   "y": 0,
+   "x": 2620,
+   "y": 920,
    "w": 300,
-   "text": "Main window: holiday.zip from files.example.com waits to retry with the strip files.example.com asked to wait. Reconnecting for a new internet address., and a toast Reconnecting: files.example.com asked holiday.zip to wait. The rail shows Link file studio and the new Accounts and reconnect item. Tweaks: accent, motion, theme, density. Built: the retry status and reason come from DownloadCoordinator with Reconnector; runtime unverified. Design board; Windows runtime unverified.",
+   "text": "Main window: holiday.zip from files.example.com waits to retry with the strip files.example.com asked to wait. Reconnecting for a new internet address., and a toast Reconnecting: files.example.com asked holiday.zip to wait. The rail shows Link file studio and the Accounts, proxies item (tooltip Host sign-ins, proxies and router reconnect). Tweaks: accent, motion, theme, density. Built: the retry status and reason come from DownloadCoordinator with Reconnector; runtime unverified. Design board; Windows runtime unverified.",
    "fill": "teal",
    "page": "accounts"
   },
   "t_accounts": {
    "x": 0,
    "y": -300,
-   "text": "Accounts and reconnect — Host accounts and router reconnect for the app, drawn from the real 900-wide window: search with .*, Accounts (Add account, cards with switch, name, remove, host, sign-in kind, user or header name, masked secret) and Reconnect (two switches, how, program or router page, wait, per-hour limit, Save and reconnect now). Built in source (docs/features/downloads/accounts-and-reconnect.md); runtime and real routers unverified. Secrets are encrypted for the Windows user.",
+   "text": "Accounts, proxies and reconnect — Host accounts, proxies and router reconnect for the app, drawn from the real 900-wide window titled Accounts, proxies and reconnect: search with .*, Accounts (Add account, cards with switch, name, remove, host, sign-in kind, user or header name, masked secret), Proxies (Connect, proxy cards) and Reconnect (two switches, how, program or router page, wait, per-hour limit, Save and reconnect now). Built in source (docs/features/downloads/accounts-and-reconnect.md); runtime and real routers unverified. Secrets and proxy passwords are encrypted for the Windows user. The rail item now reads Accounts, proxies on every main-window board.",
    "kind": "title1",
-   "maxW": 6880,
+   "maxW": 5200,
    "page": "accounts"
   },
   "n_SiteHome": {
