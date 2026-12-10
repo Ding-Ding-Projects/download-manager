@@ -4,7 +4,7 @@ This checklist reports work state, not product promises. A visible feature stays
 
 ## Source baseline
 
-- [ ] Complete the official SVN source delivery pinned at JDownloader, JDBrowser, and MyJDownloaderClient revision `54297`, plus AppWorkUtils revision `4857`. The source tree tracks 9,822 files; the helper verified ten locally materialized files against the pinned manifest. Its fresh-copy SVN export path remains unverified, and eight binary blobs remain in the earlier public source pre-dew.
+- [x] Import the official SVN source snapshot pinned at JDownloader, JDBrowser, and MyJDownloaderClient revision `54297`, plus AppWorkUtils revision `4857`. The source prefix contains 9,822 tracked files and the adjacent manifest records all 9,832. The restore helper fetched all ten external tool binaries from official SVN in a fresh checkout and verified their pinned sizes and SHA-256 values. Eight binary blobs from the initial source pre-dew remain in public history; no history rewrite was performed.
 - [ ] Inventory every official source capability, hoster plugin, decrypter plugin, extension, API, and supported workflow against the pinned snapshot.
 - [ ] Build the source-derived parity map and preserve applicable upstream license and notice files for every copied or modified file.
 

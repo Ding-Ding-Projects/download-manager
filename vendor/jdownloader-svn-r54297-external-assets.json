@@ -5,61 +5,61 @@
   "files": [
     {
       "path": "vendor/jdownloader/JDownloader/ressourcen/tools/linux/ffmpeg/x64/ffmpeg",
-      "svnPath": "JDownloader/ressourcen/tools/linux/ffmpeg/x64/ffmpeg",
+      "svnPath": "ressourcen/tools/linux/ffmpeg/x64/ffmpeg",
       "sizeBytes": 145410576,
       "sha256": "ad7a8c8e8fe4f50972f32f63705cfcc57f44cd3531f57aa8defe388372242f5e"
     },
     {
       "path": "vendor/jdownloader/JDownloader/ressourcen/tools/linux/ffmpeg/x64/ffprobe",
-      "svnPath": "JDownloader/ressourcen/tools/linux/ffmpeg/x64/ffprobe",
+      "svnPath": "ressourcen/tools/linux/ffmpeg/x64/ffprobe",
       "sizeBytes": 145197456,
       "sha256": "150bfd75016992a8d495a5f5c16cd93387a21c059f4309ed1e6342659aef48b3"
     },
     {
       "path": "vendor/jdownloader/JDownloader/ressourcen/tools/Windows/ffmpeg/x64/ffmpeg.exe",
-      "svnPath": "JDownloader/ressourcen/tools/Windows/ffmpeg/x64/ffmpeg.exe",
+      "svnPath": "ressourcen/tools/Windows/ffmpeg/x64/ffmpeg.exe",
       "sizeBytes": 101897728,
       "sha256": "1326dde4c84ff1f96fe6b8916c5bed29e163e9b5dccf995f6f3db069d143ec5e"
     },
     {
       "path": "vendor/jdownloader/JDownloader/ressourcen/tools/Windows/ffmpeg/x64/ffprobe.exe",
-      "svnPath": "JDownloader/ressourcen/tools/Windows/ffmpeg/x64/ffprobe.exe",
+      "svnPath": "ressourcen/tools/Windows/ffmpeg/x64/ffprobe.exe",
       "sizeBytes": 101692928,
       "sha256": "b49ccc7c6547b141ad5a2f6ec69cc04323d7133d7704d70b331b904c63eecb07"
     },
     {
       "path": "vendor/jdownloader/JDownloader/ressourcen/tools/mac/ffmpeg_10.10+/ffmpeg",
-      "svnPath": "JDownloader/ressourcen/tools/mac/ffmpeg_10.10+/ffmpeg",
+      "svnPath": "ressourcen/tools/mac/ffmpeg_10.10+/ffmpeg",
       "sizeBytes": 93980912,
       "sha256": "1ca59dda73668c59898a0b305afd8a88817a989187f222ec62d64e775d614d23"
     },
     {
       "path": "vendor/jdownloader/JDownloader/ressourcen/tools/mac/ffmpeg_10.10+/ffprobe",
-      "svnPath": "JDownloader/ressourcen/tools/mac/ffmpeg_10.10+/ffprobe",
+      "svnPath": "ressourcen/tools/mac/ffmpeg_10.10+/ffprobe",
       "sizeBytes": 93772560,
       "sha256": "bdb6aff0f1f414382effd97040f7862dc85e67996ac296cb4288beed0e06498f"
     },
     {
       "path": "vendor/jdownloader/JDownloader/ressourcen/tools/mac/ffmpeg_10.13-14/ffmpeg",
-      "svnPath": "JDownloader/ressourcen/tools/mac/ffmpeg_10.13-14/ffmpeg",
+      "svnPath": "ressourcen/tools/mac/ffmpeg_10.13-14/ffmpeg",
       "sizeBytes": 80242432,
       "sha256": "60725ea0467ccaf900bf294d3567c302a802dc661f03bdde6aa7ecc9ccf05c4f"
     },
     {
       "path": "vendor/jdownloader/JDownloader/ressourcen/tools/mac/ffmpeg_10.13-14/ffprobe",
-      "svnPath": "JDownloader/ressourcen/tools/mac/ffmpeg_10.13-14/ffprobe",
+      "svnPath": "ressourcen/tools/mac/ffmpeg_10.13-14/ffprobe",
       "sizeBytes": 80051944,
       "sha256": "a45033d0e45ede2683cee401545becd7ef1a9873ea6f640c0acf0b90f7730b67"
     },
     {
       "path": "vendor/jdownloader/JDownloader/ressourcen/tools/mac/ffmpeg_as_11+/ffmpeg",
-      "svnPath": "JDownloader/ressourcen/tools/mac/ffmpeg_as_11+/ffmpeg",
+      "svnPath": "ressourcen/tools/mac/ffmpeg_as_11+/ffmpeg",
       "sizeBytes": 65637248,
       "sha256": "eaf91238e104dd0e262bc6510e25061855cc99a6955a721b0ac99660d58c473d"
     },
     {
       "path": "vendor/jdownloader/JDownloader/ressourcen/tools/mac/ffmpeg_as_11+/ffprobe",
-      "svnPath": "JDownloader/ressourcen/tools/mac/ffmpeg_as_11+/ffprobe",
+      "svnPath": "ressourcen/tools/mac/ffmpeg_as_11+/ffprobe",
       "sizeBytes": 65445840,
       "sha256": "ed9dc5871914b466b96b402c9ec0ba68ce4f836e72faa464b1b4e279835bd4a6"
     }
