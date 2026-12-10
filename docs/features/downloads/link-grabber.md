@@ -66,6 +66,9 @@ Site rules resolve share pages from these hosts to direct files before the check
 | Vocaroo | a recording page downloads as MP3 |
 | Clyp | a clip page downloads as MP3, named after the clip |
 | Free transfert | a `transfert.free.fr` transfer expands into each of its files |
+| Sendspace | a `/file/<id>` page's download button is followed |
+| Streamable | a video page downloads its MP4 through the public video API, named after the title |
+| Imgur | a single image page downloads its video or image; a direct `i.imgur.com` link downloads as is, with `.gifv` taken as MP4 |
 
 Resolved rows carry a chip with the rule's name. The download uses the direct address and sends the share page as its referrer. Folders, password-protected items and account features of these hosts are not supported yet.
 

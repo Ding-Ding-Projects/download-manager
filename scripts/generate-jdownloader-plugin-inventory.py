@@ -71,6 +71,18 @@ PORT_STATUS_OVERRIDES = {
         'partially ported',
         'The LinkGrabber site rule lists a public transfert.free.fr transfer and expands it into each file\'s download address. Password-protected transfers remain incomplete.'
     ),
+    ('hoster', 'SendspaceCom'): (
+        'partially ported',
+        'The LinkGrabber site rule reads the public file page and follows its download button or fsNNnNN direct address. Folders, wait times, password-protected files and account features remain incomplete.'
+    ),
+    ('hoster', 'StreamableCom'): (
+        'partially ported',
+        'The LinkGrabber site rule asks the public video API for the MP4 rendition and names the file after the video title. Private videos and account features remain incomplete.'
+    ),
+    ('hoster', 'ImgurComHoster'): (
+        'partially ported',
+        'The LinkGrabber site rule downloads direct i.imgur.com links (taking the MP4 for .gifv) and reads og:video or og:image from single image pages. Galleries, albums, the API and account features remain incomplete.'
+    ),
     ('decrypter', 'MtLnk'): (
         'partially ported',
         'Metalink 3 and 4 files load one link per file with its name, size, mirrors in priority order and the strongest hash, which is verified after download. Piece hashes, signatures and remote Metalink links remain incomplete.'

@@ -18,8 +18,8 @@
     "total": 1792,
     "hoster": 1132,
     "decrypter": 660,
-    "not ported": 1775,
-    "partially ported": 17,
+    "not ported": 1772,
+    "partially ported": 20,
     "ported": 0
   },
   "excludedSourceFiles": [
@@ -14303,8 +14303,8 @@
       "urlPatterns": [
         "https?://(?:www\\\\.)?imgur\\\\.com/download/([A-Za-z0-9]{7}|[A-Za-z0-9]{5})"
       ],
-      "productStatus": "not ported",
-      "statusBasis": "The C# product has no implementation of this upstream hoster or decrypter plugin."
+      "productStatus": "partially ported",
+      "statusBasis": "The LinkGrabber site rule downloads direct i.imgur.com links (taking the MP4 for .gifv) and reads og:video or og:image from single image pages. Galleries, albums, the API and account features remain incomplete."
     },
     {
       "class": "ImxTo",
@@ -18693,8 +18693,8 @@
       "urlPatterns": [
         "https?://(\\\\w+\\\\.)?sendspace\\\\.com/(file|pro/dl)/[0-9a-zA-Z]+"
       ],
-      "productStatus": "not ported",
-      "statusBasis": "The C# product has no implementation of this upstream hoster or decrypter plugin."
+      "productStatus": "partially ported",
+      "statusBasis": "The LinkGrabber site rule reads the public file page and follows its download button or fsNNnNN direct address. Folders, wait times, password-protected files and account features remain incomplete."
     },
     {
       "class": "SendvidCom",
@@ -19318,8 +19318,8 @@
       "sourceRevision": "54297",
       "aliases": [],
       "urlPatterns": [],
-      "productStatus": "not ported",
-      "statusBasis": "The C# product has no implementation of this upstream hoster or decrypter plugin."
+      "productStatus": "partially ported",
+      "statusBasis": "The LinkGrabber site rule asks the public video API for the MP4 rendition and names the file after the video title. Private videos and account features remain incomplete."
     },
     {
       "class": "StreamcashTo",

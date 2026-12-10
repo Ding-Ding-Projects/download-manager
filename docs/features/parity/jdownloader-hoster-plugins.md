@@ -1,6 +1,6 @@
 # JDownloader hoster plugin inventory
 
-Complete source-derived list: 1132 annotated classes from SVN revision `54297`. It contains 14 partial port and 1118 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
+Complete source-derived list: 1132 annotated classes from SVN revision `54297`. It contains 17 partial port and 1115 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
 
 | Class | Source path | Declared aliases | Port status |
 | --- | --- | --- | --- |
@@ -450,7 +450,7 @@ Complete source-derived list: 1132 annotated classes from SVN revision `54297`. 
 | `ImgpvCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImgpvCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImgpvCom.java) | None declared | Not ported |
 | `ImgSpiceCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImgSpiceCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImgSpiceCom.java) | None declared | Not ported |
 | `ImgSrcRu` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImgSrcRu.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImgSrcRu.java) | `imgsrc.ru` | Not ported |
-| `ImgurComHoster` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImgurComHoster.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImgurComHoster.java) | `imgur.com` | Not ported |
+| `ImgurComHoster` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImgurComHoster.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImgurComHoster.java) | `imgur.com` | Partially ported |
 | `ImxTo` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImxTo.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImxTo.java) | `imx.to` | Not ported |
 | `InboxLv` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/InboxLv.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/InboxLv.java) | `inbox.lv` | Not ported |
 | `IncstflixCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/IncstflixCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/IncstflixCom.java) | None declared | Not ported |
@@ -801,7 +801,7 @@ Complete source-derived list: 1132 annotated classes from SVN revision `54297`. 
 | `SendFileSu` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SendFileSu.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SendFileSu.java) | `sendfile.su` | Not ported |
 | `SendgbCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SendgbCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SendgbCom.java) | None declared | Not ported |
 | `SendNow` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SendNow.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SendNow.java) | None declared | Not ported |
-| `SendspaceCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SendspaceCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SendspaceCom.java) | `sendspace.com` | Not ported |
+| `SendspaceCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SendspaceCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SendspaceCom.java) | `sendspace.com` | Partially ported |
 | `SendvidCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SendvidCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SendvidCom.java) | `sendvid.com` | Not ported |
 | `ServePornCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ServePornCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ServePornCom.java) | `drpornofilme.com`, `filmikiporno.tv`, `heureporno.com`, `muchoporno.xxx`, `pornodoido.com`, `serviporno.com`, `koloporno.com` | Not ported |
 | `ServusCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ServusCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ServusCom.java) | None declared | Not ported |
@@ -848,7 +848,7 @@ Complete source-derived list: 1132 annotated classes from SVN revision `54297`. 
 | `StileProjectCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/StileProjectCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/StileProjectCom.java) | None declared | Not ported |
 | `StoragePortalCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/StoragePortalCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/StoragePortalCom.java) | `storage-portal.com` | Not ported |
 | `Streama2zCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/Streama2zCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/Streama2zCom.java) | None declared | Not ported |
-| `StreamableCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/StreamableCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/StreamableCom.java) | None declared | Not ported |
+| `StreamableCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/StreamableCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/StreamableCom.java) | None declared | Partially ported |
 | `StreamcashTo` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/StreamcashTo.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/StreamcashTo.java) | None declared | Not ported |
 | `StreamclClick` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/StreamclClick.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/StreamclClick.java) | None declared | Not ported |
 | `StreamflashSx` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/StreamflashSx.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/StreamflashSx.java) | None declared | Not ported |

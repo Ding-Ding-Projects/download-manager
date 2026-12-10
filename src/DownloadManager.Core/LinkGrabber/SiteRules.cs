@@ -56,6 +56,15 @@ public static class SiteRules
     private static readonly Regex SourceForgeFile = new(@"^/projects/([^/]+)/files/(.+?)(?:/download)?/?$", RegexOptions.Compiled);
     private static readonly Regex WeTransferPath = new(@"^/downloads/([0-9a-f]{20,})/(?:[0-9a-f]{20,}/)?([0-9a-f]{6,})", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
+    private static readonly Regex SendspaceFile = new(@"^/file/([a-z0-9]+)/?$", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    private static readonly Regex SendspaceButton = new(@"<a[^>]+id=""download_button""[^>]+href=""(https?://[^""]+)""", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    private static readonly Regex SendspaceDirect = new(@"""(https?://fs\d+n\d+\.sendspace\.com/dl/[a-z0-9]+/[a-z0-9]+/[a-z0-9]+/[^""]+)""", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    private static readonly Regex StreamableVideo = new(@"^/(?:[eos]/)?([a-z0-9]{3,})/?$", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    // Imgur image ids are 5 or 7 characters; longer ids are thumbnails, as JDownloader's ImgurComHoster notes.
+    private static readonly Regex ImgurImage = new(@"^/([A-Za-z0-9]{5}|[A-Za-z0-9]{7})(?:\.[a-z0-9]{3,4})?/?$", RegexOptions.Compiled);
+    private static readonly Regex OgVideo = new(@"<meta[^>]+property=""og:video(?::secure_url)?""[^>]+content=""(https://[^""]+)""", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    private static readonly Regex OgImage = new(@"<meta[^>]+property=""og:image""[^>]+content=""(https://[^""]+)""", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+
     private static readonly Regex MediaFireButton = new(
         @"href\s*=\s*""(https?://download\d*\.mediafire\.com/[^""]+)""", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
@@ -88,6 +97,9 @@ public static class SiteRules
         if (host is "vocaroo.com" or "www.vocaroo.com" or "voca.ro" && ShortId.IsMatch(link.AbsolutePath)) return "Vocaroo";
         if (host is "clyp.it" or "www.clyp.it" && ShortId.IsMatch(link.AbsolutePath)) return "Clyp";
         if (host == "transfert.free.fr" && FreeTransfer.IsMatch(link.AbsolutePath)) return "Free transfert";
+        if (host is "www.sendspace.com" or "sendspace.com" && SendspaceFile.IsMatch(link.AbsolutePath)) return "Sendspace";
+        if (host is "streamable.com" or "www.streamable.com" && StreamableVideo.IsMatch(link.AbsolutePath)) return "Streamable";
+        if (host is "imgur.com" or "www.imgur.com" or "i.imgur.com" or "m.imgur.com" && ImgurImage.IsMatch(link.AbsolutePath)) return "Imgur";
         return null;
     }
 
@@ -121,6 +133,9 @@ public static class SiteRules
             "Vocaroo" => Vocaroo(link),
             "Clyp" => await ClypAsync(link, token).ConfigureAwait(false),
             "Free transfert" => await FreeTransferAsync(link, token).ConfigureAwait(false),
+            "Sendspace" => await SendspaceAsync(link, token).ConfigureAwait(false),
+            "Streamable" => await StreamableAsync(link, token).ConfigureAwait(false),
+            "Imgur" => await ImgurAsync(link, token).ConfigureAwait(false),
             _ => null
         };
     }
@@ -404,6 +419,68 @@ public static class SiteRules
     {
         var id = Regex.Match(link.AbsolutePath, @"^/(?:u|api/file)/([A-Za-z0-9]+)").Groups[1].Value;
         return new ResolvedLink("Pixeldrain", new Uri($"https://pixeldrain.com/api/file/{id}?download"), null, []);
+    }
+
+    private static async Task<ResolvedLink?> SendspaceAsync(Uri link, CancellationToken token)
+    {
+        // The public file page carries the download button, or at least the fsNNnNN.sendspace.com/dl/ address.
+        var html = await Client.GetStringAsync(link, token).ConfigureAwait(false);
+        var match = SendspaceButton.Match(html);
+        if (!match.Success) match = SendspaceDirect.Match(html);
+        if (!match.Success) return null;
+        var direct = new Uri(WebUtility.HtmlDecode(match.Groups[1].Value));
+        return new ResolvedLink("Sendspace", direct, Uri.UnescapeDataString(Path.GetFileName(direct.AbsolutePath)), []);
+    }
+
+    private static async Task<ResolvedLink?> StreamableAsync(Uri link, CancellationToken token)
+    {
+        // The public video API lists the MP4 rendition, the file JDownloader's StreamableCom downloads.
+        var id = StreamableVideo.Match(link.AbsolutePath).Groups[1].Value;
+        using var response = await Client.GetAsync($"https://api.streamable.com/videos/{id}", token).ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode) return null;
+        using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync(token).ConfigureAwait(false));
+        var root = document.RootElement;
+        if (!root.TryGetProperty("files", out var files)) return null;
+        JsonElement best = default;
+        foreach (var name in new[] { "mp4", "mp4-high", "mp4-mobile" })
+            if (files.TryGetProperty(name, out var file) && file.TryGetProperty("url", out var url) && url.ValueKind == JsonValueKind.String)
+            {
+                best = url;
+                break;
+            }
+        if (best.ValueKind != JsonValueKind.String) return null;
+        var address = best.GetString()!;
+        if (address.StartsWith("//", StringComparison.Ordinal)) address = "https:" + address;
+        var title = root.TryGetProperty("title", out var titleValue) && titleValue.ValueKind == JsonValueKind.String && titleValue.GetString() is { Length: > 0 } text
+            ? text
+            : id;
+        return new ResolvedLink("Streamable", new Uri(address), SafeName(title) + ".mp4", []);
+    }
+
+    private static async Task<ResolvedLink?> ImgurAsync(Uri link, CancellationToken token)
+    {
+        var match = ImgurImage.Match(link.AbsolutePath);
+        var id = match.Groups[1].Value;
+        if (link.Host == "i.imgur.com" && Path.HasExtension(link.AbsolutePath))
+        {
+            // A direct image link; a .gifv is a web page around an MP4, so the MP4 is taken instead.
+            var extension = Path.GetExtension(link.AbsolutePath).ToLowerInvariant();
+            if (extension == ".gifv") extension = ".mp4";
+            return new ResolvedLink("Imgur", new Uri($"https://i.imgur.com/{id}{extension}"), id + extension, []);
+        }
+        var html = await Client.GetStringAsync($"https://imgur.com/{id}", token).ConfigureAwait(false);
+        var found = OgVideo.Match(html);
+        if (!found.Success) found = OgImage.Match(html);
+        if (!found.Success) return null;
+        var direct = new Uri(WebUtility.HtmlDecode(found.Groups[1].Value).Split('?')[0]);
+        return new ResolvedLink("Imgur", direct, Path.GetFileName(direct.AbsolutePath), []);
+    }
+
+    private static string SafeName(string name)
+    {
+        var invalid = Path.GetInvalidFileNameChars();
+        var cleaned = new string(name.Select(c => invalid.Contains(c) ? '_' : c).ToArray()).Trim();
+        return cleaned.Length > 150 ? cleaned[..150] : cleaned;
     }
 
     private static async Task<ResolvedLink?> MediaFireAsync(Uri link, CancellationToken token)
