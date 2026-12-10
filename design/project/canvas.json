@@ -2,7 +2,7 @@
  "v": 3,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-10T23:16:36Z"
+  "at": "2026-12-10T23:34:42Z"
  },
  "title": "Download Manager redesign",
  "launch": {
@@ -956,6 +956,15 @@
    "page": "help",
    "is_interactive": true
   },
+  "SettingExplanations.dc.html": {
+   "x": 4300,
+   "y": 900,
+   "w": 1240,
+   "h": 1320,
+   "title": "Setting explanations",
+   "page": "help",
+   "is_interactive": true
+  },
   "RegexBuild.dc.html": {
    "x": 0,
    "y": 0,
@@ -1198,6 +1207,7 @@
   "SettingsAboutHelp.dc.html",
   "SettingsHistory.dc.html",
   "SettingsImport.dc.html",
+  "SettingExplanations.dc.html",
   "RegexBuild.dc.html",
   "RegexExplain.dc.html",
   "RegexTest.dc.html",
@@ -1244,7 +1254,7 @@
    "x": 6260,
    "y": 0,
    "w": 300,
-   "text": "Navigation, search, and commands: 15 features — 0 done, 3 partial, 12 not started, 0 not applicable. Each card shows the id, surface chips (a bordered chip has a scope note on hover), the state pill, the exact state text (three lines, More shows all) and links to other pages for onboarding-wizard (onboarding), regex-search (safety-search), command-palette (palette), context-menus (queue), menu-shortcuts (queue). Try the count chips, surface chips, search, More. Tweaks: accent, motion, theme, density, state, surface. Generated from the inventory; states are the inventory text, not runtime verification.",
+   "text": "Navigation, search, and commands: 15 features — 0 done, 4 partial, 11 not started, 0 not applicable. Each card shows the id, surface chips (a bordered chip has a scope note on hover), the state pill, the exact state text (three lines, More shows all) and links to other pages for onboarding-wizard (onboarding), regex-search (safety-search), command-palette (palette), context-menus (queue), menu-shortcuts (queue), settings-explanations (help). Try the count chips, surface chips, search, More. Tweaks: accent, motion, theme, density, state, surface. Generated from the inventory; states are the inventory text, not runtime verification.",
    "fill": "teal",
    "page": "features"
   },
@@ -1508,7 +1518,7 @@
    "x": 2680,
    "y": 0,
    "w": 300,
-   "text": "Settings window with a search bar that filters rows across sections, and a Startup and tray section (Start with Windows, Start minimized to the tray, Closing the window minimizes to the tray; all on). Try stage appearance/startup or the nav. Appearance settings: theme, accent, motion switch, density, language mode (English, Cantonese-style, bilingual) with live preview. Every control restyles this board. Tweaks: accent, motion, theme, density. UserSettings.cs carries motion, accent and startup values. Cantonese copy needs a native reviewer. Design board; Windows runtime unverified.",
+   "text": "Settings window with a search bar that searches setting names and their explanations, with the .* chip and the regex builder (pencil) button, and an info button beside every section heading (Accent, Motion, Startup and tray, Downloads, Scheduler here). Stages: appearance (theme, accent, motion, density, language mode; every control restyles this board), startup, downloads (Downloads at the same time, Chunks per file, Downloads per host, Global speed limit), scheduler, infoOpen (the card under the Downloads info button: title, then What it does / Default / Example / Watch out, quoted from SettingExplanations.cs), searchExplanation (overnight shows only Scheduler, because only its explanation says overnight) and regexSearch (chunks?|tray). Try the info buttons, search and .*. Tweaks: accent, motion, theme, density, stage. Built: Settings/SettingExplanations.cs, Theme/InfoTip.cs and SettingsSearch_Changed in MainWindow.xaml.cs (since 054226b). Info card positions are measured for the unsearched layout. Runtime unverified. Design board; Windows runtime unverified.",
    "fill": "teal",
    "page": "palette"
   },
@@ -2117,6 +2127,14 @@
    "y": 900,
    "w": 300,
    "text": "Import settings… after picking download-manager-settings.json: the super confirmation Replace 4 settings, From download-manager-settings.json: Accent hex, Motion enabled, File exists, Limits. Accounts and proxies stay as they are., with the undo line Each replaced value stays in the settings history, so it can be restored one by one. Try the keys and slide; confirmed shows Imported 4 settings from download-manager-settings.json.; Import settings… reopens it. A file with nothing new gives That file has the same settings you already have. Nothing changed. instead. Tweaks: accent, motion, theme, density, stage (untouched to confirmed). Built: ImportSettings in MainWindow.xaml.cs and UserSettings.PrepareImport; the panel position here is drawn. Runtime unverified. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "help"
+  },
+  "n_SettingExplanations": {
+   "x": 5580,
+   "y": 900,
+   "w": 300,
+   "text": "All 12 setting explanations as cards, for reviewing the wording: title, source key, What it does, Default, Example and Watch out (when there is one), plus a word count. Text is read from src/DownloadManager.App/Settings/SettingExplanations.cs when the board is generated, so it matches the source exactly. Try the search and .*. Tweaks: accent, motion, theme, density. Built in source since 054226b; the same text appears behind each settings info button (see the Settings window board on the palette page). Runtime unverified. Design board; Windows runtime unverified.",
    "fill": "teal",
    "page": "help"
   },
