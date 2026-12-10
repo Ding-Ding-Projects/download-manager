@@ -14,6 +14,10 @@ PORT_STATUS_OVERRIDES = {
     ('hoster', 'AnotepadCom'): (
         'partially ported',
         'The C# plugin downloads public Anotepad note text through the transfer queue. Private or password-protected notes and crawler extraction of embedded URLs remain incomplete.'
+    ),
+    ('hoster', 'Paste2Org'): (
+        'partially ported',
+        'The C# plugin downloads public Paste2Org code-block text through the transfer queue. Crawler extraction of embedded URLs and password-protected pastes remain incomplete.'
     )
 }
 ANNOTATION_START = re.compile(r'@(HostPlugin|DecrypterPlugin)\s*\(')
@@ -140,7 +144,7 @@ overview = f"""# JDownloader plugin inventory
 
 This inventory enumerates plugin classes directly annotated in the pinned JDownloader SVN source. It is a porting backlog, not a claim that upstream code was ported or that generic URL downloads provide equivalent support.
 
-The C# product has a small hoster response registry. `DirectHTTP` is partially ported through the HTTP transfer engine, including range resumption, segmented transfer, bounded retries, and referrers. `AnotepadCom` is partially ported for public note text downloads. JDownloader's direct-link extraction, cookie and per-link header handling, private paste handling, and embedded-link crawling remain incomplete. The remaining {status_counts['not ported']} classes are `not ported`; neither partial port is complete.
+The C# product has a small hoster response registry. `DirectHTTP` is partially ported through the HTTP transfer engine, including range resumption, segmented transfer, bounded retries, and referrers. `AnotepadCom` and `Paste2Org` are partially ported for public paste text downloads. JDownloader's direct-link extraction, cookie and per-link header handling, private paste handling, and embedded-link crawling remain incomplete. The remaining {status_counts['not ported']} classes are `not ported`; no partial port is complete.
 
 ## Browse by family
 

@@ -32,7 +32,7 @@ Run `48496642204` succeeded on source `3e2bed96b36dd91e82936b67b66aa8f82be4f9a8`
 
 On `712230cda61a30d1f9bc5e84e6cd5254a98113e6`, `build-installer.bat /s /no-publish` compiled the Anotepad note handler and completed local Squirrel packaging with exit code `0`. It created package version `1.0.219053096`, `Setup.exe`, and `RELEASES`. This local command does not publish a normal release; the GitHub Actions workflow publishes on a `main` update. Runtime flows and tests were not run.
 
-The Anotepad plugin change also compiled and packaged locally with `build-installer.bat /s /no-publish` on source `712230cda61a30d1f9bc5e84e6cd5254a98113e6`, exit code `0`. The local command did not publish a release; the remote build and release run on that source remain pending.
+The later Paste2Org plugin source remains unbuilt. The next source-bound build must include it; runtime behavior and tests remain unverified.
 
 ## Current delivery gaps
 

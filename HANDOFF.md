@@ -6,14 +6,14 @@ Build a WPF download manager, Chrome extension, and native messaging host. Deriv
 
 ## Current source state
 
-- The Anotepad plugin update is in commit `712230cda61a30d1f9bc5e84e6cd5254a98113e6` on `main`. It compiled locally; plugin runtime behavior and release delivery for this feature remain unverified.
-- Source implementations include the WPF queue and category paths, separate always-on-top start and progress windows, Brother Mode controls, Chrome MV3 capture, the native messaging host, queue persistence, segmented transfers, bounded transient retries, a hoster response registry, and public Anotepad note extraction.
+- Anotepad and Paste2Org hoster behavior have partial implementations. The Anotepad handler compiled on local source `712230cda61a30d1f9bc5e84e6cd5254a98113e6`; the Paste2Org handler has not yet been built or runtime verified.
+- Source implementations include the WPF queue and category paths, separate always-on-top start and progress windows, Brother Mode controls, Chrome MV3 capture, the native messaging host, queue persistence, segmented transfers, bounded transient retries, a hoster response registry, and public Anotepad and Paste2Org text extraction.
 - These source changes do not prove the required built user flows. The no-test/no-check direction remains in effect.
 
 ## JDownloader source and parity
 
 - The official SVN snapshot is integrated under `vendor/jdownloader/`, using JDownloader, JDBrowser, and MyJDownloaderClient revision `54297` plus AppWorkUtils revision `4857`.
-- The plugin inventory lists 1,792 annotated hoster and decrypter classes. DirectHTTP and AnotepadCom are partial ports; 1,790 plugin classes remain unported. The Anotepad slice compiled locally; its runtime flow remains unverified.
+- The plugin inventory lists 1,792 annotated hoster and decrypter classes. DirectHTTP, AnotepadCom, and Paste2Org are partial ports; 1,789 plugin classes remain unported. The Anotepad slice compiled locally; Paste2Org build and runtime behavior remain pending.
 - The import records 9,832 files. Ten large tool binaries are held in an external source manifest and restore helper. Eight binaries from the initial source commit remain in public history.
 - The older GitHub mirror revision `f274b29897aad2e0ff0d4fd148e42aadf8b622fa` is historical reference only.
 

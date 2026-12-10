@@ -1,6 +1,6 @@
 # JDownloader hoster plugin inventory
 
-Complete source-derived list: 1132 annotated classes from SVN revision `54297`. It contains 2 partial port and 1130 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
+Complete source-derived list: 1132 annotated classes from SVN revision `54297`. It contains 3 partial port and 1129 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
 
 | Class | Source path | Declared aliases | Port status |
 | --- | --- | --- | --- |
@@ -668,7 +668,7 @@ Complete source-derived list: 1132 annotated classes from SVN revision `54297`. 
 | `PalcomixCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PalcomixCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PalcomixCom.java) | `palcomix.com` | Not ported |
 | `PanBaiduCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PanBaiduCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PanBaiduCom.java) | `pan.baidu.com` | Not ported |
 | `ParteeeyDe` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ParteeeyDe.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ParteeeyDe.java) | `parteeey.de` | Not ported |
-| `Paste2Org` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/Paste2Org.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/Paste2Org.java) | None declared | Not ported |
+| `Paste2Org` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/Paste2Org.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/Paste2Org.java) | None declared | Partially ported |
 | `PastebinCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PastebinCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PastebinCom.java) | None declared | Not ported |
 | `PbsOrg` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PbsOrg.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PbsOrg.java) | `pbs.org` | Not ported |
 | `PCloudCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PCloudCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PCloudCom.java) | None declared | Not ported |

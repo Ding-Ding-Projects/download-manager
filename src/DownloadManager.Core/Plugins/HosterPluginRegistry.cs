@@ -8,7 +8,8 @@ public sealed class HosterPluginRegistry
 
     public static HosterPluginRegistry Default { get; } = new(new IDownloadSourcePlugin[]
     {
-        new AnotepadPastePlugin()
+        new AnotepadPastePlugin(),
+        new Paste2OrgPastePlugin()
     });
 
     public HosterPluginRegistry(IEnumerable<IDownloadSourcePlugin> plugins)

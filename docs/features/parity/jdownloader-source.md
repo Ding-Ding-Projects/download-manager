@@ -42,7 +42,7 @@ The older public mirror at `f274b29897aad2e0ff0d4fd148e42aadf8b622fa`, dated 202
 
 ## Current status
 
-The pinned source snapshot is present, and the two oversized files have a size- and hash-checked restoration route. The source-derived hoster and decrypter class inventory is complete for the pinned annotation set. The C# product has partial implementations for the generic `DirectHTTP` hoster and the public `AnotepadCom` note hoster; the remaining 1,790 plugin classes are not ported. Product feature parity remains incomplete; see the [plugin port-status inventory](jdownloader-plugin-inventory.md). No capability is counted as implemented solely because its upstream source is present.
+The pinned source snapshot is present, and the two oversized files have a size- and hash-checked restoration route. The source-derived hoster and decrypter class inventory is complete for the pinned annotation set. The C# product has partial implementations for `DirectHTTP`, public `AnotepadCom` notes, and public `Paste2Org` pastes; the remaining 1,789 plugin classes are not ported. Product feature parity remains incomplete; see the [plugin port-status inventory](jdownloader-plugin-inventory.md). No capability is counted as implemented solely because its upstream source is present.
 
 ## Sources
 

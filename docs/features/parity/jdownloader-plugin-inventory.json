@@ -18,8 +18,8 @@
     "total": 1792,
     "hoster": 1132,
     "decrypter": 660,
-    "not ported": 1790,
-    "partially ported": 2,
+    "not ported": 1789,
+    "partially ported": 3,
     "ported": 0
   },
   "excludedSourceFiles": [
@@ -16983,8 +16983,8 @@
       "sourceRevision": "54297",
       "aliases": [],
       "urlPatterns": [],
-      "productStatus": "not ported",
-      "statusBasis": "The C# product has no implementation of this upstream hoster or decrypter plugin."
+      "productStatus": "partially ported",
+      "statusBasis": "The C# plugin downloads public Paste2Org code-block text through the transfer queue. Crawler extraction of embedded URLs and password-protected pastes remain incomplete."
     },
     {
       "class": "PastebinCom",
