@@ -100,8 +100,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = 'Stop'
-          $run = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
-          $started = [DateTimeOffset]::Parse($run.started_at).ToUniversalTime()
+          $startedAt = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID" --jq .started_at
+          if ($LASTEXITCODE -ne 0) { throw 'Unable to retrieve the workflow start time.' }
+          if ([string]::IsNullOrWhiteSpace($startedAt)) { throw 'The workflow run response did not contain started_at.' }
+          $started = [DateTimeOffset]::Parse($startedAt).ToUniversalTime()
           $completed = [DateTimeOffset]::UtcNow
           $duration = $completed - $started
           $version = "1.0.$env:GITHUB_RUN_NUMBER.$env:GITHUB_RUN_ATTEMPT"

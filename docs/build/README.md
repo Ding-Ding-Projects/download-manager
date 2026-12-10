@@ -26,6 +26,8 @@ An earlier workflow revision placed `${{ runner.temp }}` in the job-level `env` 
 
 Run `48493415709` on source `4280b491a979ca44ab85d78c25cf3abfb2616702` reached the package step and again failed with `Squirrel.Windows exited with code -1`. Diagnostics uploaded and normal release publication was skipped. The current change separates the three-part package version from the public release tag to address a suspected Squirrel parser mismatch. A local `build-installer.bat /s /no-publish` completed with exit code `0` on source `fecbbdae352213b40f38ea4ff37ea4c4efe4614d`, producing `Setup.exe` and `RELEASES`. This result does not verify the remote workflow or publish a release; the cause remains unconfirmed until the remote run completes.
 
+Run `48495232868` on source `add4b3d7411861a430ba717c782386e099321d8b` completed Squirrel packaging successfully but failed in `Publish normal release`. The workflow read `started_at` from raw JSON text, leaving it empty before `DateTimeOffset.Parse`; no normal release was created. The current workflow edit requests only `.started_at` with `gh api --jq` and rejects an empty response before parsing. It is not yet committed or verified by a new remote run.
+
 ## Current delivery gaps
 
 - The dedicated visual build companion is not included in this delivery slice.
