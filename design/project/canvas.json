@@ -2,7 +2,7 @@
  "v": 3,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-10T16:40:19Z"
+  "at": "2026-12-10T16:46:10Z"
  },
  "title": "Download Manager redesign",
  "launch": {
@@ -329,6 +329,15 @@
    "page": "grabber",
    "is_interactive": true
   },
+  "GrabberNeedsBrowser.dc.html": {
+   "x": 3220,
+   "y": 900,
+   "w": 1120,
+   "h": 760,
+   "title": "LinkGrabber — needs your browser",
+   "page": "grabber",
+   "is_interactive": true
+  },
   "CrawlerDeep.dc.html": {
    "x": 0,
    "y": 0,
@@ -630,6 +639,7 @@
   "GrabberPrestart.dc.html",
   "GrabberEmpty.dc.html",
   "GrabberMetalink.dc.html",
+  "GrabberNeedsBrowser.dc.html",
   "CrawlerDeep.dc.html",
   "ExtractionSettings.dc.html",
   "ExtractionProgress.dc.html",
@@ -947,6 +957,14 @@
    "y": 900,
    "w": 300,
    "text": "The LinkGrabber window after loading ubuntu-24.04.meta4: status ubuntu-24.04.meta4 · 3 files into package ubuntu-24.04 · 3 with checksums; package ubuntu-24.04 with the 5.8 GB desktop ISO, SHA256SUMS (1 KB) and a server ISO whose first mirror was offline (Using mirror mirror.example.net). Load link file shows its tooltip: Load .crawljob, Metalink, text, HTML or Internet shortcut files. Try stage loaded/mirror/badFile (x.meta4 is not a valid Metalink: …). Tweaks: accent, motion, theme, density. Built: Core/LinkGrabber/Metalink.cs and LinkGrabberWindow (AddMetalink, mirror loop); the hash is checked after download by Checksums.cs; runtime unverified. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "grabber"
+  },
+  "n_GrabberNeedsBrowser": {
+   "x": 4380,
+   "y": 900,
+   "w": 300,
+   "text": "The LinkGrabber window with a package of 4 links: two Online, two in amber Needs your browser, unchecked, with the detail The site asks for a captcha or a browser check. Open it in your browser; the browser extension sends the file back here. Summary 2 of 4 selected · 1.2 GB · 2 need your browser, and a warm Open 2 in browser button before Remove offline. Try stage waiting/opened or press the button (Opened 2 links in your browser.). Tweaks: accent, motion, theme, density. Built: NeedsBrowser, IsChallengeAsync and MarkNeedsBrowser in Core/LinkGrabber/LinkCrawler.cs, OpenInBrowser_Click and UpdateSummary in LinkGrabberWindow. The app does not solve captchas; runtime unverified. Design board; Windows runtime unverified.",
    "fill": "teal",
    "page": "grabber"
   },
