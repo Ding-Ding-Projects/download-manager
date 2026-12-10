@@ -6,7 +6,7 @@ Download Manager is a Windows desktop download manager with a Chrome capture ext
 
 This project is under active implementation. The WPF queue shell, separate start and progress windows, Brother Mode settings, Chrome extension, and native messaging host are present in source. The root build completed successfully for the WPF application and native host, but no runtime flow or release has been verified. Consult [the roadmap](ROADMAP.md), [the handoff](HANDOFF.md), and the [feature inventory](docs/features/completeness/inventory.md) for current gaps.
 
-The official source snapshot is integrated under `vendor/jdownloader/` with `git subtree`. Its pinned manifest records 9,832 files across JDownloader, JDBrowser, MyJDownloaderClient, and AppWorkUtils. The tracked source tree contains 9,830 files; two Linux tool binaries exceed GitHub's 100 MiB regular-file limit and are restored on demand from official SVN with `scripts/restore-jdownloader-source-assets.ps1`. Source-derived feature parity remains incomplete. The older public mirror snapshot at `f274b29897aad2e0ff0d4fd148e42aadf8b622fa` from 2024-09-27 is retained only as historical reference.
+The official source snapshot is integrated under `vendor/jdownloader/` with `git subtree`. Its pinned manifest records 9,832 files across JDownloader, JDBrowser, MyJDownloaderClient, and AppWorkUtils. Ten large Linux, Windows, and macOS tool binaries are restored on demand from official SVN with `scripts/restore-jdownloader-source-assets.ps1` and kept out of the current source tree. Source-derived feature parity remains incomplete. The older public mirror snapshot at `f274b29897aad2e0ff0d4fd148e42aadf8b622fa` from 2024-09-27 is retained only as historical reference.
 
 ## Build
 

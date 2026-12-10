@@ -3,3 +3,11 @@
 packaging/artifacts/
 /vendor/jdownloader/JDownloader/ressourcen/tools/linux/ffmpeg/x64/ffmpeg
 /vendor/jdownloader/JDownloader/ressourcen/tools/linux/ffmpeg/x64/ffprobe
+/vendor/jdownloader/JDownloader/ressourcen/tools/Windows/ffmpeg/x64/ffmpeg.exe
+/vendor/jdownloader/JDownloader/ressourcen/tools/Windows/ffmpeg/x64/ffprobe.exe
+/vendor/jdownloader/JDownloader/ressourcen/tools/mac/ffmpeg_10.10+/ffmpeg
+/vendor/jdownloader/JDownloader/ressourcen/tools/mac/ffmpeg_10.10+/ffprobe
+/vendor/jdownloader/JDownloader/ressourcen/tools/mac/ffmpeg_10.13-14/ffmpeg
+/vendor/jdownloader/JDownloader/ressourcen/tools/mac/ffmpeg_10.13-14/ffprobe
+/vendor/jdownloader/JDownloader/ressourcen/tools/mac/ffmpeg_as_11+/ffmpeg
+/vendor/jdownloader/JDownloader/ressourcen/tools/mac/ffmpeg_as_11+/ffprobe

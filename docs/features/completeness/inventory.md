@@ -211,7 +211,7 @@ The product surfaces are the Windows desktop app, the Chrome extension, the publ
 
 ## Source-specific parity
 
-JDownloader parity is tracked separately in [the pinned-source article](../parity/jdownloader-source.md). The official SVN snapshot is imported under `vendor/jdownloader/`; two over-limit Linux tool binaries are externalized with pinned manifest records and a restore helper. Source import is not feature-parity evidence, and no JDownloader capability is counted as implemented. The older mirror inventory is historical context only.
+JDownloader parity is tracked separately in [the pinned-source article](../parity/jdownloader-source.md). The official SVN snapshot is imported under `vendor/jdownloader/`; ten large tool binaries are externalized with pinned manifest records and a restore helper. Eight binary blobs remain in the earlier public source pre-dew. Source import is not feature-parity evidence, and no JDownloader capability is counted as implemented. The older mirror inventory is historical context only.
 
 ## Product-boundary decisions
 

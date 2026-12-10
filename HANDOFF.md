@@ -11,7 +11,7 @@ Implement a Windows download manager, a Chrome extension, and a local native mes
 - `build.bat /s` completed with exit code `0`, publishing the WPF application and native messaging host. This is source-build evidence only.
 - The latest `build-installer.bat /s /no-publish` run rebuilt and packed the application, then Squirrel.Windows exited with code `-1`; no `Setup.exe` or `RELEASES` was produced, and the captured Squirrel output was empty.
 - The official SVN source is integrated under `vendor/jdownloader/` using `git subtree`. Source commit `5095e7be1ffd80473aa020f5f8977c589536de1f` records the imported snapshot; product integration commit `7e9339d` records the prefix and source split metadata. The adjacent manifest records 9,832 files totaling 1,651,089,478 bytes and SHA-256 `30AF5DFE5941BFE87E902C91EE66C09AFD1644ACE0ED2709EDE3DFD3C69D0294`.
-- The tracked tree has 9,830 source files. Two Linux tool binaries exceed GitHub's 100 MiB regular-file limit and are excluded from regular Git history; their official SVN paths, sizes, and SHA-256 values are in `vendor/jdownloader-svn-r54297-external-assets.json`. `scripts/restore-jdownloader-source-assets.ps1` retrieves and verifies them from the pinned official SVN revision. The local restored files are not part of the source commit.
+- The corrected current source tree has 9,822 tracked files. Ten large tool binaries are listed in `vendor/jdownloader-svn-r54297-external-assets.json`; the restore helper retrieves each from official SVN revision `54297` and verifies its size and SHA-256. Eight of those binaries were included in the earlier public source pre-dew before the large-file warning was recognized, so those blobs remain in public history. No history rewrite or force-dew was attempted.
 - The older public mirror revision `f274b29897aad2e0ff0d4fd148e42aadf8b622fa`, dated 2024-09-27, is historical reference only.
 - No product release, installer build, browser interaction, runtime dialog flow, or deployed documentation website has been verified.
 - No tests or lint were run, per the current request. Required runtime and visual evidence remain unavailable under the no-checking direction.
@@ -24,7 +24,7 @@ See [ROADMAP.md](ROADMAP.md) and the [feature inventory](docs/features/completen
 
 1. Continue the WPF queue, category routing, download engine, and per-transfer controls; preserve the completed start and progress window source.
 2. Connect and package the Chrome extension with the native host registration, then exercise capture, acceptance, Cancel, and individual progress windows when runtime capture is permitted.
-3. Run the source-asset restore helper when a complete local copy is needed; keep the two files out of regular Git history.
+3. Run the source-asset restore helper when a complete local copy is needed; keep all ten restored files out of the current source tree and regular future dews.
 4. Inventory all supported capabilities against the official source, without using the historical mirror as a baseline.
 5. Resolve the Squirrel toolchain restore advisories and the `-1` packaging failure, then build the installer through `build-installer.bat`.
 6. Complete and deploy the documentation website, PDF, portable companion, release, and every applicable cross-surface feature before claiming delivery.

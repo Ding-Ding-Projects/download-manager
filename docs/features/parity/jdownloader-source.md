@@ -11,7 +11,7 @@ The source is pinned to the official SVN repositories captured on 2026-12-10:
 
 The imported source tree is under [`vendor/jdownloader/`](../../../vendor/jdownloader/). It was added with `git subtree`, keeping the source snapshot commit as a distinct parent and recording the prefix and source split in the product integration commit. The source pre-dew is `5095e7be1ffd80473aa020f5f8977c589536de1f`; the product integration pre-dew is `7e9339d`.
 
-The accompanying [`source manifest`](../../../vendor/jdownloader-svn-r54297-source-manifest.txt) records 9,832 files totaling 1,651,089,478 bytes and has SHA-256 `30AF5DFE5941BFE87E902C91EE66C09AFD1644ACE0ED2709EDE3DFD3C69D0294`. The source tree has 9,830 tracked files. The two remaining files exceed GitHub's 100 MiB regular-file limit, so they are listed in [`external asset metadata`](../../../vendor/jdownloader-svn-r54297-external-assets.json) and restored from their exact official SVN revision by [`restore-jdownloader-source-assets.ps1`](../../../scripts/restore-jdownloader-source-assets.ps1). The restore script checks the expected size and SHA-256 before placing each file under `vendor/jdownloader/`; the restored files stay outside regular Git history.
+The accompanying [`source manifest`](../../../vendor/jdownloader-svn-r54297-source-manifest.txt) records 9,832 files totaling 1,651,089,478 bytes and has SHA-256 `30AF5DFE5941BFE87E902C91EE66C09AFD1644ACE0ED2709EDE3DFD3C69D0294`. The corrected current source tree has 9,822 tracked files. Ten large tool binaries are listed in [`external asset metadata`](../../../vendor/jdownloader-svn-r54297-external-assets.json) and restored from their exact official SVN revision by [`restore-jdownloader-source-assets.ps1`](../../../scripts/restore-jdownloader-source-assets.ps1). The restore script checks the expected size and SHA-256 before placing each file under `vendor/jdownloader/`; restored files stay outside the current source tree.
 
 The external files are:
 
@@ -19,6 +19,16 @@ The external files are:
 | --- | ---: | --- |
 | `JDownloader/ressourcen/tools/linux/ffmpeg/x64/ffmpeg` | 145,410,576 | `ad7a8c8e8fe4f50972f32f63705cfcc57f44cd3531f57aa8defe388372242f5e` |
 | `JDownloader/ressourcen/tools/linux/ffmpeg/x64/ffprobe` | 145,197,456 | `150bfd75016992a8d495a5f5c16cd93387a21c059f4309ed1e6342659aef48b3` |
+| `JDownloader/ressourcen/tools/Windows/ffmpeg/x64/ffmpeg.exe` | 101,897,728 | `1326dde4c84ff1f96fe6b8916c5bed29e163e9b5dccf995f6f3db069d143ec5e` |
+| `JDownloader/ressourcen/tools/Windows/ffmpeg/x64/ffprobe.exe` | 101,692,928 | `b49ccc7c6547b141ad5a2f6ec69cc04323d7133d7704d70b331b904c63eecb07` |
+| `JDownloader/ressourcen/tools/mac/ffmpeg_10.10+/ffmpeg` | 93,980,912 | `1ca59dda73668c59898a0b305afd8a88817a989187f222ec62d64e775d614d23` |
+| `JDownloader/ressourcen/tools/mac/ffmpeg_10.10+/ffprobe` | 93,772,560 | `bdb6aff0f1f414382effd97040f7862dc85e67996ac296cb4288beed0e06498f` |
+| `JDownloader/ressourcen/tools/mac/ffmpeg_10.13-14/ffmpeg` | 80,242,432 | `60725ea0467ccaf900bf294d3567c302a802dc661f03bdde6aa7ecc9ccf05c4f` |
+| `JDownloader/ressourcen/tools/mac/ffmpeg_10.13-14/ffprobe` | 80,051,944 | `a45033d0e45ede2683cee401545becd7ef1a9873ea6f640c0acf0b90f7730b67` |
+| `JDownloader/ressourcen/tools/mac/ffmpeg_as_11+/ffmpeg` | 65,637,248 | `eaf91238e104dd0e262bc6510e25061855cc99a6955a721b0ac99660d58c473d` |
+| `JDownloader/ressourcen/tools/mac/ffmpeg_as_11+/ffprobe` | 65,445,840 | `ed9dc5871914b466b96b402c9ec0ba68ce4f836e72faa464b1b4e279835bd4a6` |
+
+Eight of these binaries were present in source pre-dew `5095e7be1ffd80473aa020f5f8977c589536de1f` before the transfer warning was recognized. The current tree removes them through an ordinary follow-up Dew, but those blobs remain in public history. The project does not rewrite public history.
 
 The import preserves the upstream source and notice files, including 79 license and notice files recorded in the source inventory. The JDownloader tree contains 1,135 hoster Java files, 660 decrypter Java files, 297 extension Java files, 243 API Java files, and 375 Java files under `org/jdownloader/plugins`. These counts describe source inventory only; they do not indicate product parity.
 
