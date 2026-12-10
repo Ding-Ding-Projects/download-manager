@@ -12,6 +12,7 @@ This directory organizes the product around user tasks. The current documents de
 - [Accounts, proxies and reconnect](downloads/accounts-and-reconnect.md)
 - [Download machines](downloads/download-machines.md)
 - [Deploy Assistant](downloads/deploy-assistant.md)
+- [Event actions](downloads/event-actions.md)
 - [Download settings and extraction](downloads/download-settings.md)
 - [Queue control, checksums and scheduler](downloads/queue-control.md)
 

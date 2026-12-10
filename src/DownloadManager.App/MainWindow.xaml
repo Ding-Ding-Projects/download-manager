@@ -664,6 +664,12 @@
                         <TextBlock Text="Jobs use JDownloader's crawljob format (text=, packageName=, downloadFolder=, autoStart=, extractPasswords=). Processed files move to the added subfolder."
                                    Style="{StaticResource BodyCopy}" FontSize="12" Margin="0,6,0,0"/>
                     </StackPanel>
+                    <StackPanel x:Name="EventActionsSection" Margin="0,22,0,0">
+                        <TextBlock Text="EVENT ACTIONS" Style="{StaticResource Eyebrow}" Margin="0,0,0,10"/>
+                        <TextBlock Text="Run a program, show a notification or open the folder when a download or package finishes, fails or is extracted, and choose when finished downloads leave the list."
+                                   Style="{StaticResource BodyCopy}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                        <Button Content="Edit event actions…" Style="{StaticResource GhostButton}" HorizontalAlignment="Left" Click="EventActions_Click"/>
+                    </StackPanel>
                     <StackPanel x:Name="ClickNLoadSection" Margin="0,22,0,0">
                         <TextBlock Text="CLICK'N'LOAD" Style="{StaticResource Eyebrow}" Margin="0,0,0,10"/>
                         <CheckBox x:Name="ClickNLoadSwitch" Content="Accept Click'n'Load links from websites" Checked="ClickNLoad_Changed" Unchecked="ClickNLoad_Changed" Margin="0,0,0,6"/>

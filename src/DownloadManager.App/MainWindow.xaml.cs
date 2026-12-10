@@ -66,6 +66,10 @@ public partial class MainWindow : Window
         _downloads.MachineResolver = id => _settings.Current.Machines.FirstOrDefault(machine => machine.Id == id);
         ApplyConnections();
         _downloads.Reconnector = _reconnector;
+        _downloads.ExtractionFinished += (item, result) => Dispatcher.BeginInvoke(() =>
+            FireEvent(DownloadManager.Core.Events.EventTrigger.ExtractionFinished, item, result.Success ? null : result.Message, result.Destination));
+        if (_settings.Current.FinishedCleanup == FinishedCleanup.AtStartup)
+            foreach (var finished in _downloads.Items.Where(item => item.State == DownloadState.Completed).ToArray()) _downloads.Remove(finished);
         _reconnector.StatusChanged += message => Dispatcher.BeginInvoke(() => Notify(message));
         _itemsView = CollectionViewSource.GetDefaultView(Items);
         _itemsView.Filter = MatchesCurrentFilter;
@@ -295,8 +299,12 @@ public partial class MainWindow : Window
     {
         if (e.PropertyName != nameof(DownloadItem.State)) return;
         if (sender is DownloadItem { State: DownloadState.Completed }) _completedThisSession = true;
+        var changed = sender as DownloadItem;
+        var newState = changed?.State;
         Dispatcher.BeginInvoke(() =>
         {
+            if (changed is not null && newState is DownloadState.Completed or DownloadState.Failed) OnDownloadEnded(changed, newState.Value);
+            if (newState is DownloadState.Downloading or DownloadState.Queued) _allFinishedFired = false;
             _itemsView.Refresh();
             UpdateQueueSummary();
             CheckFinished();
@@ -480,6 +488,8 @@ public partial class MainWindow : Window
         FileExistsSection.Visibility = exists ? Visibility.Visible : Visibility.Collapsed;
         var scheduler = search.Matches("scheduler schedule time daily weekly start pause speed limit");
         SchedulerSection.Visibility = scheduler ? Visibility.Visible : Visibility.Collapsed;
+        var eventActions = search.Matches("event actions scripter run program notify notification open folder finished failed package extracted cleanup remove finished");
+        EventActionsSection.Visibility = eventActions ? Visibility.Visible : Visibility.Collapsed;
         var clickNLoad = search.Matches("click'n'load click and load cnl 9666 websites links jdownloader");
         ClickNLoadSection.Visibility = clickNLoad ? Visibility.Visible : Visibility.Collapsed;
         var watch = search.Matches("folder watch crawljob jobs folderwatch added");
@@ -488,7 +498,7 @@ public partial class MainWindow : Window
         FiltersSection.Visibility = filters ? Visibility.Visible : Visibility.Collapsed;
         AccentSection.Visibility = accent ? Visibility.Visible : Visibility.Collapsed;
         MotionSection.Visibility = motion ? Visibility.Visible : Visibility.Collapsed;
-        SettingsSearchEmpty.Visibility = accent || motion || startup || downloads || extract || watch || clickNLoad || filters || exists || scheduler ? Visibility.Collapsed : Visibility.Visible;
+        SettingsSearchEmpty.Visibility = accent || motion || startup || downloads || extract || watch || clickNLoad || eventActions || filters || exists || scheduler ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private void QueueGrid_LoadingRow(object? sender, DataGridRowEventArgs e)
@@ -812,6 +822,7 @@ public partial class MainWindow : Window
         yield return new("\uE9E9", "Tune Brother Mode limits", "Brother Mode", "", () => BrotherModeSettings_Click(this, new RoutedEventArgs()));
         yield return new("\uE968", "Manage download machines", "Docker, Ubuntu, Debian, Windows 11 and Windows Server machines", "", OpenMachines);
         yield return new("\uE71B", "Open the LinkGrabber", "Collect links from text or the clipboard", "", () => OpenLinkGrabber());
+        yield return new("\uE945", "Edit event actions", "Run a program, notify or open the folder when downloads finish", "", OpenEventActions);
         yield return new("\uE774", "Install the browser extension", "Quick setup for Chrome, Edge or Brave", "", InstallExtension);
         yield return new("\uE77B", "Manage accounts", "Sign in to hosts with a password, token, cookie or header", "", OpenAccounts);
         yield return new("\uE968", "Set up proxies", "HTTP and SOCKS proxies, with the hosts each one is used for", "", OpenAccounts);
@@ -1284,8 +1295,46 @@ public partial class MainWindow : Window
         CheckFinished();
     }
 
+    private bool _allFinishedFired;
+
+    /// <summary>Runs the event actions for a finished or failed download, and for its package when that is complete.</summary>
+    private void OnDownloadEnded(DownloadItem item, DownloadState state)
+    {
+        FireEvent(state == DownloadState.Completed ? DownloadManager.Core.Events.EventTrigger.DownloadFinished : DownloadManager.Core.Events.EventTrigger.DownloadFailed, item, item.Error);
+        if (state == DownloadState.Completed && item.PackageName is { } package &&
+            Items.Where(other => other.PackageName == package).All(other => other.State == DownloadState.Completed))
+            FireEvent(DownloadManager.Core.Events.EventTrigger.PackageFinished, item, null);
+        if (state == DownloadState.Completed && _settings.Current.FinishedCleanup == FinishedCleanup.Immediately)
+            _downloads.Remove(item);
+    }
+
+    private void FireEvent(DownloadManager.Core.Events.EventTrigger trigger, DownloadItem? item, string? error, string? folder = null)
+    {
+        var rules = _settings.Current.EventActions;
+        if (rules.Count == 0) return;
+        var context = item is null
+            ? new DownloadManager.Core.Events.EventContext(trigger, string.Empty, string.Empty, folder ?? _settings.Current.DownloadRoot, string.Empty, string.Empty, string.Empty, null, error)
+            : new DownloadManager.Core.Events.EventContext(trigger, item.FileName, item.Destination, folder ?? Path.GetDirectoryName(item.Destination) ?? string.Empty,
+                item.PackageLabel, item.Source.AbsoluteUri, item.SourceHost, item.TotalBytes, error);
+        foreach (var problem in DownloadManager.Core.Events.EventActionRunner.Run(rules, context, Notify)) Notify(problem);
+    }
+
+    private void EventActions_Click(object sender, RoutedEventArgs e) => OpenEventActions();
+
+    private void OpenEventActions()
+    {
+        CloseOverlays();
+        new Events.EventActionsWindow(_settings) { Owner = this }.ShowDialog();
+    }
+
     private void CheckFinished()
     {
+        if (!_allFinishedFired && _completedThisSession &&
+            !Items.Any(item => item.State is DownloadState.Downloading or DownloadState.Queued or DownloadState.Deferred))
+        {
+            _allFinishedFired = true;
+            FireEvent(DownloadManager.Core.Events.EventTrigger.AllFinished, null, null);
+        }
         if (_finishAction == FinishAction.DoNothing || !_completedThisSession || _finishTimer is not null) return;
         if (Items.Any(item => item.State is DownloadState.Downloading or DownloadState.Queued or DownloadState.Deferred)) return;
         _finishCountdown = 60;

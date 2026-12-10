@@ -57,6 +57,8 @@ public sealed class DownloadCoordinator : IDisposable
     public Func<string, DownloadMachine?>? MachineResolver { get; set; }
     /// <summary>Reconnects for a new internet address when a host limits downloads; null turns that off.</summary>
     public Reconnect.Reconnector? Reconnector { get; set; }
+    /// <summary>Raised on a worker thread when an archive set has been extracted, or extraction failed.</summary>
+    public event Action<DownloadItem, global::DownloadManager.Core.Extraction.ExtractionResult>? ExtractionFinished;
 
     /// <summary>Automatic extraction of finished archives.</summary>
     public ExtractionSettings Extraction { get; set; } = new();
@@ -474,6 +476,7 @@ public sealed class DownloadCoordinator : IDisposable
             var result = await ArchiveExtractor.ExtractAsync(volumes, settings, progress, CancellationToken.None).ConfigureAwait(false);
             item.ExtractionStatus = result.Message;
             if (!result.Success) lock (_extracting) _extracting.Remove(key);
+            ExtractionFinished?.Invoke(item, result);
         }
         catch (Exception exception)
         {

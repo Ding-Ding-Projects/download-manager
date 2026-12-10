@@ -8,6 +8,14 @@ using DownloadManager.Core.Machines;
 
 namespace DownloadManager.App.Settings;
 
+/// <summary>When finished downloads leave the list (their files stay on disk).</summary>
+public enum FinishedCleanup
+{
+    Keep,
+    Immediately,
+    AtStartup
+}
+
 public sealed record UserSettings
 {
     public string DownloadRoot { get; init; } = Path.Combine(
@@ -35,6 +43,9 @@ public sealed record UserSettings
     public bool GroupByPackage { get; init; } = true;
     /// <summary>Listens on 127.0.0.1:9666 for Click'n'Load links from websites, like JDownloader.</summary>
     public bool ClickNLoadEnabled { get; init; } = true;
+    /// <summary>Programs, notifications or folders to open when downloads finish, fail or are extracted.</summary>
+    public IReadOnlyList<DownloadManager.Core.Events.EventActionRule> EventActions { get; init; } = [];
+    public FinishedCleanup FinishedCleanup { get; init; } = FinishedCleanup.Keep;
     public FileExistsPolicy FileExists { get; init; } = FileExistsPolicy.Ask;
     public IReadOnlyList<ScheduleEntry> Schedule { get; init; } = [];
     public string? FolderWatchPath { get; init; }

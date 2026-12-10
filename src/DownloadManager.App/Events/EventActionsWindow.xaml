@@ -1,0 +1,157 @@
+<Window x:Class="DownloadManager.App.Events.EventActionsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:theme="clr-namespace:DownloadManager.App.Theme"
+        xmlns:local="clr-namespace:DownloadManager.App.Events"
+        Title="Event actions" Width="900" Height="780" MinWidth="720" MinHeight="560"
+        ResizeMode="CanResizeWithGrip" Background="{DynamicResource CanvasBrush}" Foreground="{DynamicResource InkBrush}"
+        FontFamily="{StaticResource TextFont}" WindowStartupLocation="CenterOwner" PreviewKeyDown="Window_PreviewKeyDown">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="44" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="Visible"/>
+        <Style x:Key="FieldLabel" TargetType="TextBlock" BasedOn="{StaticResource Eyebrow}">
+            <Setter Property="Margin" Value="2,10,0,4"/>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <theme:AuroraBackground/>
+        <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"/>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="44"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <StackPanel Orientation="Horizontal" Margin="24,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="&#xE945;" Style="{StaticResource Icon}" FontSize="13" Foreground="{DynamicResource AccentBrush}" Margin="0,0,10,0"/>
+                    <TextBlock Text="Event actions" FontFamily="{StaticResource DisplayFont}" FontSize="15" FontWeight="SemiBold"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                    <Button Style="{StaticResource CaptionButton}" Height="44" Content="&#xE921;" Command="{x:Static SystemCommands.MinimizeWindowCommand}" AutomationProperties.Name="Minimize"/>
+                    <Button Style="{StaticResource CloseCaptionButton}" Height="44" Content="&#xE8BB;" Command="{x:Static SystemCommands.CloseWindowCommand}" AutomationProperties.Name="Close"/>
+                </StackPanel>
+            </Grid>
+
+            <StackPanel Grid.Row="1" Margin="24,4,24,12">
+                <TextBlock Text="Do something when downloads finish" Style="{StaticResource SectionTitle}" FontSize="20"/>
+                <TextBlock Style="{StaticResource BodyCopy}" FontSize="13" TextWrapping="Wrap"
+                           Text="Each action runs when its event happens to a download whose file name or address matches the pattern (leave it empty for every download). Text can use {file}, {path}, {folder}, {package}, {url}, {host}, {size} and {error}; in program arguments each value is quoted."/>
+            </StackPanel>
+
+            <!-- Search, presets and the live tester -->
+            <Border Grid.Row="2" Margin="24,0,24,12" Style="{StaticResource GlassPanel}" Padding="14">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Border CornerRadius="12" Background="{DynamicResource FieldBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" Padding="2">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="10,0,0,0"/>
+                                <TextBox x:Name="SearchBox" Grid.Column="1" Style="{StaticResource BareTextBox}" FontSize="13" MinHeight="32" Padding="8,3"
+                                         TextChanged="Search_Changed" AutomationProperties.Name="Search actions" ToolTip="Search action names, patterns, programs and messages (Ctrl+F)"/>
+                                <ToggleButton x:Name="RegexToggle" Grid.Column="2" Style="{StaticResource ChipToggle}" Content=".*" Margin="0,0,3,0"
+                                              Checked="Search_Changed" Unchecked="Search_Changed" AutomationProperties.Name="Regular expression search"/>
+                            </Grid>
+                        </Border>
+                        <Button Grid.Column="1" Content="Add action" Style="{StaticResource PrimaryButton}" Margin="10,0,0,0" Click="AddRule_Click" ToolTip="Add a rule (Ctrl+N)"/>
+                    </Grid>
+                    <WrapPanel Margin="0,10,0,0">
+                        <TextBlock Text="PRESETS" Style="{StaticResource Eyebrow}" VerticalAlignment="Center" Margin="2,0,10,0"/>
+                        <Button Content="Notify when a package finishes" Style="{StaticResource GhostButton}" MinHeight="30" Padding="10,3" Margin="0,0,6,0" Tag="package" Click="Preset_Click"/>
+                        <Button Content="Open the folder after extraction" Style="{StaticResource GhostButton}" MinHeight="30" Padding="10,3" Margin="0,0,6,0" Tag="extract" Click="Preset_Click"/>
+                        <Button Content="Scan finished files with Defender" Style="{StaticResource GhostButton}" MinHeight="30" Padding="10,3" Tag="scan" Click="Preset_Click"/>
+                    </WrapPanel>
+                    <TextBlock Text="FINISHED DOWNLOADS" Style="{StaticResource FieldLabel}"/>
+                    <ComboBox x:Name="CleanupBox" Width="380" HorizontalAlignment="Left" AutomationProperties.Name="Remove finished downloads from the list">
+                        <ComboBoxItem Content="Keep finished downloads in the list"/>
+                        <ComboBoxItem Content="Remove finished downloads at once"/>
+                        <ComboBoxItem Content="Remove finished downloads when the app starts"/>
+                    </ComboBox>
+                    <TextBlock Style="{StaticResource BodyCopy}" FontSize="12" Margin="2,6,0,0" TextWrapping="Wrap"
+                               Text="Removing a finished download only clears it from the list; the file stays on disk."/>
+                </StackPanel>
+            </Border>
+
+            <ScrollViewer Grid.Row="3" Margin="24,0,12,0" Padding="0,0,12,0" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock x:Name="EmptyText" Style="{StaticResource BodyCopy}" Margin="4,8" TextWrapping="Wrap"
+                               Text="No actions yet. Add one, or start from a preset."/>
+                    <ItemsControl x:Name="RuleList" IsTabStop="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type local:EventActionRow}">
+                                <Border Style="{StaticResource GlassCard}" Margin="0,0,0,10"
+                                        Visibility="{Binding Visible, Converter={StaticResource Visible}}">
+                                    <StackPanel>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <CheckBox IsChecked="{Binding Enabled}" VerticalAlignment="Center" AutomationProperties.Name="Action on"/>
+                                            <TextBox Grid.Column="1" Margin="12,0,8,0" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Action name"/>
+                                            <Button Grid.Column="2" Content="&#xE74D;" FontFamily="{StaticResource IconFont}" Style="{StaticResource GhostButton}" MinHeight="30" Padding="8,3"
+                                                    Tag="{Binding}" Click="Remove_Click" AutomationProperties.Name="Remove the action"/>
+                                        </Grid>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="12"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="WHEN" Style="{StaticResource FieldLabel}"/>
+                                                <ComboBox ItemsSource="{x:Static local:EventActionRow.TriggerOptions}" SelectedIndex="{Binding TriggerIndex}" AutomationProperties.Name="When"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2">
+                                                <TextBlock Text="DO" Style="{StaticResource FieldLabel}"/>
+                                                <ComboBox ItemsSource="{x:Static local:EventActionRow.ActionOptions}" SelectedIndex="{Binding ActionIndex}" AutomationProperties.Name="Do"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <TextBlock Text="ONLY FOR FILES OR ADDRESSES MATCHING (OPTIONAL)" Style="{StaticResource FieldLabel}"/>
+                                        <TextBox Text="{Binding Pattern, UpdateSourceTrigger=PropertyChanged}" FontFamily="Cascadia Mono, Consolas" AutomationProperties.Name="Pattern"/>
+                                        <StackPanel Visibility="{Binding IsProgram, Converter={StaticResource Visible}}">
+                                            <TextBlock Text="PROGRAM" Style="{StaticResource FieldLabel}"/>
+                                            <TextBox Text="{Binding Program, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Program"/>
+                                            <TextBlock Text="ARGUMENTS" Style="{StaticResource FieldLabel}"/>
+                                            <TextBox Text="{Binding Arguments, UpdateSourceTrigger=PropertyChanged}" FontFamily="Cascadia Mono, Consolas" AutomationProperties.Name="Arguments"/>
+                                        </StackPanel>
+                                        <StackPanel Visibility="{Binding IsMessage, Converter={StaticResource Visible}}">
+                                            <TextBlock Text="MESSAGE" Style="{StaticResource FieldLabel}"/>
+                                            <TextBox Text="{Binding Message, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Message"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Grid Grid.Row="4" Margin="24,12,24,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="StatusText" VerticalAlignment="Center" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource MutedBrush}"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="Cancel" Style="{StaticResource GhostButton}" IsCancel="True" Click="Cancel_Click"/>
+                    <Button x:Name="SaveButton" Content="Save actions" Style="{StaticResource PrimaryButton}" Margin="8,0,0,0" Click="Save_Click" ToolTip="Save (Ctrl+S)"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
