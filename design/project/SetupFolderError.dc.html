@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Setup wizard — folder cannot be used</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1018}
+.dm{position:relative;overflow:hidden;font-family:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;font-size:13px;line-height:1.4;box-sizing:border-box}
+.dm *{box-sizing:border-box}
+.dm button,.dm input{font-family:inherit}
+.dm button{cursor:pointer}
+.dm button:focus-visible,.dm [tabindex]:focus-visible{outline:2px solid #2DD4BF;outline-offset:2px}
+.dm .fld:focus-within{box-shadow:0 0 0 3px rgba(45,212,191,0.35)}
+.dm input::placeholder{color:currentColor;opacity:0.66}
+.dm .ttl{font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;letter-spacing:-0.01em}
+.dm .ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dm .i{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dm .b{padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap}
+.dm .lb{font-size:11px;font-weight:600;letter-spacing:0.06em}
+.dm .kb{font-size:11px;line-height:16px;padding:1px 6px;border-radius:6px;white-space:nowrap}
+.dm .in{flex:1;min-width:0;height:100%;border:0;background:transparent;font-size:13px;outline:none}
+.dm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dm .aur{position:absolute;border-radius:50%;filter:blur(56px);pointer-events:none}
+.dm .a1{animation:dmA 26s ease-in-out infinite alternate}
+.dm .a2{animation:dmB 30s ease-in-out infinite alternate}
+.dm .a3{animation:dmC 19s ease-in-out infinite alternate}
+@keyframes dmA{to{transform:translate(150px,90px) scale(1.12)}}
+@keyframes dmB{to{transform:translate(-170px,-70px) scale(0.9)}}
+@keyframes dmC{to{transform:translate(-90px,120px) scale(1.2)}}
+.dm .sheen{position:relative;overflow:hidden}
+.dm .sheen::after{content:"";position:absolute;inset:0;transform:translateX(-110%);background:linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent);animation:dmSheen 1.9s cubic-bezier(.45,0,.1,1) infinite}
+@keyframes dmSheen{to{transform:translateX(110%)}}
+.dm .pulse{animation:dmPulse 1.6s ease-in-out infinite}
+@keyframes dmPulse{50%{opacity:0.35;transform:scale(0.8)}}
+.dm .rise{animation:dmRise 0.8s cubic-bezier(.25,.8,.25,1) both}
+@keyframes dmRise{from{opacity:0;transform:translateY(10px)}}
+.dm .wc:hover{background:rgba(127,127,127,0.16)!important}
+.dm .wx:hover{background:#C42B1C!important;color:#FFFFFF!important}
+.dm .hv{transition:filter .15s,background-color .2s,color .2s}
+.dm .hv:hover{filter:brightness(1.1)}
+.mo-off *,.mo-off *::before,.mo-off *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.dm *,.dm *::before,.dm *::after{animation:none!important;transition:none!important}}
+.dm .shake{animation:dmShake 5s cubic-bezier(.36,.07,.19,.97) infinite}
+@keyframes dmShake{0%{transform:translateX(0)}2%{transform:translateX(-8px)}4%{transform:translateX(7px)}6%{transform:translateX(-5px)}8%{transform:translateX(3px)}10%,100%{transform:translateX(0)}}
+.dm .cardm{animation:dmCard .4s cubic-bezier(.25,.8,.25,1) both}
+@keyframes dmCard{from{opacity:0;transform:translateY(8px) scale(0.98)}}
+</style>
+</helmet>
+<div class="{{t.mo}}" style="width:860px;height:680px;background:{{t.ground}};color:{{t.text}}">
+<div class="aur a1" style="width:430px;height:430px;left:-103px;top:-204px;background:{{t.b1g}}"></div><div class="aur a2" style="width:387px;height:387px;left:516px;top:237px;background:{{t.b2g}}"></div><div class="aur a3" style="width:301px;height:301px;left:258px;top:374px;background:{{t.b3g}}"></div>
+<div role="dialog" aria-label="Set up Download Manager" style="position:absolute;left:50px;top:40px;width:760px;height:600px;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:{{t.glass}};border:1px solid {{t.border}};backdrop-filter:blur(24px) saturate(140%);border-radius:16px;box-shadow:{{t.shadow}}"><div style="height:44px;flex:none;display:flex;align-items:center;gap:10px;padding-left:16px;border-bottom:1px solid {{t.line}}"><span aria-hidden="true" style="width:24px;height:24px;border-radius:8px;background:{{t.accent}};color:#06121A;display:inline-flex;align-items:center;justify-content:center"><svg class="i" width="14" height="14" viewBox="0 0 24 24" stroke-width="2.25" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></span><span style="font-size:13px;font-weight:600">Set up Download Manager</span><div style="flex:1"></div><button class="wc wx" onClick="{{close}}" aria-label="Close. Setup continues from this step next time." title="Close. Setup continues from this step next time." style="width:46px;height:100%;border:0;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div style="flex:1;min-height:0;display:flex;flex-direction:column;padding:22px 32px 20px"><div style="display:flex;align-items:center"><span class="lb" style="color:{{t.accentInk}}">{{counter}}</span><div style="flex:1"></div><sc-if value="{{optional}}" hint-placeholder-val="{{ false }}"><span class="lb" style="color:{{t.muted}};padding:2px 8px;border-radius:8px;border:1px solid {{t.border}}">OPTIONAL</span></sc-if></div><div role="progressbar" aria-label="Setup progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="{{stepN}}" style="height:6px;border-radius:3px;background:{{t.glass3}};margin-top:8px;overflow:hidden"><div class="grow" style="{{barStyle}}"></div></div><div class="ttl" style="font-size:26px;font-weight:600;margin:18px 0 6px">{{stepTitle}}</div><div style="font-size:14px;color:{{t.muted}}">{{stepIntro}}</div><div class="{{pageCls}}" style="flex:1;min-height:0;margin-top:20px;display:flex;flex-direction:column;gap:10px"><sc-if value="{{pWelcome}}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;line-height:1.55">Setup takes about a minute. Each step does the real work as you go: it creates your download folder, registers the browser extension, sets how the app starts and sets your speed. Skip any optional step; you can run setup again from Settings or the command palette.</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px"><div style="padding:12px;border-radius:14px;background:{{t.glass}};border:1px solid {{t.border}};display:flex;flex-direction:column;gap:6px"><span style="color:{{t.accentInk}};display:inline-flex"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg></span><span style="font-weight:600">Download folder</span></div><div style="padding:12px;border-radius:14px;background:{{t.glass}};border:1px solid {{t.border}};display:flex;flex-direction:column;gap:6px"><span style="color:{{t.accentInk}};display:inline-flex"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg></span><span style="font-weight:600">Browser extension</span></div><div style="padding:12px;border-radius:14px;background:{{t.glass}};border:1px solid {{t.border}};display:flex;flex-direction:column;gap:6px"><span style="color:{{t.accentInk}};display:inline-flex"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10"></path><path d="M18.4 6.6a9 9 0 1 1-12.77.04"></path></svg></span><span style="font-weight:600">Startup</span></div><div style="padding:12px;border-radius:14px;background:{{t.glass}};border:1px solid {{t.border}};display:flex;flex-direction:column;gap:6px"><span style="color:{{t.accentInk}};display:inline-flex"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></span><span style="font-weight:600">Speed</span></div></div></sc-if><sc-if value="{{pFolder}}" hint-placeholder-val="{{ true }}"><div class="lb" style="color:{{t.muted}}">DOWNLOAD FOLDER</div><div style="display:flex;gap:10px"><div class="fld {{shakeCls}}" style="flex:1;display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:12px;background:{{t.field}};border:1px solid {{t.border}};color:{{t.muted}};{{folderBorder}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg><input aria-label="Download folder" aria-invalid="{{folderBad}}" aria-describedby="wres" value="{{folder}}" onInput="{{onFolder}}" class="in" style="color:{{t.text}};font-size:14px"></input></div><button class="hv" onClick="{{browse}}" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}};height:40px">Browse…</button></div><div style="font-size:13px;color:{{t.muted}}">Files are sorted into subfolders by type (videos, music, documents and so on). Next creates the folder and checks that it can be written.</div></sc-if><sc-if value="{{pExt}}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;line-height:1.55">The extension sends downloads from Chrome, Edge or Brave to this app. Installing registers it with each browser for your Windows account and opens the browser's extensions page for the last step.</div><button class="hv" onClick="{{install}}" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};padding:0 16px;border:1px solid transparent;background:{{t.accent}};color:#06121A;align-self:flex-start;margin-top:4px"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>{{installLabel}}</button></sc-if><sc-if value="{{pStart}}" hint-placeholder-val="{{ false }}"><button role="checkbox" aria-checked="{{sw}}" onClick="{{flip_sw}}" style="display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:12px;border:1px solid {{t.border}};background:{{t.glass}};color:{{t.text}};font-size:13px;text-align:left"><span style="{{box_sw}}"><svg class="i" width="12" height="12" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span>Start with Windows</span></button><button role="checkbox" aria-checked="{{sm}}" onClick="{{flip_sm}}" style="display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:12px;border:1px solid {{t.border}};background:{{t.glass}};color:{{t.text}};font-size:13px;text-align:left"><span style="{{box_sm}}"><svg class="i" width="12" height="12" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span>Start in the notification area, without opening the window</span></button><button role="checkbox" aria-checked="{{ct}}" onClick="{{flip_ct}}" style="display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:12px;border:1px solid {{t.border}};background:{{t.glass}};color:{{t.text}};font-size:13px;text-align:left"><span style="{{box_ct}}"><svg class="i" width="12" height="12" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span>Keep downloading in the notification area when the window is closed</span></button></sc-if><sc-if value="{{pSpeed}}" hint-placeholder-val="{{ false }}"><div class="lb" style="color:{{t.muted}}">DOWNLOADS AT THE SAME TIME</div><div style="display:flex;align-items:center;gap:14px"><input type="range" min="1" max="20" step="1" value="{{par}}" onInput="{{onPar}}" aria-label="Downloads at the same time" aria-valuetext="{{par}} at once" style="flex:1;accent-color:{{t.accent}}"></input><span style="width:34px;text-align:right;font-size:20px;font-weight:700;color:{{t.accentInk}}">{{par}}</span></div><div class="lb" style="color:{{t.muted}};margin-top:8px">SPEED CAP FOR THE WHOLE PC (MiB/s, 0 FOR NONE)</div><div class="fld {{shakeCls}}" style="width:140px;display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:12px;background:{{t.field}};border:1px solid {{t.border}};color:{{t.muted}};{{capBorder}}"><input aria-label="Speed cap in MiB per second" aria-invalid="{{capBad}}" aria-describedby="wres" value="{{cap}}" onInput="{{onCap}}" class="in" style="color:{{t.text}};font-size:14px"></input></div><div style="font-size:13px;color:{{t.muted}}">Per-file limits, schedules and Brother Mode can tighten this later.</div></sc-if><sc-if value="{{pDone}}" hint-placeholder-val="{{ false }}"><button role="checkbox" aria-checked="{{tour}}" onClick="{{flip_tour}}" style="display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:12px;border:1px solid {{t.border}};background:{{t.glass}};color:{{t.text}};font-size:13px;text-align:left"><span style="{{box_tour}}"><svg class="i" width="12" height="12" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span>Take a short tour of the main window next</span></button></sc-if></div><sc-if value="{{showResult}}" hint-placeholder-val="{{ false }}"><div id="wres" role="status" aria-live="polite" class="rise" style="{{resultStyle}}"><sc-for list="{{resultLines}}" as="r" hint-placeholder-count="1"><div style="{{r.style}}">{{r.text}}</div></sc-for></div></sc-if><div style="display:flex;align-items:center;gap:8px;margin-top:12px"><button class="hv" onClick="{{back}}" aria-disabled="{{backOff}}" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}};{{backStyle}}">Back</button><div style="flex:1"></div><sc-if value="{{optional}}" hint-placeholder-val="{{ false }}"><button class="hv" onClick="{{skip}}" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}}">Skip this step</button></sc-if><button class="hv" onClick="{{next}}" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};padding:0 16px;border:1px solid transparent;background:{{t.accent}};color:#06121A">{{nextLabel}}</button></div></div></div><sc-if value="{{showEnd}}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background:{{t.scrim}};display:flex;align-items:center;justify-content:center"><div role="status" class="cardm" style="width:420px;padding:24px;border-radius:20px;text-align:center;background:{{t.glass}};border:1px solid {{t.border}};backdrop-filter:blur(24px) saturate(140%);border-radius:20px;background:{{t.solid}};box-shadow:{{t.shadow}}"><div style="width:52px;height:52px;margin:0 auto 12px;border-radius:16px;background:{{t.accentSoft}};color:{{t.accentInk}};display:flex;align-items:center;justify-content:center"><svg class="i" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg></div><div class="ttl" style="font-size:22px;font-weight:700">{{endTitle}}</div><div style="font-size:13px;color:{{t.muted}};margin-top:6px">{{endText}}</div><button class="hv" onClick="{{restart}}" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}};margin-top:16px">{{endButton}}</button></div></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#38BDF8","#F59E0B","#FB7185"]},"motion":{"editor":"boolean","default":true},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"density":{"editor":"enum","options":["comfortable","compact"],"default":"comfortable"},"stage":{"editor":"enum","options":["welcome","folder","folderError","extension","startup","speed","speedError","summary","summaryNothing"],"default":"folderError"},"$preview":{"width":860,"height":680}}'>
+class Component extends DCLogic {
+  base() {
+    const p = this.props || {}, s = this.state || {};
+    const accent = s.accent ?? p.accent ?? '#2DD4BF';
+    const theme = s.theme ?? p.theme ?? 'dark';
+    const motion = s.motion ?? p.motion ?? true;
+    const density = s.density ?? p.density ?? 'comfortable';
+    const dark = theme !== 'light', compact = density === 'compact';
+    const h = String(accent).replace('#', '');
+    const r = parseInt(h.slice(0, 2), 16) || 0, g = parseInt(h.slice(2, 4), 16) || 0, b = parseInt(h.slice(4, 6), 16) || 0;
+    const hx = (k) => '#' + [r, g, b].map(v => Math.round(v * k).toString(16).padStart(2, '0')).join('');
+    const rgba = (a) => 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+    const t = dark ? {ground:'#0B1018',glass:'rgba(255,255,255,0.06)',glass2:'rgba(255,255,255,0.09)',glass3:'rgba(255,255,255,0.14)',border:'rgba(255,255,255,0.12)',line:'rgba(255,255,255,0.08)',text:'#EEF3F8',muted:'#9AA8B8',field:'rgba(4,8,14,0.38)',scrim:'rgba(5,8,13,0.6)',solid:'#141C27',success:'#4ADE80',warning:'#F59E0B',danger:'#FB7185',warnSoft:'rgba(245,158,11,0.14)',dangerSoft:'rgba(251,113,133,0.14)',successSoft:'rgba(74,222,128,0.14)',b1:'rgba(20,184,166,0.42)',b2:'rgba(56,189,248,0.30)',b3:'rgba(245,158,11,0.20)',shadow:'0 30px 70px rgba(0,0,0,0.5)'}
+      : {ground:'#EEF2F6',glass:'rgba(255,255,255,0.7)',glass2:'rgba(255,255,255,0.88)',glass3:'rgba(15,23,42,0.08)',border:'rgba(15,23,42,0.08)',line:'rgba(15,23,42,0.08)',text:'#0F172A',muted:'#475569',field:'rgba(255,255,255,0.92)',scrim:'rgba(226,232,240,0.6)',solid:'#FFFFFF',success:'#15803D',warning:'#B45309',danger:'#BE123C',warnSoft:'rgba(245,158,11,0.16)',dangerSoft:'rgba(251,113,133,0.16)',successSoft:'rgba(74,222,128,0.2)',b1:'rgba(20,184,166,0.26)',b2:'rgba(56,189,248,0.22)',b3:'rgba(245,158,11,0.16)',shadow:'0 30px 70px rgba(15,23,42,0.18)'};
+    t.accent = accent; t.accentInk = dark ? accent : hx(0.5); t.accentSoft = rgba(dark ? 0.16 : 0.14); t.accentLine = rgba(0.5); t.accentGlow = rgba(0.35);
+    t.mo = motion ? 'dm' : 'dm mo-off'; t.dark = dark; t.compact = compact;
+    t.ctl = compact ? '32px' : '36px'; t.rowH = compact ? '48px' : '62px'; t.pad = compact ? '14px' : '20px'; t.gap = compact ? '10px' : '16px';
+    t.b1g = 'radial-gradient(circle,' + t.b1 + ' 0%,rgba(20,184,166,0) 68%)';
+    t.b2g = 'radial-gradient(circle,' + t.b2 + ' 0%,rgba(56,189,248,0) 68%)';
+    t.b3g = 'radial-gradient(circle,' + t.b3 + ' 0%,rgba(245,158,11,0) 68%)';
+    return t;
+  }
+  renderVals() {
+    const t = this.base(); const p = this.props || {}, s = this.state || {};
+    const STEPS = [["Welcome", "A few choices, and downloads are ready to go.", false], ["Where should downloads go?", "Choose the folder new downloads are saved in.", false], ["Catch downloads from your browser", "Send links and downloads from Chrome, Edge or Brave straight to the queue.", true], ["How should the app start?", "Choose whether it starts with Windows and where it waits.", true], ["How fast?", "Set how many files download at once and an optional speed cap.", true], ["You're set", "Everything below is saved. Change any of it in Settings.", false]];
+    const stage = p.stage ?? 'folderError';
+    const st0 = {welcome:0, folder:1, folderError:1, extension:2, startup:3, speed:4, speedError:4, summary:5, summaryNothing:5}[stage] ?? 1;
+    const step = s.step ?? st0;
+    const EXTDIR = 'C:\\Program Files\\Download Manager\\extension';
+    const seedDone = stage === 'summary' ? {1:'Downloads are saved in D:\\Downloads', 2:'Browser extension registered for Chrome, Edge', 3:'Starts with Windows', 4:'4 downloads at once, capped at 12.5 MiB/s'}
+      : stage === 'summaryNothing' ? {} : stage === 'extension' ? {1:'Downloads are saved in D:\\Downloads', 2:'Browser extension registered for Chrome, Edge'} : st0 > 1 ? {1:'Downloads are saved in D:\\Downloads'} : {};
+    const done = s.done ?? seedDone;
+    const folder = s.folder ?? (stage === 'folderError' ? 'Z:\\Downloads' : 'D:\\Downloads');
+    const cap = s.cap ?? (stage === 'speedError' ? 'fast' : '12.5');
+    const par = Number(s.par ?? 4);
+    const installed = s.installed ?? (stage === 'extension');
+    const seedRes = stage === 'folderError' ? {text:'That folder cannot be used: Could not find a part of the path \u2018Z:\\Downloads\u2019.', problem:true, field:'folder'}
+      : stage === 'speedError' ? {text:'Enter a speed cap in MiB/s from 0 to 100000, or 0 for no cap.', problem:true, field:'cap'}
+      : stage === 'extension' ? {text:'Registered for Chrome, Edge. In the browser page that opened, turn on Developer mode and load the folder ' + EXTDIR + '.', problem:false} : null;
+    const res = s.res !== undefined ? s.res : (s.step === undefined ? seedRes : null);
+    const flag = (k, d) => s[k] ?? d;
+    const sw = flag('sw', true), sm = flag('sm', false), ct = flag('ct', true), tour = flag('tour', true);
+    const [title, intro, optional] = STEPS[step];
+    const rec = (n, line) => Object.assign({}, done, {[n]:line});
+    const move = (n, extra) => this.setState(Object.assign({step:n, res:null}, extra || {}));
+    const next = () => {
+      if (step === 1) {
+        const f = String(folder).trim();
+        if (!/^[A-Za-z]:\\/.test(f)) return this.setState({res:{text:'Enter a full folder path, such as C:\\Users\\you\\Downloads.', problem:true, field:'folder'}});
+        if (/^[Zz]:/.test(f)) return this.setState({res:{text:'That folder cannot be used: Could not find a part of the path \u2018' + f + '\u2019.', problem:true, field:'folder'}});
+        return move(2, {done:rec(1, 'Downloads are saved in ' + f)});
+      }
+      if (step === 3) return move(4, {done:rec(3, sw ? 'Starts with Windows' : 'Does not start with Windows')});
+      if (step === 4) {
+        const n = Number(String(cap).trim().replace(',', '.'));
+        if (String(cap).trim() === '' || !isFinite(n) || n < 0 || n > 100000) return this.setState({res:{text:'Enter a speed cap in MiB/s from 0 to 100000, or 0 for no cap.', problem:true, field:'cap'}});
+        return move(5, {done:rec(4, par + ' downloads at once, ' + (n > 0 ? 'capped at ' + n + ' MiB/s' : 'no speed cap'))});
+      }
+      if (step === 5) return this.setState({end:'done'});
+      return move(step + 1);
+    };
+    const lines = step === 5 ? (Object.keys(done).length ? Object.keys(done).sort().map(k => '\u2713 ' + done[k]) : ['Nothing was changed; the defaults are in place.']) : res ? [res.text] : [];
+    const problem = !!(res && res.problem && step !== 5);
+    const fBad = problem && res.field === 'folder', cBad = problem && res.field === 'cap';
+    const boxStyle = (on) => 'width:20px;height:20px;flex:none;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid ' + (on ? t.accent : t.muted) + ';background:' + (on ? t.accent : 'transparent') + ';color:' + (on ? '#06121A' : 'transparent');
+    const end = s.end;
+    return {t, accent:t.accent,
+      counter:'STEP ' + (step + 1) + ' OF 6', stepN:String(step + 1), optional, stepTitle:title, stepIntro:intro,
+      barStyle:'height:100%;border-radius:3px;background:' + t.accent + ';width:' + Math.round((step + 1) / 6 * 100) + '%;transition:width .5s cubic-bezier(.25,.8,.25,1)',
+      pageCls:'rise', pWelcome:step === 0, pFolder:step === 1, pExt:step === 2, pStart:step === 3, pSpeed:step === 4, pDone:step === 5,
+      folder, onFolder:(e) => this.setState({folder:e.target.value, res:null}), browse:() => this.setState({folder:'D:\\Downloads', res:null}),
+      folderBad:fBad ? 'true' : 'false', folderBorder:'border-color:' + (fBad ? t.danger : t.border), capBad:cBad ? 'true' : 'false', capBorder:'border-color:' + (cBad ? t.danger : t.border),
+      shakeCls:problem ? 'shake' : '',
+      installLabel:installed ? 'Installed. Install again' : 'Install the browser extension',
+      install:() => this.setState({installed:true, done:rec(2, 'Browser extension registered for Chrome, Edge'), res:{text:'Registered for Chrome, Edge. In the browser page that opened, turn on Developer mode and load the folder ' + EXTDIR + '.', problem:false}}),
+      sw:String(sw), sm:String(sm), ct:String(ct), tour:String(tour),
+      box_sw:boxStyle(sw), box_sm:boxStyle(sm), box_ct:boxStyle(ct), box_tour:boxStyle(tour),
+      flip_sw:() => this.setState({sw:!sw}), flip_sm:() => this.setState({sm:!sm}), flip_ct:() => this.setState({ct:!ct}), flip_tour:() => this.setState({tour:!tour}),
+      par:String(par), onPar:(e) => this.setState({par:Math.max(1, Math.min(20, Number(e.target.value) || 1))}),
+      cap, onCap:(e) => this.setState({cap:e.target.value, res:null}),
+      showResult:lines.length > 0,
+      resultLines:lines.map(l => ({text:l, style:'font-size:13px;line-height:1.55;color:' + (problem ? t.warning : t.text) + (problem ? ';font-weight:600' : '')})),
+      resultStyle:'margin-top:12px;padding:10px 14px;border-radius:14px;background:' + (problem ? t.warnSoft : t.glass) + ';border:1px solid ' + (problem ? t.warning : t.border) + ';max-height:120px;overflow:hidden',
+      backOff:step === 0 ? 'true' : 'false', backStyle:step === 0 ? 'opacity:0.45;cursor:default' : '',
+      back:() => { if (step > 0) move(step - 1); }, skip:() => move(Math.min(5, step + 1)), next,
+      nextLabel:step === 5 ? 'Open Download Manager' : 'Next',
+      close:() => this.setState({end:'closed'}),
+      showEnd:!!end, endTitle:end === 'closed' ? 'Setup paused' : 'Setup is done',
+      endText:end === 'closed' ? 'Setup continues from step ' + (step + 1) + ' next time.' : (tour ? 'The main window opens and the short tour starts.' : 'Paste a link, or open the LinkGrabber to collect many at once.'),
+      endButton:end === 'closed' ? 'Continue setup' : 'Run setup again', restart:() => this.setState(end === 'closed' ? {end:null} : {end:null, step:0, done:{}, res:null})};
+  }
+}
+</script>
+</body>
+</html>

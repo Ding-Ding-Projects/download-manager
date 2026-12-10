@@ -2,7 +2,7 @@
  "v": 3,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-10T22:02:18Z"
+  "at": "2026-12-10T22:40:50Z"
  },
  "title": "Download Manager redesign",
  "launch": {
@@ -69,6 +69,14 @@
   {
    "id": "events",
    "name": "Event actions"
+  },
+  {
+   "id": "onboarding",
+   "name": "Setup wizard and guided tour"
+  },
+  {
+   "id": "help",
+   "name": "Notifications, changelog and version"
   },
   {
    "id": "site",
@@ -688,6 +696,105 @@
    "page": "events",
    "is_interactive": true
   },
+  "SetupFolder.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 860,
+   "h": 680,
+   "title": "Setup wizard — download folder",
+   "page": "onboarding",
+   "is_interactive": true
+  },
+  "SetupFolderError.dc.html": {
+   "x": 1280,
+   "y": 0,
+   "w": 860,
+   "h": 680,
+   "title": "Setup wizard — folder cannot be used",
+   "page": "onboarding",
+   "is_interactive": true
+  },
+  "SetupExtension.dc.html": {
+   "x": 2560,
+   "y": 0,
+   "w": 860,
+   "h": 680,
+   "title": "Setup wizard — browser extension",
+   "page": "onboarding",
+   "is_interactive": true
+  },
+  "SetupSummary.dc.html": {
+   "x": 3840,
+   "y": 0,
+   "w": 860,
+   "h": 680,
+   "title": "Setup wizard — summary",
+   "page": "onboarding",
+   "is_interactive": true
+  },
+  "TourQueue.dc.html": {
+   "x": 0,
+   "y": 800,
+   "w": 1260,
+   "h": 780,
+   "title": "Guided tour — queue step",
+   "page": "onboarding",
+   "is_interactive": true
+  },
+  "TourFinish.dc.html": {
+   "x": 1680,
+   "y": 800,
+   "w": 1260,
+   "h": 780,
+   "title": "Guided tour — last step",
+   "page": "onboarding",
+   "is_interactive": true
+  },
+  "NotificationsToasts.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1260,
+   "h": 780,
+   "title": "Queue — toasts and bell",
+   "page": "help",
+   "is_interactive": true
+  },
+  "NotificationsHistory.dc.html": {
+   "x": 1680,
+   "y": 0,
+   "w": 880,
+   "h": 700,
+   "title": "Notifications history",
+   "page": "help",
+   "is_interactive": true
+  },
+  "ChangelogWindow.dc.html": {
+   "x": 2980,
+   "y": 0,
+   "w": 1000,
+   "h": 780,
+   "title": "Changelog window",
+   "page": "help",
+   "is_interactive": true
+  },
+  "TitleProvenance.dc.html": {
+   "x": 4400,
+   "y": 0,
+   "w": 1260,
+   "h": 780,
+   "title": "Title bar — version line",
+   "page": "help",
+   "is_interactive": true
+  },
+  "SettingsAboutHelp.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1020,
+   "h": 680,
+   "title": "Settings — About and help",
+   "page": "help",
+   "is_interactive": true
+  },
   "SiteHome.dc.html": {
    "x": 0,
    "y": 0,
@@ -803,6 +910,17 @@
   "EventActionsList.dc.html",
   "EventActionsProblem.dc.html",
   "EventActionsToast.dc.html",
+  "SetupFolder.dc.html",
+  "SetupFolderError.dc.html",
+  "SetupExtension.dc.html",
+  "SetupSummary.dc.html",
+  "TourQueue.dc.html",
+  "TourFinish.dc.html",
+  "NotificationsToasts.dc.html",
+  "NotificationsHistory.dc.html",
+  "ChangelogWindow.dc.html",
+  "TitleProvenance.dc.html",
+  "SettingsAboutHelp.dc.html",
   "SiteHome.dc.html",
   "SiteGuide.dc.html",
   "SiteFeatures.dc.html",
@@ -1473,6 +1591,110 @@
    "kind": "title1",
    "maxW": 4240,
    "page": "events"
+  },
+  "n_SetupFolder": {
+   "x": 900,
+   "y": 0,
+   "w": 300,
+   "text": "Setup wizard: six steps with STEP N OF 6, an OPTIONAL tag on steps 3 to 5, a progress bar, big title and intro; footer result card and Back / Skip this step (optional steps only) / Next, which reads Open Download Manager on the last step. Close (x) keeps the step for next time. Step 2 of 6, Where should downloads go?: DOWNLOAD FOLDER field D:\\Downloads with Browse…, and the subfolder hint. Try Next with a path that is not a full path (Enter a full folder path, such as C:\\Users\\you\\Downloads.) or on Z: (cannot be used), Browse, Install, the checkboxes, the slider, a cap like fast, Skip, Back, close. Tweaks: accent, motion, theme, density, stage (all nine states). Built: Onboarding/SetupWizardWindow.xaml(.cs); runtime unverified. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "onboarding"
+  },
+  "n_SetupFolderError": {
+   "x": 2180,
+   "y": 0,
+   "w": 300,
+   "text": "Setup wizard: six steps with STEP N OF 6, an OPTIONAL tag on steps 3 to 5, a progress bar, big title and intro; footer result card and Back / Skip this step (optional steps only) / Next, which reads Open Download Manager on the last step. Close (x) keeps the step for next time. Step 2 with Z:\\Downloads: the field is outlined red, it shakes, and the warm result card reads That folder cannot be used: Could not find a part of the path ‘Z:\\Downloads’. Type a D: path and press Next to recover. Try Next with a path that is not a full path (Enter a full folder path, such as C:\\Users\\you\\Downloads.) or on Z: (cannot be used), Browse, Install, the checkboxes, the slider, a cap like fast, Skip, Back, close. Tweaks: accent, motion, theme, density, stage (all nine states). Built: Onboarding/SetupWizardWindow.xaml(.cs); runtime unverified. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "onboarding"
+  },
+  "n_SetupExtension": {
+   "x": 3460,
+   "y": 0,
+   "w": 300,
+   "text": "Setup wizard: six steps with STEP N OF 6, an OPTIONAL tag on steps 3 to 5, a progress bar, big title and intro; footer result card and Back / Skip this step (optional steps only) / Next, which reads Open Download Manager on the last step. Close (x) keeps the step for next time. Step 3 of 6 (OPTIONAL), Catch downloads from your browser, after Install: the button reads Installed. Install again and the result card says Registered for Chrome, Edge. In the browser page that opened, turn on Developer mode and load the folder … . The folder path is a sample. Try Next with a path that is not a full path (Enter a full folder path, such as C:\\Users\\you\\Downloads.) or on Z: (cannot be used), Browse, Install, the checkboxes, the slider, a cap like fast, Skip, Back, close. Tweaks: accent, motion, theme, density, stage (all nine states). Built: Onboarding/SetupWizardWindow.xaml(.cs); runtime unverified. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "onboarding"
+  },
+  "n_SetupSummary": {
+   "x": 4740,
+   "y": 0,
+   "w": 300,
+   "text": "Setup wizard: six steps with STEP N OF 6, an OPTIONAL tag on steps 3 to 5, a progress bar, big title and intro; footer result card and Back / Skip this step (optional steps only) / Next, which reads Open Download Manager on the last step. Close (x) keeps the step for next time. Step 6 of 6, You are set: the result card lists four check-marked lines (folder, extension, starts with Windows, 4 downloads at once capped at 12.5 MiB/s) and Take a short tour of the main window next is ticked. Open Download Manager shows Setup is done. Stage summaryNothing shows Nothing was changed; the defaults are in place. Try Next with a path that is not a full path (Enter a full folder path, such as C:\\Users\\you\\Downloads.) or on Z: (cannot be used), Browse, Install, the checkboxes, the slider, a cap like fast, Skip, Back, close. Tweaks: accent, motion, theme, density, stage (all nine states). Built: Onboarding/SetupWizardWindow.xaml(.cs); runtime unverified. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "onboarding"
+  },
+  "n_TourQueue": {
+   "x": 1300,
+   "y": 800,
+   "w": 300,
+   "text": "Guided tour: the main window is dimmed except a rounded cut-out around the real control, with an accent ring that pulses; a 360 px coach card sits beside it (below for title-bar controls) with STEP N OF 9, progress dashes, title, text, Back / Skip this step / Next, close (x) and the arrow-key hint. Step 3 of 9, Your queue: the cut-out frames the whole queue table, so the card sits inside its lower right. Try Next and Back to walk all nine stops (queue address box, LinkGrabber, queue, queue search, Brother Mode, Browser extension, command palette chip, notifications bell, Settings); Finish or close leaves the toast. Tweaks: accent, motion, theme, density, step (1-9). Built: Onboarding/TourOverlay.cs with the stops in MainWindow.StartTour; cut-out positions here are measured for this mock layout. Runtime unverified. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "onboarding"
+  },
+  "n_TourFinish": {
+   "x": 2980,
+   "y": 800,
+   "w": 300,
+   "text": "Guided tour: the main window is dimmed except a rounded cut-out around the real control, with an accent ring that pulses; a 360 px coach card sits beside it (below for title-bar controls) with STEP N OF 9, progress dashes, title, text, Back / Skip this step / Next, close (x) and the arrow-key hint. Step 9 of 9, Settings: the ring circles the Settings button in the title bar and the card drops below it; Next reads Finish. Finish shows the toast Tour finished. Run it again from Settings, or search for “tour” with Ctrl+Shift+F. Try Next and Back to walk all nine stops (queue address box, LinkGrabber, queue, queue search, Brother Mode, Browser extension, command palette chip, notifications bell, Settings); Finish or close leaves the toast. Tweaks: accent, motion, theme, density, step (1-9). Built: Onboarding/TourOverlay.cs with the stops in MainWindow.StartTour; cut-out positions here are measured for this mock layout. Runtime unverified. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "onboarding"
+  },
+  "t_onboarding": {
+   "x": 0,
+   "y": -300,
+   "text": "Setup wizard and guided tour — First run of the app: a six-step setup wizard that does the real work as it goes (download folder, browser extension, startup, speed) with save and resume, then an optional nine-stop guided tour of the main window. Built in source at commit a32d6f7 (Onboarding/SetupWizardWindow.xaml and Onboarding/TourOverlay.cs); neither is runtime verified on Windows.",
+   "kind": "title1",
+   "maxW": 5040,
+   "page": "onboarding"
+  },
+  "n_NotificationsToasts": {
+   "x": 1300,
+   "y": 0,
+   "w": 300,
+   "text": "Main window with four toasts stacked bottom right, newest at the bottom: Info and Done fade after a few seconds (looped here so the fade can be seen); the Warning and the Problem stay, with a warm edge, a warm border and a dismiss (x). The title-bar bell carries an unread badge (5) that drops as you dismiss. Try dismiss, the bell, stage mixed/warnings/quiet. Tweaks: accent, motion, theme, density, stage. Built: Notify in MainWindow.xaml.cs (ToastHost, at most four, 4.5 s for Info and Done) and NotificationBadge; the messages are samples. Runtime unverified. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "help"
+  },
+  "n_NotificationsHistory": {
+   "x": 2600,
+   "y": 0,
+   "w": 300,
+   "text": "Notifications window: search with .*, Info / Done / Warnings / Problems toggle chips, and a multi-select list with glyph, message and Kind · time; footer N of M messages, Select all shown, Dismiss selected, Copy. Try typing, .*, the chips, selecting rows then Dismiss selected (or with nothing selected), Copy, and stage all/search/badPattern (That pattern is not valid: …)/warnings/selected/empty. Tweaks: accent, motion, theme, density, stage. Built: Notifications/NotificationsWindow.xaml(.cs) and NotificationCenter.cs (saved to notifications.json); sample messages. Runtime unverified. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "help"
+  },
+  "n_ChangelogWindow": {
+   "x": 4020,
+   "y": 0,
+   "w": 300,
+   "text": "Changelog window: search versions, changes and commit IDs with .*, FROM and TO date fields with calendar buttons, a red line for a typed date that is not a date or a From date after the To date, version cards (Version 1.0.60, date, change count) whose rows have a category chip (Added, Changed, Fixed, Removed), the subject and a monospace short commit button that opens the commit on GitHub; footer N changes in M versions, Copy view, Export…. Try stage all/search/typedDate/range and typing dates as dd/mm/yyyy. Tweaks: accent, motion, theme, density, stage. Built: Help/ChangelogWindow.xaml(.cs) reading changelog.json from scripts/generate-changelog.py. Subjects and IDs are real commits; the version grouping and dates are samples. Runtime unverified. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "help"
+  },
+  "n_TitleProvenance": {
+   "x": 5700,
+   "y": 0,
+   "w": 300,
+   "text": "Main window title bar with the version line under Download Manager: Version 1.0.60 · updated 2026-12-10 14:02:11 GMT Standard Time (UTC+00:00), in local time with the zone name and offset. The bar also has the bell with its badge and a Settings button. Try stage release/tooltip (The running version and when its source was last updated)/localBuild (Version information unavailable in this build), the bell, Settings. Tweaks: accent, motion, theme, density, stage. Built: ProvenanceText in MainWindow.xaml and Shell/Provenance.cs FrontLine; runtime unverified. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "help"
+  },
+  "n_SettingsAboutHelp": {
+   "x": 7140,
+   "y": 0,
+   "w": 300,
+   "text": "Settings at a new About and help section: ABOUT AND HELP, the same version line, and View changelog…, Run setup again…, Take a tour and Notifications…, each with its tooltip; a hint that all four are in the Ctrl+Shift+F palette. Try the buttons (the status line says what each opens), search (tour keeps the section, anything else shows the no-match text), stage release/search/localBuild. Tweaks: accent, motion, theme, density, stage. Built: the ABOUT AND HELP block in MainWindow.xaml with AboutVersionText; runtime unverified. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "help"
+  },
+  "t_help": {
+   "x": 0,
+   "y": -300,
+   "text": "Notifications, changelog and version — Help surfaces of the app: toasts with a title-bar bell and unread badge, the searchable Notifications history, the Changelog window with date range and commit links, the version line under the title, and the Settings About and help section. Built in source at commit a32d6f7; none is runtime verified on Windows.",
+   "kind": "title1",
+   "maxW": 7440,
+   "page": "help"
   },
   "n_SiteHome": {
    "x": 1480,

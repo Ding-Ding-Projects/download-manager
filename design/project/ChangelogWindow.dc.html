@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Changelog</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1018}
+.dm{position:relative;overflow:hidden;font-family:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;font-size:13px;line-height:1.4;box-sizing:border-box}
+.dm *{box-sizing:border-box}
+.dm button,.dm input{font-family:inherit}
+.dm button{cursor:pointer}
+.dm button:focus-visible,.dm [tabindex]:focus-visible{outline:2px solid #2DD4BF;outline-offset:2px}
+.dm .fld:focus-within{box-shadow:0 0 0 3px rgba(45,212,191,0.35)}
+.dm input::placeholder{color:currentColor;opacity:0.66}
+.dm .ttl{font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;letter-spacing:-0.01em}
+.dm .ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dm .i{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dm .b{padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap}
+.dm .lb{font-size:11px;font-weight:600;letter-spacing:0.06em}
+.dm .kb{font-size:11px;line-height:16px;padding:1px 6px;border-radius:6px;white-space:nowrap}
+.dm .in{flex:1;min-width:0;height:100%;border:0;background:transparent;font-size:13px;outline:none}
+.dm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dm .aur{position:absolute;border-radius:50%;filter:blur(56px);pointer-events:none}
+.dm .a1{animation:dmA 26s ease-in-out infinite alternate}
+.dm .a2{animation:dmB 30s ease-in-out infinite alternate}
+.dm .a3{animation:dmC 19s ease-in-out infinite alternate}
+@keyframes dmA{to{transform:translate(150px,90px) scale(1.12)}}
+@keyframes dmB{to{transform:translate(-170px,-70px) scale(0.9)}}
+@keyframes dmC{to{transform:translate(-90px,120px) scale(1.2)}}
+.dm .sheen{position:relative;overflow:hidden}
+.dm .sheen::after{content:"";position:absolute;inset:0;transform:translateX(-110%);background:linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent);animation:dmSheen 1.9s cubic-bezier(.45,0,.1,1) infinite}
+@keyframes dmSheen{to{transform:translateX(110%)}}
+.dm .pulse{animation:dmPulse 1.6s ease-in-out infinite}
+@keyframes dmPulse{50%{opacity:0.35;transform:scale(0.8)}}
+.dm .rise{animation:dmRise 0.8s cubic-bezier(.25,.8,.25,1) both}
+@keyframes dmRise{from{opacity:0;transform:translateY(10px)}}
+.dm .wc:hover{background:rgba(127,127,127,0.16)!important}
+.dm .wx:hover{background:#C42B1C!important;color:#FFFFFF!important}
+.dm .hv{transition:filter .15s,background-color .2s,color .2s}
+.dm .hv:hover{filter:brightness(1.1)}
+.mo-off *,.mo-off *::before,.mo-off *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.dm *,.dm *::before,.dm *::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="{{t.mo}}" style="width:1000px;height:780px;background:{{t.ground}};color:{{t.text}}">
+<div class="aur a1" style="width:500px;height:500px;left:-120px;top:-234px;background:{{t.b1g}}"></div><div class="aur a2" style="width:450px;height:450px;left:600px;top:273px;background:{{t.b2g}}"></div><div class="aur a3" style="width:350px;height:350px;left:300px;top:429px;background:{{t.b3g}}"></div>
+<div style="position:absolute;left:30px;top:30px;width:940px;height:720px;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:{{t.glass}};border:1px solid {{t.border}};backdrop-filter:blur(24px) saturate(140%);border-radius:16px;box-shadow:{{t.shadow}}"><div style="height:44px;flex:none;display:flex;align-items:center;gap:10px;padding-left:16px;border-bottom:1px solid {{t.line}}"><span aria-hidden="true" style="width:24px;height:24px;border-radius:8px;background:{{t.accentSoft}};color:{{t.accentInk}};display:inline-flex;align-items:center;justify-content:center"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg></span><span style="font-size:13px;font-weight:600">Changelog</span><div style="flex:1"></div><button class="wc" aria-label="Minimize" style="width:46px;height:100%;border:0;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button><button class="wc" aria-label="Maximize or restore" style="width:46px;height:100%;border:0;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1"></rect></svg></button><button class="wc wx" aria-label="Close" style="width:46px;height:100%;border:0;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div style="display:flex;align-items:center;gap:10px;padding:16px 24px 0"><div class="fld" style="flex:1;display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:12px;background:{{t.field}};border:1px solid {{t.border}};color:{{t.muted}};height:38px;padding:0 4px 0 12px"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><input type="search" aria-label="Search changes" title="Search versions, changes and commit IDs (Ctrl+F)" value="{{bq}}" onInput="{{onBq}}" placeholder="Search versions, changes and commit IDs" class="in" style="color:{{t.text}}"></input><button aria-label="Regular expression search" aria-pressed="{{bqRx}}" title="Regular expression" onClick="{{toggleBqRx}}" style="{{bqRxStyle}}">.*</button></div><span class="lb" style="color:{{t.muted}}">FROM</span><div class="fld" style="width:150px;display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:12px;background:{{t.field}};border:1px solid {{t.border}};color:{{t.muted}};height:38px;padding:0 4px 0 12px;{{fromBorder}}"><input aria-label="From date" aria-invalid="{{fromBad}}" aria-describedby="cerr" value="{{from}}" onInput="{{on_from}}" class="in" style="color:{{t.text}}"></input><button aria-label="Pick the from date from a calendar" title="Calendar" onClick="{{cal_from}}" style="width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></button></div><span class="lb" style="color:{{t.muted}}">TO</span><div class="fld" style="width:150px;display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:12px;background:{{t.field}};border:1px solid {{t.border}};color:{{t.muted}};height:38px;padding:0 4px 0 12px;{{toBorder}}"><input aria-label="To date" aria-invalid="{{toBad}}" aria-describedby="cerr" value="{{to}}" onInput="{{on_to}}" class="in" style="color:{{t.text}}"></input><button aria-label="Pick the to date from a calendar" title="Calendar" onClick="{{cal_to}}" style="width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></button></div></div><div id="cerr" role="alert" style="min-height:22px;padding:4px 24px 0;font-size:12px;font-weight:600;color:{{t.danger}}">{{err}}</div><div role="list" aria-label="Versions" style="flex:1;min-height:0;overflow:hidden;padding:4px 24px 0;display:flex;flex-direction:column"><sc-for list="{{items}}" as="c" hint-placeholder-count="10"><div role="listitem" style="{{c.style}}"><sc-if value="{{c.isHead}}" hint-placeholder-val="{{ false }}"><span class="ttl" style="font-size:17px;font-weight:700">Version {{c.ver}}</span><span style="flex:1"></span><span style="font-size:12px;color:{{t.muted}}">{{c.date}} · {{c.count}}</span></sc-if><sc-if value="{{c.isRow}}" hint-placeholder-val="{{ true }}"><span style="{{c.chip}}">{{c.cat}}</span><span class="ell" style="flex:1;font-size:13px">{{c.s1}}<mark style="{{markStyle}}">{{c.s2}}</mark>{{c.s3}}</span><button class="hv" onClick="{{c.open}}" aria-label="Open commit {{c.sha}} on GitHub" title="Open the commit on GitHub" style="{{c.shaStyle}}">{{c.sha1}}<mark style="{{markStyle}}">{{c.sha2}}</mark>{{c.sha3}}<svg class="i" width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></button></sc-if></div></sc-for><sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}"><div style="flex:1;display:flex;align-items:center;justify-content:center;color:{{t.muted}}">No change matches the search and dates.</div></sc-if></div><div style="display:flex;align-items:center;gap:8px;padding:12px 24px 20px;border-top:1px solid {{t.line}}"><span role="status" style="flex:1;font-size:13px;color:{{t.muted}}">{{status}}</span><button class="hv" onClick="{{copy}}" title="Copy the filtered changes with their range and commit IDs" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}}">Copy view</button><button class="hv" onClick="{{exp}}" title="Save the filtered changes as Markdown, JSON or CSV" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}}"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>Export…</button></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#38BDF8","#F59E0B","#FB7185"]},"motion":{"editor":"boolean","default":true},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"density":{"editor":"enum","options":["comfortable","compact"],"default":"comfortable"},"stage":{"editor":"enum","options":["all","search","typedDate","range"],"default":"all"},"$preview":{"width":1000,"height":780}}'>
+class Component extends DCLogic {
+  base() {
+    const p = this.props || {}, s = this.state || {};
+    const accent = s.accent ?? p.accent ?? '#2DD4BF';
+    const theme = s.theme ?? p.theme ?? 'dark';
+    const motion = s.motion ?? p.motion ?? true;
+    const density = s.density ?? p.density ?? 'comfortable';
+    const dark = theme !== 'light', compact = density === 'compact';
+    const h = String(accent).replace('#', '');
+    const r = parseInt(h.slice(0, 2), 16) || 0, g = parseInt(h.slice(2, 4), 16) || 0, b = parseInt(h.slice(4, 6), 16) || 0;
+    const hx = (k) => '#' + [r, g, b].map(v => Math.round(v * k).toString(16).padStart(2, '0')).join('');
+    const rgba = (a) => 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+    const t = dark ? {ground:'#0B1018',glass:'rgba(255,255,255,0.06)',glass2:'rgba(255,255,255,0.09)',glass3:'rgba(255,255,255,0.14)',border:'rgba(255,255,255,0.12)',line:'rgba(255,255,255,0.08)',text:'#EEF3F8',muted:'#9AA8B8',field:'rgba(4,8,14,0.38)',scrim:'rgba(5,8,13,0.6)',solid:'#141C27',success:'#4ADE80',warning:'#F59E0B',danger:'#FB7185',warnSoft:'rgba(245,158,11,0.14)',dangerSoft:'rgba(251,113,133,0.14)',successSoft:'rgba(74,222,128,0.14)',b1:'rgba(20,184,166,0.42)',b2:'rgba(56,189,248,0.30)',b3:'rgba(245,158,11,0.20)',shadow:'0 30px 70px rgba(0,0,0,0.5)'}
+      : {ground:'#EEF2F6',glass:'rgba(255,255,255,0.7)',glass2:'rgba(255,255,255,0.88)',glass3:'rgba(15,23,42,0.08)',border:'rgba(15,23,42,0.08)',line:'rgba(15,23,42,0.08)',text:'#0F172A',muted:'#475569',field:'rgba(255,255,255,0.92)',scrim:'rgba(226,232,240,0.6)',solid:'#FFFFFF',success:'#15803D',warning:'#B45309',danger:'#BE123C',warnSoft:'rgba(245,158,11,0.16)',dangerSoft:'rgba(251,113,133,0.16)',successSoft:'rgba(74,222,128,0.2)',b1:'rgba(20,184,166,0.26)',b2:'rgba(56,189,248,0.22)',b3:'rgba(245,158,11,0.16)',shadow:'0 30px 70px rgba(15,23,42,0.18)'};
+    t.accent = accent; t.accentInk = dark ? accent : hx(0.5); t.accentSoft = rgba(dark ? 0.16 : 0.14); t.accentLine = rgba(0.5); t.accentGlow = rgba(0.35);
+    t.mo = motion ? 'dm' : 'dm mo-off'; t.dark = dark; t.compact = compact;
+    t.ctl = compact ? '32px' : '36px'; t.rowH = compact ? '48px' : '62px'; t.pad = compact ? '14px' : '20px'; t.gap = compact ? '10px' : '16px';
+    t.b1g = 'radial-gradient(circle,' + t.b1 + ' 0%,rgba(20,184,166,0) 68%)';
+    t.b2g = 'radial-gradient(circle,' + t.b2 + ' 0%,rgba(56,189,248,0) 68%)';
+    t.b3g = 'radial-gradient(circle,' + t.b3 + ' 0%,rgba(245,158,11,0) 68%)';
+    return t;
+  }
+  search(t, extra) {
+    const s = this.state || {};
+    const q = s.bq ?? '', rx = !!s.bqRx;
+    let re = null, bad = false;
+    if (rx && q) { try { re = new RegExp(q, 'i'); } catch (e) { bad = true; } }
+    const hit = (txt) => !q || bad || (re ? re.test(txt) : txt.toLowerCase().indexOf(q.toLowerCase()) >= 0);
+    return {hit, q, bad, bq:q, bqRx:rx ? 'true' : 'false', onBq:(e) => this.setState({bq:e.target.value}), toggleBqRx:() => this.setState({bqRx:!rx}),
+      bqRxStyle:'width:30px;height:28px;flex:none;border-radius:8px;padding:0;font-family:Consolas,monospace;font-size:12px;font-weight:700;border:1px solid ' + (rx ? t.accentLine : 'transparent') + ';background:' + (rx ? t.accentSoft : 'transparent') + ';color:' + (rx ? t.accentInk : t.muted),
+      bqFoundStyle:'color:' + (bad ? t.danger : t.muted)};
+  }
+  cut(txt, q, rx, bad) {
+    if (!q || bad) return [txt, '', ''];
+    let i = -1, n = 0;
+    if (rx) { try { const m = new RegExp(q, 'i').exec(txt); if (m && m[0]) { i = m.index; n = m[0].length; } } catch (e) {} }
+    else { i = txt.toLowerCase().indexOf(q.toLowerCase()); n = q.length; }
+    return i < 0 ? [txt, '', ''] : [txt.slice(0, i), txt.slice(i, i + n), txt.slice(i + n)];
+  }
+  renderVals() {
+    const t = this.base(); const p = this.props || {}, s = this.state || {};
+    const stage = p.stage ?? 'all';
+    const V = [["1.0.60", "2026-12-10", [["a32d6f7", "Added", "Add setup wizard, guided tour, notification history and changelog"], ["063dce0", "Added", "Play a full-screen moment on every installation success and failure"], ["f7c534c", "Added", "Add design boards for menu search, rename, per-download speed limits and duplicate links"]]], ["1.0.59", "2026-12-09", [["8153050", "Added", "Add search to every menu, per-download speed limits, rename and duplicate checks"], ["e845c1b", "Fixed", "Fix the ambiguous EventTrigger reference and add the event actions design boards"], ["bc85970", "Added", "Add event actions and finished-download cleanup"]]], ["1.0.58", "2026-12-08", [["19fc9e8", "Added", "Add the Deploy Assistant desktop app for download machines"], ["1ae1773", "Added", "Ship the browser extension as a signed CRX and add a quick install"], ["db8e168", "Changed", "Mark the Deploy Assistant design boards as built"], ["31fc156", "Added", "Add a Click'n'Load listener on 127.0.0.1:9666"]]], ["1.0.57", "2026-12-07", [["64b534f", "Changed", "Update the site rules design board to 24 rules"], ["aa4d272", "Added", "Add Vocaroo, Clyp and transfert.free.fr site rules"], ["07276fa", "Added", "Add HTTP and SOCKS proxies with per-host rules"]]]];
+    const S = Object.assign({bq:stage === 'search' ? 'tour|wizard|menu' : '', bqRx:stage === 'search'}, s);
+    const sv = this.search.call({state:S, setState:(o) => this.setState(o)}, t);
+    const from = s.from ?? (stage === 'typedDate' ? '31/13/2026' : stage === 'range' ? '10/12/2026' : '07/12/2026');
+    const to = s.to ?? (stage === 'range' ? '08/12/2026' : '10/12/2026');
+    const parse = (x) => { const m = /^\s*(\d{1,2})\/(\d{1,2})\/(\d{4})\s*$/.exec(x); if (!m) return null; const d = +m[1], mo = +m[2], y = +m[3];
+      const dt = new Date(Date.UTC(y, mo - 1, d)); return dt.getUTCDate() === d && dt.getUTCMonth() === mo - 1 ? dt.toISOString().slice(0, 10) : null; };
+    const f = parse(from), tt = parse(to);
+    const badF = from.trim() !== '' && !f, badT = to.trim() !== '' && !tt;
+    const range = f && tt && f > tt;
+    const err = badF ? '“' + from + '” is not a date. Type it like 10/12/2026, or pick one from the calendar.'
+      : badT ? '“' + to + '” is not a date. Type it like 10/12/2026, or pick one from the calendar.'
+      : range ? 'The From date is after the To date, so nothing can match. Change one of them.' : '';
+    const TONE = {Added:t.accentInk, Changed:t.dark ? '#7DD3FC' : '#0369A1', Fixed:t.warning, Removed:t.danger};
+    const items = []; let changes = 0, versions = 0;
+    for (const [ver, date, ch] of V) {
+      if (range || (f && date < f) || (tt && date > tt)) continue;
+      const verHit = sv.q && !sv.bad && sv.hit('Version ' + ver);
+      const rows = ch.filter(c => verHit || sv.hit(c[2] + ' ' + c[0] + ' ' + c[1]));
+      if (!rows.length) continue;
+      versions++; changes += rows.length;
+      items.push({isHead:true, isRow:false, ver, date, count:rows.length + ' change' + (rows.length === 1 ? '' : 's'), cat:'', s1:'', s2:'', s3:'', sha:'', sha1:'', sha2:'', sha3:'', chip:'', shaStyle:'', open:() => {},
+        style:'display:flex;align-items:center;gap:10px;padding:12px 16px 8px;margin-top:' + (items.length ? 12 : 0) + 'px;border-radius:16px 16px 0 0;background:' + t.glass + ';border:1px solid ' + t.border + ';border-bottom:0'});
+      rows.forEach((c, i) => { const last = i === rows.length - 1; const a = this.cut(c[2], sv.q, S.bqRx, sv.bad), b = this.cut(c[0], sv.q, S.bqRx, sv.bad);
+        items.push({isHead:false, isRow:true, ver, date, count:'', cat:c[1], s1:a[0], s2:a[1], s3:a[2], sha:c[0], sha1:b[0], sha2:b[1], sha3:b[2],
+          open:() => this.setState({status:'Opens commit ' + c[0] + ' on GitHub in your browser.'}),
+          chip:'width:72px;flex:none;text-align:center;font-size:11px;font-weight:700;padding:3px 0;border-radius:8px;color:' + TONE[c[1]] + ';border:1px solid ' + TONE[c[1]] + ';background:' + t.glass2,
+          shaStyle:'display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:8px;border:1px solid ' + t.border + ';background:' + t.field + ';color:' + t.accentInk + ';font-family:Consolas,monospace;font-size:12px',
+          style:'display:flex;align-items:center;gap:12px;padding:6px 16px ' + (last ? 12 : 6) + 'px;background:' + t.glass + ';border:1px solid ' + t.border + ';border-top:0;' + (last ? 'border-radius:0 0 16px 16px' : 'border-bottom:0')}); });
+    }
+    return Object.assign(sv, {t, accent:t.accent, items, isEmpty:items.length === 0, err, from, to,
+      fromBad:String(badF || !!range), toBad:String(badT || !!range),
+      fromBorder:'border-color:' + (badF || range ? t.danger : t.border), toBorder:'border-color:' + (badT || range ? t.danger : t.border),
+      on_from:(e) => this.setState({from:e.target.value}), on_to:(e) => this.setState({to:e.target.value}),
+      cal_from:() => this.setState({from:'07/12/2026'}), cal_to:() => this.setState({to:'10/12/2026'}),
+      markStyle:'background:' + t.accentSoft + ';color:' + t.accentInk + ';border-radius:3px;padding:0',
+      status:s.status || (changes + ' change' + (changes === 1 ? '' : 's') + ' in ' + versions + ' version' + (versions === 1 ? '' : 's')),
+      copy:() => this.setState({status:'Copied the shown changes.'}), exp:() => this.setState({status:'Exported to changelog.md.'})});
+  }
+}
+</script>
+</body>
+</html>

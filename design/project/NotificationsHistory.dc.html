@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notifications history</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1018}
+.dm{position:relative;overflow:hidden;font-family:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;font-size:13px;line-height:1.4;box-sizing:border-box}
+.dm *{box-sizing:border-box}
+.dm button,.dm input{font-family:inherit}
+.dm button{cursor:pointer}
+.dm button:focus-visible,.dm [tabindex]:focus-visible{outline:2px solid #2DD4BF;outline-offset:2px}
+.dm .fld:focus-within{box-shadow:0 0 0 3px rgba(45,212,191,0.35)}
+.dm input::placeholder{color:currentColor;opacity:0.66}
+.dm .ttl{font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;letter-spacing:-0.01em}
+.dm .ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dm .i{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dm .b{padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap}
+.dm .lb{font-size:11px;font-weight:600;letter-spacing:0.06em}
+.dm .kb{font-size:11px;line-height:16px;padding:1px 6px;border-radius:6px;white-space:nowrap}
+.dm .in{flex:1;min-width:0;height:100%;border:0;background:transparent;font-size:13px;outline:none}
+.dm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dm .aur{position:absolute;border-radius:50%;filter:blur(56px);pointer-events:none}
+.dm .a1{animation:dmA 26s ease-in-out infinite alternate}
+.dm .a2{animation:dmB 30s ease-in-out infinite alternate}
+.dm .a3{animation:dmC 19s ease-in-out infinite alternate}
+@keyframes dmA{to{transform:translate(150px,90px) scale(1.12)}}
+@keyframes dmB{to{transform:translate(-170px,-70px) scale(0.9)}}
+@keyframes dmC{to{transform:translate(-90px,120px) scale(1.2)}}
+.dm .sheen{position:relative;overflow:hidden}
+.dm .sheen::after{content:"";position:absolute;inset:0;transform:translateX(-110%);background:linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent);animation:dmSheen 1.9s cubic-bezier(.45,0,.1,1) infinite}
+@keyframes dmSheen{to{transform:translateX(110%)}}
+.dm .pulse{animation:dmPulse 1.6s ease-in-out infinite}
+@keyframes dmPulse{50%{opacity:0.35;transform:scale(0.8)}}
+.dm .rise{animation:dmRise 0.8s cubic-bezier(.25,.8,.25,1) both}
+@keyframes dmRise{from{opacity:0;transform:translateY(10px)}}
+.dm .wc:hover{background:rgba(127,127,127,0.16)!important}
+.dm .wx:hover{background:#C42B1C!important;color:#FFFFFF!important}
+.dm .hv{transition:filter .15s,background-color .2s,color .2s}
+.dm .hv:hover{filter:brightness(1.1)}
+.mo-off *,.mo-off *::before,.mo-off *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.dm *,.dm *::before,.dm *::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="{{t.mo}}" style="width:880px;height:700px;background:{{t.ground}};color:{{t.text}}">
+<div class="aur a1" style="width:440px;height:440px;left:-105px;top:-210px;background:{{t.b1g}}"></div><div class="aur a2" style="width:396px;height:396px;left:528px;top:244px;background:{{t.b2g}}"></div><div class="aur a3" style="width:308px;height:308px;left:264px;top:385px;background:{{t.b3g}}"></div>
+<div style="position:absolute;left:30px;top:30px;width:820px;height:640px;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:{{t.glass}};border:1px solid {{t.border}};backdrop-filter:blur(24px) saturate(140%);border-radius:16px;box-shadow:{{t.shadow}}"><div style="height:44px;flex:none;display:flex;align-items:center;gap:10px;padding-left:16px;border-bottom:1px solid {{t.line}}"><span aria-hidden="true" style="width:24px;height:24px;border-radius:8px;background:{{t.accentSoft}};color:{{t.accentInk}};display:inline-flex;align-items:center;justify-content:center"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg></span><span style="font-size:13px;font-weight:600">Notifications</span><div style="flex:1"></div><button class="wc" aria-label="Minimize" style="width:46px;height:100%;border:0;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button><button class="wc wx" aria-label="Close" style="width:46px;height:100%;border:0;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div style="display:flex;align-items:center;gap:10px;padding:16px 24px 0"><div class="fld" style="flex:1;display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:12px;background:{{t.field}};border:1px solid {{t.border}};color:{{t.muted}};height:38px;padding:0 4px 0 12px"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><input type="search" aria-label="Search notifications" title="Search messages (Ctrl+F)" value="{{bq}}" onInput="{{onBq}}" placeholder="Search messages" class="in" style="color:{{t.text}}"></input><button aria-label="Regular expression search" aria-pressed="{{bqRx}}" title="Regular expression" onClick="{{toggleBqRx}}" style="{{bqRxStyle}}">.*</button></div><div role="group" aria-label="Kinds shown" style="display:flex;gap:6px"><button class="hv" aria-pressed="{{on_info}}" onClick="{{flip_info}}" style="{{chip_info}}">Info</button><button class="hv" aria-pressed="{{on_done}}" onClick="{{flip_done}}" style="{{chip_done}}">Done</button><button class="hv" aria-pressed="{{on_warn}}" onClick="{{flip_warn}}" style="{{chip_warn}}">Warnings</button><button class="hv" aria-pressed="{{on_prob}}" onClick="{{flip_prob}}" style="{{chip_prob}}">Problems</button></div></div><div role="alert" style="min-height:22px;padding:4px 24px 0;font-size:12px;font-weight:600;color:{{t.danger}}">{{err}}</div><div role="listbox" aria-label="Notification history" aria-multiselectable="true" style="flex:1;min-height:0;overflow:hidden;margin:4px 16px 0;padding:4px 0;display:flex;flex-direction:column;gap:4px"><sc-for list="{{items}}" as="n" hint-placeholder-count="8"><div role="option" tabindex="0" aria-selected="{{n.sel}}" onClick="{{n.toggle}}" class="{{n.cls}}" style="{{n.style}}"><span aria-hidden="true" style="{{n.box}}"><svg class="i" width="11" height="11" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span aria-hidden="true" style="{{n.glyphStyle}}"><sc-if value="{{n.isInfo}}" hint-placeholder-val="{{ false }}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg></sc-if><sc-if value="{{n.isDone}}" hint-placeholder-val="{{ false }}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg></sc-if><sc-if value="{{n.isWarn}}" hint-placeholder-val="{{ false }}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg></sc-if><sc-if value="{{n.isProb}}" hint-placeholder-val="{{ false }}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></sc-if></span><div style="flex:1;min-width:0"><div style="font-size:13px;line-height:1.45">{{n.m1}}<mark style="{{markStyle}}">{{n.m2}}</mark>{{n.m3}}</div><div style="font-size:11px;color:{{t.muted}};margin-top:2px">{{n.meta}}</div></div></div></sc-for><sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}"><div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:{{t.muted}}"><span style="width:52px;height:52px;border-radius:16px;background:{{t.glass2}};display:inline-flex;align-items:center;justify-content:center"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg></span><span>{{emptyText}}</span></div></sc-if></div><div style="display:flex;align-items:center;gap:8px;padding:12px 24px 20px;border-top:1px solid {{t.line}}"><span role="status" style="flex:1;font-size:13px;color:{{t.muted}}">{{status}}</span><button class="hv" onClick="{{selAll}}" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}}">Select all shown</button><button class="hv" onClick="{{dismissSel}}" title="Remove the selected messages from the history (Delete)" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}}"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Dismiss selected</button><button class="hv" onClick="{{copy}}" title="Copy the shown messages" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}}">Copy</button></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#38BDF8","#F59E0B","#FB7185"]},"motion":{"editor":"boolean","default":true},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"density":{"editor":"enum","options":["comfortable","compact"],"default":"comfortable"},"stage":{"editor":"enum","options":["all","search","badPattern","warnings","selected","empty"],"default":"all"},"$preview":{"width":880,"height":700}}'>
+class Component extends DCLogic {
+  base() {
+    const p = this.props || {}, s = this.state || {};
+    const accent = s.accent ?? p.accent ?? '#2DD4BF';
+    const theme = s.theme ?? p.theme ?? 'dark';
+    const motion = s.motion ?? p.motion ?? true;
+    const density = s.density ?? p.density ?? 'comfortable';
+    const dark = theme !== 'light', compact = density === 'compact';
+    const h = String(accent).replace('#', '');
+    const r = parseInt(h.slice(0, 2), 16) || 0, g = parseInt(h.slice(2, 4), 16) || 0, b = parseInt(h.slice(4, 6), 16) || 0;
+    const hx = (k) => '#' + [r, g, b].map(v => Math.round(v * k).toString(16).padStart(2, '0')).join('');
+    const rgba = (a) => 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+    const t = dark ? {ground:'#0B1018',glass:'rgba(255,255,255,0.06)',glass2:'rgba(255,255,255,0.09)',glass3:'rgba(255,255,255,0.14)',border:'rgba(255,255,255,0.12)',line:'rgba(255,255,255,0.08)',text:'#EEF3F8',muted:'#9AA8B8',field:'rgba(4,8,14,0.38)',scrim:'rgba(5,8,13,0.6)',solid:'#141C27',success:'#4ADE80',warning:'#F59E0B',danger:'#FB7185',warnSoft:'rgba(245,158,11,0.14)',dangerSoft:'rgba(251,113,133,0.14)',successSoft:'rgba(74,222,128,0.14)',b1:'rgba(20,184,166,0.42)',b2:'rgba(56,189,248,0.30)',b3:'rgba(245,158,11,0.20)',shadow:'0 30px 70px rgba(0,0,0,0.5)'}
+      : {ground:'#EEF2F6',glass:'rgba(255,255,255,0.7)',glass2:'rgba(255,255,255,0.88)',glass3:'rgba(15,23,42,0.08)',border:'rgba(15,23,42,0.08)',line:'rgba(15,23,42,0.08)',text:'#0F172A',muted:'#475569',field:'rgba(255,255,255,0.92)',scrim:'rgba(226,232,240,0.6)',solid:'#FFFFFF',success:'#15803D',warning:'#B45309',danger:'#BE123C',warnSoft:'rgba(245,158,11,0.16)',dangerSoft:'rgba(251,113,133,0.16)',successSoft:'rgba(74,222,128,0.2)',b1:'rgba(20,184,166,0.26)',b2:'rgba(56,189,248,0.22)',b3:'rgba(245,158,11,0.16)',shadow:'0 30px 70px rgba(15,23,42,0.18)'};
+    t.accent = accent; t.accentInk = dark ? accent : hx(0.5); t.accentSoft = rgba(dark ? 0.16 : 0.14); t.accentLine = rgba(0.5); t.accentGlow = rgba(0.35);
+    t.mo = motion ? 'dm' : 'dm mo-off'; t.dark = dark; t.compact = compact;
+    t.ctl = compact ? '32px' : '36px'; t.rowH = compact ? '48px' : '62px'; t.pad = compact ? '14px' : '20px'; t.gap = compact ? '10px' : '16px';
+    t.b1g = 'radial-gradient(circle,' + t.b1 + ' 0%,rgba(20,184,166,0) 68%)';
+    t.b2g = 'radial-gradient(circle,' + t.b2 + ' 0%,rgba(56,189,248,0) 68%)';
+    t.b3g = 'radial-gradient(circle,' + t.b3 + ' 0%,rgba(245,158,11,0) 68%)';
+    return t;
+  }
+  search(t, extra) {
+    const s = this.state || {};
+    const q = s.bq ?? '', rx = !!s.bqRx;
+    let re = null, bad = false;
+    if (rx && q) { try { re = new RegExp(q, 'i'); } catch (e) { bad = true; } }
+    const hit = (txt) => !q || bad || (re ? re.test(txt) : txt.toLowerCase().indexOf(q.toLowerCase()) >= 0);
+    return {hit, q, bad, bq:q, bqRx:rx ? 'true' : 'false', onBq:(e) => this.setState({bq:e.target.value}), toggleBqRx:() => this.setState({bqRx:!rx}),
+      bqRxStyle:'width:30px;height:28px;flex:none;border-radius:8px;padding:0;font-family:Consolas,monospace;font-size:12px;font-weight:700;border:1px solid ' + (rx ? t.accentLine : 'transparent') + ';background:' + (rx ? t.accentSoft : 'transparent') + ';color:' + (rx ? t.accentInk : t.muted),
+      bqFoundStyle:'color:' + (bad ? t.danger : t.muted)};
+  }
+  cut(txt, q, rx, bad) {
+    if (!q || bad) return [txt, '', ''];
+    let i = -1, n = 0;
+    if (rx) { try { const m = new RegExp(q, 'i').exec(txt); if (m && m[0]) { i = m.index; n = m[0].length; } } catch (e) {} }
+    else { i = txt.toLowerCase().indexOf(q.toLowerCase()); n = q.length; }
+    return i < 0 ? [txt, '', ''] : [txt.slice(0, i), txt.slice(i, i + n), txt.slice(i + n)];
+  }
+  renderVals() {
+    const t = this.base(); const p = this.props || {}, s = this.state || {};
+    const stage = p.stage ?? 'all';
+    const NOTES = [["prob", "dataset-images-v3.zip failed: the server closed the connection after 1.1 GB.", "2026-12-10 14:05:33"], ["warn", "Brother Mode is slowing downloads to 2 MB/s until 23:00.", "2026-12-10 14:03:10"], ["done", "blender-4.3-windows-x64.msi finished in 1 min 12 s.", "2026-12-10 14:01:47"], ["info", "Download added to the queue.", "2026-12-10 14:01:02"], ["info", "Tour finished. Run it again from Settings, or search for “tour” with Ctrl+Shift+F.", "2026-12-10 13:58:40"], ["done", "annual-report-2026.pdf finished.", "2026-12-10 13:52:18"], ["warn", "D: has 3.1 GB free; lecture-07-signals.mp4 needs 9.4 GB more.", "2026-12-10 13:47:05"], ["prob", "photos-export-2026-12.zip: the link has expired (HTTP 410).", "2026-12-10 13:40:51"], ["info", "13 links are waiting in the LinkGrabber.", "2026-12-10 13:36:12"]];
+    const LBL = {info:'Info', done:'Done', warn:'Warning', prob:'Problem'};
+    const q0 = {search:'fail|expired', badPattern:'(fail'}[stage] ?? '';
+    const S = Object.assign({bq:q0, bqRx:stage === 'search' || stage === 'badPattern'}, s);
+    const sv = this.search.call({state:S, setState:(o) => this.setState(o)}, t);
+    const kinds = s.kinds ?? (stage === 'warnings' ? {info:false, done:false, warn:true, prob:true} : {info:true, done:true, warn:true, prob:true});
+    const gone = s.gone ?? {};
+    const all = stage === 'empty' ? [] : NOTES.map((n, i) => ({id:i, kind:n[0], msg:n[1], time:n[2]})).filter(n => !gone[n.id]);
+    const sel = s.sel ?? (stage === 'selected' ? {1:true, 6:true} : {});
+    const shown = all.filter(n => kinds[n.kind] && sv.hit(n.msg + ' ' + LBL[n.kind]));
+    const tone = (k) => k === 'warn' || k === 'prob' ? t.warning : k === 'done' ? t.accentInk : t.muted;
+    const items = shown.map(n => { const on = !!sel[n.id]; const c = this.cut(n.msg, sv.q, S.bqRx, sv.bad);
+      return {sel:String(on), toggle:() => this.setState({sel:Object.assign({}, sel, {[n.id]:!on})}), cls:'rise', m1:c[0], m2:c[1], m3:c[2],
+        meta:LBL[n.kind] + ' · ' + n.time, isInfo:n.kind === 'info', isDone:n.kind === 'done', isWarn:n.kind === 'warn', isProb:n.kind === 'prob',
+        box:'width:18px;height:18px;flex:none;margin-top:1px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid ' + (on ? t.accent : t.border) + ';background:' + (on ? t.accent : 'transparent') + ';color:' + (on ? '#06121A' : 'transparent'),
+        glyphStyle:'display:inline-flex;flex:none;margin-top:1px;color:' + tone(n.kind),
+        style:'display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border-radius:12px;cursor:pointer;border:1px solid ' + (on ? t.accentLine : 'transparent') + ';background:' + (on ? t.accentSoft : (n.kind === 'warn' || n.kind === 'prob' ? t.warnSoft.replace('0.14', '0.06').replace('0.16', '0.08') : 'transparent'))}; });
+    const selCount = shown.filter(n => sel[n.id]).length;
+    const base = all.length === 0 ? 'No messages yet. Everything the app tells you is kept here.' : shown.length + ' of ' + all.length + ' message' + (all.length === 1 ? '' : 's') + (selCount ? ' · ' + selCount + ' selected' : '');
+    const r = Object.assign(sv, {t, accent:t.accent, items, isEmpty:items.length === 0,
+      emptyText:all.length === 0 ? 'No messages yet. Everything the app tells you is kept here.' : 'No message matches the search and the kinds shown.',
+      err:sv.bad ? 'That pattern is not valid: Invalid pattern ‘(fail’ at offset 5. Not enough )’s.' : '',
+      markStyle:'background:' + t.accentSoft + ';color:' + t.accentInk + ';border-radius:3px;padding:0',
+      status:s.status || base,
+      selAll:() => { const o = {}; shown.forEach(n => { o[n.id] = true; }); this.setState({sel:o, status:null}); },
+      dismissSel:() => { if (!selCount) return this.setState({status:'Select the messages to dismiss first.'}); const g = Object.assign({}, gone); shown.forEach(n => { if (sel[n.id]) g[n.id] = true; }); this.setState({gone:g, sel:{}, status:'Dismissed ' + selCount + ' message' + (selCount === 1 ? '' : 's') + '.'}); },
+      copy:() => this.setState({status:'Copied the shown messages.'})});
+    for (const k of ['info', 'done', 'warn', 'prob']) { const on = !!kinds[k];
+      r['on_' + k] = String(on); r['flip_' + k] = () => this.setState({kinds:Object.assign({}, kinds, {[k]:!on})});
+      r['chip_' + k] = 'height:32px;padding:0 12px;border-radius:16px;font-size:12px;font-weight:600;border:1px solid ' + (on ? t.accentLine : t.border) + ';background:' + (on ? t.accentSoft : 'transparent') + ';color:' + (on ? t.accentInk : t.muted); }
+    return r;
+  }
+}
+</script>
+</body>
+</html>
