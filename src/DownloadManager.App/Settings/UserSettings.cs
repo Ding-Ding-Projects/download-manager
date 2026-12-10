@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using DownloadManager.Core.Downloads;
 using DownloadManager.Core.Extraction;
+using DownloadManager.Core.LinkGrabber;
 using DownloadManager.Core.Machines;
 
 namespace DownloadManager.App.Settings;
@@ -21,6 +22,13 @@ public sealed record UserSettings
     public IReadOnlyList<DownloadMachine> Machines { get; init; } = [];
     public DownloadLimits Limits { get; init; } = new();
     public ExtractionSettings Extraction { get; init; } = new();
+    public IReadOnlyList<LinkFilterRule> LinkFilters { get; init; } = [];
+    public bool FolderWatchEnabled { get; init; } = true;
+    public string? FolderWatchPath { get; init; }
+
+    public string EffectiveFolderWatchPath => string.IsNullOrWhiteSpace(FolderWatchPath)
+        ? Path.Combine(DownloadRoot, "folderwatch")
+        : FolderWatchPath;
 
     public string FolderFor(DownloadCategory category) => CategoryFolders.TryGetValue(category, out var folder)
         ? folder

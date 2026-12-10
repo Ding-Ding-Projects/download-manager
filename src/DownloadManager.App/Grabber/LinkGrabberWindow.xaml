@@ -114,6 +114,12 @@
                                   Margin="0,0,0,10" ToolTip="Collect links whenever you copy text that contains them"/>
                         <CheckBox x:Name="DeepCrawlSwitch" Content="Deep crawl pages" IsChecked="True" Margin="0,0,0,12"
                                   ToolTip="Pages that are not files are searched for links to files"/>
+                        <Button Click="LoadFile_Click" Margin="0,0,0,8" HorizontalAlignment="Stretch" ToolTip="Load .crawljob, text, HTML or Internet shortcut files">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE8E5;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0"/>
+                                <TextBlock Text="Load link file"/>
+                            </StackPanel>
+                        </Button>
                         <Button Click="PasteClipboard_Click" Margin="0,0,0,8" HorizontalAlignment="Stretch">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE77F;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0"/>
@@ -261,6 +267,11 @@
                 <StackPanel VerticalAlignment="Center">
                     <TextBlock x:Name="SelectionText" Style="{StaticResource BodyCopy}" Text="Nothing collected yet"/>
                     <TextBlock Style="{StaticResource BodyCopy}" FontSize="12" Text="Links still being checked start right away; parts found later join their started package automatically."/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="FilteredText" Style="{StaticResource BodyCopy}" FontSize="12" Visibility="Collapsed" VerticalAlignment="Center"/>
+                        <Button x:Name="ShowFilteredButton" Content="Show" Style="{StaticResource GhostButton}" MinHeight="24" Padding="8,0" Margin="6,0,0,0"
+                                FontSize="12" Visibility="Collapsed" Click="ShowFiltered_Click" ToolTip="Add the links that filters skipped"/>
+                    </StackPanel>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
                     <ComboBox x:Name="MachineBox" Width="190" Margin="0,0,12,0" AutomationProperties.Name="Download with"

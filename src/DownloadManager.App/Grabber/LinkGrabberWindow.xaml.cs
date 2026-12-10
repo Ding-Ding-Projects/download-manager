@@ -51,27 +51,49 @@ public partial class LinkGrabberWindow : Window
     public int LinkCount => _packages.Sum(package => package.Links.Count);
 
     /// <summary>Adds every link found in the text. Returns how many new links were added.</summary>
-    public int AddFromText(string? text)
+    public int AddFromText(string? text) => AddLinks(text, null, null, bypassFilters: false).Count;
+
+    private readonly List<(Uri Uri, string? Package, string? Folder)> _filtered = [];
+
+    /// <summary>
+    /// Adds every new link in the text. A package name and folder from a crawljob override the automatic
+    /// grouping. Filter rules skip links or add them unchecked unless <paramref name="bypassFilters"/> is set.
+    /// Returns the links that joined the list or went straight to the queue as late parts.
+    /// </summary>
+    private List<GrabbedLink> AddLinks(string? text, string? packageName, string? folder, bool bypassFilters)
     {
         var known = new HashSet<string>(_packages.SelectMany(package => package.Links).Select(link => link.Source.AbsoluteUri));
         var added = new List<GrabbedLink>();
         var late = new List<DownloadRequest>();
+        var filtered = 0;
         foreach (var uri in LinkCrawler.ExtractLinks(text))
         {
             if (!known.Add(uri.AbsoluteUri)) continue;
             var link = new GrabbedLink(uri, LinkCrawler.SuggestFileName(uri));
+            if (!bypassFilters && MatchingFilter(link) is { } rule)
+            {
+                if (rule.Action == FilterAction.DoNotAdd)
+                {
+                    _filtered.Add((uri, packageName, folder));
+                    filtered++;
+                    continue;
+                }
+                link.Selected = false;
+                link.StatusDetail = $"Added unchecked by the filter \u201C{rule.Name}\u201D.";
+            }
             link.PropertyChanged += (_, e) =>
             {
                 if (e.PropertyName is nameof(GrabbedLink.Selected) or nameof(GrabbedLink.Size) or nameof(GrabbedLink.Status))
                     Dispatcher.BeginInvoke(UpdateSummary);
             };
-            var key = LinkCrawler.PackageNameFor(link);
+            var key = packageName ?? LinkCrawler.PackageNameFor(link);
             if (_prestarted.TryGetValue(key, out var started))
             {
                 late.Add(ToRequest(link, started.Folder, started.MachineId));
+                added.Add(link);
                 continue;
             }
-            PackageFor(link).Links.Add(link);
+            PackageFor(link, packageName, folder).Links.Add(link);
             added.Add(link);
         }
         if (late.Count > 0)
@@ -81,14 +103,118 @@ public partial class LinkGrabberWindow : Window
                 ? "1 late part joined its started package in the queue."
                 : $"{late.Count} late parts joined their started packages in the queue.";
         }
-        if (added.Count > 0)
+        if (added.Count > late.Count)
         {
             ApplySearch();
             UpdateSummary();
             LinkCountChanged?.Invoke(LinkCount);
-            foreach (var link in added) _ = CheckAsync(link);
+            foreach (var link in added.Where(link => _packages.Any(package => package.Links.Contains(link)))) _ = CheckAsync(link);
         }
-        return added.Count + late.Count;
+        if (filtered > 0) UpdateFilteredLine();
+        return added;
+    }
+
+    private LinkFilterRule? MatchingFilter(GrabbedLink link) =>
+        _settings.Current.LinkFilters.FirstOrDefault(rule => rule.Matches(link.FileName, link.Source, link.Size));
+
+    private void UpdateFilteredLine()
+    {
+        FilteredText.Visibility = _filtered.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        FilteredText.Text = _filtered.Count == 1 ? "1 link hidden by filters." : $"{_filtered.Count} links hidden by filters.";
+        ShowFilteredButton.Visibility = FilteredText.Visibility;
+    }
+
+    private void ShowFiltered_Click(object sender, RoutedEventArgs e)
+    {
+        var hidden = _filtered.ToArray();
+        _filtered.Clear();
+        foreach (var group in hidden.GroupBy(item => (item.Package, item.Folder)))
+            AddLinks(string.Join("\n", group.Select(item => item.Uri.AbsoluteUri)), group.Key.Package, group.Key.Folder, bypassFilters: true);
+        UpdateFilteredLine();
+    }
+
+    /// <summary>Adds the links of a crawljob, with its package, folder and passwords, and starts them when it asks to.</summary>
+    public int AddCrawlJob(CrawlJob job, string source)
+    {
+        if (!job.Enabled) return 0;
+        if (job.ExtractPasswords.Count > 0) PasswordsFound?.Invoke(job.ExtractPasswords);
+        var previousDeep = DeepCrawlSwitch.IsChecked;
+        if (job.DeepAnalyse is { } deep) DeepCrawlSwitch.IsChecked = deep;
+        var added = AddLinks(job.Text, job.PackageName, job.DownloadFolder, bypassFilters: false);
+        DeepCrawlSwitch.IsChecked = previousDeep;
+        if (added.Count > 0 && (job.AutoStart || job.AutoConfirm)) StartLinks(added);
+        FoundText.Text = $"{source} · {added.Count} link{(added.Count == 1 ? "" : "s")}" +
+                         (job.PackageName is { } name ? $" into package {name}" : string.Empty) +
+                         (job.AutoStart || job.AutoConfirm ? " · started" : string.Empty);
+        return added.Count;
+    }
+
+    /// <summary>Raised when a crawljob brings archive passwords, so they join the extraction password list.</summary>
+    public event Action<IReadOnlyList<string>>? PasswordsFound;
+
+    private void StartLinks(IReadOnlyCollection<GrabbedLink> links)
+    {
+        var machineId = (MachineBox.SelectedItem as MachineChoice)?.MachineId;
+        var requests = new List<DownloadRequest>();
+        foreach (var package in _packages.ToArray())
+        {
+            var folder = string.IsNullOrWhiteSpace(package.Folder) ? _settings.Current.DownloadRoot : package.Folder.Trim();
+            var started = false;
+            foreach (var link in package.Links.Where(link => links.Contains(link) && link.Selected).ToArray())
+            {
+                requests.Add(ToRequest(link, folder, machineId));
+                package.Links.Remove(link);
+                started = true;
+            }
+            if (started) _prestarted[package.Key] = (folder, package.Name, machineId);
+            if (package.Links.Count == 0) _packages.Remove(package);
+        }
+        if (requests.Count == 0) return;
+        _addToQueue(requests);
+        UpdateSummary();
+        LinkCountChanged?.Invoke(LinkCount);
+    }
+
+    private void LoadFile_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new Microsoft.Win32.OpenFileDialog
+        {
+            Title = "Load a link file",
+            Filter = "Link files (*.crawljob;*.txt;*.html;*.htm;*.url)|*.crawljob;*.txt;*.html;*.htm;*.url|All files (*.*)|*.*",
+            Multiselect = true
+        };
+        if (dialog.ShowDialog(this) != true) return;
+        foreach (var path in dialog.FileNames) LoadLinkFile(path);
+    }
+
+    /// <summary>Reads a .crawljob, text, HTML or Internet shortcut file and collects its links.</summary>
+    public void LoadLinkFile(string path)
+    {
+        string content;
+        try
+        {
+            if (new FileInfo(path).Length > 16 * 1024 * 1024) { FoundText.Text = $"{Path.GetFileName(path)} is larger than 16 MB and was not read."; return; }
+            content = File.ReadAllText(path);
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            FoundText.Text = $"{Path.GetFileName(path)} could not be read: {exception.Message}";
+            return;
+        }
+        if (path.EndsWith(".crawljob", StringComparison.OrdinalIgnoreCase))
+        {
+            try
+            {
+                foreach (var job in CrawlJobParser.Parse(content)) AddCrawlJob(job, Path.GetFileName(path));
+            }
+            catch (System.Text.Json.JsonException exception)
+            {
+                FoundText.Text = $"{Path.GetFileName(path)} is not a valid crawljob: {exception.Message}";
+            }
+            return;
+        }
+        var count = AddFromText(content);
+        FoundText.Text = $"{Path.GetFileName(path)} · {count} link{(count == 1 ? "" : "s")}";
     }
 
     private static DownloadRequest ToRequest(GrabbedLink link, string folder, string? machineId)
@@ -108,12 +234,12 @@ public partial class LinkGrabberWindow : Window
         MachineBox.SelectedItem = choices.FirstOrDefault(choice => choice.MachineId == selected) ?? choices[0];
     }
 
-    private GrabbedPackage PackageFor(GrabbedLink link)
+    private GrabbedPackage PackageFor(GrabbedLink link, string? packageName = null, string? folder = null)
     {
-        var key = LinkCrawler.PackageNameFor(link);
+        var key = packageName ?? LinkCrawler.PackageNameFor(link);
         var package = _packages.FirstOrDefault(item => item.Key == key);
         if (package is not null) return package;
-        package = new GrabbedPackage(key, key, _settings.Current.FolderFor(link.Category));
+        package = new GrabbedPackage(key, key, string.IsNullOrWhiteSpace(folder) ? _settings.Current.FolderFor(link.Category) : folder);
         _packages.Add(package);
         if (PackageList.ItemContainerGenerator.ContainerFromItem(package) is UIElement container) Motion.Entrance(container);
         return package;
@@ -166,6 +292,18 @@ public partial class LinkGrabberWindow : Window
             }
         }
         await LinkCrawler.CheckAsync(link, token);
+        if (link.Size is not null && MatchingFilter(link) is { Size: not SizeCondition.Any } sizeRule)
+        {
+            if (sizeRule.Action == FilterAction.DoNotAdd)
+            {
+                RemoveLink(link);
+                _filtered.Add((link.Source, null, null));
+                UpdateFilteredLine();
+                return;
+            }
+            link.Selected = false;
+            link.StatusDetail = $"Unchecked by the filter \u201C{sizeRule.Name}\u201D.";
+        }
         if (DeepCrawlSwitch.IsChecked != true || !link.IsPage) return;
         link.StatusDetail = "Looking for files on this page…";
         IReadOnlyList<Uri> found;
@@ -384,6 +522,8 @@ public partial class LinkGrabberWindow : Window
     private void Clear_Click(object sender, RoutedEventArgs e)
     {
         _packages.Clear();
+        _filtered.Clear();
+        UpdateFilteredLine();
         _prestarted.Clear();
         UpdateSummary();
         LinkCountChanged?.Invoke(LinkCount);

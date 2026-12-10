@@ -2,7 +2,7 @@
  "v": 3,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-10T11:35:57Z"
+  "at": "2026-12-10T11:45:45Z"
  },
  "title": "Download Manager redesign",
  "launch": {
@@ -340,6 +340,33 @@
    "page": "parity",
    "is_interactive": true
   },
+  "FolderWatch.dc.html": {
+   "x": 0,
+   "y": 900,
+   "w": 760,
+   "h": 760,
+   "title": "Settings — Folder watch",
+   "page": "parity",
+   "is_interactive": true
+  },
+  "GrabberLoadFile.dc.html": {
+   "x": 1180,
+   "y": 900,
+   "w": 1260,
+   "h": 780,
+   "title": "LinkGrabber — load link file",
+   "page": "parity",
+   "is_interactive": true
+  },
+  "FilterRules.dc.html": {
+   "x": 2860,
+   "y": 900,
+   "w": 760,
+   "h": 760,
+   "title": "Settings — LinkGrabber filters",
+   "page": "parity",
+   "is_interactive": true
+  },
   "SiteHome.dc.html": {
    "x": 0,
    "y": 0,
@@ -419,6 +446,9 @@
   "ExtractionSettings.dc.html",
   "ExtractionProgress.dc.html",
   "DownloadSettings.dc.html",
+  "FolderWatch.dc.html",
+  "GrabberLoadFile.dc.html",
+  "FilterRules.dc.html",
   "SiteHome.dc.html",
   "SiteGuide.dc.html",
   "SiteFeatures.dc.html",
@@ -670,7 +700,7 @@
    "x": 1300,
    "y": 0,
    "w": 300,
-   "text": "Add links panel: paste box with prose and 7 URLs, Watch clipboard, Paste from clipboard, Find links. Found links fill a list box: \"7 links found · 6 new\", search with .*, rows with checkbox, host and path, suggested file name, and an already in list tag; Select all, Select none, Add checked links. Try editing the text, ticking, search. Tweaks: accent, motion, theme, density. Built (LinkCrawler.cs): link extraction, package names, online check via DirectHTTP, Anotepad and Paste2Org. Not built: deep decrypt of container or folder links; host plugins beyond those three. Design only; Windows runtime unverified.",
+   "text": "Add links panel: paste box with prose and 7 URLs, Watch clipboard, Paste from clipboard, Find links. Found links fill a list box: \"7 links found · 6 new\", search with .*, rows with checkbox, host and path, suggested file name, and an already in list tag; Select all, Select none, Add checked links. Try editing the text, ticking, search. Tweaks: accent, motion, theme, density. Built (LinkCrawler.cs): link extraction, package names, online check via DirectHTTP, Anotepad and Paste2Org. Also in source: deep crawl and site rules for six hosts. Not built: container files and folder links. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "grabber"
   },
@@ -678,7 +708,7 @@
    "x": 2980,
    "y": 0,
    "w": 300,
-   "text": "LinkGrabber list: search with .*, packages (checkbox, editable name, count, size, destination with Browse, chevron) and file rows (checkbox, name, host, size, status pill, category). Bottom bar: 12 selected · 4.3 GB, Remove offline, Clear list, Download with (machine select) and Start selected now; prestart is always on. photos-2026-12 is Prestarted and its late part 3 flies to the queue. Try stage, itemCount (packages 1-7), the machine select, ticking, collapsing, search. Tweaks: accent, motion, theme, density. Built (LinkCrawler.cs): link extraction, package names, online check via DirectHTTP, Anotepad and Paste2Org. Not built: deep decrypt of container or folder links; host plugins beyond those three. Design only; Windows runtime unverified.",
+   "text": "LinkGrabber list: search with .*, packages (checkbox, editable name, count, size, destination with Browse, chevron) and file rows (checkbox, name, host, size, status pill, category). Bottom bar: 12 selected · 4.3 GB, Remove offline, Clear list, Download with (machine select) and Start selected now; prestart is always on; a dim line says 2 links hidden by filters · Show (in source). photos-2026-12 is Prestarted and its late part 3 flies to the queue. Try stage, itemCount (packages 1-7), the machine select, ticking, collapsing, search. Tweaks: accent, motion, theme, density. Built (LinkCrawler.cs): link extraction, package names, online check via DirectHTTP, Anotepad and Paste2Org. Also in source: deep crawl and site rules for six hosts. Not built: container files and folder links. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "grabber"
   },
@@ -686,7 +716,7 @@
    "x": 4660,
    "y": 0,
    "w": 300,
-   "text": "Online check: rows flip from Checking… to Online one after another under a \"Checking 5 of 12\" progress line; Start selected now works mid-check, and the Prestarted photos package takes its late part 3. Motion off shows the checked result. Tweaks: accent, motion, theme, density. Stands for LinkCrawler.CheckAsync (size and status per link, status detail as a tooltip). Built (LinkCrawler.cs): link extraction, package names, online check via DirectHTTP, Anotepad and Paste2Org. Not built: deep decrypt of container or folder links; host plugins beyond those three. Design only; Windows runtime unverified.",
+   "text": "Online check: rows flip from Checking… to Online one after another under a \"Checking 5 of 12\" progress line; Start selected now works mid-check, and the Prestarted photos package takes its late part 3. Motion off shows the checked result. Tweaks: accent, motion, theme, density. Stands for LinkCrawler.CheckAsync (size and status per link, status detail as a tooltip). Built (LinkCrawler.cs): link extraction, package names, online check via DirectHTTP, Anotepad and Paste2Org. Also in source: deep crawl and site rules for six hosts. Not built: container files and folder links. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "grabber"
   },
@@ -718,7 +748,7 @@
    "x": 1300,
    "y": 0,
    "w": 300,
-   "text": "Deep crawl: the Add links card holds a page URL with the Deep crawl pages switch (pages that are not files are searched for links to files). A crawler job row reads Looking for files on example.org/downloads · 14 found with progress; found files rise into a package, and Site rules chips mark Dropbox, Google Drive, OneDrive, Pixeldrain, GitHub release and MediaFire links. Try stage crawling/done, itemCount (1-9), Stop, the switch, search. Tweaks: accent, motion, theme, density. In source: LinkCrawler.CrawlPageAsync and SiteRules (Dropbox, Google Drive, OneDrive, Pixeldrain, MediaFire, GitHub release); the crawler job row with Stop is design only. Design only; Windows runtime unverified.",
+   "text": "Deep crawl: the Add links card holds a page URL with the Deep crawl pages switch (pages that are not files are searched for links to files). A crawler job row reads Looking for files on example.org/downloads · 14 found with progress; found files rise into a package, and Site rules chips mark Dropbox, Google Drive, OneDrive, Pixeldrain, GitHub release and MediaFire links. Try stage crawling/done, itemCount (1-9), Stop, the switch, search. Tweaks: accent, motion, theme, density. In source: LinkCrawler.CrawlPageAsync and SiteRules; the crawler job row with Stop is design only. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "parity"
   },
@@ -742,14 +772,38 @@
    "x": 4740,
    "y": 0,
    "w": 300,
-   "text": "Downloads settings with search: steppers for Downloads at the same time (1-20, default 4), Chunks per file (1-20, default 4) and Per host downloads at the same time (0 = no limit), plus a Global speed limit switch with MiB/s. A live summary shows the most connections at once as a dot grid. Try the steppers, the switch, search. Tweaks: accent, motion, theme, density. In source: DownloadLimits with steppers as number boxes; the dot grid summary is a text line in the app. Design only; Windows runtime unverified.",
+   "text": "Downloads settings with search: steppers for Downloads at the same time (1-20, default 4), Chunks per file (1-20, default 4) and Per host downloads at the same time (0 = no limit), plus a Global speed limit switch with MiB/s. A live summary shows the most connections at once as a dot grid. Try the steppers, the switch, search. Tweaks: accent, motion, theme, density. In source: DownloadLimits; steppers are number boxes in the app. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "parity"
+  },
+  "n_FolderWatch": {
+   "x": 800,
+   "y": 900,
+   "w": 300,
+   "text": "Folder watch settings with search: Watch a folder for .crawljob files (on), the folder with Browse, Processed jobs move to the added subfolder, an example holiday.crawljob (text, packageName, downloadFolder with a doubled backslash, autoStart, extractPasswords), and Recent jobs with their own search and Started or Added to LinkGrabber pills. Try itemCount (jobs 0-5), searches, the switch. Tweaks: accent, motion, theme, density. Design only: no folder watch in the app; format and 10-second check follow JDownloader folderwatchV2. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "parity"
+  },
+  "n_GrabberLoadFile": {
+   "x": 2480,
+   "y": 900,
+   "w": 300,
+   "text": "LinkGrabber with Load link file next to Paste from clipboard; an open-file stand-in lists .crawljob, .txt, .html and .url files; after Open, a toast says holiday.crawljob · 12 links into package Holiday photos and the new package is outlined. Try stage picker/loaded, picking files, Open. Tweaks: accent, motion, theme, density. Design only: loading link files is not built; the picker is a stand-in, not the Windows dialog. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "parity"
+  },
+  "n_FilterRules": {
+   "x": 3660,
+   "y": 900,
+   "w": 300,
+   "text": "LinkGrabber filters with search: rules with switch, name, If file name or address matches (regex with .* chip) or a size condition (under or over, number, unit), action Do not add or Add unchecked, matches today, remove; presets Skip .sfv/.nfo files, Skip sample videos, Skip under 1 MB; Add rule. A broken pattern turns the rule off with a error line (itemCount 5). GrabberList shows 2 links hidden by filters · Show. Tweaks: accent, motion, theme, density. Design only: no filters in the app. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "parity"
   },
   "t_parity": {
    "x": 0,
    "y": -300,
-   "text": "JDownloader parity — JDownloader parity slice for the app: deep crawl of web pages with site rules, archive extraction with a password list, and download concurrency settings. All four are now in source; boards show the intended look, and differences are named on each note.",
+   "text": "JDownloader parity — JDownloader parity slice for the app: deep crawl of web pages with site rules, archive extraction with a password list, and download concurrency settings. All of these are in source now; each note names the parts that are design only.",
    "kind": "title1",
    "maxW": 5040,
    "page": "parity"

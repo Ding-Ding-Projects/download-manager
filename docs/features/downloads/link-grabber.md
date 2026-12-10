@@ -48,3 +48,20 @@ Site rules resolve share pages from these hosts to direct files before the check
 | GitHub | a `releases`, `releases/latest` or `releases/tag/<name>` page expands into that release's assets |
 
 Resolved rows carry a chip with the rule's name. The download uses the direct address and sends the share page as its referrer. Folders, password-protected items and account features of these hosts are not supported yet.
+
+## Link files and folder watch
+
+**Load link file** opens `.crawljob`, text, HTML and Internet shortcut (`.url`) files, several at once. Text, HTML and shortcut files add every link they contain.
+
+`.crawljob` files follow JDownloader's Folder Watch format, in either form:
+
+- key=value lines, with a repeated key or a blank line starting the next job, `#` comments, bare links joining the job's text, and `resttext=` taking every later line;
+- a JSON array of job objects.
+
+Supported keys: `text`, `packageName`, `downloadFolder`, `autoStart`, `forcedStart`, `autoConfirm`, `enabled`, `deepAnalyseEnabled`, `extractPasswords` and `comment`. A job's package name and folder replace the automatic grouping, its passwords join the extraction password list, and `autoStart=TRUE` (or `autoConfirm=TRUE`) starts its selected links at once. Other keys are ignored.
+
+**Folder watch** (Settings, on by default) checks a folder every two seconds for `.crawljob` files, by default `folderwatch` under the download root. Each processed file moves to its `added` subfolder with a time stamp. A file another program is still writing waits for the next check.
+
+## Filters
+
+LinkGrabber filters (Settings) are rules like JDownloader's link filters. Each rule has a name, an on/off switch, a regular expression tested against the file name and the address, an optional size condition (under or over a number of MB), and an action: **Do not add** or **Add unchecked**. Presets skip `.sfv` and `.nfo` files, skip sample videos, or add files under 1 MB unchecked. Pattern rules apply as links are found; size rules apply once the check knows the size. Links a filter skipped are counted under the list, and **Show** adds them anyway.

@@ -32,6 +32,8 @@ public partial class MainWindow : Window
     private SearchMatcher _queueSearch = SearchMatcher.Everything;
     private LinkGrabberWindow? _grabber;
     private TrayIcon? _tray;
+    private FolderWatcher? _folderWatcher;
+    private readonly ObservableCollection<FilterRuleRow> _filterRows = [];
     private bool _exiting;
     private bool _trayHintShown;
     private readonly bool _startHidden;
@@ -75,6 +77,13 @@ public partial class MainWindow : Window
         _tray = new TrayIcon(ShowFromTray, () => { ShowFromTray(); AddDownload_Click(this, new RoutedEventArgs()); },
             PauseAll, ResumeAll, () => BrotherMode_Click(this, new RoutedEventArgs()),
             () => _settings.Current.BrotherMode.Enabled, ExitApplication);
+        _folderWatcher = new FolderWatcher((job, source) =>
+        {
+            var grabber = EnsureLinkGrabber();
+            var count = grabber.AddCrawlJob(job, source);
+            Notify($"Folder watch: {source} · {count} link{(count == 1 ? "" : "s")}" + (job.AutoStart || job.AutoConfirm ? " started." : " in the LinkGrabber."));
+        }, Notify);
+        _folderWatcher.Configure(_settings.Current.FolderWatchEnabled, _settings.Current.EffectiveFolderWatchPath);
         UpdateQueueSummary();
         UpdateBrotherButton();
         if (_downloads.PersistenceError is { } persistenceError) Notify(persistenceError);
@@ -396,6 +405,7 @@ public partial class MainWindow : Window
         }
         _tray?.Dispose();
         _tray = null;
+        _folderWatcher?.Dispose();
         if (_grabber is not null)
         {
             _grabber.AllowClose = true;
@@ -424,9 +434,13 @@ public partial class MainWindow : Window
         DownloadsSection.Visibility = downloads ? Visibility.Visible : Visibility.Collapsed;
         var extract = search.Matches("extract archives unpack zip 7z rar tar gzip password delete subfolder");
         ExtractionSection.Visibility = extract ? Visibility.Visible : Visibility.Collapsed;
+        var watch = search.Matches("folder watch crawljob jobs folderwatch added");
+        FolderWatchSection.Visibility = watch ? Visibility.Visible : Visibility.Collapsed;
+        var filters = search.Matches("linkgrabber filters rules skip sample sfv nfo regex size unchecked");
+        FiltersSection.Visibility = filters ? Visibility.Visible : Visibility.Collapsed;
         AccentSection.Visibility = accent ? Visibility.Visible : Visibility.Collapsed;
         MotionSection.Visibility = motion ? Visibility.Visible : Visibility.Collapsed;
-        SettingsSearchEmpty.Visibility = accent || motion || startup || downloads || extract ? Visibility.Collapsed : Visibility.Visible;
+        SettingsSearchEmpty.Visibility = accent || motion || startup || downloads || extract || watch || filters ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private void QueueGrid_LoadingRow(object? sender, DataGridRowEventArgs e)
@@ -492,6 +506,11 @@ public partial class MainWindow : Window
         ExtractSubfolderSwitch.IsChecked = extraction.ExtractIntoSubfolder;
         ExtractDeleteSwitch.IsChecked = extraction.DeleteArchivesAfterExtraction;
         PasswordsBox.Text = string.Join(Environment.NewLine, extraction.Passwords);
+        FolderWatchSwitch.IsChecked = _settings.Current.FolderWatchEnabled;
+        FolderWatchBox.Text = _settings.Current.EffectiveFolderWatchPath;
+        _filterRows.Clear();
+        foreach (var rule in _settings.Current.LinkFilters) _filterRows.Add(FilterRuleRow.From(rule));
+        FilterList.ItemsSource = _filterRows;
         UpdatePasswordSummary();
         var accent = _settings.Current.AccentHex;
         foreach (var swatch in new[] { AccentTeal, AccentSky, AccentAmber, AccentCoral })
@@ -570,6 +589,57 @@ public partial class MainWindow : Window
         _settings.Save(_settings.Current with { Extraction = extraction });
         _downloads.Extraction = extraction;
         UpdatePasswordSummary();
+    }
+
+    private void FolderWatch_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_applyingSettings || FolderWatchBox is null) return;
+        var path = FolderWatchBox.Text.Trim();
+        var updated = _settings.Current with
+        {
+            FolderWatchEnabled = FolderWatchSwitch.IsChecked == true,
+            FolderWatchPath = string.Equals(path, _settings.Current.EffectiveFolderWatchPath, StringComparison.OrdinalIgnoreCase) && _settings.Current.FolderWatchPath is null ? null : path
+        };
+        _settings.Save(updated);
+        _folderWatcher?.Configure(updated.FolderWatchEnabled, updated.EffectiveFolderWatchPath);
+    }
+
+    private void BrowseFolderWatch_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new Microsoft.Win32.OpenFolderDialog { Title = "Choose the folder to watch for .crawljob files" };
+        if (dialog.ShowDialog(this) != true) return;
+        FolderWatchBox.Text = dialog.FolderName;
+        FolderWatch_Changed(sender, e);
+    }
+
+    private void AddFilter_Click(object sender, RoutedEventArgs e) => _filterRows.Add(new FilterRuleRow { Name = $"Filter {_filterRows.Count + 1}" });
+
+    private void FilterPreset_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: string tag } && int.TryParse(tag, out var index) && index < DownloadManager.Core.LinkGrabber.LinkFilterRule.Presets.Count)
+            _filterRows.Add(FilterRuleRow.From(DownloadManager.Core.LinkGrabber.LinkFilterRule.Presets[index]));
+        FiltersStatus.Text = "Preset added. Choose Save filters to use it.";
+    }
+
+    private void RemoveFilter_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: FilterRuleRow row }) _filterRows.Remove(row);
+    }
+
+    private void SaveFilters_Click(object sender, RoutedEventArgs e)
+    {
+        var rules = new List<DownloadManager.Core.LinkGrabber.LinkFilterRule>();
+        foreach (var row in _filterRows)
+        {
+            if (row.TryBuild(out var problem) is not { } rule)
+            {
+                FiltersStatus.Text = problem;
+                return;
+            }
+            rules.Add(rule);
+        }
+        _settings.Save(_settings.Current with { LinkFilters = rules });
+        FiltersStatus.Text = rules.Count == 1 ? "1 filter saved." : $"{rules.Count} filters saved.";
     }
 
     private void ShowPasswords_Changed(object sender, RoutedEventArgs e) =>
@@ -765,6 +835,15 @@ public partial class MainWindow : Window
 
     private LinkGrabberWindow OpenLinkGrabber()
     {
+        var grabber = EnsureLinkGrabber();
+        grabber.Show();
+        grabber.Activate();
+        return grabber;
+    }
+
+    /// <summary>Creates the LinkGrabber window if needed without showing it.</summary>
+    private LinkGrabberWindow EnsureLinkGrabber()
+    {
         if (_grabber is null)
         {
             _grabber = new LinkGrabberWindow(_settings, AddFromGrabber) { Owner = this };
@@ -773,9 +852,15 @@ public partial class MainWindow : Window
                 GrabberCount.Text = count.ToString();
                 GrabberBadge.Visibility = count > 0 ? Visibility.Visible : Visibility.Collapsed;
             };
+            _grabber.PasswordsFound += passwords =>
+            {
+                var current = _settings.Current.Extraction;
+                var merged = current with { Passwords = current.Passwords.Concat(passwords).Distinct(StringComparer.Ordinal).ToArray() };
+                _settings.Save(_settings.Current with { Extraction = merged });
+                _downloads.Extraction = merged;
+                LoadAppearanceControls();
+            };
         }
-        _grabber.Show();
-        _grabber.Activate();
         return _grabber;
     }
 
