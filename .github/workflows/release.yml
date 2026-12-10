@@ -34,6 +34,17 @@ jobs:
           $ErrorActionPreference = 'Stop'
           New-Item -ItemType Directory -Path $env:SQUIRREL_TEMP -Force | Out-Null
 
+      - name: Record provenance and changelog
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $commit = (git rev-parse HEAD).Trim()
+          $time = (git log -1 --format=%cI HEAD).Trim()
+          "DOWNLOAD_MANAGER_COMMIT=$commit" >> $env:GITHUB_ENV
+          "DOWNLOAD_MANAGER_COMMIT_TIME=$time" >> $env:GITHUB_ENV
+          python scripts/generate-changelog.py --out src/DownloadManager.App/changelog.json --version "1.0.${{ github.run_number }}.${{ github.run_attempt }}"
+          if ($LASTEXITCODE -ne 0) { throw 'Generating the changelog failed.' }
+
       - name: Pack browser extension
         id: extension
         shell: pwsh

@@ -1,0 +1,33 @@
+# Setup, tour, notifications and changelog
+
+## First-run setup
+
+A fresh install opens a six-step setup a moment after the welcome animation. Each step does its work when you press **Next** and shows the result:
+
+1. **Welcome.**
+2. **Download folder.** The folder is created and a test file is written and removed, so a folder you cannot write to is caught now, not on the first download.
+3. **Browser extension** (optional). Registers the extension for Chrome, Edge and Brave and opens the browser's extensions page.
+4. **Startup** (optional). Start with Windows, start in the notification area, keep running when the window closes.
+5. **Speed** (optional). Downloads at the same time and a speed cap for the whole PC.
+6. **Summary.** Lists what was set, with a box to start the tour.
+
+The header shows *Step N of 6* and a progress bar. Optional steps have **Skip this step**. Closing the window, or pressing Esc, keeps the current step; setup continues there next time. Run it again from **Settings › About and help › Run setup again** or by searching for *setup* with Ctrl+Shift+F.
+
+## Take a tour
+
+The tour dims the window except for the real control it is explaining, draws a ring around it and puts a card beside it with *Step N of M*, **Back**, **Skip this step**, **Next** and a close button. The arrow keys and Page Up or Page Down move between steps, Esc closes it, and each step is announced to screen readers. The ring's pulse follows the animation setting. Start it after setup, from **Settings › About and help › Take a tour**, or by searching for *tour*.
+
+## Notifications
+
+Every message the app shows is kept, newest first, up to 500 messages, in `%LOCALAPPDATA%\DownloadManager\notifications.json`.
+
+- Information and success messages fade after a few seconds.
+- Warnings and problems have a coloured edge and stay until you dismiss them.
+- The bell in the title bar shows how many messages you have not seen.
+- The history window has search (plain or regular expression), filters for each kind, **Select all shown**, **Dismiss selected** (also the Delete key) and **Copy**.
+
+## Version and changelog
+
+The title bar shows the running version and when its source was last changed, with the time zone and UTC offset, for example *Version 1.0.60 · updated 2026-12-10 14:02:11 GMT Standard Time (UTC+00:00)*. Release builds stamp this from the commit they were built from; a local build says the information is unavailable.
+
+**Settings › About and help › View changelog** lists every released version with its changes. Each change has a category and a short commit ID that opens the commit on GitHub. Search by text or regular expression, limit the dates by typing them or picking them, and copy or export (Markdown, JSON or CSV) exactly what is shown. The release workflow builds the changelog from tagged history with `scripts/generate-changelog.py`.

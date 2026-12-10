@@ -91,7 +91,7 @@ public partial class MainWindow : Window
             ShowActivated = false;
             WindowState = WindowState.Minimized;
         }
-        if (StartupRegistration.Apply(_settings.Current.StartWithWindows) is { } startupError) Notify(startupError);
+        if (StartupRegistration.Apply(_settings.Current.StartWithWindows) is { } startupError) Notify(startupError, Notifications.NoticeKind.Warning);
         // Signing out or shutting down must never be blocked by the close protection.
         Application.Current.SessionEnding += (_, _) => _exiting = true;
         _tray = new TrayIcon(ShowFromTray, () => { ShowFromTray(); AddDownload_Click(this, new RoutedEventArgs()); },
@@ -112,12 +112,27 @@ public partial class MainWindow : Window
         ConfigureClickNLoad();
         UpdateQueueSummary();
         UpdateBrotherButton();
-        if (_downloads.PersistenceError is { } persistenceError) Notify(persistenceError);
+        if (_downloads.PersistenceError is { } persistenceError) Notify(persistenceError, Notifications.NoticeKind.Error);
     }
 
     private void MainWindow_Loaded(object sender, RoutedEventArgs e)
     {
+        var freshInstall = _settings.Current.LastRunVersion is null;
         CelebrateInstallation();
+        if (!_startHidden && !_settings.Current.SetupCompleted && (freshInstall || _settings.Current.SetupResumeStep > 0))
+        {
+            var wait = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(Motion.Enabled ? 2.2 : 0.2) };
+            wait.Tick += (_, _) =>
+            {
+                wait.Stop();
+                OpenSetupWizard(_settings.Current.SetupResumeStep);
+            };
+            wait.Start();
+        }
+        ProvenanceText.Text = Provenance.FrontLine;
+        Notifications.NotificationCenter.Instance.PropertyChanged += (_, _) => Dispatcher.BeginInvoke(UpdateNotificationBadge);
+        UpdateNotificationBadge();
+        AboutVersionText.Text = Provenance.FrontLine;
         _captureServer.Start();
         BridgeStatusText.Text = "Ready for browser requests";
         BridgeDot.Fill = (System.Windows.Media.Brush)FindResource("AccentBrush");
@@ -408,7 +423,7 @@ public partial class MainWindow : Window
         var wasEnabled = _settings.Current.BrotherMode.Enabled;
         if (!wasEnabled && dialog.UpdatedSettings.Enabled) _downloads.BrotherModeStartedAt = DateTimeOffset.Now;
         ApplyBrotherSettings(dialog.UpdatedSettings);
-        Notify("Brother Mode settings saved.");
+        Notify("Brother Mode settings saved.", Notifications.NoticeKind.Success);
     }
 
     private void ApplyBrotherSettings(BrotherModeSettings settings)
@@ -514,34 +529,79 @@ public partial class MainWindow : Window
         Motion.Ripple(EmptyRing, 1.5, 2400, forever: true);
     }
 
-    private void Notify(string message)
+    private void Notify(string message) => Notify(message, Notifications.NoticeKind.Info);
+
+    /// <summary>
+    /// Shows a toast and keeps the message in the notification history. Information and success toasts fade after a few
+    /// seconds; warnings and problems stay until dismissed.
+    /// </summary>
+    private void Notify(string message, Notifications.NoticeKind kind)
     {
         FooterText.Text = message;
+        var notice = Notifications.NotificationCenter.Instance.Add(message, kind);
+        var tone = (System.Windows.Media.Brush)FindResource(kind switch
+        {
+            Notifications.NoticeKind.Error => "WarmBrush",
+            Notifications.NoticeKind.Warning => "WarmBrush",
+            Notifications.NoticeKind.Success => "AccentBrush",
+            _ => "MutedBrush"
+        });
+        var row = new Grid();
+        row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        var glyph = new TextBlock { Text = notice.Glyph, Style = (Style)FindResource("Icon"), Foreground = tone, FontSize = 14, Margin = new Thickness(0, 1, 10, 0), VerticalAlignment = VerticalAlignment.Top };
+        var text = new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap, Foreground = (System.Windows.Media.Brush)FindResource("InkBrush"), FontSize = 13 };
+        Grid.SetColumn(text, 1);
+        row.Children.Add(glyph);
+        row.Children.Add(text);
         var toast = new Border
         {
             Style = (Style)FindResource("GlassPanel"),
             Background = (System.Windows.Media.Brush)FindResource("PopupBrush"),
-            Padding = new Thickness(16, 12, 16, 12),
+            BorderBrush = notice.Persistent ? tone : null,
+            Padding = new Thickness(16, 12, 10, 12),
             Margin = new Thickness(0, 8, 0, 0),
-            Child = new TextBlock
-            {
-                Text = message,
-                TextWrapping = TextWrapping.Wrap,
-                Foreground = (System.Windows.Media.Brush)FindResource("InkBrush"),
-                FontSize = 13
-            }
+            Child = row
         };
-        System.Windows.Automation.AutomationProperties.SetLiveSetting(toast, System.Windows.Automation.AutomationLiveSetting.Polite);
+        void Close() => Motion.FadeOut(toast, () => ToastHost.Children.Remove(toast));
+        if (notice.Persistent)
+        {
+            var dismiss = new Button { Focusable = true, Content = "\uE711", Style = (Style)FindResource("CaptionButton"), Height = 28, Width = 32, Margin = new Thickness(8, -4, 0, 0), VerticalAlignment = VerticalAlignment.Top };
+            System.Windows.Automation.AutomationProperties.SetName(dismiss, "Dismiss this message");
+            dismiss.Click += (_, _) => { notice.Read = true; Close(); };
+            Grid.SetColumn(dismiss, 2);
+            row.Children.Add(dismiss);
+        }
+        System.Windows.Automation.AutomationProperties.SetLiveSetting(toast,
+            notice.Persistent ? System.Windows.Automation.AutomationLiveSetting.Assertive : System.Windows.Automation.AutomationLiveSetting.Polite);
         ToastHost.Children.Add(toast);
-        while (ToastHost.Children.Count > 3) ToastHost.Children.RemoveAt(0);
+        while (ToastHost.Children.Count > 4) ToastHost.Children.RemoveAt(0);
         Motion.Entrance(toast, 0, 20);
+        if (notice.Persistent) return;
         var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(4.5) };
         timer.Tick += (_, _) =>
         {
             timer.Stop();
-            Motion.FadeOut(toast, () => ToastHost.Children.Remove(toast));
+            Close();
         };
         timer.Start();
+    }
+
+    private void Notifications_Click(object sender, RoutedEventArgs e) => OpenNotifications();
+
+    private void OpenNotifications()
+    {
+        CloseOverlays();
+        new Notifications.NotificationsWindow { Owner = this }.Show();
+    }
+
+    private void UpdateNotificationBadge()
+    {
+        var unread = Notifications.NotificationCenter.Instance.UnreadCount;
+        NotificationBadge.Visibility = unread > 0 ? Visibility.Visible : Visibility.Collapsed;
+        NotificationBadgeText.Text = unread > 99 ? "99+" : unread.ToString();
+        System.Windows.Automation.AutomationProperties.SetName(NotificationsButton, unread > 0 ? $"Notifications, {unread} unread" : "Notifications");
     }
 
     // Appearance settings
@@ -611,7 +671,7 @@ public partial class MainWindow : Window
             CloseToTray = CloseToTraySwitch.IsChecked == true
         };
         _settings.Save(updated);
-        if (StartupRegistration.Apply(updated.StartWithWindows) is { } error) Notify(error);
+        if (StartupRegistration.Apply(updated.StartWithWindows) is { } error) Notify(error, Notifications.NoticeKind.Warning);
     }
 
     private void Limits_Changed(object sender, RoutedEventArgs e)
@@ -823,6 +883,10 @@ public partial class MainWindow : Window
         yield return new("\uE9E9", "Tune Brother Mode limits", "Brother Mode", "", () => BrotherModeSettings_Click(this, new RoutedEventArgs()));
         yield return new("\uE968", "Manage download machines", "Docker, Ubuntu, Debian, Windows 11 and Windows Server machines", "", OpenMachines);
         yield return new("\uE71B", "Open the LinkGrabber", "Collect links from text or the clipboard", "", () => OpenLinkGrabber());
+        yield return new("\uE81C", "View the changelog", "Help · Every version with its changes and commit IDs", "", OpenChangelog);
+        yield return new("\uE7BE", "Take a tour", "Help · A guided walk through the main window", "", StartTour);
+        yield return new("\uE8B7", "Run setup again", "Help · Download folder, browser extension, startup and speed", "", () => OpenSetupWizard());
+        yield return new("\uEA8F", "Open notifications", "Help · Every message the app has shown", "", OpenNotifications);
         yield return new("\uE945", "Edit event actions", "Run a program, notify or open the folder when downloads finish", "", OpenEventActions);
         yield return new("\uE774", "Install the browser extension", "Quick setup for Chrome, Edge or Brave", "", InstallExtension);
         yield return new("\uE77B", "Manage accounts", "Sign in to hosts with a password, token, cookie or header", "", OpenAccounts);
@@ -1061,7 +1125,7 @@ public partial class MainWindow : Window
         var dialog = new TextPromptDialog("Rename download", $"Saved in {Path.GetDirectoryName(item.Destination)}.", item.FileName, "Rename",
             value => value.Length == 0 || value.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 ? "Use a file name without \\ / : * ? \" < > |." : null) { Owner = this };
         if (dialog.ShowDialog() != true) return;
-        if (_downloads.Rename(item, dialog.Value) is { } problem) Notify(problem);
+        if (_downloads.Rename(item, dialog.Value) is { } problem) Notify(problem, Notifications.NoticeKind.Warning);
     }
 
     private void InstallExtension_Click(object sender, RoutedEventArgs e) => InstallExtension();
@@ -1321,13 +1385,13 @@ public partial class MainWindow : Window
         if (SelectedItem is not { } item) return;
         var target = File.Exists(item.Destination) ? $"/select,\"{item.Destination}\"" : $"\"{Path.GetDirectoryName(item.Destination)}\"";
         try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", target) { UseShellExecute = true }); }
-        catch (Exception exception) when (exception is System.ComponentModel.Win32Exception or InvalidOperationException) { Notify($"The folder could not be opened: {exception.Message}"); }
+        catch (Exception exception) when (exception is System.ComponentModel.Win32Exception or InvalidOperationException) { Notify($"The folder could not be opened: {exception.Message}", Notifications.NoticeKind.Error); }
     }
 
     private void CopyAddress_Click(object sender, RoutedEventArgs e)
     {
         if (SelectedItem is not { } item) return;
-        try { Clipboard.SetText(item.Source.AbsoluteUri); Notify("Address copied."); }
+        try { Clipboard.SetText(item.Source.AbsoluteUri); Notify("Address copied.", Notifications.NoticeKind.Success); }
         catch (System.Runtime.InteropServices.COMException) { Notify("The clipboard is busy. Try again."); }
     }
 
@@ -1368,10 +1432,59 @@ public partial class MainWindow : Window
             ? new DownloadManager.Core.Events.EventContext(trigger, string.Empty, string.Empty, folder ?? _settings.Current.DownloadRoot, string.Empty, string.Empty, string.Empty, null, error)
             : new DownloadManager.Core.Events.EventContext(trigger, item.FileName, item.Destination, folder ?? Path.GetDirectoryName(item.Destination) ?? string.Empty,
                 item.PackageLabel, item.Source.AbsoluteUri, item.SourceHost, item.TotalBytes, error);
-        foreach (var problem in DownloadManager.Core.Events.EventActionRunner.Run(rules, context, Notify)) Notify(problem);
+        foreach (var problem in DownloadManager.Core.Events.EventActionRunner.Run(rules, context, Notify)) Notify(problem, Notifications.NoticeKind.Warning);
     }
 
     private void EventActions_Click(object sender, RoutedEventArgs e) => OpenEventActions();
+
+    private void Changelog_Click(object sender, RoutedEventArgs e) => OpenChangelog();
+
+    private void SetupWizard_Click(object sender, RoutedEventArgs e) => OpenSetupWizard();
+
+    /// <summary>Runs the setup wizard, applies what it saved to the running app, then offers the tour.</summary>
+    private void OpenSetupWizard(int startStep = 0)
+    {
+        CloseOverlays();
+        var wizard = new Onboarding.SetupWizardWindow(_settings, startStep) { Owner = this };
+        var finished = wizard.ShowDialog() == true;
+        _downloads.Limits = _settings.Current.Limits;
+        LoadAppearanceControls();
+        if (!finished)
+        {
+            Notify("Setup is paused. It continues from the same step next time, or run it from Settings.");
+            return;
+        }
+        Celebrate.CelebrationWindow.Success("Setup is done", "Paste a link, or open the LinkGrabber to collect many at once.");
+        if (wizard.StartTour) StartTour();
+    }
+
+    private void Tour_Click(object sender, RoutedEventArgs e) => StartTour();
+
+    /// <summary>A guided walk through the main window's real controls.</summary>
+    private void StartTour()
+    {
+        CloseOverlays();
+        if (!_settings.Current.TourOffered) _settings.Save(_settings.Current with { TourOffered = true });
+        var overlay = Onboarding.TourOverlay.Start(RootGrid,
+        [
+            new(UrlBox, "Add a download", "Paste a direct link here and press Enter. The app picks the folder from the file type."),
+            new(LinkGrabberButton, "Collect many links", "The LinkGrabber checks pasted text, pages and the clipboard, groups links into packages and lets you choose which to start."),
+            new(QueueGrid, "Your queue", "Every download, grouped by package. Right-click a row for speed limits, renaming, priority and more; the menu has its own search."),
+            new(QueueSearchBox, "Find a download", "Search the queue by name or address. The .* switch turns on regular expressions."),
+            new(BrotherModeButton, "Brother Mode", "Slows downloads while someone else needs the internet, on a schedule or with one click."),
+            new(ExtensionButton, "Browser extension", "Sends downloads from Chrome, Edge or Brave straight here."),
+            new(PaletteChip, "Search everything", "Ctrl+Shift+F finds any action, setting or download. The tour, setup and changelog are there too."),
+            new(NotificationsButton, "Notifications", "Every message is kept here, with search. Warnings stay on screen until you dismiss them."),
+            new(SettingsButton, "Settings", "Folders, speed, startup, accounts, event actions and more. Run setup or this tour again from Settings › About and help.")
+        ], () => Notify("Tour finished. Run it again from Settings, or search for \u201Ctour\u201D with Ctrl+Shift+F."));
+        if (overlay is null) Notify("The tour needs the main window to be open.");
+    }
+
+    private void OpenChangelog()
+    {
+        CloseOverlays();
+        new Help.ChangelogWindow { Owner = this }.Show();
+    }
 
     private void OpenEventActions()
     {
@@ -1454,7 +1567,7 @@ public partial class MainWindow : Window
                 }
                 catch (Exception exception) when (exception is System.ComponentModel.Win32Exception or InvalidOperationException)
                 {
-                    Notify($"Windows could not be shut down: {exception.Message}");
+                    Notify($"Windows could not be shut down: {exception.Message}", Notifications.NoticeKind.Error);
                 }
                 break;
         }

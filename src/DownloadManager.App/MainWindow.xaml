@@ -17,7 +17,7 @@
         <theme:PackageGroupProgressConverter x:Key="PackageProgress"/>
     </Window.Resources>
 
-    <Grid>
+    <Grid x:Name="RootGrid">
         <theme:AuroraBackground/>
         <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"/>
 
@@ -43,9 +43,13 @@
                             <TextBlock Text="&#xE896;" Style="{StaticResource Icon}" FontSize="15" Foreground="{DynamicResource OnAccentBrush}"/>
                         </Border>
                     </Grid>
-                    <TextBlock Text="Download Manager" FontFamily="{StaticResource DisplayFont}" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Download Manager" FontFamily="{StaticResource DisplayFont}" FontSize="15" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="ProvenanceText" FontSize="11" Foreground="{DynamicResource MutedBrush}"
+                                   ToolTip="The running version and when its source was last updated" AutomationProperties.Name="Version and update time"/>
+                    </StackPanel>
                 </StackPanel>
-                <Button Grid.Column="2" Style="{StaticResource ChromeChip}" Click="OpenPalette_Click" Margin="0,0,8,0"
+                <Button x:Name="PaletteChip" Grid.Column="2" Style="{StaticResource ChromeChip}" Click="OpenPalette_Click" Margin="0,0,8,0"
                         ToolTip="Search actions, settings and downloads" AutomationProperties.Name="Open command palette">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0"/>
@@ -56,7 +60,15 @@
                     </StackPanel>
                 </Button>
                 <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Top">
-                    <Button Style="{StaticResource CaptionButton}" Height="52" Content="&#xE713;" FontSize="13" Click="OpenSettings_Click"
+                    <Grid>
+                        <Button x:Name="NotificationsButton" Style="{StaticResource CaptionButton}" Height="52" Content="&#xEA8F;" FontSize="13" Click="Notifications_Click"
+                                ToolTip="Notifications: every message the app has shown" AutomationProperties.Name="Notifications"/>
+                        <Border x:Name="NotificationBadge" Background="{DynamicResource WarmBrush}" CornerRadius="8" MinWidth="16" Height="16" Padding="4,0"
+                                HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,10,8,0" IsHitTestVisible="False" Visibility="Collapsed">
+                            <TextBlock x:Name="NotificationBadgeText" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource OnAccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
+                    <Button x:Name="SettingsButton" Style="{StaticResource CaptionButton}" Height="52" Content="&#xE713;" FontSize="13" Click="OpenSettings_Click"
                             ToolTip="Settings" AutomationProperties.Name="Settings"/>
                     <Button Style="{StaticResource CaptionButton}" Height="52" Content="&#xE921;" Command="{x:Static SystemCommands.MinimizeWindowCommand}"
                             AutomationProperties.Name="Minimize"/>
@@ -130,7 +142,7 @@
                                 </Grid>
                             </RadioButton>
                             <TextBlock Text="COLLECT" Style="{StaticResource Eyebrow}" Margin="12,16,0,8"/>
-                            <Button Style="{StaticResource GhostButton}" HorizontalContentAlignment="Stretch" Click="OpenLinkGrabber_Click"
+                            <Button x:Name="LinkGrabberButton" Style="{StaticResource GhostButton}" HorizontalContentAlignment="Stretch" Click="OpenLinkGrabber_Click"
                                     Padding="12,10" AutomationProperties.Name="Open LinkGrabber" ToolTip="Paste text, collect links, check them and queue them together">
                                 <Grid>
                                     <StackPanel Orientation="Horizontal">
@@ -194,7 +206,7 @@
                                     <TextBlock x:Name="BridgeStatusText" Text="Waiting for the browser bridge" Style="{StaticResource BodyCopy}" Margin="0,8,0,0"
                                                Foreground="{DynamicResource InkBrush}"/>
                                     <TextBlock Text="Captured files open a start dialog first." Style="{StaticResource BodyCopy}" FontSize="12" Margin="0,4,0,0"/>
-                                    <Button Content="Install browser extension" Style="{StaticResource GhostButton}" Margin="0,8,0,0" HorizontalAlignment="Stretch"
+                                    <Button x:Name="ExtensionButton" Content="Install browser extension" Style="{StaticResource GhostButton}" Margin="0,8,0,0" HorizontalAlignment="Stretch"
                                             Click="InstallExtension_Click" ToolTip="Register the browser hand-off and get the extension ready to load in Chrome or Edge"/>
                                 </StackPanel>
                             </Border>
@@ -489,7 +501,7 @@
         </Grid>
 
         <!-- Notifications: non-blocking, bottom right -->
-        <StackPanel x:Name="ToastHost" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,28,52" Width="340" IsHitTestVisible="False"/>
+        <StackPanel x:Name="ToastHost" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,28,52" Width="360"/>
 
         <!-- Command palette -->
         <Grid x:Name="PaletteOverlay" Visibility="Collapsed" Background="{DynamicResource ScrimBrush}" MouseDown="Overlay_MouseDown">
@@ -672,6 +684,20 @@
                         </Grid>
                         <TextBlock Text="Jobs use JDownloader's crawljob format (text=, packageName=, downloadFolder=, autoStart=, extractPasswords=). Processed files move to the added subfolder."
                                    Style="{StaticResource BodyCopy}" FontSize="12" Margin="0,6,0,0"/>
+                    </StackPanel>
+                    <StackPanel x:Name="AboutSection" Margin="0,22,0,0">
+                        <TextBlock Text="ABOUT AND HELP" Style="{StaticResource Eyebrow}" Margin="0,0,0,10"/>
+                        <TextBlock x:Name="AboutVersionText" Style="{StaticResource BodyCopy}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                        <WrapPanel>
+                            <Button Content="View changelog…" Style="{StaticResource GhostButton}" Margin="0,0,8,8" Click="Changelog_Click"
+                                    ToolTip="Every version with its changes and commit IDs"/>
+                            <Button x:Name="SetupWizardButton" Content="Run setup again…" Style="{StaticResource GhostButton}" Margin="0,0,8,8" Click="SetupWizard_Click"
+                                    ToolTip="Choose the download folder, browser extension, startup and speed again"/>
+                            <Button x:Name="TourButton" Content="Take a tour" Style="{StaticResource GhostButton}" Margin="0,0,8,8" Click="Tour_Click"
+                                    ToolTip="A short guided walk through the main window"/>
+                            <Button Content="Notifications…" Style="{StaticResource GhostButton}" Margin="0,0,8,8" Click="Notifications_Click"
+                                    ToolTip="Every message the app has shown, with search"/>
+                        </WrapPanel>
                     </StackPanel>
                     <StackPanel x:Name="EventActionsSection" Margin="0,22,0,0">
                         <TextBlock Text="EVENT ACTIONS" Style="{StaticResource Eyebrow}" Margin="0,0,0,10"/>

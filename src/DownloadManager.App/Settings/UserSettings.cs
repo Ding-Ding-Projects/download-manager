@@ -48,6 +48,12 @@ public sealed record UserSettings
     public FinishedCleanup FinishedCleanup { get; init; } = FinishedCleanup.Keep;
     /// <summary>The app version that last started, to celebrate a fresh install or an update once.</summary>
     public string? LastRunVersion { get; init; }
+    /// <summary>Set once the first-run setup is finished or skipped to the end.</summary>
+    public bool SetupCompleted { get; init; }
+    /// <summary>The setup step to come back to when the setup was closed part way through.</summary>
+    public int SetupResumeStep { get; init; }
+    /// <summary>Set once the guided tour has been offered after setup.</summary>
+    public bool TourOffered { get; init; }
     public FileExistsPolicy FileExists { get; init; } = FileExistsPolicy.Ask;
     public IReadOnlyList<ScheduleEntry> Schedule { get; init; } = [];
     public string? FolderWatchPath { get; init; }

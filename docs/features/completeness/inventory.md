@@ -44,7 +44,7 @@ The product surfaces are the Windows desktop app, the Chrome extension, the publ
 
 | Feature | Applies to | Current state |
 | --- | --- | --- |
-| onboarding-wizard | Windows app | Not implemented or not verified at this documentation snapshot. |
+| onboarding-wizard | Windows app | Partial. The Windows app has a six-step first-run setup in source (download folder created and write-checked, browser extension registered, startup and tray, parallel downloads and speed cap, summary) with Step N of 6, a progress bar, Back, Next, Skip this step on optional steps, resume at the saved step after closing, and access keys. English only; Windows build and runtime proof are unverified. |
 | extension-support | Windows app | Not implemented or not verified at this documentation snapshot. |
 | tabs | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
 | regex-search | Windows app · documentation website · Chrome extension · repository (a runnable builder for an repository with no UI) | Not implemented or not verified at this documentation snapshot. |
@@ -80,10 +80,10 @@ The product surfaces are the Windows desktop app, the Chrome extension, the publ
 | local-history | Windows app · documentation website (visitor-owned state) | Not implemented or not verified at this documentation snapshot. |
 | exports | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
 | bulk-actions | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
-| changelog | Windows app · documentation website (its documentation changelog follows the same rule) | Not implemented or not verified at this documentation snapshot. |
+| changelog | Windows app · documentation website (its documentation changelog follows the same rule) | Partial. The Windows app has a changelog window in source, generated from tagged git history by the release workflow, with version, date, category, clickable short commit IDs, plain or regex search, typed or picked date range and Markdown, JSON or CSV export of the filtered view. The documentation website and Chrome extension have none. Runtime proof is unverified. |
 | offline-docs | Windows app | Not implemented or not verified at this documentation snapshot. |
 | rendered-provider-text | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
-| notifications | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
+| notifications | Windows app · documentation website · Chrome extension | Partial. The Windows app keeps every toast in a saved history (500 messages) in source: info and success toasts fade, warnings and problems stay until dismissed, a title-bar bell shows the unread count, and the history window has search, kind filters, bulk dismiss and copy. The documentation website and Chrome extension have none. Runtime proof is unverified. |
 | dockview-workspace | Windows app (every offline documentation app, hosted web application, bootable appliance image and direct process deployment) · documentation website | Not implemented or not verified at this documentation snapshot. |
 | rich-text-editor | Windows app · documentation website · Chrome extension (every rich text box) | Not implemented or not verified at this documentation snapshot. |
 
@@ -114,7 +114,7 @@ The product surfaces are the Windows desktop app, the Chrome extension, the publ
 | Feature | Applies to | Current state |
 | --- | --- | --- |
 | completeness-parity | Windows app · documentation website · Chrome extension · repository | Not implemented or not verified at this documentation snapshot. |
-| front-provenance | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
+| front-provenance | Windows app · documentation website · Chrome extension | Partial. The Windows app title bar and Settings show the version with the source commit time, local time zone name and UTC offset, stamped by the release workflow, in source. The documentation website and Chrome extension do not show it yet. Runtime proof is unverified. |
 | product-evidence | repository · documentation website · Windows app | Not implemented or not verified at this documentation snapshot. |
 | screen-recording | Windows app · repository | Not implemented or not verified at this documentation snapshot. |
 | design-reference-parity | Windows app · documentation website (any UI project with a checked-in design reference) | Not implemented or not verified at this documentation snapshot. |

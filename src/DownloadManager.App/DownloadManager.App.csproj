@@ -19,4 +19,15 @@
     <UseWindowsForms>true</UseWindowsForms>
   </PropertyGroup>
 
+  <!-- Provenance shown on the front screen: the release version, the source commit and its commit time,
+       all set by the release workflow. A local build has none and says so. -->
+  <PropertyGroup Condition="'$(DOWNLOAD_MANAGER_VERSION)' != ''">
+    <Version>$(DOWNLOAD_MANAGER_VERSION)</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="SourceCommit" Value="$(DOWNLOAD_MANAGER_COMMIT)" />
+    <AssemblyMetadata Include="SourceCommitTime" Value="$(DOWNLOAD_MANAGER_COMMIT_TIME)" />
+    <None Include="changelog.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('changelog.json')" />
+  </ItemGroup>
+
 </Project>
