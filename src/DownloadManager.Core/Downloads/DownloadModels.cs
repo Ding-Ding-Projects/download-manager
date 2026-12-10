@@ -56,7 +56,8 @@ public sealed record DownloadRequest(
 
 public sealed class DownloadItem : INotifyPropertyChanged
 {
-    private readonly DownloadRequest _request;
+    private DownloadRequest _request;
+    private long? _speedLimit;
     private DownloadState _state = DownloadState.Queued;
     private long _receivedBytes;
     private long? _totalBytes;
@@ -85,6 +86,32 @@ public sealed class DownloadItem : INotifyPropertyChanged
 
     public Guid Id { get; }
     public DownloadRequest Request => _request;
+
+    /// <summary>This download's own speed cap in bytes per second, or null for none. Other limits still apply.</summary>
+    public long? SpeedLimitBytesPerSecond
+    {
+        get => _speedLimit;
+        internal set
+        {
+            Set(ref _speedLimit, value is > 0 ? value : null);
+            Limiter.SetLimit(value is > 0 ? value.Value : 0);
+            OnPropertyChanged(nameof(SpeedLimitText));
+        }
+    }
+
+    public string SpeedLimitText => _speedLimit is { } limit ? $"Limited to {FormatBytes(limit)}/s" : string.Empty;
+
+    internal GlobalRateLimiter Limiter { get; } = new();
+
+    /// <summary>Gives a download that has not started yet a new file name in the same folder.</summary>
+    internal void Rename(string fileName)
+    {
+        var folder = Path.GetDirectoryName(_request.Destination) ?? string.Empty;
+        _request = _request with { FileName = fileName, Destination = Path.Combine(folder, fileName) };
+        OnPropertyChanged(nameof(FileName));
+        OnPropertyChanged(nameof(Destination));
+        OnPropertyChanged(nameof(Request));
+    }
     public string FileName => _request.FileName;
     public Uri Source => _request.Source;
     public string SourceHost => _request.Source.Host;
@@ -120,6 +147,8 @@ public sealed class DownloadItem : INotifyPropertyChanged
     public TimeSpan? Remaining => TotalBytes is { } total && total > ReceivedBytes && BytesPerSecond > 0
         ? TimeSpan.FromSeconds((total - ReceivedBytes) / BytesPerSecond)
         : null;
+
+    private void OnPropertyChanged(string propertyName) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 
     private void Set<T>(ref T field, T value, [CallerMemberName] string? propertyName = null)
     {

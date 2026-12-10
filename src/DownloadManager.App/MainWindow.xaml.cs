@@ -957,6 +957,7 @@ public partial class MainWindow : Window
         if (_grabber is null)
         {
             _grabber = new LinkGrabberWindow(_settings, AddFromGrabber) { Owner = this };
+            _grabber.IsInDownloadList = address => Items.Any(item => string.Equals(item.Source.AbsoluteUri, address.AbsoluteUri, StringComparison.Ordinal));
             _grabber.LinkCountChanged += count =>
             {
                 GrabberCount.Text = count.ToString();
@@ -1028,6 +1029,38 @@ public partial class MainWindow : Window
             return;
         }
         await _reconnector.ReconnectAsync("asked from the command palette", CancellationToken.None);
+    }
+
+    private void ItemSpeed_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedItem is not { } item || (sender as FrameworkElement)?.Tag is not string tag) return;
+        long? limit;
+        if (tag == "custom")
+        {
+            var current = item.SpeedLimitBytesPerSecond is { } bytes ? (bytes / 1024d).ToString("0.##", System.Globalization.CultureInfo.CurrentCulture) : "512";
+            var dialog = new TextPromptDialog("Speed limit for this download", "Kilobytes per second. 0 removes the limit. Brother Mode, schedules and the global limit still apply.",
+                current, "Set limit", value => double.TryParse(value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.CurrentCulture, out var kb) && kb >= 0 && kb <= 10_000_000
+                    ? null : "Enter a number of KB/s, such as 512.") { Owner = this };
+            if (dialog.ShowDialog() != true) return;
+            limit = (long)Math.Round(double.Parse(dialog.Value, System.Globalization.CultureInfo.CurrentCulture) * 1024);
+        }
+        else limit = long.Parse(tag, System.Globalization.CultureInfo.InvariantCulture);
+        _downloads.SetSpeedLimit(item, limit is > 0 ? limit : null);
+        Notify(limit is > 0 ? $"{item.FileName}: {item.SpeedLimitText.ToLowerInvariant()}." : $"{item.FileName}: no speed limit of its own.");
+    }
+
+    private void RenameItem_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedItem is not { } item) return;
+        if (item.State == DownloadState.Downloading || item.ReceivedBytes > 0)
+        {
+            Notify("Only downloads that have not started can be renamed.");
+            return;
+        }
+        var dialog = new TextPromptDialog("Rename download", $"Saved in {Path.GetDirectoryName(item.Destination)}.", item.FileName, "Rename",
+            value => value.Length == 0 || value.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 ? "Use a file name without \\ / : * ? \" < > |." : null) { Owner = this };
+        if (dialog.ShowDialog() != true) return;
+        if (_downloads.Rename(item, dialog.Value) is { } problem) Notify(problem);
     }
 
     private void InstallExtension_Click(object sender, RoutedEventArgs e) => InstallExtension();
@@ -1245,6 +1278,7 @@ public partial class MainWindow : Window
             case Key.Down when alt: _downloads.Move(item, 1); break;
             case Key.End when alt: _downloads.Move(item, 2); break;
             case Key.Delete: _downloads.Remove(item); break;
+            case Key.F2: RenameItem_Click(sender, e); break;
             case Key.C when Keyboard.Modifiers == ModifierKeys.Control: CopyAddress_Click(sender, e); break;
             default: return;
         }

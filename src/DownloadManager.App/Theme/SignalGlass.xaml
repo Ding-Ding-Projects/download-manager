@@ -659,8 +659,23 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ContextMenu">
-                    <Border Background="#F2141B27" BorderBrush="{DynamicResource LineStrongBrush}" BorderThickness="1" CornerRadius="12" Padding="6">
-                        <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle"/>
+                    <Border Background="#F2141B27" BorderBrush="{DynamicResource LineStrongBrush}" BorderThickness="1" CornerRadius="12" Padding="6" MinWidth="220">
+                        <StackPanel>
+                            <!-- Every context menu has a search box; Theme/MenuSearch.cs filters the items as you type. -->
+                            <Border CornerRadius="8" Background="{DynamicResource FieldBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" Margin="2,0,2,6">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="&#xE721;" FontFamily="{StaticResource IconFont}" FontSize="11" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                    <TextBox x:Name="PART_MenuSearch" Grid.Column="1" Style="{StaticResource BareTextBox}" FontSize="12" MinHeight="26" Padding="6,2"
+                                             AutomationProperties.Name="Search this menu" ToolTip="Type to filter this menu; Down moves to the first match"/>
+                                </Grid>
+                            </Border>
+                            <TextBlock x:Name="PART_MenuEmpty" Text="No action matches." Foreground="{DynamicResource MutedBrush}" FontSize="12" Margin="10,2,10,6" Visibility="Collapsed"/>
+                            <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle"/>
+                        </StackPanel>
                     </Border>
                 </ControlTemplate>
             </Setter.Value>

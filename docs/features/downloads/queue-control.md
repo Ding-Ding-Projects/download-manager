@@ -36,3 +36,13 @@ Downloads remember the LinkGrabber package they came from. **Group by package** 
 ## Speed graph
 
 Under the queue title, a chart shows the total download speed over the last minute, with the current speed and the minute's peak beside it. When a global speed limit is set under Settings → Downloads, it is drawn as a dashed line. Runtime behavior is unverified.
+
+## Per-download speed limit and rename
+
+The queue's right-click menu has **Speed limit** with No limit, 256 KB/s, 1 MB/s, 5 MB/s, 10 MB/s and Custom… (any KB/s value). The limit applies to that download alone, on top of Brother Mode, schedules, size rules and the global limit; the slowest wins. It is saved with the queue.
+
+**Rename…** (or `F2`) gives a download that has not received any data yet a new file name in the same folder. A download that has started keeps its name, so a partial file is never orphaned.
+
+## Search in menus
+
+Every right-click menu, and the tray icon's menu, starts with a search box. Typing filters the items by name and shortcut, including items inside submenus; a matching submenu keeps all its entries. `Down` moves to the first match, `Escape` clears the search, and in the tray menu `Enter` runs the first match. A single left click on the tray icon opens the window.

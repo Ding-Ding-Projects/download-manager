@@ -283,6 +283,7 @@ internal sealed class SegmentedDownloadTransfer
             }
             await output.WriteAsync(bytes, token).ConfigureAwait(false);
             await _globalLimiter.ConsumeAsync(bytes.Length, token).ConfigureAwait(false);
+            await _item.Limiter.ConsumeAsync(bytes.Length, token).ConfigureAwait(false);
             Interlocked.Add(ref _received, bytes.Length);
             Interlocked.Add(ref _chunkDone[chunk], bytes.Length);
             lock (_progressSync)

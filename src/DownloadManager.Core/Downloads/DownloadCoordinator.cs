@@ -184,6 +184,24 @@ public sealed class DownloadCoordinator : IDisposable
         return held;
     }
 
+    /// <summary>Caps one download's speed; null removes the cap. Brother Mode, schedules and the global limit still apply.</summary>
+    public void SetSpeedLimit(DownloadItem item, long? bytesPerSecond)
+    {
+        item.SpeedLimitBytesPerSecond = bytesPerSecond;
+        _ = PersistAsync();
+    }
+
+    /// <summary>Renames a download that has not received any data yet. Returns a reason when it cannot.</summary>
+    public string? Rename(DownloadItem item, string fileName)
+    {
+        var name = fileName.Trim();
+        if (name.Length == 0 || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0) return "Use a file name without \\ / : * ? \" < > |.";
+        if (item.State == DownloadState.Downloading || item.ReceivedBytes > 0) return "Only downloads that have not started can be renamed.";
+        item.Rename(name);
+        _ = PersistAsync();
+        return null;
+    }
+
     public void SetPriority(DownloadItem item, DownloadPriority priority)
     {
         item.Priority = priority;
@@ -410,6 +428,7 @@ public sealed class DownloadCoordinator : IDisposable
             if (read == 0) break;
             await output.WriteAsync(buffer.AsMemory(0, read), control.Token).ConfigureAwait(false);
             await _globalLimiter.ConsumeAsync(read, control.Token).ConfigureAwait(false);
+            await item.Limiter.ConsumeAsync(read, control.Token).ConfigureAwait(false);
             item.ReceivedBytes += read;
             windowBytes += read;
 

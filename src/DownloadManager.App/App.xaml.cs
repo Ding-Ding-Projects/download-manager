@@ -31,6 +31,7 @@ public partial class App : Application
             Shutdown();
             return;
         }
+        Theme.MenuSearch.Register();
         DispatcherUnhandledException += OnDispatcherUnhandledException;
         AppDomain.CurrentDomain.UnhandledException += (_, args) => Log(args.ExceptionObject as Exception, "Background error");
         TaskScheduler.UnobservedTaskException += (_, args) =>

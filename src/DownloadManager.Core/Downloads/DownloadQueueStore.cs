@@ -70,7 +70,7 @@ internal sealed class DownloadQueueStore
         return new QueueRow(item.Id, item.Source.AbsoluteUri, item.FileName, item.Destination, item.Category,
             item.Request.Referrer, item.Request.ExpectedBytes, item.Request.NotBefore, item.CreatedAt, state,
             Math.Max(0, received), item.TotalBytes, state == DownloadState.Failed ? "The previous transfer failed. Review the destination and retry." : null,
-            item.Request.MachineId, item.Priority, item.Request.PackageName, item.Request.ExpectedHash);
+            item.Request.MachineId, item.Priority, item.Request.PackageName, item.Request.ExpectedHash, item.SpeedLimitBytesPerSecond);
     }
 
     private static DownloadItem ToItem(QueueRow row)
@@ -85,6 +85,7 @@ internal sealed class DownloadQueueStore
             row.ExpectedBytes, row.NotBefore, row.MachineId, row.PackageName, null, row.ExpectedHash);
         var item = new DownloadItem(request, row.Id, row.CreatedAt, row.State, row.ReceivedBytes, row.TotalBytes, row.Error);
         if (row.Priority is { } priority && Enum.IsDefined(priority)) item.Priority = priority;
+        if (row.SpeedLimit is > 0) item.SpeedLimitBytesPerSecond = row.SpeedLimit;
         return item;
     }
 
@@ -92,5 +93,5 @@ internal sealed class DownloadQueueStore
     private sealed record QueueRow(Guid Id, string Source, string FileName, string Destination, DownloadCategory Category,
         string? Referrer, long? ExpectedBytes, DateTimeOffset? NotBefore, DateTimeOffset CreatedAt,
         DownloadState State, long ReceivedBytes, long? TotalBytes, string? Error, string? MachineId = null, DownloadPriority? Priority = null,
-        string? PackageName = null, string? ExpectedHash = null);
+        string? PackageName = null, string? ExpectedHash = null, long? SpeedLimit = null);
 }

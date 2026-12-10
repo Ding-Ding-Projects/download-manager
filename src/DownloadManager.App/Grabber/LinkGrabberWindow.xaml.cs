@@ -76,6 +76,12 @@ public partial class LinkGrabberWindow : Window
         {
             if (!known.Add(uri.AbsoluteUri)) continue;
             var link = new GrabbedLink(uri, LinkCrawler.SuggestFileName(uri));
+            // Like JDownloader, a link that is already in the download list is added unchecked so it is not fetched twice.
+            if (IsInDownloadList?.Invoke(uri) == true)
+            {
+                link.Selected = false;
+                link.StatusDetail = "Already in the download list.";
+            }
             if (!bypassFilters && MatchingFilter(link) is { } rule)
             {
                 if (rule.Action == FilterAction.DoNotAdd)
@@ -199,6 +205,9 @@ public partial class LinkGrabberWindow : Window
         var count = _settings.Current.PackagizerRules.Count(rule => rule.Enabled);
         PackagizerButtonText.Text = count == 0 ? "Packagizer rules" : $"Packagizer rules ({count} on)";
     }
+
+    /// <summary>Tells whether an address is already in the download list, so the LinkGrabber can flag duplicates.</summary>
+    public Func<Uri, bool>? IsInDownloadList { get; set; }
 
     /// <summary>Raised when the user asks to turn the current packages into a link file.</summary>
     public event Action<IReadOnlyList<CrawlJob>>? MakeLinkFileRequested;
