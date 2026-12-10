@@ -335,6 +335,7 @@ internal sealed class SegmentedDownloadTransfer
         if (!string.IsNullOrWhiteSpace(_item.Request.Referrer) &&
             Uri.TryCreate(_item.Request.Referrer, UriKind.Absolute, out var referrer))
             request.Headers.Referrer = referrer;
+        Accounts.HostAccounts.Apply(request);
         return request;
     }
 

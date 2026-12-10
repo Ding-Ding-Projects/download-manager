@@ -38,6 +38,7 @@ public partial class MainWindow : Window
     private readonly System.Windows.Threading.DispatcherTimer _scheduleTimer = new() { Interval = TimeSpan.FromSeconds(15) };
     private readonly System.Windows.Threading.DispatcherTimer _speedTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private bool _groupingReady;
+    private readonly DownloadManager.Core.Reconnect.Reconnector _reconnector = new();
     private DateTime _scheduleCheckedAt = DateTime.Now;
     private bool _exiting;
     private bool _trayHintShown;
@@ -63,6 +64,9 @@ public partial class MainWindow : Window
         _downloads.Limits = _settings.Current.Limits;
         _downloads.Extraction = _settings.Current.Extraction;
         _downloads.MachineResolver = id => _settings.Current.Machines.FirstOrDefault(machine => machine.Id == id);
+        ApplyConnections();
+        _downloads.Reconnector = _reconnector;
+        _reconnector.StatusChanged += message => Dispatcher.BeginInvoke(() => Notify(message));
         _itemsView = CollectionViewSource.GetDefaultView(Items);
         _itemsView.Filter = MatchesCurrentFilter;
         GroupToggle.IsChecked = _settings.Current.GroupByPackage;
@@ -752,6 +756,8 @@ public partial class MainWindow : Window
         yield return new("\uE9E9", "Tune Brother Mode limits", "Brother Mode", "", () => BrotherModeSettings_Click(this, new RoutedEventArgs()));
         yield return new("\uE968", "Manage download machines", "Docker, Ubuntu, Debian, Windows 11 and Windows Server machines", "", OpenMachines);
         yield return new("\uE71B", "Open the LinkGrabber", "Collect links from text or the clipboard", "", () => OpenLinkGrabber());
+        yield return new("\uE77B", "Manage accounts", "Sign in to hosts with a password, token, cookie or header", "", OpenAccounts);
+        yield return new("\uE895", "Reconnect now", "Ask the router for a new internet address", "", ReconnectNow);
         yield return new("\uE7B8", "Edit Packagizer rules", "Set the folder, package, name and priority of links as they arrive", "", () => OpenLinkGrabber().OpenPackagizer());
         yield return new("\uE8A5", "Open the link file studio", "Build .crawljob files, link lists, web pages and shortcuts", "", () => OpenStudio());
         yield return new("\uE721", "Search downloads", "Queue search", "", () => QueueSearchBox.Focus());
@@ -926,6 +932,32 @@ public partial class MainWindow : Window
         SpeedChart.Push(speed);
         SpeedNowText.Text = $"{DownloadManager.Core.LinkGrabber.GrabbedLink.FormatBytes((long)speed)}/s";
         SpeedPeakText.Text = $"Peak {DownloadManager.Core.LinkGrabber.GrabbedLink.FormatBytes((long)SpeedChart.Peak)}/s in the last minute";
+    }
+
+    /// <summary>Hands the saved accounts and reconnect settings to the download engine.</summary>
+    private void ApplyConnections()
+    {
+        DownloadManager.Core.Accounts.HostAccounts.Current = _settings.Current.Accounts.Select(Accounts.AccountSecrets.Load).ToArray();
+        _reconnector.Settings = _settings.Current.Reconnect;
+    }
+
+    private void OpenAccounts_Click(object sender, RoutedEventArgs e) => OpenAccounts();
+
+    private void OpenAccounts()
+    {
+        CloseOverlays();
+        new Accounts.AccountsWindow(_settings, _reconnector, ApplyConnections) { Owner = this }.ShowDialog();
+    }
+
+    private async void ReconnectNow()
+    {
+        if (!_settings.Current.Reconnect.Enabled)
+        {
+            Notify("Reconnect is off. Turn it on in Accounts and reconnect.");
+            OpenAccounts();
+            return;
+        }
+        await _reconnector.ReconnectAsync("asked from the command palette", CancellationToken.None);
     }
 
     private void OpenStudio_Click(object sender, RoutedEventArgs e) => OpenStudio();

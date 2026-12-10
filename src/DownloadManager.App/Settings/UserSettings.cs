@@ -25,6 +25,9 @@ public sealed record UserSettings
     public IReadOnlyList<LinkFilterRule> LinkFilters { get; init; } = [];
     /// <summary>Packagizer rules, applied in order to every link the LinkGrabber collects.</summary>
     public IReadOnlyList<PackagizerRule> PackagizerRules { get; init; } = [];
+    /// <summary>Host accounts; each secret is encrypted for the current Windows user.</summary>
+    public IReadOnlyList<DownloadManager.App.Accounts.SavedAccount> Accounts { get; init; } = [];
+    public DownloadManager.Core.Reconnect.ReconnectSettings Reconnect { get; init; } = new();
     public bool FolderWatchEnabled { get; init; } = true;
     /// <summary>Shows the queue grouped by the package each file was grabbed in.</summary>
     public bool GroupByPackage { get; init; } = true;

@@ -44,7 +44,7 @@ internal static class DownloadRetryPolicy
     public static void ThrowIfTransientResponse(HttpResponseMessage response)
     {
         if (!IsTransientStatus(response.StatusCode)) return;
-        throw new TransientDownloadException(ReadRetryAfter(response.Headers));
+        throw new TransientDownloadException(ReadRetryAfter(response.Headers), response.StatusCode);
     }
 
     public static bool IsNetworkReadFailure(Exception exception, CancellationToken token) =>
@@ -83,8 +83,12 @@ internal static class DownloadRetryPolicy
     }
 }
 
-internal sealed class TransientDownloadException(TimeSpan? retryAfter)
+internal sealed class TransientDownloadException(TimeSpan? retryAfter, HttpStatusCode? status = null)
     : IOException("The download encountered a temporary network response.")
 {
     public TimeSpan? RetryAfter { get; } = retryAfter;
+    public HttpStatusCode? Status { get; } = status;
+
+    /// <summary>The host is limiting this connection rather than failing, so a new internet address may help.</summary>
+    public bool IsHostLimit => Status == (HttpStatusCode)429 || RetryAfter is { } wait && wait > TimeSpan.FromSeconds(30);
 }

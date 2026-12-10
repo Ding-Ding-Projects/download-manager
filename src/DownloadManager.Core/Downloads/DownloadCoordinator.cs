@@ -51,6 +51,8 @@ public sealed class DownloadCoordinator : IDisposable
     public DateTimeOffset BrotherModeStartedAt { get; set; } = DateTimeOffset.Now;
     /// <summary>Finds a configured download machine by id; set by the app from its settings.</summary>
     public Func<string, DownloadMachine?>? MachineResolver { get; set; }
+    /// <summary>Reconnects for a new internet address when a host limits downloads; null turns that off.</summary>
+    public Reconnect.Reconnector? Reconnector { get; set; }
 
     /// <summary>Automatic extraction of finished archives.</summary>
     public ExtractionSettings Extraction { get; set; } = new();
@@ -278,6 +280,21 @@ public sealed class DownloadCoordinator : IDisposable
                     _ = PersistAsync();
                     _ = ExtractIfReadyAsync(item);
                     return;
+                }
+                catch (Exception ex) when (ex is TransientDownloadException { IsHostLimit: true } && Reconnector is { Settings: { Enabled: true, Automatic: true } } reconnector
+                                           && attempt < DownloadRetryPolicy.MaximumAttempts)
+                {
+                    // The host is limiting this address: ask for a new one, then try again at once.
+                    item.BytesPerSecond = 0;
+                    item.RetryStatus = $"{item.SourceHost} asked to wait. Reconnecting for a new internet address.";
+                    _ = PersistAsync();
+                    var result = await reconnector.ReconnectAsync($"{item.SourceHost} asked {item.FileName} to wait", control.Token).ConfigureAwait(false);
+                    item.RetryStatus = result.Succeeded
+                        ? $"Reconnected. Retrying (attempt {attempt + 1} of {DownloadRetryPolicy.MaximumAttempts})."
+                        : $"{result.Message} Retrying (attempt {attempt + 1} of {DownloadRetryPolicy.MaximumAttempts}).";
+                    if (!result.Succeeded && DownloadRetryPolicy.TryGetDelay(ex, attempt, control.Token, out var fallback))
+                        await WaitForRetryAsync(control, fallback).ConfigureAwait(false);
+                    _ = PersistAsync();
                 }
                 catch (Exception ex)
                 {
@@ -534,6 +551,7 @@ public sealed class DownloadCoordinator : IDisposable
         if (offset > 0) message.Headers.Range = new RangeHeaderValue(offset, null);
         if (!string.IsNullOrWhiteSpace(item.Request.Referrer) && Uri.TryCreate(item.Request.Referrer, UriKind.Absolute, out var referrer))
             message.Headers.Referrer = referrer;
+        Accounts.HostAccounts.Apply(message);
         var response = await Client.SendAsync(message, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
         try
         {

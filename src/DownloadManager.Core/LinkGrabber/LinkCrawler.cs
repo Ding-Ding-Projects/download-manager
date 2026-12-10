@@ -211,6 +211,7 @@ public static class LinkCrawler
             }
 
             using var head = new HttpRequestMessage(HttpMethod.Head, link.DownloadUri);
+            Accounts.HostAccounts.Apply(head);
             using var response = await Client.SendAsync(head, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
             if (response.StatusCode is HttpStatusCode.MethodNotAllowed or HttpStatusCode.NotImplemented or HttpStatusCode.Forbidden)
             {
@@ -234,6 +235,7 @@ public static class LinkCrawler
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, link.DownloadUri);
         request.Headers.Range = new RangeHeaderValue(0, 0);
+        Accounts.HostAccounts.Apply(request);
         using var response = await Client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
         Apply(link, response, response.Content.Headers.ContentRange?.Length ?? response.Content.Headers.ContentLength);
     }
