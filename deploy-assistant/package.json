@@ -1,0 +1,44 @@
+{
+  "name": "download-manager-deploy-assistant",
+  "productName": "Download Manager Deploy Assistant",
+  "version": "1.0.0",
+  "description": "Deploys Download Manager download machines in one click and manages them.",
+  "main": "src/main.js",
+  "license": "MIT",
+  "author": "Ding-Ding-Projects",
+  "scripts": {
+    "start": "electron-forge start",
+    "check": "node --check src/main.js && node --check src/preload.js && node --check src/deploy.js && node --check src/renderer/app.js",
+    "bundle-source": "node scripts/bundle-source.js",
+    "make": "npm run bundle-source && electron-forge make"
+  },
+  "dependencies": {
+    "electron-squirrel-startup": "^1.0.1",
+    "ssh2": "^1.16.0"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "^7.8.1",
+    "@electron-forge/maker-squirrel": "^7.8.1",
+    "electron": "^39.0.0"
+  },
+  "config": {
+    "forge": {
+      "packagerConfig": {
+        "name": "DownloadManagerDeployAssistant",
+        "executableName": "DownloadManagerDeployAssistant",
+        "extraResource": ["bundle"],
+        "asar": true
+      },
+      "makers": [
+        {
+          "name": "@electron-forge/maker-squirrel",
+          "config": {
+            "name": "DownloadManagerDeployAssistant",
+            "setupExe": "DeployAssistantSetup.exe",
+            "noMsi": true
+          }
+        }
+      ]
+    }
+  }
+}

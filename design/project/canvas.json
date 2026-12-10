@@ -2,7 +2,7 @@
  "v": 3,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-10T17:00:13Z"
+  "at": "2026-12-10T21:28:52Z"
  },
  "title": "Download Manager redesign",
  "launch": {
@@ -61,6 +61,10 @@
   {
    "id": "accounts",
    "name": "Accounts, proxies and reconnect"
+  },
+  {
+   "id": "deploy",
+   "name": "Deployment app"
   },
   {
    "id": "site",
@@ -572,6 +576,60 @@
    "page": "accounts",
    "is_interactive": true
   },
+  "DeployHome.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1200,
+   "h": 780,
+   "title": "Deployment app — targets",
+   "page": "deploy",
+   "is_interactive": true
+  },
+  "DeployDockerForm.dc.html": {
+   "x": 1620,
+   "y": 0,
+   "w": 1200,
+   "h": 780,
+   "title": "Deployment app — Docker form",
+   "page": "deploy",
+   "is_interactive": true
+  },
+  "DeploySshForm.dc.html": {
+   "x": 3240,
+   "y": 0,
+   "w": 1200,
+   "h": 780,
+   "title": "Deployment app — SSH form",
+   "page": "deploy",
+   "is_interactive": true
+  },
+  "DeployProgress.dc.html": {
+   "x": 4860,
+   "y": 0,
+   "w": 1200,
+   "h": 780,
+   "title": "Deployment app — deploying",
+   "page": "deploy",
+   "is_interactive": true
+  },
+  "DeployDone.dc.html": {
+   "x": 0,
+   "y": 900,
+   "w": 1200,
+   "h": 780,
+   "title": "Deployment app — done",
+   "page": "deploy",
+   "is_interactive": true
+  },
+  "DeployInstances.dc.html": {
+   "x": 1620,
+   "y": 900,
+   "w": 1200,
+   "h": 780,
+   "title": "Deployment app — instances",
+   "page": "deploy",
+   "is_interactive": true
+  },
   "SiteHome.dc.html": {
    "x": 0,
    "y": 0,
@@ -675,6 +733,12 @@
   "ReconnectRouterPage.dc.html",
   "ProxiesRules.dc.html",
   "ReconnectQueue.dc.html",
+  "DeployHome.dc.html",
+  "DeployDockerForm.dc.html",
+  "DeploySshForm.dc.html",
+  "DeployProgress.dc.html",
+  "DeployDone.dc.html",
+  "DeployInstances.dc.html",
   "SiteHome.dc.html",
   "SiteGuide.dc.html",
   "SiteFeatures.dc.html",
@@ -1233,6 +1297,62 @@
    "kind": "title1",
    "maxW": 5200,
    "page": "accounts"
+  },
+  "n_DeployHome": {
+   "x": 1240,
+   "y": 0,
+   "w": 300,
+   "text": "Frameless window with a left rail (Deploy, Instances, Settings, Help, search with .*) and three target cards: Docker on this PC (builds the agent image from the bundled source), Ubuntu or Debian over SSH (systemd service via install-linux.sh) and Windows 11 or Windows Server (Windows service via install-windows.ps1, needs an administrator prompt), each with what it needs and Deploy. Try stage found/notFound (Docker found 28.1, or a warm Docker not found card with Deploy disabled and Get Docker), search. Tweaks: accent, motion, theme, density, stage. Design; implementation in progress under deploy-assistant/. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "deploy"
+  },
+  "n_DeployDockerForm": {
+   "x": 2860,
+   "y": 0,
+   "w": 300,
+   "text": "Docker form: name office-agent, port 8765 with a Free chip (8080 shows In use), generated access token (masked, show, copy, make new), data volume dm-agent-office, NordVPN switch revealing the NordVPN token field and the NET_ADMIN and /dev/net/tun note, Deploy; a side panel shows the docker build and docker run commands that follow the agent Dockerfile, with secrets masked. Try stage nordvpn/plain, editing the port and name. Tweaks: accent, motion, theme, density, stage. Design; implementation in progress under deploy-assistant/. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "deploy"
+  },
+  "n_DeploySshForm": {
+   "x": 4480,
+   "y": 0,
+   "w": 300,
+   "text": "SSH form: host, SSH port 22, user, sign in with an SSH key file (Browse) or a password (never saved), install folder /opt/download-manager-agent, agent port, NordVPN switch, and Test connection with a result chip Ubuntu 24.04 · systemd · sudo ok. Try stage tested/untested/failed (connection refused, the chip shakes), the auth switch. Tweaks: accent, motion, theme, density, stage. Design; implementation in progress under deploy-assistant/. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "deploy"
+  },
+  "n_DeployProgress": {
+   "x": 6100,
+   "y": 0,
+   "w": 300,
+   "text": "Progress: stepper Check prerequisites, Build image, Start, Health check, Done; a live console with timestamps that keeps the newest line in view (lines rise in), Copy log, elapsed time and Cancel. Try stage running/failed (health check gets no answer from /api/status after 30 s; Retry and View container log)/succeeded. Tweaks: accent, motion, theme, density, stage. Design; implementation in progress under deploy-assistant/. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "deploy"
+  },
+  "n_DeployDone": {
+   "x": 1240,
+   "y": 900,
+   "w": 300,
+   "text": "Success card: check ring draws on, office-agent is running, the verified clickable link http://192.168.1.20:8765 with Answered just now, masked token with show and copy, Add to Download Manager (opens the app at Download machines with name, address and token filled in) and Open instance manager. Tweaks: accent, motion, theme, density. Design; implementation in progress under deploy-assistant/. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "deploy"
+  },
+  "n_DeployInstances": {
+   "x": 2860,
+   "y": 900,
+   "w": 300,
+   "text": "Instances table with search and bulk select: name and target, version (Update chip when behind), health dot with checked just now, link, and row actions Start, Stop, Restart, Open, Copy link plus a menu with View logs, Update, Duplicate and Remove. Remove uses a two-key confirm with no typing: switch Yes, remove first, then the Remove button; deleting downloads is a separate switch. Try stage normal/bulk/removing. Tweaks: accent, motion, theme, density, stage. Design; implementation in progress under deploy-assistant/. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "deploy"
+  },
+  "t_deploy": {
+   "x": 0,
+   "y": -300,
+   "text": "Deployment app — A separate Electron desktop app that deploys the download machine agent (src/DownloadManager.Agent with its Dockerfile, scripts/agent/install-linux.sh and install-windows.ps1) in one click from the agent source it carries, then manages the instances it made. Signal glass like the main app: dark ground, aurora, teal accent. Design; implementation in progress under deploy-assistant/.",
+   "kind": "title1",
+   "maxW": 6400,
+   "page": "deploy"
   },
   "n_SiteHome": {
    "x": 1480,

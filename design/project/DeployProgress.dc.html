@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deploy Assistant — deploying</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1018}
+.dm{position:relative;overflow:hidden;font-family:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;font-size:13px;line-height:1.4;box-sizing:border-box}
+.dm *{box-sizing:border-box}
+.dm button,.dm input{font-family:inherit}
+.dm button{cursor:pointer}
+.dm button:focus-visible,.dm [tabindex]:focus-visible{outline:2px solid #2DD4BF;outline-offset:2px}
+.dm .fld:focus-within{box-shadow:0 0 0 3px rgba(45,212,191,0.35)}
+.dm input::placeholder{color:currentColor;opacity:0.66}
+.dm .ttl{font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;letter-spacing:-0.01em}
+.dm .ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dm .i{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dm .b{padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap}
+.dm .lb{font-size:11px;font-weight:600;letter-spacing:0.06em}
+.dm .kb{font-size:11px;line-height:16px;padding:1px 6px;border-radius:6px;white-space:nowrap}
+.dm .in{flex:1;min-width:0;height:100%;border:0;background:transparent;font-size:13px;outline:none}
+.dm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dm .aur{position:absolute;border-radius:50%;filter:blur(56px);pointer-events:none}
+.dm .a1{animation:dmA 26s ease-in-out infinite alternate}
+.dm .a2{animation:dmB 30s ease-in-out infinite alternate}
+.dm .a3{animation:dmC 19s ease-in-out infinite alternate}
+@keyframes dmA{to{transform:translate(150px,90px) scale(1.12)}}
+@keyframes dmB{to{transform:translate(-170px,-70px) scale(0.9)}}
+@keyframes dmC{to{transform:translate(-90px,120px) scale(1.2)}}
+.dm .sheen{position:relative;overflow:hidden}
+.dm .sheen::after{content:"";position:absolute;inset:0;transform:translateX(-110%);background:linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent);animation:dmSheen 1.9s cubic-bezier(.45,0,.1,1) infinite}
+@keyframes dmSheen{to{transform:translateX(110%)}}
+.dm .pulse{animation:dmPulse 1.6s ease-in-out infinite}
+@keyframes dmPulse{50%{opacity:0.35;transform:scale(0.8)}}
+.dm .rise{animation:dmRise 0.8s cubic-bezier(.25,.8,.25,1) both}
+@keyframes dmRise{from{opacity:0;transform:translateY(10px)}}
+.dm .wc:hover{background:rgba(127,127,127,0.16)!important}
+.dm .wx:hover{background:#C42B1C!important;color:#FFFFFF!important}
+.dm .hv{transition:filter .15s,background-color .2s,color .2s}
+.dm .hv:hover{filter:brightness(1.1)}
+.mo-off *,.mo-off *::before,.mo-off *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.dm *,.dm *::before,.dm *::after{animation:none!important;transition:none!important}}
+.dm .spin{animation:dmSpin 1s linear infinite}
+@keyframes dmSpin{to{transform:rotate(360deg)}}
+.dm .logline{animation:dmRise 0.5s cubic-bezier(.25,.8,.25,1) both}
+.dm .draw{animation:dmDraw 4s cubic-bezier(.45,0,.1,1) infinite}
+@keyframes dmDraw{0%{stroke-dashoffset:126}25%,100%{stroke-dashoffset:0}}
+.dm .draw2{animation:dmDraw2 4s cubic-bezier(.45,0,.1,1) infinite}
+@keyframes dmDraw2{0%,18%{stroke-dashoffset:30}32%,100%{stroke-dashoffset:0}}
+.dm .shake{animation:dmShake 5s cubic-bezier(.36,.07,.19,.97) infinite}
+@keyframes dmShake{0%{transform:translateX(0)}2%{transform:translateX(-8px)}4%{transform:translateX(7px)}6%{transform:translateX(-5px)}8%{transform:translateX(3px)}10%,100%{transform:translateX(0)}}
+.dm .mi:hover{background:rgba(127,127,127,0.12)!important}
+</style>
+</helmet>
+<div class="{{t.mo}}" style="width:1200px;height:780px;background:{{t.ground}};color:{{t.text}}">
+<div class="aur a1" style="width:600px;height:600px;left:-144px;top:-234px;background:{{t.b1g}}"></div><div class="aur a2" style="width:540px;height:540px;left:720px;top:273px;background:{{t.b2g}}"></div><div class="aur a3" style="width:420px;height:420px;left:360px;top:429px;background:{{t.b3g}}"></div>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column"><div style="height:40px;flex:none;display:flex;align-items:center;gap:10px;padding-left:16px;border-bottom:1px solid {{t.line}};background:{{t.glass}};position:relative"><span aria-hidden="true" style="width:24px;height:24px;border-radius:8px;background:{{t.accent}};color:#06121A;display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="14" height="14" viewBox="0 0 24 24" stroke-width="2.25" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></span><span style="font-size:13px;font-weight:600;white-space:nowrap">Deploy Assistant</span><div style="flex:1"></div><button class="wc" aria-label="Minimize" style="width:46px;height:100%;border:0;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button><button class="wc" aria-label="Maximize" style="width:46px;height:100%;border:0;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1"></rect></svg></button><button class="wc wx" aria-label="Close" style="width:46px;height:100%;border:0;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div style="flex:1;min-height:0;display:flex;gap:16px;padding:14px"><nav aria-label="Deploy Assistant" style="width:220px;flex:none;background:{{t.glass}};border:1px solid {{t.border}};backdrop-filter:blur(24px) saturate(140%);border-radius:20px;border-radius:18px;padding:14px 12px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center;gap:10px;padding:0 4px 4px"><span aria-hidden="true" style="width:32px;height:32px;border-radius:10px;background:{{t.accent}};color:#06121A;display:inline-flex;align-items:center;justify-content:center"><svg class="i" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg></span><div><div style="font-weight:700">Deploy Assistant</div><div style="font-size:11px;color:{{t.muted}}">Download machines in one click</div></div></div><div class="fld" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:12px;background:{{t.field}};border:1px solid {{t.border}};color:{{t.muted}};height:34px;padding:0 4px 0 10px"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><label for="ds" class="sr">Search</label><input id="ds" type="search" value="{{q}}" onInput="{{onQ}}" placeholder="Search" class="in" style="color:{{t.text}}"></input><button aria-label="Regular expression" aria-pressed="{{rx}}" onClick="{{toggleRx}}" style="{{rxStyle}}">.*</button></div><div style="display:flex;flex-direction:column;gap:2px"><button aria-current="page" style="{{nav_deploy}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg><span style="flex:1;text-align:left">Deploy</span></button><button aria-current="false" style="{{nav_instances}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"></rect><rect x="2" y="14" width="20" height="8" rx="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg><span style="flex:1;text-align:left">Instances</span><span style="{{instBadge}}">4</span></button><button aria-current="false" style="{{nav_settings}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><line x1="21" y1="4" x2="14" y2="4"></line><line x1="10" y1="4" x2="3" y2="4"></line><line x1="21" y1="12" x2="12" y2="12"></line><line x1="8" y1="12" x2="3" y2="12"></line><line x1="21" y1="20" x2="16" y2="20"></line><line x1="12" y1="20" x2="3" y2="20"></line><line x1="14" y1="2" x2="14" y2="6"></line><line x1="8" y1="10" x2="8" y2="14"></line><line x1="16" y1="18" x2="16" y2="22"></line></svg><span style="flex:1;text-align:left">Settings</span></button><button aria-current="false" style="{{nav_help}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg><span style="flex:1;text-align:left">Help</span></button></div><span style="flex:1"></span><div style="padding:10px;border-radius:12px;background:{{t.glass}};border:1px solid {{t.border}};font-size:11px;color:{{t.muted}}">Agent source bundled · download-manager 1.0.22.1</div></nav><main style="flex:1;min-width:0;display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:flex-end;gap:12px"><div style="flex:1;min-width:0"><div class="ttl" style="font-size:24px;font-weight:700">Deploying office-agent</div><div style="font-size:13px;color:{{t.muted}};margin-top:2px">Docker on this PC · port 8765</div></div><span style="font-variant-numeric:tabular-nums;font-weight:600;color:{{t.muted}}">{{elapsed}}</span></div><div style="background:{{t.glass}};border:1px solid {{t.border}};backdrop-filter:blur(24px) saturate(140%);border-radius:20px;border-radius:18px;padding:16px 18px"><ol aria-label="Steps" style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px"><sc-for list="{{steps}}" as="k" hint-placeholder-count="5"><li aria-current="{{k.cur}}" style="display:flex;flex-direction:column;gap:8px"><div style="height:4px;border-radius:2px;background:{{t.glass3}};overflow:hidden"><div class="{{k.barCls}}" style="{{k.bar}}"></div></div><div style="display:flex;align-items:center;gap:8px"><span style="{{k.dot}}"><sc-if value="{{k.done}}" hint-placeholder-val="{{ true }}"><svg class="i" width="12" height="12" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if><sc-if value="{{k.run}}" hint-placeholder-val="{{ false }}"><span class="spin" style="display:inline-flex"><svg class="i" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg></span></sc-if><sc-if value="{{k.fail}}" hint-placeholder-val="{{ false }}"><svg class="i" width="12" height="12" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></sc-if></span><span style="{{k.label}}">{{k.text}}</span></div></li></sc-for></ol></div><div style="flex:1;min-height:0;background:{{t.glass}};border:1px solid {{t.border}};backdrop-filter:blur(24px) saturate(140%);border-radius:20px;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center;gap:8px"><span class="lb" style="flex:1;color:{{t.muted}}">CONSOLE</span><span style="font-size:12px;color:{{t.muted}}">Follows the newest line</span><button class="hv" onClick="{{copyLog}}" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}};height:30px;padding:0 10px;font-size:12px"><svg class="i" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>Copy log</button></div><div role="log" aria-live="polite" style="flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;border-radius:12px;background:{{t.field}};border:1px solid {{t.border}};font-family:Consolas,monospace;font-size:12px;line-height:1.6"><sc-for list="{{log}}" as="l" hint-placeholder-count="12"><div class="logline" style="{{l.style}}"><span style="color:{{t.muted}}">{{l.ts}}</span>  {{l.text}}</div></sc-for></div><sc-if value="{{isFail}}" hint-placeholder-val="{{ false }}"><div role="alert" class="shake" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:{{t.dangerSoft}};border:1px solid rgba(251,113,133,0.4)"><span style="display:inline-flex;color:{{t.danger}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></span><span style="flex:1;font-weight:600;color:{{t.danger}}">Health check failed: no answer from http://localhost:8765/api/status after 30 s.</span><button class="hv b" style="height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}}">View container log</button><button class="hv b" style="height:{{t.ctl}};padding:0 16px;border:1px solid transparent;background:{{t.accent}};color:#06121A"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg>Retry</button></div></sc-if></div><div style="display:flex;align-items:center;gap:8px"><span role="status" style="flex:1;font-size:13px;{{stStyle}}">{{status}}</span><sc-if value="{{isRun}}" hint-placeholder-val="{{ true }}"><button class="hv" onClick="{{cancel}}" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}}">Cancel</button></sc-if><sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}"><button class="hv b" style="height:{{t.ctl}};padding:0 16px;border:1px solid transparent;background:{{t.accent}};color:#06121A">Continue</button></sc-if></div></main></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#38BDF8","#F59E0B","#FB7185"]},"motion":{"editor":"boolean","default":true},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"density":{"editor":"enum","options":["comfortable","compact"],"default":"comfortable"},"stage":{"editor":"enum","options":["running","failed","succeeded"],"default":"running"},"$preview":{"width":1200,"height":780}}'>
+class Component extends DCLogic {
+  base() {
+    const p = this.props || {}, s = this.state || {};
+    const accent = s.accent ?? p.accent ?? '#2DD4BF';
+    const theme = s.theme ?? p.theme ?? 'dark';
+    const motion = s.motion ?? p.motion ?? true;
+    const density = s.density ?? p.density ?? 'comfortable';
+    const dark = theme !== 'light', compact = density === 'compact';
+    const h = String(accent).replace('#', '');
+    const r = parseInt(h.slice(0, 2), 16) || 0, g = parseInt(h.slice(2, 4), 16) || 0, b = parseInt(h.slice(4, 6), 16) || 0;
+    const hx = (k) => '#' + [r, g, b].map(v => Math.round(v * k).toString(16).padStart(2, '0')).join('');
+    const rgba = (a) => 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+    const t = dark ? {ground:'#0B1018',glass:'rgba(255,255,255,0.06)',glass2:'rgba(255,255,255,0.09)',glass3:'rgba(255,255,255,0.14)',border:'rgba(255,255,255,0.12)',line:'rgba(255,255,255,0.08)',text:'#EEF3F8',muted:'#9AA8B8',field:'rgba(4,8,14,0.38)',scrim:'rgba(5,8,13,0.6)',solid:'#141C27',success:'#4ADE80',warning:'#F59E0B',danger:'#FB7185',warnSoft:'rgba(245,158,11,0.14)',dangerSoft:'rgba(251,113,133,0.14)',successSoft:'rgba(74,222,128,0.14)',b1:'rgba(20,184,166,0.42)',b2:'rgba(56,189,248,0.30)',b3:'rgba(245,158,11,0.20)',shadow:'0 30px 70px rgba(0,0,0,0.5)'}
+      : {ground:'#EEF2F6',glass:'rgba(255,255,255,0.7)',glass2:'rgba(255,255,255,0.88)',glass3:'rgba(15,23,42,0.08)',border:'rgba(15,23,42,0.08)',line:'rgba(15,23,42,0.08)',text:'#0F172A',muted:'#475569',field:'rgba(255,255,255,0.92)',scrim:'rgba(226,232,240,0.6)',solid:'#FFFFFF',success:'#15803D',warning:'#B45309',danger:'#BE123C',warnSoft:'rgba(245,158,11,0.16)',dangerSoft:'rgba(251,113,133,0.16)',successSoft:'rgba(74,222,128,0.2)',b1:'rgba(20,184,166,0.26)',b2:'rgba(56,189,248,0.22)',b3:'rgba(245,158,11,0.16)',shadow:'0 30px 70px rgba(15,23,42,0.18)'};
+    t.accent = accent; t.accentInk = dark ? accent : hx(0.5); t.accentSoft = rgba(dark ? 0.16 : 0.14); t.accentLine = rgba(0.5); t.accentGlow = rgba(0.35);
+    t.mo = motion ? 'dm' : 'dm mo-off'; t.dark = dark; t.compact = compact;
+    t.ctl = compact ? '32px' : '36px'; t.rowH = compact ? '48px' : '62px'; t.pad = compact ? '14px' : '20px'; t.gap = compact ? '10px' : '16px';
+    t.b1g = 'radial-gradient(circle,' + t.b1 + ' 0%,rgba(20,184,166,0) 68%)';
+    t.b2g = 'radial-gradient(circle,' + t.b2 + ' 0%,rgba(56,189,248,0) 68%)';
+    t.b3g = 'radial-gradient(circle,' + t.b3 + ' 0%,rgba(245,158,11,0) 68%)';
+    return t;
+  }
+  renderVals() {
+    const t = this.base(); const p = this.props || {}, s = this.state || {};
+    const sw = (on) => 'position:relative;width:40px;height:22px;flex:none;border-radius:11px;padding:0;border:1px solid ' + (on ? 'transparent' : t.border) + ';background:' + (on ? t.accent : t.glass3) + ';transition:background-color .2s';
+    const knob = (on) => 'position:absolute;top:2px;left:' + (on ? '20px' : '2px') + ';width:16px;height:16px;border-radius:50%;background:' + (on ? '#06121A' : t.text) + ';transition:left .2s cubic-bezier(.25,.8,.25,1)';
+    const q = s.q ?? '', rx = !!s.rx; let re = null, bad = false; if (rx && q) { try { re = new RegExp(q, 'i'); } catch (e) { bad = true; } }
+    const hit = (txt) => !q || bad || (re ? re.test(txt) : txt.toLowerCase().indexOf(q.toLowerCase()) >= 0);
+    const navS = (on) => 'display:flex;align-items:center;gap:10px;width:100%;height:36px;padding:0 10px;border-radius:10px;border:0;font-size:13px;font-weight:600;background:' + (on ? t.accentSoft : 'transparent') + ';color:' + (on ? t.accentInk : t.text);
+    const SH = {t, accent:t.accent, q, onQ:(e) => this.setState({q:e.target.value}), rx:rx ? 'true' : 'false', toggleRx:() => this.setState({rx:!rx}),
+      rxStyle:'width:28px;height:26px;flex:none;border-radius:8px;padding:0;font-family:Consolas,monospace;font-size:12px;font-weight:700;border:1px solid ' + (rx ? t.accentLine : 'transparent') + ';background:' + (rx ? t.accentSoft : 'transparent') + ';color:' + (rx ? t.accentInk : t.muted),
+      instBadge:'min-width:20px;height:18px;padding:0 6px;border-radius:9px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;background:' + t.glass2 + ';color:' + t.muted, openPalette:() => {}};
+    ['deploy','instances','settings','help'].forEach(k => { SH['nav_' + k] = navS(k === 'deploy'); });
+    const chip = (kind) => 'display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap;color:' + ({ok:t.success, warn:t.warning, bad:t.danger, info:t.accentInk, muted:t.muted}[kind]) + ';background:' + ({ok:t.successSoft, warn:t.warnSoft, bad:t.dangerSoft, info:t.accentSoft, muted:t.glass2}[kind]);
+
+    const st = s.stage ?? p.stage ?? 'running';
+    const at = {running:1, failed:3, succeeded:5}[st];
+    const names = ['Check prerequisites', 'Build image', 'Start', 'Health check', 'Done'];
+    const steps = names.map((n, i) => { const done = i < at || st === 'succeeded', run = i === at && st === 'running', fail = i === at && st === 'failed';
+      return {text:n, done, run, fail, cur:i === at ? 'step' : 'false', barCls:run ? 'sheen' : '',
+        bar:'height:100%;border-radius:2px;width:' + (done ? 100 : (run ? 55 : (fail ? 100 : 0))) + '%;background:' + (fail ? t.danger : (done ? t.success : t.accent)),
+        dot:'width:22px;height:22px;flex:none;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:' + (done ? t.success : (fail ? t.danger : (run ? t.accentSoft : t.glass2))) + ';color:' + (done || fail ? '#06121A' : t.accentInk),
+        label:'font-size:12px;font-weight:' + (run || fail ? '700' : '600') + ';color:' + (done || run ? t.text : (fail ? t.danger : t.muted))}; });
+    const L = [['00:00','Checking Docker… Docker 28.1, linux/amd64'],['00:01','Port 8765 is free · disk 214 GB free'],['00:02','docker build -t download-manager-agent -f src/DownloadManager.Agent/Dockerfile .'],
+      ['00:09','Step 1/12 : FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build'],['00:41','Step 4/12 : RUN dotnet publish DownloadManager.Agent.csproj -c Release -o /app'],['01:12','  DownloadManager.Agent -> /app/'],
+      ['01:30','Step 12/12 : ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]'],['01:31','Successfully tagged download-manager-agent:latest'],['01:32','docker run -d --name office-agent -p 8765:8765 -v dm-agent-office:/data download-manager-agent'],
+      ['01:33','Container 4f1c9a2e started'],['01:34','GET http://localhost:8765/api/status'],['01:36','200 OK · agent 1.4.0 · 1.6 TB free'],['01:37','Done. office-agent is ready.']];
+    const upto = {running:8, failed:11, succeeded:13}[st];
+    let lines = L.slice(0, upto);
+    if (st === 'failed') lines = lines.concat([['02:07','No answer after 30 s. The container is running; its log may say why.']]);
+    const log = lines.slice(-12).map((l, i, a) => ({ts:l[0], text:l[1], style:'white-space:pre-wrap;word-break:break-all;animation-delay:' + (i * 0.05).toFixed(2) + 's;color:' + (/No answer|failed/i.test(l[1]) ? t.danger : (/200 OK|Done\.|Successfully/.test(l[1]) ? t.success : t.text))}));
+    return Object.assign(SH, {steps, log, isFail:st === 'failed', isRun:st === 'running', isDone:st === 'succeeded', elapsed:{running:'1:31', failed:'2:07', succeeded:'1:37'}[st],
+      status:s.status || {running:'Building the agent image from the bundled source…', failed:'Deployment stopped at the health check. Nothing was removed.', succeeded:'Deployed in 1:37.'}[st],
+      stStyle:'color:' + (st === 'failed' ? t.danger : (st === 'succeeded' ? t.success : t.muted)) + ';font-weight:600',
+      copyLog:() => this.setState({status:'Log copied.'}), cancel:() => this.setState({status:'Cancelling: the partial image is removed.'})});
+  }
+}
+</script>
+</body>
+</html>

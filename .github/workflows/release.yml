@@ -120,6 +120,42 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
+      - name: Publish agent binaries for the deployment app
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($runtime in 'linux-x64', 'win-x64') {
+            dotnet publish src/DownloadManager.Agent/DownloadManager.Agent.csproj -c Release -r $runtime --self-contained true -p:PublishSingleFile=true -o "artifacts/agent/$runtime"
+            if ($LASTEXITCODE -ne 0) { throw "Publishing the $runtime agent failed." }
+          }
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build the deployment app
+        id: deploy-assistant
+        shell: pwsh
+        working-directory: deploy-assistant
+        env:
+          DEPLOY_ASSISTANT_VERSION: 1.0.${{ github.run_number }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          npm ci --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { throw 'Installing the deployment app packages failed.' }
+          npm version $env:DEPLOY_ASSISTANT_VERSION --no-git-tag-version --allow-same-version | Out-Null
+          npm run check
+          if ($LASTEXITCODE -ne 0) { throw 'The deployment app scripts do not parse.' }
+          npm run make
+          if ($LASTEXITCODE -ne 0) { throw 'Building the deployment app failed.' }
+          $setup = Get-ChildItem -Path out/make -Recurse -Filter 'DeployAssistantSetup.exe' | Select-Object -First 1
+          if (-not $setup) { throw 'The deployment app installer is missing.' }
+          $bundle = Get-Content -Raw bundle/bundle.json | ConvertFrom-Json
+          if ($bundle.files -lt 8) { throw "The deployment app bundle is incomplete ($($bundle.files) files)." }
+          "setup=$($setup.FullName)" >> $env:GITHUB_OUTPUT
+          "source=$($bundle.commit)" >> $env:GITHUB_OUTPUT
+
       - name: Publish normal release
         shell: pwsh
         env:
@@ -137,7 +173,9 @@ jobs:
           $setup = 'packaging/artifacts/squirrel/Setup.exe'
           $crx = '${{ steps.extension.outputs.crx }}'
           if (-not (Test-Path -LiteralPath $crx)) { throw 'The packed browser extension is missing.' }
-          $assets = @($setup, 'packaging/artifacts/squirrel/RELEASES', $crx) + @(Get-ChildItem 'packaging/artifacts/squirrel/*.nupkg' | ForEach-Object FullName)
+          $deployAssistant = '${{ steps.deploy-assistant.outputs.setup }}'
+          if (-not (Test-Path -LiteralPath $deployAssistant)) { throw 'The deployment app installer is missing.' }
+          $assets = @($setup, 'packaging/artifacts/squirrel/RELEASES', $crx, $deployAssistant) + @(Get-ChildItem 'packaging/artifacts/squirrel/*.nupkg' | ForEach-Object FullName)
           $extensionId = '${{ steps.extension.outputs.id }}'
           $extensionNote = if ('${{ steps.extension.outputs.stable }}' -eq 'True') {
             "Browser extension: ``DownloadManagerCapture.crx``, ID ``$extensionId`` (signed with the project's stable key)."
@@ -157,6 +195,7 @@ jobs:
             "Tracked source paths: $lines",
             'The Squirrel.Windows installer is unsigned and may trigger an unknown-publisher warning.',
             $extensionNote,
+            'Deployment app: `DeployAssistantSetup.exe` deploys download machines (a container on this PC, Ubuntu or Debian over SSH, or a Windows service) from the agent source it carries.',
             '',
             "Workflow started: $($started.ToString('o'))",
             "Workflow completed: $($completed.ToString('o'))",
@@ -177,6 +216,6 @@ jobs:
           if ($LASTEXITCODE -ne 0 -or $release.isDraft -or $release.isPrerelease -or $release.tagName -ne $tag -or $release.targetCommitish -ne $source) {
             throw 'Release readback did not match the intended normal release and source.'
           }
-          $expectedNames = @('Setup.exe', 'RELEASES', 'DownloadManagerCapture.crx') + @($assets | Where-Object { $_ -match '\.nupkg$' } | ForEach-Object { Split-Path $_ -Leaf })
+          $expectedNames = @('Setup.exe', 'RELEASES', 'DownloadManagerCapture.crx', 'DeployAssistantSetup.exe') + @($assets | Where-Object { $_ -match '\.nupkg$' } | ForEach-Object { Split-Path $_ -Leaf })
           $actualNames = @($release.assets | ForEach-Object name)
           foreach ($name in $expectedNames) { if ($name -notin $actualNames) { throw "Release asset is missing: $name" } }

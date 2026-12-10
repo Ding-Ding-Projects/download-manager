@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:">
+  <title>Download Manager Deploy Assistant</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header class="titlebar">
+    <div class="brand"><span class="glyph">⇣</span> Deploy Assistant</div>
+    <div class="drag"></div>
+    <div class="caption">
+      <button data-window="minimize" aria-label="Minimize">—</button>
+      <button data-window="maximize" aria-label="Maximize or restore">▢</button>
+      <button data-window="close" class="close" aria-label="Close">✕</button>
+    </div>
+  </header>
+  <div class="shell">
+    <nav class="rail" aria-label="Sections">
+      <label class="search">
+        <span aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="Search" aria-label="Search targets and instances">
+        <button id="regex" class="chip" aria-pressed="false" title="Regular expression search">.*</button>
+      </label>
+      <p id="search-error" class="error" hidden></p>
+      <button class="nav active" data-view="deploy">Deploy</button>
+      <button class="nav" data-view="instances">Instances <span id="instance-count" class="badge">0</span></button>
+      <button class="nav" data-view="about">About</button>
+      <div class="rail-foot" id="source-line"></div>
+    </nav>
+    <main>
+      <section id="view-deploy" class="view">
+        <h1>Deploy a download machine</h1>
+        <p class="lede">A download machine fetches files for Download Manager and hands them back to the folder you chose. Pick where it should run.</p>
+        <div class="cards" id="targets">
+          <article class="card target" data-target="docker" data-words="docker container image this pc web app">
+            <h2>Container on this PC</h2>
+            <p>Builds the agent from the source inside this app and runs it in Docker, restarting with Docker.</p>
+            <p class="chip-line"><span id="docker-chip" class="state">Checking Docker…</span></p>
+            <button class="primary" data-open="docker">Set up</button>
+          </article>
+          <article class="card target" data-target="ssh" data-words="ubuntu debian linux ssh server systemd">
+            <h2>Ubuntu or Debian over SSH</h2>
+            <p>Uploads the agent and installs it as a systemd service. Needs SSH and sudo on that machine.</p>
+            <p class="chip-line"><span id="linux-chip" class="state">Linux agent</span></p>
+            <button class="primary" data-open="ssh">Set up</button>
+          </article>
+          <article class="card target" data-target="windows" data-words="windows 11 server core desktop service this pc">
+            <h2>Windows service on this PC</h2>
+            <p>Installs the agent as a Windows service with a firewall rule for private networks. Windows asks you for administrator rights.</p>
+            <p class="chip-line"><span id="windows-chip" class="state">Windows agent</span></p>
+            <button class="primary" data-open="windows">Set up</button>
+          </article>
+        </div>
+        <p id="targets-empty" class="empty" hidden>No target matches the search.</p>
+      </section>
+
+      <section id="view-form" class="view" hidden>
+        <button class="ghost back" data-view="deploy">← Targets</button>
+        <h1 id="form-title"></h1>
+        <form id="form" class="panel" novalidate>
+          <div class="grid">
+            <label>Name<input name="name" required pattern="[a-z0-9][a-z0-9-]{1,30}" value="office-agent" title="Lowercase letters, digits and dashes"></label>
+            <label>Port<input name="port" type="number" min="1024" max="65535" value="8765"><small id="port-state"></small></label>
+          </div>
+          <div class="ssh-only grid">
+            <label>Host<input name="host" placeholder="192.168.1.20"></label>
+            <label>SSH port<input name="sshPort" type="number" value="22"></label>
+            <label>User<input name="user" placeholder="ubuntu"></label>
+            <label>Password (also used for sudo)<input name="password" type="password" autocomplete="off"></label>
+            <label class="wide">SSH key (optional)<span class="row"><input name="keyFile" readonly placeholder="No key chosen"><button type="button" class="ghost" id="pick-key">Choose…</button></span></label>
+            <label>Key passphrase<input name="passphrase" type="password" autocomplete="off"></label>
+            <div class="wide row"><button type="button" class="ghost" id="test-ssh">Test connection</button><span id="ssh-state" class="state"></span></div>
+          </div>
+          <label class="wide">Access token<span class="row"><input name="token" type="password" readonly><button type="button" class="ghost" id="show-token">Show</button><button type="button" class="ghost" id="new-token">New</button></span><small>Download Manager uses this token to reach the machine. It is never written to logs.</small></label>
+          <label class="switch not-windows"><input type="checkbox" name="nordvpn"> Route downloads through NordVPN</label>
+          <label class="wide docker-only nordvpn-only" hidden>NordVPN access token<input name="nordvpnToken" type="password" autocomplete="off"><small>The container needs NET_ADMIN and /dev/net/tun, which this app adds.</small></label>
+          <p id="form-error" class="error" role="alert" hidden></p>
+          <div class="actions"><button type="submit" class="primary">Deploy</button></div>
+        </form>
+      </section>
+
+      <section id="view-progress" class="view" hidden>
+        <h1 id="progress-title">Deploying…</h1>
+        <ol class="steps" id="steps"></ol>
+        <div class="console-head"><span id="elapsed">0:00</span><span class="spacer"></span><button class="ghost" id="copy-log">Copy log</button><button class="ghost" id="cancel">Cancel</button></div>
+        <pre id="console" class="console" aria-live="polite"></pre>
+        <div id="done" class="panel done" hidden>
+          <h2>Ready</h2>
+          <p>The machine answered its health check.</p>
+          <p class="link-line"><a id="done-link" href="#"></a></p>
+          <div class="row"><button class="primary" id="add-to-app">Add to Download Manager</button><button class="ghost" id="copy-token">Copy token</button><button class="ghost" data-view="instances">Open instance manager</button></div>
+          <p class="hint" id="add-hint" hidden>The address and token are on the clipboard. In Download Manager open Download machines → Add, and paste them.</p>
+        </div>
+        <div id="failed" class="panel failed" hidden><h2>Not deployed</h2><p id="failed-reason"></p><button class="ghost" data-view="deploy">Back to targets</button></div>
+      </section>
+
+      <section id="view-instances" class="view" hidden>
+        <div class="head-row"><h1>Instances</h1><button class="ghost" id="refresh">Check health now</button></div>
+        <p class="lede">Only machines this app deployed are listed. Health is what the last check found, with its time.</p>
+        <table class="table"><thead><tr><th>Name</th><th>Where</th><th>Health</th><th>Address</th><th></th></tr></thead><tbody id="instances"></tbody></table>
+        <p id="instances-empty" class="empty" hidden>No instances yet. Deploy one from Deploy.</p>
+        <pre id="instance-log" class="console" hidden></pre>
+      </section>
+
+      <section id="view-about" class="view" hidden>
+        <h1>About</h1>
+        <div class="panel" id="about"></div>
+      </section>
+    </main>
+  </div>
+  <div id="confirm" class="scrim" hidden>
+    <div class="panel dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">Remove this instance?</h2>
+      <p id="confirm-text"></p>
+      <p class="hint">Two keys: tick the box, then press Remove.</p>
+      <label class="switch"><input type="checkbox" id="confirm-key"> I understand the container and its data volume are deleted</label>
+      <div class="actions"><button class="ghost" id="confirm-cancel">Keep it</button><button class="danger" id="confirm-ok" disabled>Remove</button></div>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
