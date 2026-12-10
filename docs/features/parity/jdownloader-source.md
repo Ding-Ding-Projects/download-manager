@@ -30,7 +30,7 @@ The external files are:
 
 Eight of these binaries were present in source pre-dew `5095e7be1ffd80473aa020f5f8977c589536de1f` before the transfer warning was recognized. The current tree removes them through an ordinary follow-up Dew, but those blobs remain in public history. The project does not rewrite public history.
 
-The import preserves the upstream source and notice files, including 79 license and notice files recorded in the source inventory. The JDownloader tree contains 1,135 hoster Java files, 660 decrypter Java files, 297 extension Java files, 243 API Java files, and 375 Java files under `org/jdownloader/plugins`. These counts describe source inventory only; they do not indicate product parity.
+The import preserves the upstream source and notice files, including 79 license and notice files recorded in the source inventory. The JDownloader tree contains 1,135 hoster Java files, 660 decrypter Java files, 297 extension Java files, 243 API Java files, and 375 Java files under `org/jdownloader/plugins`. The hoster folder includes three helper Java files without a plugin annotation; its 1,132 annotated classes and all 660 annotated decrypter classes are enumerated in the [complete source-derived plugin inventory](jdownloader-plugin-inventory.md). These counts describe source inventory only; they do not indicate product parity.
 
 ## Updating the source subtree
 
@@ -42,7 +42,7 @@ The older public mirror at `f274b29897aad2e0ff0d4fd148e42aadf8b622fa`, dated 202
 
 ## Current status
 
-The pinned source snapshot is present, and the two oversized files have a size- and hash-checked restoration route. The source-derived capability inventory and product feature parity remain incomplete. No capability is counted as implemented solely because its upstream source is present.
+The pinned source snapshot is present, and the two oversized files have a size- and hash-checked restoration route. The source-derived hoster and decrypter class inventory is complete for the pinned annotation set. Product feature parity remains incomplete; see the [plugin port-status inventory](jdownloader-plugin-inventory.md). No capability is counted as implemented solely because its upstream source is present.
 
 ## Sources
 
