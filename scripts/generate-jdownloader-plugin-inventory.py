@@ -59,6 +59,18 @@ PORT_STATUS_OVERRIDES = {
         'partially ported',
         'The LinkGrabber site rule downloads a public bin as its ZIP archive. Single files inside a bin and the second-step confirmation page remain incomplete.'
     ),
+    ('hoster', 'VocarooCom'): (
+        'partially ported',
+        'The LinkGrabber site rule downloads a public recording as MP3 from the media host. Availability checks beyond the HTTP check remain incomplete.'
+    ),
+    ('hoster', 'ClypIt'): (
+        'partially ported',
+        'The LinkGrabber site rule reads the public playlist API for the clip title and MP3 address. Descriptions and other formats remain incomplete.'
+    ),
+    ('decrypter', 'FreeFrFolder'): (
+        'partially ported',
+        'The LinkGrabber site rule lists a public transfert.free.fr transfer and expands it into each file\'s download address. Password-protected transfers remain incomplete.'
+    ),
     ('decrypter', 'MtLnk'): (
         'partially ported',
         'Metalink 3 and 4 files load one link per file with its name, size, mirrors in priority order and the strongest hash, which is verified after download. Piece hashes, signatures and remote Metalink links remain incomplete.'

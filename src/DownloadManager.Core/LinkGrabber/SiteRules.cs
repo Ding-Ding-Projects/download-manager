@@ -44,6 +44,8 @@ public static class SiteRules
     private static readonly Regex PyPiProject = new(@"^/project/([A-Za-z0-9._-]+)(?:/([A-Za-z0-9._+!-]+))?/?$", RegexOptions.Compiled);
     private static readonly Regex NpmPackage = new(@"^/package/((?:@[a-z0-9._-]+/)?[a-z0-9._-]+)(?:/v/([0-9A-Za-z.+-]+))?/?$", RegexOptions.Compiled | RegexOptions.IgnoreCase);
     private static readonly Regex CratePage = new(@"^/crates/([A-Za-z0-9_-]+)(?:/([0-9A-Za-z.+-]+))?/?$", RegexOptions.Compiled);
+    private static readonly Regex ShortId = new(@"^/([A-Za-z0-9]{4,})/?$", RegexOptions.Compiled);
+    private static readonly Regex FreeTransfer = new(@"^/([A-Za-z0-9]{2,})/?$", RegexOptions.Compiled);
     private static readonly Regex ZenodoRecord = new(@"^/(?:records|record)/(\d+)/?$", RegexOptions.Compiled);
     private static readonly string[] HuggingFaceReserved = ["docs", "blog", "models", "datasets", "spaces", "pricing", "login", "join", "settings", "papers", "collections", "organizations", "tasks", "learn", "api", "posts", "enterprise", "chat"];
 
@@ -83,6 +85,9 @@ public static class SiteRules
         if (host is "www.npmjs.com" or "npmjs.com" && NpmPackage.IsMatch(link.AbsolutePath)) return "npm";
         if (host == "crates.io" && CratePage.IsMatch(link.AbsolutePath)) return "crates.io";
         if (host is "zenodo.org" or "www.zenodo.org" && ZenodoRecord.IsMatch(link.AbsolutePath)) return "Zenodo";
+        if (host is "vocaroo.com" or "www.vocaroo.com" or "voca.ro" && ShortId.IsMatch(link.AbsolutePath)) return "Vocaroo";
+        if (host is "clyp.it" or "www.clyp.it" && ShortId.IsMatch(link.AbsolutePath)) return "Clyp";
+        if (host == "transfert.free.fr" && FreeTransfer.IsMatch(link.AbsolutePath)) return "Free transfert";
         return null;
     }
 
@@ -113,6 +118,9 @@ public static class SiteRules
             "npm" => await NpmAsync(link, token).ConfigureAwait(false),
             "crates.io" => await CratesAsync(link, token).ConfigureAwait(false),
             "Zenodo" => await ZenodoAsync(link, token).ConfigureAwait(false),
+            "Vocaroo" => Vocaroo(link),
+            "Clyp" => await ClypAsync(link, token).ConfigureAwait(false),
+            "Free transfert" => await FreeTransferAsync(link, token).ConfigureAwait(false),
             _ => null
         };
     }
@@ -241,6 +249,47 @@ public static class SiteRules
             .Select(key => new Uri($"https://zenodo.org/records/{id}/files/{EscapePath(key)}?download=1"))
             .ToList();
         return files.Count == 0 ? null : new ResolvedLink("Zenodo", null, null, files);
+    }
+
+    private static ResolvedLink Vocaroo(Uri link)
+    {
+        // A recording page's audio is served as MP3 from the media host, as in JDownloader's VocarooCom plugin.
+        var id = ShortId.Match(link.AbsolutePath).Groups[1].Value;
+        return new ResolvedLink("Vocaroo", new Uri($"https://media1.vocaroo.com/mp3/{id}"), id + ".mp3", []);
+    }
+
+    private static async Task<ResolvedLink?> ClypAsync(Uri link, CancellationToken token)
+    {
+        // The public playlist API names the clip and gives its MP3 address (ClypIt plugin).
+        var id = ShortId.Match(link.AbsolutePath).Groups[1].Value;
+        using var document = await GetJsonAsync($"https://api.clyp.it/{id}/playlist", token).ConfigureAwait(false);
+        string? title = null, address = null;
+        if (document?.RootElement.TryGetProperty("AudioFiles", out var files) == true && files.ValueKind == JsonValueKind.Array && files.GetArrayLength() > 0)
+        {
+            var first = files[0];
+            title = first.TryGetProperty("Title", out var name) ? name.GetString() : null;
+            address = (first.TryGetProperty("SecureMp3Url", out var secure) ? secure.GetString() : null)
+                      ?? (first.TryGetProperty("Mp3Url", out var plain) ? plain.GetString() : null);
+        }
+        if (!Uri.TryCreate(address ?? $"https://a.clyp.it/{id}.mp3", UriKind.Absolute, out var direct)) return null;
+        var fileName = string.IsNullOrWhiteSpace(title) ? id : string.Concat(title.Trim().Split(Path.GetInvalidFileNameChars()));
+        return new ResolvedLink("Clyp", direct, fileName + ".mp3", []);
+    }
+
+    private static async Task<ResolvedLink?> FreeTransferAsync(Uri link, CancellationToken token)
+    {
+        // A transfer lists its files; each file's download address comes from a second API call (FreeFrFolder plugin).
+        var key = FreeTransfer.Match(link.AbsolutePath).Groups[1].Value;
+        using var document = await GetJsonAsync($"https://api.scw.iliad.fr/freetransfert/v2/transfers/{key}", token).ConfigureAwait(false);
+        if (document is null || !document.RootElement.TryGetProperty("files", out var files) || files.ValueKind != JsonValueKind.Array) return null;
+        var found = new List<Uri>();
+        foreach (var file in files.EnumerateArray().Take(200))
+        {
+            if (!file.TryGetProperty("path", out var path) || path.GetString() is not { Length: > 0 } name) continue;
+            using var answer = await GetJsonAsync($"https://api.scw.iliad.fr/freetransfert/v2/files?transferKey={Uri.EscapeDataString(key)}&path={Uri.EscapeDataString(name)}", token).ConfigureAwait(false);
+            if (answer?.RootElement.TryGetProperty("url", out var url) == true && Uri.TryCreate(url.GetString(), UriKind.Absolute, out var direct)) found.Add(direct);
+        }
+        return found.Count == 0 ? null : new ResolvedLink("Free transfert", null, null, found);
     }
 
     private static async Task<JsonDocument?> GetJsonAsync(string address, CancellationToken token)

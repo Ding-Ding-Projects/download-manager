@@ -61,6 +61,9 @@ Site rules resolve share pages from these hosts to direct files before the check
 | npm | a package page downloads the latest (or `/v/<version>`) tarball from the registry |
 | crates.io | a crate page downloads the newest stable (or named) `.crate` archive |
 | Zenodo | a record page expands into every file of the record |
+| Vocaroo | a recording page downloads as MP3 |
+| Clyp | a clip page downloads as MP3, named after the clip |
+| Free transfert | a `transfert.free.fr` transfer expands into each of its files |
 
 Resolved rows carry a chip with the rule's name. The download uses the direct address and sends the share page as its referrer. Folders, password-protected items and account features of these hosts are not supported yet.
 

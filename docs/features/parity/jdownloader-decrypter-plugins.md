@@ -1,6 +1,6 @@
 # JDownloader decrypter plugin inventory
 
-Complete source-derived list: 660 annotated classes from SVN revision `54297`. It contains 2 partial port and 658 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
+Complete source-derived list: 660 annotated classes from SVN revision `54297`. It contains 3 partial port and 657 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
 
 | Class | Source path | Declared aliases | Port status |
 | --- | --- | --- | --- |
@@ -195,7 +195,7 @@ Complete source-derived list: 660 annotated classes from SVN revision `54297`. I
 | `FourSharedComFolder` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/FourSharedComFolder.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/FourSharedComFolder.java) | `4shared.com` | Not ported |
 | `FourShareVnFolder` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/FourShareVnFolder.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/FourShareVnFolder.java) | `4share.vn` | Not ported |
 | `FreeDiscPlFolder` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/FreeDiscPlFolder.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/FreeDiscPlFolder.java) | `freedisc.pl` | Not ported |
-| `FreeFrFolder` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/FreeFrFolder.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/FreeFrFolder.java) | None declared | Not ported |
+| `FreeFrFolder` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/FreeFrFolder.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/FreeFrFolder.java) | None declared | Partially ported |
 | `FreeLoopsCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/FreeLoopsCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/FreeLoopsCom.java) | `free-loops.com` | Not ported |
 | `FromsmashComFolder` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/FromsmashComFolder.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/FromsmashComFolder.java) | None declared | Not ported |
 | `FrstrlD` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/FrstrlD.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/FrstrlD.java) | `firsturl.de` | Not ported |

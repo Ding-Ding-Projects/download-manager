@@ -4,7 +4,7 @@
 
 This inventory enumerates plugin classes directly annotated in the pinned JDownloader SVN source. It is a porting backlog, not a claim that upstream code was ported or that generic URL downloads provide equivalent support.
 
-The C# product has a small hoster response registry. `DirectHTTP` is partially ported through the HTTP transfer engine, including range resumption, segmented transfer, bounded retries, and referrers. `AnotepadCom` and `Paste2Org` are partially ported for public paste text downloads. JDownloader's direct-link extraction, cookie and per-link header handling, private paste handling, and embedded-link crawling remain incomplete. The remaining 1778 classes are `not ported`; no partial port is complete.
+The C# product has a small hoster response registry. `DirectHTTP` is partially ported through the HTTP transfer engine, including range resumption, segmented transfer, bounded retries, and referrers. `AnotepadCom` and `Paste2Org` are partially ported for public paste text downloads. JDownloader's direct-link extraction, cookie and per-link header handling, private paste handling, and embedded-link crawling remain incomplete. The remaining 1775 classes are `not ported`; no partial port is complete.
 
 ## Browse by family
 
@@ -14,7 +14,7 @@ The C# product has a small hoster response registry. `DirectHTTP` is partially p
 | Decrypter | 660 | [All decrypter plugins](jdownloader-decrypter-plugins.md) | `jd.plugins.decrypter`, `@DecrypterPlugin` |
 | **Total** | **1792** | [JSON manifest](jdownloader-plugin-inventory.json) | Pinned SVN revision `54297` |
 
-Port status: 0 ported, 14 partially ported, and 1778 not ported.
+Port status: 0 ported, 17 partially ported, and 1775 not ported.
 
 Each category index lists every annotated class, its stable source path, declared aliases, and port status. The JSON also preserves the exact `names` and `urls` annotation arrays. Empty arrays are retained as source facts rather than guessed from comments or generic behavior.
 

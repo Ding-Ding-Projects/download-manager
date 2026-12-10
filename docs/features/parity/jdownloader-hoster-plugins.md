@@ -1,6 +1,6 @@
 # JDownloader hoster plugin inventory
 
-Complete source-derived list: 1132 annotated classes from SVN revision `54297`. It contains 12 partial port and 1120 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
+Complete source-derived list: 1132 annotated classes from SVN revision `54297`. It contains 14 partial port and 1118 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
 
 | Class | Source path | Declared aliases | Port status |
 | --- | --- | --- | --- |
@@ -119,7 +119,7 @@ Complete source-derived list: 1132 annotated classes from SVN revision `54297`. 
 | `CloudMailRu` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/CloudMailRu.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/CloudMailRu.java) | `cloud.mail.ru` | Not ported |
 | `CloudShareIn` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/CloudShareIn.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/CloudShareIn.java) | None declared | Not ported |
 | `CloudUpCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/CloudUpCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/CloudUpCom.java) | `cloudup.com` | Not ported |
-| `ClypIt` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ClypIt.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ClypIt.java) | `clyp.it` | Not ported |
+| `ClypIt` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ClypIt.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ClypIt.java) | `clyp.it` | Partially ported |
 | `CnetCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/CnetCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/CnetCom.java) | `cnet.com` | Not ported |
 | `CnubisCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/CnubisCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/CnubisCom.java) | None declared | Not ported |
 | `CocoleechCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/CocoleechCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/CocoleechCom.java) | `cocoleech.com` | Not ported |
@@ -1038,7 +1038,7 @@ Complete source-derived list: 1132 annotated classes from SVN revision `54297`. 
 | `VizeyCo` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VizeyCo.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VizeyCo.java) | None declared | Not ported |
 | `VjavCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VjavCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VjavCom.java) | None declared | Not ported |
 | `VKontakteRuHoster` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VKontakteRuHoster.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VKontakteRuHoster.java) | None declared | Not ported |
-| `VocarooCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VocarooCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VocarooCom.java) | `vocaroo.com` | Not ported |
+| `VocarooCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VocarooCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VocarooCom.java) | `vocaroo.com` | Partially ported |
 | `VoeSx` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VoeSx.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VoeSx.java) | None declared | Not ported |
 | `VPornoTv` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VPornoTv.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VPornoTv.java) | `vporno.tv` | Not ported |
 | `VscoCo` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VscoCo.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VscoCo.java) | None declared | Not ported |
