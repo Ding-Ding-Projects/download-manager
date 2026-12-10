@@ -14,8 +14,8 @@ Continue the public WPF download manager and Chrome extension on `main`. Use the
 ## Current delivery state
 
 - `build.bat /s` completed with exit code `0` on `dc2f8ec1b488dbba6e3100173bbcb62096ca9a01`, publishing the WPF app and native host. This is not runtime evidence.
-- Run `48495232868` on `add4b3d7411861a430ba717c782386e099321d8b` built the Squirrel package, then failed at `Publish normal release`: the workflow read `started_at` from raw JSON text, leaving an empty value for `DateTimeOffset.Parse`. No release was created.
-- The local workflow correction retrieves `.started_at` with `gh api --jq` and rejects an empty response before parsing. It is not yet committed or remotely verified.
+- Runs `48495232868` and `48496101925` built the Squirrel package, then failed at `Publish normal release` because `started_at` is absent from the run response. A `gh api` readback confirmed the field is `run_started_at`; neither run created a release.
+- The local workflow correction retrieves `run_started_at` with `gh api --jq` and rejects an empty response before parsing. It is not yet committed or remotely verified.
 - `build-installer.bat /s /no-publish` completed with exit code `0` on `fecbbdae352213b40f38ea4ff37ea4c4efe4614d`. Squirrel created package version `1.0.219050381`, `Setup.exe`, and `RELEASES`; publication was skipped. A new remote run and normal release remain pending.
 - The documentation homepage is `https://ding-ding-projects.github.io/download-manager/`. The latest source correction is not yet deployed.
 - The current tracked-file scan found no public-language findings. One earlier public commit message remains in history, and no history rewrite has been performed. No additional findings were present in issues, comments, Discussions, or releases. The wiki feature is enabled but the wiki repository is not initialized.

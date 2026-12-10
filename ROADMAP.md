@@ -27,7 +27,7 @@ This checklist reports work state, not product promises. A visible feature stays
 
 ## Delivery and documentation
 
-- [ ] Resolve Squirrel.Windows packaging and publication. Local `build-installer.bat /s /no-publish` completed with exit code `0` on `fecbbdae352213b40f38ea4ff37ea4c4efe4614d` and produced `Setup.exe` plus `RELEASES`. Run `48495232868` built the Squirrel package but failed at `Publish normal release` because the run start time was read from an unparsed JSON string. The workflow fix is local; a new run and normal release remain pending.
+- [ ] Resolve Squirrel.Windows publication. Local packaging completed with exit code `0` on `fecbbdae352213b40f38ea4ff37ea4c4efe4614d`. Runs `48495232868` and `48496101925` built the package but failed during release publication because the workflow queried an absent start-time field. GitHub's run response exposes `run_started_at`; the local correction now requests that field. A new run and normal release remain pending.
 - [ ] Build and exercise queue restoration and segmented transfers. Their source implementations are integrated on `main`, but built-application recovery and transfer flows remain unverified.
 
 - [ ] Run the WPF application through the root `build.bat` entrypoint. `build.bat /s` completed with exit code `0` and published the WPF application and native messaging host; the runtime was not launched.
