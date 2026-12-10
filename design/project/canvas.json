@@ -2,7 +2,7 @@
  "v": 3,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-10T16:53:46Z"
+  "at": "2026-12-10T17:00:13Z"
  },
  "title": "Download Manager redesign",
  "launch": {
@@ -468,7 +468,7 @@
    "x": 4540,
    "y": 0,
    "w": 760,
-   "h": 1180,
+   "h": 1310,
    "title": "Site rules reference",
    "page": "packages",
    "is_interactive": true
@@ -1118,14 +1118,14 @@
    "x": 5340,
    "y": 0,
    "w": 300,
-   "text": "Reference card for all 21 site rules, worded as in docs/features/downloads/link-grabber.md, with search (.* and highlights): Dropbox, Google Drive, OneDrive, Pixeldrain, MediaFire, GitHub, GitHub file, GitLab file, Internet Archive, Pastebin, SourceForge, WeTransfer, Google Docs, Filebin, Hugging Face, Codeberg, Bitbucket, PyPI, npm, crates.io, Zenodo. Partial port pills mark the 11 rules that follow a JDownloader plugin; the rest say Built-in rule. Overall 14 JDownloader plugins are partially ported and 1,778 are not. Generic glyphs, no brand marks. Board is 760x1180 to fit every row. Tweaks: accent, motion, theme, density. Built: Core/LinkGrabber/SiteRules.cs; runtime unverified. Design board; Windows runtime unverified.",
+   "text": "Reference card for all 24 site rules, worded as in docs/features/downloads/link-grabber.md, with search (.* and highlights): Dropbox, Google Drive, OneDrive, Pixeldrain, MediaFire, GitHub, GitHub file, GitLab file, Internet Archive, Pastebin, SourceForge, WeTransfer, Google Docs, Filebin, Hugging Face, Codeberg, Bitbucket, PyPI, npm, crates.io, Zenodo, Vocaroo, Clyp, Free transfert. Partial port pills mark the 14 rules that follow a JDownloader plugin; the rest say Built-in rule. Overall 17 JDownloader plugins are partially ported and 1,775 are not. Generic glyphs, no brand marks. Board is 760x1310 to fit every row. Tweaks: accent, motion, theme, density. Built: Core/LinkGrabber/SiteRules.cs; runtime unverified. Design board; Windows runtime unverified.",
    "fill": "teal",
    "page": "packages"
   },
   "t_packages": {
    "x": 0,
    "y": -300,
-   "text": "Packages and Packagizer — Packages in the queue, Packagizer rules, a live speed graph and the site-rule reference for the app. Site rules are in source (LinkGrabber/SiteRules.cs, 21 rules, runtime unverified). Package grouping, the Packagizer and the speed graph are design, implementation next.",
+   "text": "Packages and Packagizer — Packages in the queue, Packagizer rules, a live speed graph and the site-rule reference for the app. Site rules are in source (LinkGrabber/SiteRules.cs, 24 rules, runtime unverified). Package grouping, the Packagizer and the speed graph are design, implementation next.",
    "kind": "title1",
    "maxW": 5640,
    "page": "packages"
