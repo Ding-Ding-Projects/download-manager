@@ -83,6 +83,22 @@ PORT_STATUS_OVERRIDES = {
         'partially ported',
         'The LinkGrabber site rule downloads direct i.imgur.com links (taking the MP4 for .gifv) and reads og:video or og:image from single image pages. Galleries, albums, the API and account features remain incomplete.'
     ),
+    ('hoster', 'GiphyCom'): (
+        'partially ported',
+        'The LinkGrabber site rule rewrites GIF pages and media addresses to the original GIF by id. MP4 and WebP renditions and account features remain incomplete.'
+    ),
+    ('hoster', 'ImgbbCo'): (
+        'partially ported',
+        'The LinkGrabber site rule follows the image page download button, falling back to og:image. Albums and password-protected images remain incomplete.'
+    ),
+    ('hoster', 'SoundGasmNet'): (
+        'partially ported',
+        'The LinkGrabber site rule reads the audio address and title from the public page. User pages remain incomplete.'
+    ),
+    ('hoster', 'DiskYandexNet'): (
+        'partially ported',
+        'The LinkGrabber site rule asks the public resources API for the name and a download address; a public folder downloads as one ZIP. Single files inside folders, quota handling and account features remain incomplete.'
+    ),
     ('decrypter', 'MtLnk'): (
         'partially ported',
         'Metalink 3 and 4 files load one link per file with its name, size, mirrors in priority order and the strongest hash, which is verified after download. Piece hashes, signatures and remote Metalink links remain incomplete.'

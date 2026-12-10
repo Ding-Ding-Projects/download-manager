@@ -69,6 +69,10 @@ Site rules resolve share pages from these hosts to direct files before the check
 | Sendspace | a `/file/<id>` page's download button is followed |
 | Streamable | a video page downloads its MP4 through the public video API, named after the title |
 | Imgur | a single image page downloads its video or image; a direct `i.imgur.com` link downloads as is, with `.gifv` taken as MP4 |
+| Giphy | a GIF page or media address downloads the original GIF |
+| ImgBB | an `ibb.co` image page downloads the original file from its download button |
+| Soundgasm | an audio page downloads its audio, named after the title |
+| Yandex Disk | a public `/d/` or `/i/` link downloads through the public API; a folder downloads as one ZIP |
 
 Resolved rows carry a chip with the rule's name. The download uses the direct address and sends the share page as its referrer. Folders, password-protected items and account features of these hosts are not supported yet.
 

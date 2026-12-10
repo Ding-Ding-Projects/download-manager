@@ -18,8 +18,8 @@
     "total": 1792,
     "hoster": 1132,
     "decrypter": 660,
-    "not ported": 1772,
-    "partially ported": 20,
+    "not ported": 1768,
+    "partially ported": 24,
     "ported": 0
   },
   "excludedSourceFiles": [
@@ -10818,8 +10818,8 @@
       "sourceRevision": "54297",
       "aliases": [],
       "urlPatterns": [],
-      "productStatus": "not ported",
-      "statusBasis": "The C# product has no implementation of this upstream hoster or decrypter plugin."
+      "productStatus": "partially ported",
+      "statusBasis": "The LinkGrabber site rule asks the public resources API for the name and a download address; a public folder downloads as one ZIP. Single files inside folders, quota handling and account features remain incomplete."
     },
     {
       "class": "DlFileCom",
@@ -13372,8 +13372,8 @@
       "sourceRevision": "54297",
       "aliases": [],
       "urlPatterns": [],
-      "productStatus": "not ported",
-      "statusBasis": "The C# product has no implementation of this upstream hoster or decrypter plugin."
+      "productStatus": "partially ported",
+      "statusBasis": "The LinkGrabber site rule rewrites GIF pages and media addresses to the original GIF by id. MP4 and WebP renditions and account features remain incomplete."
     },
     {
       "class": "GirlShareRo",
@@ -14229,8 +14229,8 @@
       "sourceRevision": "54297",
       "aliases": [],
       "urlPatterns": [],
-      "productStatus": "not ported",
-      "statusBasis": "The C# product has no implementation of this upstream hoster or decrypter plugin."
+      "productStatus": "partially ported",
+      "statusBasis": "The LinkGrabber site rule follows the image page download button, falling back to og:image. Albums and password-protected images remain incomplete."
     },
     {
       "class": "ImgnovaCc",
@@ -19162,8 +19162,8 @@
       "urlPatterns": [
         "https?://(?:www\\\\.)?soundgasm\\\\.net/u/[^/]+/[^/]+"
       ],
-      "productStatus": "not ported",
-      "statusBasis": "The C# product has no implementation of this upstream hoster or decrypter plugin."
+      "productStatus": "partially ported",
+      "statusBasis": "The LinkGrabber site rule reads the audio address and title from the public page. User pages remain incomplete."
     },
     {
       "class": "SoundSnapCom",

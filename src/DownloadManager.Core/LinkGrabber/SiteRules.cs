@@ -65,6 +65,14 @@ public static class SiteRules
     private static readonly Regex OgVideo = new(@"<meta[^>]+property=""og:video(?::secure_url)?""[^>]+content=""(https://[^""]+)""", RegexOptions.Compiled | RegexOptions.IgnoreCase);
     private static readonly Regex OgImage = new(@"<meta[^>]+property=""og:image""[^>]+content=""(https://[^""]+)""", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
+    private static readonly Regex GiphyPage = new(@"^/(?:gifs/(?:[A-Za-z0-9-]+-)?([A-Za-z0-9]+)|media/([A-Za-z0-9]+))", RegexOptions.Compiled);
+    private static readonly Regex ImgbbPage = new(@"^/([A-Za-z0-9]{5,10})/?$", RegexOptions.Compiled);
+    private static readonly Regex ImgbbDownload = new(@"href\s*=\s*""(https?://[^""]+)""[^>]*download\s*=", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    private static readonly Regex SoundgasmPage = new(@"^/u/[^/]+/[^/]+/?$", RegexOptions.Compiled);
+    private static readonly Regex SoundgasmMedia = new(@"(https?://media\.soundgasm\.net/sounds/[a-f0-9]+\.(?:ogg|m4a|mp3))", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    private static readonly Regex SoundgasmTitle = new(@"""title""\s*>\s*(.*?)\s*<", RegexOptions.Compiled);
+    private static readonly Regex YandexPublic = new(@"^/(?:d|i)/[A-Za-z0-9_-]+", RegexOptions.Compiled);
+
     private static readonly Regex MediaFireButton = new(
         @"href\s*=\s*""(https?://download\d*\.mediafire\.com/[^""]+)""", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
@@ -99,6 +107,10 @@ public static class SiteRules
         if (host == "transfert.free.fr" && FreeTransfer.IsMatch(link.AbsolutePath)) return "Free transfert";
         if (host is "www.sendspace.com" or "sendspace.com" && SendspaceFile.IsMatch(link.AbsolutePath)) return "Sendspace";
         if (host is "streamable.com" or "www.streamable.com" && StreamableVideo.IsMatch(link.AbsolutePath)) return "Streamable";
+        if (host is "giphy.com" or "www.giphy.com" or "media.giphy.com" or "i.giphy.com" && GiphyPage.IsMatch(link.AbsolutePath)) return "Giphy";
+        if (host is "ibb.co" or "imgbb.com" && ImgbbPage.IsMatch(link.AbsolutePath)) return "ImgBB";
+        if (host is "soundgasm.net" or "www.soundgasm.net" && SoundgasmPage.IsMatch(link.AbsolutePath)) return "Soundgasm";
+        if (host is "yadi.sk" or "disk.yandex.ru" or "disk.yandex.com" or "disk.yandex.by" or "disk.yandex.kz" or "disk.yandex.com.tr" && YandexPublic.IsMatch(link.AbsolutePath)) return "Yandex Disk";
         if (host is "imgur.com" or "www.imgur.com" or "i.imgur.com" or "m.imgur.com" && ImgurImage.IsMatch(link.AbsolutePath)) return "Imgur";
         return null;
     }
@@ -136,6 +148,10 @@ public static class SiteRules
             "Sendspace" => await SendspaceAsync(link, token).ConfigureAwait(false),
             "Streamable" => await StreamableAsync(link, token).ConfigureAwait(false),
             "Imgur" => await ImgurAsync(link, token).ConfigureAwait(false),
+            "Giphy" => Giphy(link),
+            "ImgBB" => await ImgbbAsync(link, token).ConfigureAwait(false),
+            "Soundgasm" => await SoundgasmAsync(link, token).ConfigureAwait(false),
+            "Yandex Disk" => await YandexDiskAsync(link, token).ConfigureAwait(false),
             _ => null
         };
     }
@@ -474,6 +490,55 @@ public static class SiteRules
         if (!found.Success) return null;
         var direct = new Uri(WebUtility.HtmlDecode(found.Groups[1].Value).Split('?')[0]);
         return new ResolvedLink("Imgur", direct, Path.GetFileName(direct.AbsolutePath), []);
+    }
+
+    private static ResolvedLink Giphy(Uri link)
+    {
+        // Every GIF page and media address maps to the original GIF by its id, as JDownloader's GiphyCom rewrites them.
+        var match = GiphyPage.Match(link.AbsolutePath);
+        var id = match.Groups[1].Success ? match.Groups[1].Value : match.Groups[2].Value;
+        return new ResolvedLink("Giphy", new Uri($"https://i.giphy.com/media/{id}/giphy.gif"), id + ".gif", []);
+    }
+
+    private static async Task<ResolvedLink?> ImgbbAsync(Uri link, CancellationToken token)
+    {
+        // The image page's download button carries the original file.
+        var html = await Client.GetStringAsync(link, token).ConfigureAwait(false);
+        var found = ImgbbDownload.Match(html);
+        if (!found.Success) found = OgImage.Match(html);
+        if (!found.Success) return null;
+        var direct = new Uri(WebUtility.HtmlDecode(found.Groups[1].Value));
+        return new ResolvedLink("ImgBB", direct, Uri.UnescapeDataString(Path.GetFileName(direct.AbsolutePath)), []);
+    }
+
+    private static async Task<ResolvedLink?> SoundgasmAsync(Uri link, CancellationToken token)
+    {
+        var html = await Client.GetStringAsync(link, token).ConfigureAwait(false);
+        var media = SoundgasmMedia.Match(html);
+        if (!media.Success) return null;
+        var direct = new Uri(media.Groups[1].Value);
+        var title = SoundgasmTitle.Match(html);
+        var name = title.Success && title.Groups[1].Value.Length > 0
+            ? SafeName(WebUtility.HtmlDecode(title.Groups[1].Value)) + Path.GetExtension(direct.AbsolutePath)
+            : Path.GetFileName(direct.AbsolutePath);
+        return new ResolvedLink("Soundgasm", direct, name, []);
+    }
+
+    private static async Task<ResolvedLink?> YandexDiskAsync(Uri link, CancellationToken token)
+    {
+        // Public resources: the metadata API gives the name and type, the download API a temporary address.
+        // A public folder downloads as one ZIP archive, as Yandex Disk offers it.
+        var key = Uri.EscapeDataString(link.GetLeftPart(UriPartial.Path));
+        using var meta = await Client.GetAsync($"https://cloud-api.yandex.net/v1/disk/public/resources?public_key={key}&limit=0", token).ConfigureAwait(false);
+        if (!meta.IsSuccessStatusCode) return null;
+        using var info = JsonDocument.Parse(await meta.Content.ReadAsStringAsync(token).ConfigureAwait(false));
+        var name = info.RootElement.TryGetProperty("name", out var nameValue) ? nameValue.GetString() ?? "yandex-disk" : "yandex-disk";
+        var folder = info.RootElement.TryGetProperty("type", out var type) && type.GetString() == "dir";
+        using var response = await Client.GetAsync($"https://cloud-api.yandex.net/v1/disk/public/resources/download?public_key={key}", token).ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode) return null;
+        using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync(token).ConfigureAwait(false));
+        if (!document.RootElement.TryGetProperty("href", out var href) || href.GetString() is not { Length: > 0 } address) return null;
+        return new ResolvedLink("Yandex Disk", new Uri(address), SafeName(name) + (folder ? ".zip" : string.Empty), []);
     }
 
     private static string SafeName(string name)

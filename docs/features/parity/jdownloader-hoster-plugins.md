@@ -1,6 +1,6 @@
 # JDownloader hoster plugin inventory
 
-Complete source-derived list: 1132 annotated classes from SVN revision `54297`. It contains 17 partial port and 1115 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
+Complete source-derived list: 1132 annotated classes from SVN revision `54297`. It contains 21 partial port and 1111 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
 
 | Class | Source path | Declared aliases | Port status |
 | --- | --- | --- | --- |
@@ -173,7 +173,7 @@ Complete source-derived list: 1132 annotated classes from SVN revision `54297`. 
 | `DirectHTTP` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DirectHTTP.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DirectHTTP.java) | `DirectHTTP`, `http links` | Partially ported |
 | `DirectUploadNet` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DirectUploadNet.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DirectUploadNet.java) | None declared | Not ported |
 | `DirtyshipCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DirtyshipCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DirtyshipCom.java) | `dirtyship.com` | Not ported |
-| `DiskYandexNet` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DiskYandexNet.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DiskYandexNet.java) | None declared | Not ported |
+| `DiskYandexNet` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DiskYandexNet.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DiskYandexNet.java) | None declared | Partially ported |
 | `DlFileCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DlFileCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DlFileCom.java) | None declared | Not ported |
 | `DliveTv` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DliveTv.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DliveTv.java) | None declared | Not ported |
 | `DluploadCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DluploadCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DluploadCom.java) | None declared | Not ported |
@@ -377,7 +377,7 @@ Complete source-derived list: 1132 annotated classes from SVN revision `54297`. 
 | `GigafileNu` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GigafileNu.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GigafileNu.java) | None declared | Not ported |
 | `GiganewsCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GiganewsCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GiganewsCom.java) | `giganews.com` | Not ported |
 | `GigaPetaCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GigaPetaCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GigaPetaCom.java) | `gigapeta.com` | Not ported |
-| `GiphyCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GiphyCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GiphyCom.java) | None declared | Not ported |
+| `GiphyCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GiphyCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GiphyCom.java) | None declared | Partially ported |
 | `GirlShareRo` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GirlShareRo.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GirlShareRo.java) | `girlshare.ro` | Not ported |
 | `GloriaTv` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GloriaTv.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GloriaTv.java) | `gloria.tv` | Not ported |
 | `GofileIo` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GofileIo.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GofileIo.java) | `gofile.io` | Not ported |
@@ -444,7 +444,7 @@ Complete source-derived list: 1132 annotated classes from SVN revision `54297`. 
 | `ImDbCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImDbCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImDbCom.java) | None declared | Not ported |
 | `ImgbankCz` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImgbankCz.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImgbankCz.java) | None declared | Not ported |
 | `ImgbaronCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImgbaronCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImgbaronCom.java) | None declared | Not ported |
-| `ImgbbCo` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImgbbCo.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImgbbCo.java) | None declared | Not ported |
+| `ImgbbCo` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImgbbCo.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImgbbCo.java) | None declared | Partially ported |
 | `ImgnovaCc` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImgnovaCc.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImgnovaCc.java) | None declared | Not ported |
 | `ImgpornTo` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImgpornTo.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImgpornTo.java) | None declared | Not ported |
 | `ImgpvCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImgpvCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ImgpvCom.java) | None declared | Not ported |
@@ -836,7 +836,7 @@ Complete source-derived list: 1132 annotated classes from SVN revision `54297`. 
 | `SoftPediaCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SoftPediaCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SoftPediaCom.java) | `softpedia.com` | Not ported |
 | `SoundClickCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SoundClickCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SoundClickCom.java) | None declared | Not ported |
 | `SoundcloudCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SoundcloudCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SoundcloudCom.java) | `soundcloud.com` | Not ported |
-| `SoundGasmNet` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SoundGasmNet.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SoundGasmNet.java) | `soundgasm.net` | Not ported |
+| `SoundGasmNet` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SoundGasmNet.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SoundGasmNet.java) | `soundgasm.net` | Partially ported |
 | `SoundSnapCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SoundSnapCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SoundSnapCom.java) | `soundsnap.com` | Not ported |
 | `SourceForgeNet` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SourceForgeNet.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SourceForgeNet.java) | `sourceforge.net` | Partially ported |
 | `SpankBangCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SpankBangCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/SpankBangCom.java) | None declared | Not ported |
