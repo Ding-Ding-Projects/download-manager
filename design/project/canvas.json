@@ -2,7 +2,7 @@
  "v": 3,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-10T21:43:13Z"
+  "at": "2026-12-10T22:02:18Z"
  },
  "title": "Download Manager redesign",
  "launch": {
@@ -418,9 +418,36 @@
    "page": "queue",
    "is_interactive": true
   },
-  "FileExists.dc.html": {
+  "QueueMenuSearch.dc.html": {
    "x": 1680,
    "y": 0,
+   "w": 1260,
+   "h": 780,
+   "title": "Queue — menu search",
+   "page": "queue",
+   "is_interactive": true
+  },
+  "QueueRename.dc.html": {
+   "x": 3360,
+   "y": 0,
+   "w": 1260,
+   "h": 780,
+   "title": "Queue — rename",
+   "page": "queue",
+   "is_interactive": true
+  },
+  "QueueSpeedCustom.dc.html": {
+   "x": 5040,
+   "y": 0,
+   "w": 1260,
+   "h": 780,
+   "title": "Queue — custom speed",
+   "page": "queue",
+   "is_interactive": true
+  },
+  "FileExists.dc.html": {
+   "x": 0,
+   "y": 900,
    "w": 680,
    "h": 560,
    "title": "This file already exists",
@@ -428,8 +455,8 @@
    "is_interactive": true
   },
   "Checksums.dc.html": {
-   "x": 2780,
-   "y": 0,
+   "x": 1100,
+   "y": 900,
    "w": 660,
    "h": 600,
    "title": "Transfer window — checksum",
@@ -437,8 +464,8 @@
    "is_interactive": true
   },
   "Scheduler.dc.html": {
-   "x": 3860,
-   "y": 0,
+   "x": 2180,
+   "y": 900,
    "w": 760,
    "h": 760,
    "title": "Settings — Scheduler",
@@ -746,6 +773,9 @@
   "GrabberLoadFile.dc.html",
   "FilterRules.dc.html",
   "QueueControl.dc.html",
+  "QueueMenuSearch.dc.html",
+  "QueueRename.dc.html",
+  "QueueSpeedCustom.dc.html",
   "FileExists.dc.html",
   "Checksums.dc.html",
   "Scheduler.dc.html",
@@ -968,7 +998,7 @@
    "x": 1300,
    "y": 0,
    "w": 300,
-   "text": "Taskbar corner with the app icon (badge 3) in the notification area, its right-click menu (Open Download Manager, Add link…, Pause all, Resume all, Brother Mode switch, Exit), and a toast: Still running in the notification area, downloads keep going. Try stage menu/toast, clicking the tray icon and menu items. Tweaks: accent, motion, theme, density. Source: Shell/TrayIcon.cs and Shell/StartupRegistration.cs; the taskbar is a plain stand-in, not drawn Windows chrome. Design board; Windows runtime unverified.",
+   "text": "Taskbar corner with the app icon (badge 3) in the notification area, its right-click menu (Open Download Manager, Add link…, Pause all, Resume all, Brother Mode switch, Exit), and a toast: Still running in the notification area, downloads keep going. The tray menu now starts with a search box (Enter runs the first match), and Brother Mode is a checkable item; a single left click on the tray icon opens the main window, right-click opens the menu. Try stage menu/toast, typing in the menu search, left and right click on the icon. Tweaks: accent, motion, theme, density. Source: Shell/TrayIcon.cs (menu search, left-click open) and Shell/StartupRegistration.cs; runtime unverified; the taskbar is a plain stand-in, not drawn Windows chrome. Design board; Windows runtime unverified.",
    "fill": "teal",
    "page": "system"
   },
@@ -1032,7 +1062,7 @@
    "x": 2980,
    "y": 0,
    "w": 300,
-   "text": "LinkGrabber list: search with .*, packages (checkbox, editable name, count, size, destination with Browse, chevron) and file rows (checkbox, name, host, size, status pill, category). Bottom bar: 12 selected · 4.3 GB, Remove offline, Clear list, Download with (machine select) and Start selected now; prestart is always on; a dim line says 2 links hidden by filters · Show (LinkFilter.cs). photos-2026-12 is Prestarted and its late part 3 flies to the queue. Try stage, itemCount (packages 1-7), the machine select, ticking, collapsing, search. Tweaks: accent, motion, theme, density. Source (LinkCrawler.cs, SiteRules.cs): link extraction, package names, online check, six site rules. Not supported yet per LinkCrawler.cs: container files, folder links and per-host decrypter plugins. Design board; Windows runtime unverified.",
+   "text": "LinkGrabber list: search with .*, collapsible packages with destination and Browse, and file rows with status pills. lecture-07-signals.mp4 is already queued, so it arrives unchecked with the note Already in the download list. (built in LinkGrabberWindow; runtime unverified). Bottom bar: 11 selected · 3.3 GB, Remove offline, Clear list, Download with (machine select) and Start selected now; prestart is always on; a dim line says 2 links hidden by filters · Show (LinkFilter.cs). photos-2026-12 is Prestarted and its late part 3 flies to the queue. Try stage, itemCount (packages 1-7), the machine select, ticking, collapsing, search. Tweaks: accent, motion, theme, density. Source (LinkCrawler.cs, SiteRules.cs): link extraction, package names, online check, six site rules. Not supported yet per LinkCrawler.cs: container files, folder links and per-host decrypter plugins. Design board; Windows runtime unverified.",
    "fill": "teal",
    "page": "grabber"
   },
@@ -1152,29 +1182,53 @@
    "x": 1300,
    "y": 0,
    "w": 300,
-   "text": "Main window with a queue toolbar: Start all, Pause all, Stop all, a Stop after current downloads chip and When all finish (Do nothing, Close the app, Sleep, Hibernate, Shut down). Rows carry priority pills; a context menu is open on lecture-07 with Move to top/up/down/bottom, Priority submenu, Open folder, Copy address, Remove. Try stage normal/countdown (Shut down in 0:42 · Cancel), clicking rows, the menu, the chip. Tweaks: accent, motion, theme, density. Source: DownloadPriority, StopAfterCurrent and the when-finished action in MainWindow. Design board; Windows runtime unverified.",
+   "text": "Main window with a queue toolbar: Start all, Pause all, Stop all, a Stop after current downloads chip and When all finish (Do nothing, Close the app, Sleep, Hibernate, Shut down). Rows carry priority pills; the right-click menu is open on lecture-07 with its search box (Search, filters by name and shortcut), Move to top/up/down/bottom with shortcuts, Priority and Speed limit submenus, Rename… F2, Retry, Open folder, Copy address Ctrl+C and Remove from list Delete. Try stage normal/countdown (Shut down in 0:42 · Cancel), clicking rows, the menu, the chip. Tweaks: accent, motion, theme, density. Source: DownloadPriority, StopAfterCurrent and the when-finished action in MainWindow; the menu search from Theme/SignalGlass.xaml and Theme/MenuSearch.cs; runtime unverified. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "queue"
+  },
+  "n_QueueMenuSearch": {
+   "x": 2980,
+   "y": 0,
+   "w": 300,
+   "text": "The same right-click menu with spe typed in its search box: only Speed limit stays, its match highlighted, with all six entries (No limit, 256 KB/s, 1 MB/s, 5 MB/s, 10 MB/s, Custom…). Separators hide while searching; a search with no match shows No action matches.; Down moves to the first match and Escape clears. Try typing other text, picking a speed. Tweaks: accent, motion, theme, density, stage. Built: the DataGrid.ContextMenu in MainWindow.xaml, Theme/SignalGlass.xaml and Theme/MenuSearch.cs; runtime unverified. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "queue"
+  },
+  "n_QueueRename": {
+   "x": 4660,
+   "y": 0,
+   "w": 300,
+   "text": "Rename download prompt over the main window for the not-yet-started blender-4.3-windows-x64.msi: the name is selected without its extension, hint Saved in D:\\Downloads\\Software., Cancel and Rename. Try stage selected/error (blender:4.3.msi shows Use a file name without \\ / : * ? \" < > |.), clicking the field to edit. Tweaks: accent, motion, theme, density, stage. Built: Dialogs/TextPromptDialog.xaml with ItemSpeed_Click and RenameItem_Click in MainWindow.xaml.cs; runtime unverified. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "queue"
+  },
+  "n_QueueSpeedCustom": {
+   "x": 6340,
+   "y": 0,
+   "w": 300,
+   "text": "Speed limit for this download prompt with 512 and the hint Kilobytes per second. 0 removes the limit. Brother Mode, schedules and the global limit still apply.; Cancel and Set limit. Try stage value/error (5 MB shows Enter a number of KB/s, such as 512.). Tweaks: accent, motion, theme, density, stage. Built: Dialogs/TextPromptDialog.xaml with ItemSpeed_Click and RenameItem_Click in MainWindow.xaml.cs; runtime unverified. Design board; Windows runtime unverified.",
    "fill": "teal",
    "page": "queue"
   },
   "n_FileExists": {
-   "x": 2400,
-   "y": 0,
+   "x": 720,
+   "y": 900,
    "w": 300,
    "text": "File-exists dialog for D:\\Downloads\\Video\\lecture-07.mp4 (existing 412 MB vs new 412 MB) with Overwrite, Keep both (lecture-07 (2).mp4), Skip and Do this for every file; below it the settings row If a file exists: Ask, Overwrite, Keep both, Skip. Board is 680x560 to fit the strip under the 680x420 dialog. Try each choice and the settings row. Tweaks: accent, motion, theme, density. Source: Dialogs/FileExistsDialog and the FileExistsPolicy setting. Design board; Windows runtime unverified.",
    "fill": "teal",
    "page": "queue"
   },
   "n_Checksums": {
-   "x": 3480,
-   "y": 0,
+   "x": 1800,
+   "y": 900,
    "w": 300,
    "text": "Finished transfer with a Checking the file stage: SHA-256 matches lecture-07.sha256 (pill appears after the check bar fills), or a error panel CRC32 does not match release.sfv with expected and actual values and Download again, or no checksum file. Try stage verified/mismatch/none. Tweaks: accent, motion, theme, density. Source: Downloads/Checksums.cs. Design board; Windows runtime unverified.",
    "fill": "teal",
    "page": "queue"
   },
   "n_Scheduler": {
-   "x": 4660,
-   "y": 0,
+   "x": 2980,
+   "y": 900,
    "w": 300,
    "text": "Scheduler settings with search: entries with switch, time, repeat (Once, Daily, Weekdays, Weekly with a day), action (Start all, Pause all, Stop all, Set global speed limit with MiB/s, Remove speed limit, Set downloads at the same time with a number) and a live next-run line; Add entry. Try itemCount (1-6), editing times (a bad time shows a error line), search. Tweaks: accent, motion, theme, density. Source: scheduler rows in MainWindow. Design board; Windows runtime unverified.",
    "fill": "teal",
@@ -1185,7 +1239,7 @@
    "y": -300,
    "text": "Queue control — Queue control for the app: start, pause and stop everything, priorities and ordering, what happens when all downloads finish, file-exists choices, checksum verification and a scheduler. As of 10 Dec 2026 the repository has source for priorities, stop after current, the when-finished action, the file-exists dialog and policy, Checksums.cs and scheduler rows; none is runtime verified.",
    "kind": "title1",
-   "maxW": 4960,
+   "maxW": 6640,
    "page": "queue"
   },
   "n_QueuePackages": {
