@@ -3,6 +3,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using DownloadManager.App.Settings;
+using DownloadManager.App.Theme;
 using DownloadManager.Core.Downloads;
 using Microsoft.Win32;
 
@@ -19,6 +20,13 @@ public partial class StartDownloadWindow : Window
     public StartDownloadWindow(DownloadCandidate candidate, SettingsStore settings)
     {
         InitializeComponent();
+        WindowFrame.Attach(this);
+        System.ComponentModel.DependencyPropertyDescriptor
+            .FromProperty(TextBlock.TextProperty, typeof(TextBlock))
+            .AddValueChanged(ValidationText, (_, _) =>
+            {
+                if (!string.IsNullOrEmpty(ValidationText.Text)) Motion.Shake(FormCard);
+            });
         _candidate = candidate;
         _settings = settings;
         FileNameText.Text = candidate.FileName;

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guides — phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1018}
+.dm{position:relative;overflow:hidden;font-family:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;font-size:13px;line-height:1.4;box-sizing:border-box}
+.dm *{box-sizing:border-box}
+.dm button,.dm input{font-family:inherit}
+.dm button{cursor:pointer}
+.dm button:focus-visible,.dm [tabindex]:focus-visible{outline:2px solid #2DD4BF;outline-offset:2px}
+.dm .fld:focus-within{box-shadow:0 0 0 3px rgba(45,212,191,0.35)}
+.dm input::placeholder{color:currentColor;opacity:0.66}
+.dm .ttl{font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;letter-spacing:-0.01em}
+.dm .ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dm .i{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dm .b{padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap}
+.dm .lb{font-size:11px;font-weight:600;letter-spacing:0.06em}
+.dm .kb{font-size:11px;line-height:16px;padding:1px 6px;border-radius:6px;white-space:nowrap}
+.dm .in{flex:1;min-width:0;height:100%;border:0;background:transparent;font-size:13px;outline:none}
+.dm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dm .aur{position:absolute;border-radius:50%;filter:blur(56px);pointer-events:none}
+.dm .a1{animation:dmA 26s ease-in-out infinite alternate}
+.dm .a2{animation:dmB 30s ease-in-out infinite alternate}
+.dm .a3{animation:dmC 19s ease-in-out infinite alternate}
+@keyframes dmA{to{transform:translate(150px,90px) scale(1.12)}}
+@keyframes dmB{to{transform:translate(-170px,-70px) scale(0.9)}}
+@keyframes dmC{to{transform:translate(-90px,120px) scale(1.2)}}
+.dm .sheen{position:relative;overflow:hidden}
+.dm .sheen::after{content:"";position:absolute;inset:0;transform:translateX(-110%);background:linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent);animation:dmSheen 1.9s cubic-bezier(.45,0,.1,1) infinite}
+@keyframes dmSheen{to{transform:translateX(110%)}}
+.dm .pulse{animation:dmPulse 1.6s ease-in-out infinite}
+@keyframes dmPulse{50%{opacity:0.35;transform:scale(0.8)}}
+.dm .rise{animation:dmRise 0.8s cubic-bezier(.25,.8,.25,1) both}
+@keyframes dmRise{from{opacity:0;transform:translateY(10px)}}
+.dm .wc:hover{background:rgba(127,127,127,0.16)!important}
+.dm .wx:hover{background:#C42B1C!important;color:#FFFFFF!important}
+.dm .hv{transition:filter .15s,background-color .2s,color .2s}
+.dm .hv:hover{filter:brightness(1.1)}
+.mo-off *,.mo-off *::before,.mo-off *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.dm *,.dm *::before,.dm *::after{animation:none!important;transition:none!important}}
+.dm .rise2{animation:dmRise 0.8s cubic-bezier(.25,.8,.25,1) 0.12s both}
+.dm .rise3{animation:dmRise 0.8s cubic-bezier(.25,.8,.25,1) 0.24s both}
+.dm .rise4{animation:dmRise 0.8s cubic-bezier(.25,.8,.25,1) 0.36s both}
+.dm .drawer{animation:dmDrawer 0.5s cubic-bezier(.25,.8,.25,1) both}
+@keyframes dmDrawer{from{transform:translateX(-100%)}}
+</style>
+</helmet>
+<div class="{{t.mo}}" style="width:390px;height:844px;background:{{t.ground}};color:{{t.text}}">
+<div class="aur a1" style="width:195px;height:195px;left:-46px;top:-253px;background:{{t.b1g}}"></div><div class="aur a2" style="width:175px;height:175px;left:234px;top:295px;background:{{t.b2g}}"></div><div class="aur a3" style="width:136px;height:136px;left:117px;top:464px;background:{{t.b3g}}"></div>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column"><div style="height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;font-size:14px;font-weight:600"><span>9:41</span><span aria-hidden="true" style="width:24px;height:11px;border-radius:3px;border:1.5px solid {{t.text}}"></span></div><header style="height:56px;flex:none;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid {{t.line}};background:{{t.glass}}"><button aria-label="Open navigation" aria-expanded="{{open}}" onClick="{{toggleNav}}" class="b" style="height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}};width:40px;height:40px;padding:0"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg></button><div style="flex:1;min-width:0"><div style="font-weight:700">Download Manager</div><div style="font-size:11px;color:{{t.muted}}">Guides <span aria-hidden="true">/</span> Home</div></div><button aria-label="Toggle color theme" onClick="{{flipTheme}}" class="b" style="height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}};width:40px;height:40px;padding:0"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button></header><div style="flex:1;min-height:0;overflow:hidden;padding:18px 16px 96px;display:flex;flex-direction:column;gap:12px"><div class="rise"><div style="font-size:12px;font-weight:600;color:{{t.accentInk}}">A working guide to real tasks</div><div class="ttl" style="font-size:26px;font-weight:700;line-height:1.2;margin-top:6px">Start where the download starts.</div><div style="font-size:14px;color:{{t.muted}};margin-top:8px;line-height:1.5">Find a file, decide where it belongs, and understand what the manager will do before the transfer begins.</div><button class="hv b" style="height:{{t.ctl}};padding:0 16px;border:1px solid transparent;background:{{t.accent}};color:#06121A;height:44px;width:100%;margin-top:14px"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>Capture from Chrome</button></div><div class="rise2" role="status" style="display:flex;gap:12px;padding:14px 16px;border-radius:16px;background:{{t.accentSoft}};border:1px solid {{t.accentLine}}"><span style="color:{{t.accentInk}};display:inline-flex;flex:none"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg></span><div><div style="font-weight:600">Current delivery: normal release v1.0.22.1 published</div><div style="font-size:13px;color:{{t.muted}};margin-top:2px">The WPF queue, separate dialogs, Chrome handoff, and native host have source implementations. Built user flows, plugin parity, and documentation deployment remain unverified or incomplete.</div></div></div><div class="rise3" style="display:flex;gap:8px"><div style="flex:1;min-width:0;padding:10px 12px;border-radius:14px;background:{{t.glass}};border:1px solid {{t.border}}"><div class="ttl count" style="font-size:18px;font-weight:700">2 dialogs</div><div style="font-size:12px;color:{{t.muted}};margin-top:2px">Start choice and per-transfer progress</div></div><div style="flex:1;min-width:0;padding:10px 12px;border-radius:14px;background:{{t.glass}};border:1px solid {{t.border}}"><div class="ttl count" style="font-size:18px;font-weight:700">1 local bridge</div><div style="font-size:12px;color:{{t.muted}};margin-top:2px">Chrome Native Messaging to the WPF app</div></div><div style="flex:1;min-width:0;padding:10px 12px;border-radius:14px;background:{{t.glass}};border:1px solid {{t.border}}"><div class="ttl count" style="font-size:18px;font-weight:700">1,792 plugins</div><div style="font-size:12px;color:{{t.muted}};margin-top:2px">Three partial ports; 1,789 unported</div></div></div><div style="font-weight:700;font-size:16px;margin-top:4px">Pick your next step</div><button class="hv rise3" style="display:flex;align-items:center;gap:14px;min-height:84px;padding:14px 16px;border-radius:16px;text-align:left;border:1px solid {{t.border}};background:{{t.glass}};color:{{t.text}}"><span style="width:40px;height:40px;flex:none;border-radius:12px;background:{{t.accentSoft}};color:{{t.accentInk}};display:inline-flex;align-items:center;justify-content:center"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></span><span style="flex:1;min-width:0"><span style="display:block;font-weight:600;font-size:14px">Choose where a file goes</span><span style="display:block;font-size:12px;color:{{t.muted}};margin-top:2px">Category folder, editable destination.</span></span><span style="color:{{t.muted}};display:inline-flex"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></button><button class="hv rise4" style="display:flex;align-items:center;gap:14px;min-height:84px;padding:14px 16px;border-radius:16px;text-align:left;border:1px solid {{t.border}};background:{{t.glass}};color:{{t.text}}"><span style="width:40px;height:40px;flex:none;border-radius:12px;background:{{t.accentSoft}};color:{{t.accentInk}};display:inline-flex;align-items:center;justify-content:center"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg></span><span style="flex:1;min-width:0"><span style="display:block;font-weight:600;font-size:14px">Bring a Chrome download over</span><span style="display:block;font-size:12px;color:{{t.muted}};margin-top:2px">Review details before it queues.</span></span><span style="color:{{t.muted}};display:inline-flex"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></button><button class="hv rise4" style="display:flex;align-items:center;gap:14px;min-height:84px;padding:14px 16px;border-radius:16px;text-align:left;border:1px solid {{t.border}};background:{{t.glass}};color:{{t.text}}"><span style="width:40px;height:40px;flex:none;border-radius:12px;background:{{t.accentSoft}};color:{{t.accentInk}};display:inline-flex;align-items:center;justify-content:center"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span><span style="flex:1;min-width:0"><span style="display:block;font-weight:600;font-size:14px">Set a quieter download window</span><span style="display:block;font-size:12px;color:{{t.muted}};margin-top:2px">Grace periods and speed limits.</span></span><span style="color:{{t.muted}};display:inline-flex"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></button></div><button onClick="{{toggleSheet}}" aria-expanded="{{sheet}}" class="rise4" style="position:absolute;left:12px;right:12px;bottom:24px;height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;border-radius:18px;border:1px solid {{t.border}};background:{{t.solid}};box-shadow:{{t.shadow}};color:{{t.text}};text-align:left"><span class="lb" style="color:{{t.muted}}">WALKTHROUGH</span><div style="flex:1;height:6px;border-radius:3px;background:{{t.glass3}};overflow:hidden"><div style="{{pFill}}"></div></div><strong>{{pCount}}</strong></button><sc-if value="{{isOpen}}" hint-placeholder-val="{{ false }}"><div onClick="{{toggleNav}}" style="position:absolute;inset:0;background:{{t.scrim}}"></div><nav aria-label="Documentation navigation" class="drawer" style="position:absolute;left:0;top:0;bottom:0;width:300px;background:{{t.solid}};border-right:1px solid {{t.border}};box-shadow:{{t.shadow}};padding:56px 14px 14px;display:flex;flex-direction:column;gap:2px"><div><label for="nav-search" style="display:block;font-size:12px;color:{{t.muted}};margin:0 0 6px 2px">Find a guide</label><div style="display:flex;gap:6px"><div class="fld" style="flex:1;display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:12px;background:{{t.field}};border:1px solid {{t.border}};color:{{t.muted}};height:36px"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><input id="nav-search" type="search" placeholder="Search tasks" value="{{navq}}" onInput="{{on_navq}}" class="in" style="color:{{t.text}}"></input></div><button aria-label="Open search workbench" aria-pressed="{{rxOn}}" onClick="{{toggleRx}}" style="{{rxStyle}}">.*</button></div></div><div class="lb" style="color:{{t.muted}};padding:14px 10px 6px">USE THE MANAGER</div><button aria-current="{{cur.home}}" style="{{nav.home}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>Home</button><button aria-current="{{cur.downloads}}" style="{{nav.downloads}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>Manage downloads</button><button aria-current="{{cur.capture}}" style="{{nav.capture}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>Capture from Chrome</button><button aria-current="{{cur.brother}}" style="{{nav.brother}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>Set Brother Mode</button><button aria-current="{{cur.security}}" style="{{nav.security}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>Privacy and safety</button><button aria-current="{{cur.features}}" style="{{nav.features}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M3 15h18"></path></svg>Feature status</button><button aria-current="{{cur.canvas}}" style="{{nav.canvas}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>Canvas</button><div class="lb" style="color:{{t.muted}};padding:14px 10px 6px">PERSONALIZE</div><button aria-current="{{cur.settings}}" style="{{nav.settings}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><line x1="21" y1="4" x2="14" y2="4"></line><line x1="10" y1="4" x2="3" y2="4"></line><line x1="21" y1="12" x2="12" y2="12"></line><line x1="8" y1="12" x2="3" y2="12"></line><line x1="21" y1="20" x2="16" y2="20"></line><line x1="12" y1="20" x2="3" y2="20"></line><line x1="14" y1="2" x2="14" y2="6"></line><line x1="8" y1="10" x2="8" y2="14"></line><line x1="16" y1="18" x2="16" y2="22"></line></svg>Settings</button></nav></sc-if></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#38BDF8","#F59E0B","#FB7185"]},"motion":{"editor":"boolean","default":true},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"density":{"editor":"enum","options":["comfortable","compact"],"default":"comfortable"},"stage":{"editor":"enum","options":["navClosed","navOpen"],"default":"navClosed"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  base() {
+    const p = this.props || {}, s = this.state || {};
+    const accent = s.accent ?? p.accent ?? '#2DD4BF';
+    const theme = s.theme ?? p.theme ?? 'dark';
+    const motion = s.motion ?? p.motion ?? true;
+    const density = s.density ?? p.density ?? 'comfortable';
+    const dark = theme !== 'light', compact = density === 'compact';
+    const h = String(accent).replace('#', '');
+    const r = parseInt(h.slice(0, 2), 16) || 0, g = parseInt(h.slice(2, 4), 16) || 0, b = parseInt(h.slice(4, 6), 16) || 0;
+    const hx = (k) => '#' + [r, g, b].map(v => Math.round(v * k).toString(16).padStart(2, '0')).join('');
+    const rgba = (a) => 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+    const t = dark ? {ground:'#0B1018',glass:'rgba(255,255,255,0.06)',glass2:'rgba(255,255,255,0.09)',glass3:'rgba(255,255,255,0.14)',border:'rgba(255,255,255,0.12)',line:'rgba(255,255,255,0.08)',text:'#EEF3F8',muted:'#9AA8B8',field:'rgba(4,8,14,0.38)',scrim:'rgba(5,8,13,0.6)',solid:'#141C27',success:'#4ADE80',warning:'#F59E0B',danger:'#FB7185',warnSoft:'rgba(245,158,11,0.14)',dangerSoft:'rgba(251,113,133,0.14)',successSoft:'rgba(74,222,128,0.14)',b1:'rgba(20,184,166,0.42)',b2:'rgba(56,189,248,0.30)',b3:'rgba(245,158,11,0.20)',shadow:'0 30px 70px rgba(0,0,0,0.5)'}
+      : {ground:'#EEF2F6',glass:'rgba(255,255,255,0.7)',glass2:'rgba(255,255,255,0.88)',glass3:'rgba(15,23,42,0.08)',border:'rgba(15,23,42,0.08)',line:'rgba(15,23,42,0.08)',text:'#0F172A',muted:'#475569',field:'rgba(255,255,255,0.92)',scrim:'rgba(226,232,240,0.6)',solid:'#FFFFFF',success:'#15803D',warning:'#B45309',danger:'#BE123C',warnSoft:'rgba(245,158,11,0.16)',dangerSoft:'rgba(251,113,133,0.16)',successSoft:'rgba(74,222,128,0.2)',b1:'rgba(20,184,166,0.26)',b2:'rgba(56,189,248,0.22)',b3:'rgba(245,158,11,0.16)',shadow:'0 30px 70px rgba(15,23,42,0.18)'};
+    t.accent = accent; t.accentInk = dark ? accent : hx(0.5); t.accentSoft = rgba(dark ? 0.16 : 0.14); t.accentLine = rgba(0.5); t.accentGlow = rgba(0.35);
+    t.mo = motion ? 'dm' : 'dm mo-off'; t.dark = dark; t.compact = compact;
+    t.ctl = compact ? '32px' : '36px'; t.rowH = compact ? '48px' : '62px'; t.pad = compact ? '14px' : '20px'; t.gap = compact ? '10px' : '16px';
+    t.b1g = 'radial-gradient(circle,' + t.b1 + ' 0%,rgba(20,184,166,0) 68%)';
+    t.b2g = 'radial-gradient(circle,' + t.b2 + ' 0%,rgba(56,189,248,0) 68%)';
+    t.b3g = 'radial-gradient(circle,' + t.b3 + ' 0%,rgba(245,158,11,0) 68%)';
+    return t;
+  }
+  site(t, route, tabs, steps, seed) {
+    const s = this.state || {};
+    const keys = ['home','downloads','capture','brother','security','features','canvas','settings'];
+    const nav = {}, cur = {};
+    keys.forEach(k => { const on = k === route; cur[k] = on ? 'page' : 'false';
+      nav[k] = 'display:flex;align-items:center;gap:10px;width:100%;height:' + (t.compact ? '32px' : '36px') + ';padding:0 10px;border-radius:10px;border:0;font-size:13px;font-weight:600;text-align:left;background:' + (on ? t.accentSoft : 'transparent') + ';color:' + (on ? t.accentInk : t.text); });
+    const done = s.done || seed || {};
+    const st = steps.map((l, i) => { const on = !!done[i]; return {label:l, on:on ? 'true' : 'false',
+      flip:() => { const d = Object.assign({}, done); d[i] = !on; this.setState({done:d}); },
+      style:'display:flex;gap:10px;align-items:flex-start;width:100%;padding:8px;border-radius:10px;border:0;text-align:left;font-size:13px;background:transparent;color:' + (on ? t.muted : t.text) + (on ? ';text-decoration:line-through' : ''),
+      box:'width:18px;height:18px;flex:none;margin-top:1px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;border:1px solid ' + (on ? 'transparent' : t.border) + ';background:' + (on ? t.accent : 'transparent') + ';transition:background-color .2s',
+      chk:'display:inline-flex;color:#06121A;opacity:' + (on ? '1' : '0') + ';transform:scale(' + (on ? '1' : '0.4') + ');transition:transform .3s cubic-bezier(.25,.8,.25,1),opacity .2s'}; });
+    const n = st.filter(x => x.on === 'true').length;
+    const rx = !!s.rx;
+    return {nav, cur, steps:st, pTitle:route === 'home' ? 'Start with a task' : tabs[0], pCount:n + ' / ' + steps.length,
+      pFill:'height:100%;border-radius:4px;background:' + t.accent + ';width:' + Math.round(n / steps.length * 100) + '%;transition:width .5s cubic-bezier(.25,.8,.25,1)',
+      reset:() => this.setState({done:{}}), rxOn:rx ? 'true' : 'false', toggleRx:() => this.setState({rx:!rx}),
+      rxStyle:'width:36px;height:36px;flex:none;border-radius:10px;font-family:Consolas,monospace;font-weight:700;border:1px solid ' + (rx ? t.accentLine : t.border) + ';background:' + (rx ? t.accentSoft : t.glass2) + ';color:' + (rx ? t.accentInk : t.muted),
+      navq:s.navq ?? '', on_navq:(e) => this.setState({navq:e.target.value}),
+      flipTheme:() => this.setState({theme:t.dark ? 'light' : 'dark'}),
+      tabs:tabs.map((l, i) => ({label:l, on:i === 0 ? 'true' : 'false', style:'display:flex;align-items:center;gap:8px;height:36px;padding:0 8px 0 14px;border-radius:10px 10px 0 0;font-size:13px;font-weight:600;border:1px solid ' + (i === 0 ? t.border : 'transparent') + ';border-bottom:0;background:' + (i === 0 ? t.glass2 : 'transparent') + ';color:' + (i === 0 ? t.text : t.muted)}))};
+  }
+  renderVals() {
+    const t = this.base(); const p = this.props || {}, s = this.state || {};
+    const v = this.site(t, 'home', ['Home'], ['Choose the task that matches what you need','Read the current build and source status','Open Feature status for unfinished work']);
+    const open = s.open ?? (p.stage === 'navOpen');
+    return Object.assign(v, {t, accent:t.accent, open:open ? 'true' : 'false', isOpen:open, sheet:'false',
+      toggleNav:() => this.setState({open:!open}), toggleSheet:() => this.setState({done:{0:true}})});
+  }
+}
+</script>
+</body>
+</html>

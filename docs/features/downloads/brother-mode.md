@@ -7,3 +7,7 @@ The user can set an immediate byte budget, schedule the remaining transfer for l
 Canceling a download never silently requeues it. Deferral preserves the exact source and destination and reports the retained partial byte count. An unknown file size cannot qualify for the small-file exemption until the size is known.
 
 The WPF source contains an editable Brother Mode settings dialog and local persistence for its schedule. A successful source build was recorded, but runtime behavior and persistence across restart have not been exercised.
+
+## Duration units
+
+Each timeline period (time before he comes downstairs, shouting, return to his room, and how long he stays mad) takes a whole number and a unit: seconds, minutes, hours, days, months or years. A month counts as 30 days and a year as 365 days, and each period can be up to 100 years. The daily scheduled window takes seconds, minutes or hours, up to 24 hours. Values are saved in seconds (`ApproachSeconds`, `ShoutingSeconds`, `ReturnToRoomSeconds`, `BrotherMadSeconds`, `ScheduledDurationSeconds`). Settings saved before this change keep their whole-minute values until they are saved again. The dialog shows each value in the largest unit that divides it evenly, and the timeline caption describes the result in words. Runtime behavior of the new units is unverified.

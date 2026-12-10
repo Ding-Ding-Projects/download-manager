@@ -10,6 +10,13 @@ Build a WPF download manager, Chrome extension, and native messaging host. Deriv
 - Source implementations include the WPF queue and category paths, separate always-on-top start and progress windows, Brother Mode controls, Chrome MV3 capture, the native messaging host, queue persistence, segmented transfers, bounded transient retries, a hoster response registry, and public Anotepad and Paste2Org text extraction.
 - These source changes do not prove the required built user flows. The no-test/no-check direction remains in effect.
 
+## Interface redesign, 2026-12-10
+
+- The WPF app was rebuilt in the Signal glass look: shared theme `src/DownloadManager.App/Theme/SignalGlass.xaml`, frameless windows (`Theme/WindowFrame.cs`), a moving background (`Theme/AuroraBackground.cs`), a central motion switch (`Theme/Motion.cs`) that respects the Windows animation setting, a Ctrl+Shift+F command palette with a regular-expression toggle, accent and motion settings, non-blocking toasts, per-chunk progress, and Brother Mode durations from seconds to years.
+- The documentation website in `site/` uses the same tokens, defaults to dark, and gained page, card, meter and background motion. Its Canvas page lists the design boards.
+- Design boards for every surface are in `design/` (see `design/README.md`).
+- Not verified: no Windows build was run for this change and no screenshots of the built app exist. The release workflow on push is the first compile check. The Chrome extension was not restyled.
+
 ## JDownloader source and parity
 
 - The official SVN snapshot is integrated under `vendor/jdownloader/`, using JDownloader, JDBrowser, and MyJDownloaderClient revision `54297` plus AppWorkUtils revision `4857`.

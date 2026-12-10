@@ -19,6 +19,8 @@ Use the root `build.bat` entrypoint on Windows. `build.bat /s` completed with ex
 - [Download capture and dialog behavior](docs/features/downloads/capture-and-dialogs.md)
 - [Persistent queue and interrupted-transfer recovery](docs/features/downloads/queue-persistence.md)
 - [Brother Mode behavior](docs/features/downloads/brother-mode.md)
+- [Signal glass interface and motion](docs/features/interface/signal-glass.md)
+- [Design boards](design/README.md)
 - [Prepared wiki pages](docs/wiki/pending/README.md)
 
 The interactive documentation website source exists, but it has not been built or deployed. Its PDF edition and portable offline companion remain unbuilt.

@@ -11,7 +11,7 @@ const tasks = {
   "brother-mode": ["Set the approach and shouting durations", "Choose the return and mad durations", "Set a speed schedule and small-file exemption", "Choose whether to defer the remaining bytes"],
   security: ["Review the paused-browser handoff", "Review local destination and partial-file behavior", "Check the remaining source and release gaps"],
   features: ["Review each surface and state", "Open the source-linked parity ledger", "Keep unfinished capabilities visible"],
-  canvas: ["Open a board when a reviewed design source is available", "Follow the board link to its design file"],
+  canvas: ["Pick the surface you want to see", "Open its board source in design/", "Compare it with the running app when a build is available"],
   settings: ["Search for a setting", "Set the theme and language preference", "Adjust one attention mode", "Reset local guide preferences if needed"]
 };
 const featureRows = [
@@ -26,7 +26,7 @@ const featureRows = [
   ["Complete documentation and wiki content", "GitHub Pages and repository", "Partial", "Initial task guides exist here; complete feature articles and wiki inventory remain open."],
   ["Portable offline documentation companion", "repository", "Unbuilt", "No companion package has been built or released."],
   ["Personalization, accessibility, and recovery", "All applicable surfaces", "Unfinished", "The guide settings are local examples; product-level parity is not implemented."],
-  ["Design reference and built-surface evidence", "All visual surfaces", "Unavailable", "No reviewed design boards or current built screenshots are available."],
+  ["Design reference and built-surface evidence", "All visual surfaces", "Partial", "Signal glass design boards are checked in under design/. Current built screenshots and a board-by-board review are not available yet."],
   ["Release, installation, and update path", "repository", "Release published; installation unverified", "Normal release v1.0.22.1 was verified; no matching local installation was present to update."]
 ];
 const articleSnippets = [
@@ -41,7 +41,7 @@ const storageKeys = { prefs: "download-manager-guide:prefs:v1", progress: "downl
 const safeRead = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
 const state = {
   route: location.hash.slice(1) || "home",
-  prefs: safeRead(storageKeys.prefs, { theme: "light", language: "en", fontScale: 100, focus: false, lowStimulation: false, timeAwareness: false, oneThing: false, momentum: false, animation: true }),
+  prefs: safeRead(storageKeys.prefs, { theme: "dark", language: "en", fontScale: 100, focus: false, lowStimulation: false, timeAwareness: false, oneThing: false, momentum: false, animation: true }),
   progress: safeRead(storageKeys.progress, {}),
   tabs: safeRead(storageKeys.tabs, [...routes]),
   custom: safeRead(storageKeys.custom, {})
@@ -207,7 +207,16 @@ function pageFeatures() {
 }
 
 function pageCanvas() {
-  return `<div class="page-heading-row"><div><span class="page-kicker">Design references</span><h1>Canvas</h1><p class="page-lede">A source-linked index of reviewed design boards for this repository. The page does not substitute for the actual app.</p></div></div><div class="canvas-empty"><div class="empty-mark" aria-hidden="true">▦</div><div><h2>No design boards are registered yet</h2><p>No reviewed board source exists in <code>design/</code> yet. A board title and link will appear here only after the source is checked in and reviewed. This is an unfinished design duty, not an empty-state claim that the interface is ready.</p></div></div>`;
+  const groups = [
+    ["Main window", "The populated, empty, loading and offline states of the queue.", ["Main", "QueueEmpty", "QueueLoading", "QueueOffline"]],
+    ["Capture and start", "The start dialog, a capture arriving from Chrome, and a destination error.", ["StartDownload", "CaptureArrive", "StartInvalid"]],
+    ["Transfer windows", "Downloading, paused, failed and completed progress windows.", ["ProgressActive", "ProgressPaused", "ProgressFailed", "ProgressDone"]],
+    ["Brother Mode", "The settings timeline and the active throttle in the queue.", ["BrotherSettings", "BrotherActive"]],
+    ["Palette, settings and notifications", "Ctrl+Shift+F, appearance and motion settings, and the notification centre.", ["CommandPalette", "SettingsPanel", "Notifications"]],
+    ["Documentation website", "Home, a guide, feature status, settings and a phone layout.", ["SiteHome", "SiteGuide", "SiteFeatures", "SiteSettings", "SitePhone"]]
+  ];
+  const repo = "https://github.com/Ding-Ding-Projects/download-manager/blob/main/design/project/";
+  return `<div class="page-heading-row"><div><span class="page-kicker">Design references</span><h1>Canvas</h1><p class="page-lede">The Signal glass redesign boards are checked in under <code>design/</code>. Each board is a design reference, not the running app; built screenshots and a side-by-side review are still open.</p></div><div class="guide-actions"><span class="status-tag partial">Boards checked in · review open</span></div></div><div class="task-list">${groups.map(([title, copy, files]) => `<div class="task-link" style="grid-template-columns: 42px 1fr"><span class="task-mark" aria-hidden="true">▦</span><span><strong>${escapeHtml(title)}</strong><small>${escapeHtml(copy)}</small><small>${files.map(file => `<a href="${repo}${file}.dc.html">${file}</a>`).join(" · ")}</small></span></div>`).join("")}</div>`;
 }
 
 function pageCapture() {
@@ -229,6 +238,9 @@ function renderPage() {
     state.route === "capture" ? pageCapture() : state.route === "brother-mode" ? pageBrother() : state.route === "settings" ? pageSettings() :
     state.route === "features" ? pageFeatures() : pageCanvas();
   content.innerHTML = page;
+  content.classList.remove("page-enter");
+  void content.offsetWidth;
+  content.classList.add("page-enter");
   bindPageActions();
   bindSearches();
   applyCustomAppearance();
@@ -268,7 +280,7 @@ function bindSettings() {
     input.addEventListener("change", () => { state.prefs[key] = input.checked; persist(); applyPreferences(); renderProgress(state.route); });
   });
   document.querySelector("#reset-settings").addEventListener("click", () => {
-    state.prefs = { theme: "light", language: "en", fontScale: 100, focus: false, lowStimulation: false, timeAwareness: false, oneThing: false, momentum: false, animation: true };
+    state.prefs = { theme: "dark", language: "en", fontScale: 100, focus: false, lowStimulation: false, timeAwareness: false, oneThing: false, momentum: false, animation: true };
     state.progress = {}; state.custom = {}; persist(); renderPage();
   });
   const search = document.querySelector("#settings-search");

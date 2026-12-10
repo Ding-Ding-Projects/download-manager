@@ -16,17 +16,37 @@ public sealed record BrotherModeSettings
     public int ScheduledDurationMinutes { get; init; } = 120;
     public long SmallDownloadExemptionBytes { get; init; } = 25 * 1024 * 1024;
 
+    // Second-precision durations. When a value is absent, the older whole-minute setting applies,
+    // so settings saved by earlier versions keep their meaning.
+    public long? ApproachSeconds { get; init; }
+    public long? ShoutingSeconds { get; init; }
+    public long? ReturnToRoomSeconds { get; init; }
+    public long? BrotherMadSeconds { get; init; }
+    public long? ScheduledDurationSeconds { get; init; }
+
+    /// <summary>The longest duration any Brother Mode period may use: one hundred 365-day years.</summary>
+    public const long MaximumDurationSeconds = 100L * 365 * 24 * 60 * 60;
+
+    public TimeSpan Approach => Duration(ApproachSeconds, ApproachMinutes);
+    public TimeSpan Shouting => Duration(ShoutingSeconds, ShoutingMinutes);
+    public TimeSpan ReturnToRoom => Duration(ReturnToRoomSeconds, ReturnToRoomMinutes);
+    public TimeSpan BrotherMad => Duration(BrotherMadSeconds, BrotherMadMinutes);
+    public TimeSpan ScheduledDuration => Duration(ScheduledDurationSeconds, ScheduledDurationMinutes);
+
+    private static TimeSpan Duration(long? seconds, int minutes) =>
+        TimeSpan.FromSeconds(Math.Clamp(seconds ?? minutes * 60L, 0, MaximumDurationSeconds));
+
     public long? GetSpeedLimit(DateTimeOffset now, DateTimeOffset modeStartedAt, long? totalBytes, long receivedBytes)
     {
         if (!Enabled || totalBytes is null || totalBytes <= SmallDownloadExemptionBytes) return null;
 
         var elapsed = now - modeStartedAt;
-        var grace = TimeSpan.FromMinutes(Math.Max(0, ApproachMinutes + ShoutingMinutes + ReturnToRoomMinutes));
-        if (elapsed < grace || elapsed >= TimeSpan.FromMinutes(Math.Max(0, BrotherMadMinutes))) return null;
+        var grace = Approach + Shouting + ReturnToRoom;
+        if (elapsed < grace || elapsed >= BrotherMad) return null;
 
         var scheduledStart = now.Date + ScheduledStart.ToTimeSpan();
         var windowStart = now < scheduledStart ? scheduledStart.AddDays(-1) : scheduledStart;
-        if (now >= windowStart && now < windowStart.AddMinutes(Math.Max(0, ScheduledDurationMinutes)))
+        if (now >= windowStart && now < windowStart.Add(ScheduledDuration))
             return Math.Max(1, ScheduledSpeedLimitBytesPerSecond);
 
         return Math.Max(1, SpeedLimitBytesPerSecond);

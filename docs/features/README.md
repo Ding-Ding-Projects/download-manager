@@ -7,6 +7,10 @@ This directory organizes the product around user tasks. The current documents de
 - [Captured downloads and separate dialogs](downloads/capture-and-dialogs.md)
 - [Brother Mode and scheduled limits](downloads/brother-mode.md)
 
+## Interface
+
+- [Signal glass interface and motion](interface/signal-glass.md)
+
 ## JDownloader parity
 
 - [Official source baseline and parity inventory](parity/jdownloader-source.md)

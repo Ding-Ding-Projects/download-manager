@@ -1,0 +1,471 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-10T10:49:34Z"
+ },
+ "title": "Download Manager redesign",
+ "launch": {
+  "view": "canvas",
+  "page": "front"
+ },
+ "pages": [
+  {
+   "id": "front",
+   "name": "Front door: the queue"
+  },
+  {
+   "id": "capture",
+   "name": "Capture and start"
+  },
+  {
+   "id": "transfer",
+   "name": "Transfer windows"
+  },
+  {
+   "id": "brother",
+   "name": "Brother Mode"
+  },
+  {
+   "id": "palette",
+   "name": "Palette, settings and notifications"
+  },
+  {
+   "id": "site",
+   "name": "Documentation website"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1260,
+   "h": 780,
+   "title": "Queue — populated",
+   "page": "front",
+   "is_interactive": true
+  },
+  "QueueEmpty.dc.html": {
+   "x": 1680,
+   "y": 0,
+   "w": 1260,
+   "h": 780,
+   "title": "Queue — empty",
+   "page": "front",
+   "is_interactive": false
+  },
+  "QueueLoading.dc.html": {
+   "x": 3360,
+   "y": 0,
+   "w": 1260,
+   "h": 780,
+   "title": "Queue — loading",
+   "page": "front",
+   "is_interactive": false
+  },
+  "QueueOffline.dc.html": {
+   "x": 5040,
+   "y": 0,
+   "w": 1260,
+   "h": 780,
+   "title": "Queue — browser bridge offline",
+   "page": "front",
+   "is_interactive": true
+  },
+  "StartDownload.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 680,
+   "h": 690,
+   "title": "Start download dialog",
+   "page": "capture",
+   "is_interactive": true
+  },
+  "CaptureArrive.dc.html": {
+   "x": 1100,
+   "y": 0,
+   "w": 1120,
+   "h": 722,
+   "title": "Capture arriving from Chrome",
+   "page": "capture",
+   "is_interactive": true
+  },
+  "StartInvalid.dc.html": {
+   "x": 2640,
+   "y": 0,
+   "w": 1260,
+   "h": 780,
+   "title": "URL box — invalid URL",
+   "page": "capture",
+   "is_interactive": true
+  },
+  "ProgressActive.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 660,
+   "h": 600,
+   "title": "Transfer window — downloading",
+   "page": "transfer",
+   "is_interactive": true
+  },
+  "ProgressPaused.dc.html": {
+   "x": 1080,
+   "y": 0,
+   "w": 660,
+   "h": 600,
+   "title": "Transfer window — paused",
+   "page": "transfer",
+   "is_interactive": true
+  },
+  "ProgressFailed.dc.html": {
+   "x": 2160,
+   "y": 0,
+   "w": 660,
+   "h": 600,
+   "title": "Transfer window — failed",
+   "page": "transfer",
+   "is_interactive": true
+  },
+  "ProgressDone.dc.html": {
+   "x": 3240,
+   "y": 0,
+   "w": 660,
+   "h": 600,
+   "title": "Transfer window — completed",
+   "page": "transfer",
+   "is_interactive": true
+  },
+  "BrotherSettings.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 760,
+   "h": 720,
+   "title": "Brother Mode settings",
+   "page": "brother",
+   "is_interactive": true
+  },
+  "BrotherActive.dc.html": {
+   "x": 1180,
+   "y": 0,
+   "w": 1260,
+   "h": 780,
+   "title": "Queue — Brother Mode active",
+   "page": "brother",
+   "is_interactive": true
+  },
+  "CommandPalette.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1260,
+   "h": 780,
+   "title": "Command palette",
+   "page": "palette",
+   "is_interactive": true
+  },
+  "SettingsPanel.dc.html": {
+   "x": 1680,
+   "y": 0,
+   "w": 960,
+   "h": 660,
+   "title": "Settings window",
+   "page": "palette",
+   "is_interactive": true
+  },
+  "Notifications.dc.html": {
+   "x": 3060,
+   "y": 0,
+   "w": 1260,
+   "h": 780,
+   "title": "Notification centre",
+   "page": "palette",
+   "is_interactive": true
+  },
+  "SiteHome.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Website — home",
+   "page": "site",
+   "is_interactive": true
+  },
+  "SiteGuide.dc.html": {
+   "x": 1860,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Website — guide article",
+   "page": "site",
+   "is_interactive": true
+  },
+  "SiteFeatures.dc.html": {
+   "x": 3720,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Website — feature status",
+   "page": "site",
+   "is_interactive": true
+  },
+  "SiteSettings.dc.html": {
+   "x": 5580,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Website — settings",
+   "page": "site",
+   "is_interactive": true
+  },
+  "SitePhone.dc.html": {
+   "x": 0,
+   "y": 1020,
+   "w": 390,
+   "h": 844,
+   "title": "Website — mobile home",
+   "page": "site",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "QueueEmpty.dc.html",
+  "QueueLoading.dc.html",
+  "QueueOffline.dc.html",
+  "StartDownload.dc.html",
+  "CaptureArrive.dc.html",
+  "StartInvalid.dc.html",
+  "ProgressActive.dc.html",
+  "ProgressPaused.dc.html",
+  "ProgressFailed.dc.html",
+  "ProgressDone.dc.html",
+  "BrotherSettings.dc.html",
+  "BrotherActive.dc.html",
+  "CommandPalette.dc.html",
+  "SettingsPanel.dc.html",
+  "Notifications.dc.html",
+  "SiteHome.dc.html",
+  "SiteGuide.dc.html",
+  "SiteFeatures.dc.html",
+  "SiteSettings.dc.html",
+  "SitePhone.dc.html"
+ ],
+ "notes": {
+  "n_Main": {
+   "x": 1300,
+   "y": 0,
+   "w": 300,
+   "text": "Main window, 6 transfers in mixed states; the top row slides in and pushes the rest down. Downloading rows show 4 sky chunk bars for parallel range chunks. Try: stage (populated/empty/loading), itemCount, filter rail, click a row then Pause/Resume/Cancel, Brother is mad. Tweaks: accent, motion, theme, density. Stands for MainWindow.xaml: filters, URL box, DataGrid, footer status. Frameless title bar and palette search are new. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "front"
+  },
+  "n_QueueEmpty": {
+   "x": 2980,
+   "y": 0,
+   "w": 300,
+   "text": "Empty queue: \"Your queue is clear\" with breathing ring and two entry hints. Tweaks: accent, motion, theme, density. Stands for the real EmptyState border shown when Items is empty. Design only; Windows runtime unverified.",
+   "fill": "gray",
+   "page": "front"
+  },
+  "n_QueueLoading": {
+   "x": 4660,
+   "y": 0,
+   "w": 300,
+   "text": "Skeleton rows while saved transfers restore; capture status shows the real \"Waiting for the browser bridge\". Try itemCount (1-8). Tweaks: accent, motion, theme, density. Stands for startup before StartRestoredTransfers. A loading state does not exist in the app today. Design only; Windows runtime unverified.",
+   "fill": "gray",
+   "page": "front"
+  },
+  "n_QueueOffline": {
+   "x": 6340,
+   "y": 0,
+   "w": 300,
+   "text": "Browser capture unavailable banner; pasted URLs still work. Try stage offline/reconnecting/online or press Retry connection. Tweaks: accent, motion, theme, density. Stands for BridgeStatusText and the native pipe server. The banner, retry and \"not responding\" text are proposed, not built. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "front"
+  },
+  "t_front": {
+   "x": 0,
+   "y": -300,
+   "text": "Front door: the queue — Main window of the download manager app, Signal glass: dark-first glass over a drifting aurora. Queue, empty, loading and capture-offline states. Each board is a design proposal, not built UI.",
+   "kind": "title1",
+   "maxW": 6640,
+   "page": "front"
+  },
+  "n_StartDownload": {
+   "x": 720,
+   "y": 0,
+   "w": 300,
+   "text": "Start download dialog: file, source, category chips, Save to with Browse, Download later. Try picking a category (destination follows), stage validation, editing the path. Tweaks: accent, motion, theme, density. Stands for StartDownloadWindow.xaml; messages are the real ValidationText strings. Category chips replace the ComboBox. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "capture"
+  },
+  "n_CaptureArrive": {
+   "x": 2260,
+   "y": 0,
+   "w": 300,
+   "text": "A paused Chrome download flies as a chip into the start dialog, then fields land in order. Tweaks: accent, motion, theme, density; motion off shows the landed dialog. Stands for the extension, native host and OpenStartDialog. Browser is a quiet stand-in, not real Chrome. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "capture"
+  },
+  "n_StartInvalid": {
+   "x": 3940,
+   "y": 0,
+   "w": 300,
+   "text": "Inline error on the URL box: coral ring, shake, message lane that never moves the layout. Try stage notHttp/malformed/fixed, type a URL, press Add URL. Tweaks: accent, motion, theme, density. Stands for AddUrl_Click, which today only writes the message to the footer. Inline field error is proposed. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "capture"
+  },
+  "t_capture": {
+   "x": 0,
+   "y": -300,
+   "text": "Capture and start — How a download enters: the Start download dialog, a Chrome capture flying in, and the URL error state. Real fields from StartDownloadWindow.xaml.",
+   "kind": "title1",
+   "maxW": 4240,
+   "page": "capture"
+  },
+  "n_ProgressActive": {
+   "x": 700,
+   "y": 0,
+   "w": 300,
+   "text": "Progress window downloading: bar with moving sheen, bytes, speed, remaining, then CHUNKS: 4 range chunks filling at different speeds. Try Pause, Cancel transfer, stage, chunkCount (1 hides chunks). Tweaks: accent, motion, theme, density. Stands for DownloadProgressWindow: StateText, BytesText, RateText, RemainingText, plus the new per-chunk progress. Window drawn 600 tall to fit chunks. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "transfer"
+  },
+  "n_ProgressPaused": {
+   "x": 1780,
+   "y": 0,
+   "w": 300,
+   "text": "Paused: amber bar, pulsing state dot, real \"Waiting for data\" and \"Time remaining unknown\"; chunk bars hold still. Try Resume, stage, chunkCount. Tweaks: accent, motion, theme, density. Stands for the Paused state and ResumeButton. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "transfer"
+  },
+  "n_ProgressFailed": {
+   "x": 2860,
+   "y": 0,
+   "w": 300,
+   "text": "Failed: card shake, coral pulse on \"The transfer needs attention\" panel, Retry; chunks show where each range stopped. Try Retry, stage, chunkCount. Tweaks: accent, motion, theme, density. Stands for ErrorPanel and RetryStatus. A Retry button does not exist in the app today; the error copy is sample text. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "transfer"
+  },
+  "n_ProgressDone": {
+   "x": 3940,
+   "y": 0,
+   "w": 300,
+   "text": "Completed: ring and check draw on with a burst; Open file and Show in folder; all 4 chunks finished. Try stage, chunkCount. Tweaks: accent, motion, theme, density. Stands for \"Download complete\". Open file and Show in folder are proposed; today only Close shows. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "transfer"
+  },
+  "t_transfer": {
+   "x": 0,
+   "y": -300,
+   "text": "Transfer windows — The per-transfer progress window in its four states: downloading, paused, error, completed, with per-chunk progress for range downloads. Real fields from DownloadProgressWindow.xaml.",
+   "kind": "title1",
+   "maxW": 4240,
+   "page": "transfer"
+  },
+  "n_BrotherSettings": {
+   "x": 800,
+   "y": 0,
+   "w": 300,
+   "text": "Settings with the room timeline filling in sequence; each period is a whole number plus a unit (seconds to years, window seconds to hours) and a live caption says when the limit starts and how long it lasts. Try stage (Now marker), editing values, the two switches, Save settings to see validation (up to 100 years; window 1 second to 24 hours). Tweaks: accent, motion, theme, density. Stands for BrotherModeDialog.xaml; example values, not defaults. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "brother"
+  },
+  "n_BrotherActive": {
+   "x": 2480,
+   "y": 0,
+   "w": 300,
+   "text": "Brother Mode banner with timeline, throttled rows in amber with their chunk bars, a single-connection small file marked exempt. Try stage grace/limited/window and Turn off. Tweaks: accent, motion, theme, density. Stands for GetSpeedLimit and the \"Brother is mad · On\" button. Banner and per-row limit labels are proposed. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "brother"
+  },
+  "t_brother": {
+   "x": 0,
+   "y": -300,
+   "text": "Brother Mode — Brother Mode settings with the room timeline, and the queue while the limit is active. Durations take any unit from seconds to years.",
+   "kind": "title1",
+   "maxW": 2780,
+   "page": "brother"
+  },
+  "n_CommandPalette": {
+   "x": 1300,
+   "y": 0,
+   "w": 300,
+   "text": "Ctrl+Shift+F palette over the queue: actions, settings and downloads, scope chips, regex toggle with an inline error for a bad pattern. Try typing, the .* toggle, scopes, stage typing/regex/noResults. Tweaks: accent, motion, theme, density. Not in the app; needs a real command registry. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "palette"
+  },
+  "n_SettingsPanel": {
+   "x": 2680,
+   "y": 0,
+   "w": 300,
+   "text": "Appearance settings: theme, accent, motion switch, density, language mode (English, Cantonese-style, bilingual) with live preview. Every control restyles this board. Tweaks: accent, motion, theme, density. No Settings window exists; UserSettings.cs holds only download data. Cantonese copy needs a native reviewer. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "palette"
+  },
+  "n_Notifications": {
+   "x": 4360,
+   "y": 0,
+   "w": 300,
+   "text": "Non-blocking notification centre and a toast stack with a countdown. Try stage centre/toasts, itemCount, dismiss and Clear all. Tweaks: accent, motion, theme, density. Stands for FooterText messages promoted to notifications; not built. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "palette"
+  },
+  "t_palette": {
+   "x": 0,
+   "y": -300,
+   "text": "Palette, settings and notifications — Proposed surfaces the app does not have yet: Ctrl+Shift+F command palette with regex, a Settings window and a notification centre.",
+   "kind": "title1",
+   "maxW": 4660,
+   "page": "palette"
+  },
+  "n_SiteHome": {
+   "x": 1480,
+   "y": 0,
+   "w": 300,
+   "text": "Guides home filling the page: hero, delivery callout, status strip, task cards, walkthrough rail. Try ticking steps, Reset, the .* toggle, theme button. Tweaks: accent, motion, theme, density. Stands for pageHome() in site/app.js. Design only; the website is not deployed or checked.",
+   "fill": "teal",
+   "page": "site"
+  },
+  "n_SiteGuide": {
+   "x": 3340,
+   "y": 0,
+   "w": 300,
+   "text": "Capture from Chrome article: numbered capture path with a drawing line, recovery, On this page, checklist with two steps done. Try the checklist. Tweaks: accent, motion, theme, density. Stands for the capture route in app.js. Build and install remain pending; design only.",
+   "fill": "teal",
+   "page": "site"
+  },
+  "n_SiteFeatures": {
+   "x": 5200,
+   "y": 0,
+   "w": 300,
+   "text": "Feature status table with state pills (unverified, partial, unbuilt) and a counted legend; search filters rows, .* switches to pattern. Try itemCount (3-13) and searching. Tweaks: accent, motion, theme, density. Rows copied from featureRows in app.js; no row is marked complete. Design only.",
+   "fill": "teal",
+   "page": "site"
+  },
+  "n_SiteSettings": {
+   "x": 7060,
+   "y": 0,
+   "w": 300,
+   "text": "Guide settings: theme, accent, shell language, text size, six attention switches including Motion, reset. Controls restyle the board. Tweaks: accent, motion, theme, density. Stands for pageSettings() in app.js; accent is new. These settings do not configure the app. Design only.",
+   "fill": "teal",
+   "page": "site"
+  },
+  "n_SitePhone": {
+   "x": 430,
+   "y": 1020,
+   "w": 300,
+   "text": "Mobile home at 390 wide: collapsed nav behind the menu button, hero, callout, task cards, walkthrough pill. Try the menu (or stage navOpen) and the pill. Tweaks: accent, motion, theme, density. The current styles.css has no designed phone layout; this is proposed. Design only.",
+   "fill": "teal",
+   "page": "site"
+  },
+  "t_site": {
+   "x": 0,
+   "y": -300,
+   "text": "Documentation website — Redesign of the guides website (site/index.html, styles.css, app.js): left rail with regex search, top bar with tabs, right walkthrough rail. Desktop and mobile layouts.",
+   "kind": "title1",
+   "maxW": 7360,
+   "page": "site"
+  }
+ },
+ "designSystems": []
+}

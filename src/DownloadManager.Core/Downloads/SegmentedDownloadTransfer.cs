@@ -25,6 +25,8 @@ internal sealed class SegmentedDownloadTransfer
     private readonly SemaphoreSlim _writeGate = new(1, 1);
     private readonly object _progressSync = new();
     private long _received;
+    private long[] _chunkDone = [];
+    private long[] _chunkSize = [];
     private long _rateWindowBytes;
     private readonly Stopwatch _rateClock = Stopwatch.StartNew();
     private readonly Stopwatch _persistClock = Stopwatch.StartNew();
@@ -81,6 +83,9 @@ internal sealed class SegmentedDownloadTransfer
         }
 
         Interlocked.Exchange(ref _received, offsets.Sum());
+        _chunkSize = ranges.Select(range => range.End - range.Start + 1).ToArray();
+        _chunkDone = offsets.ToArray();
+        PublishChunks();
         _receivedChanged(ReceivedBytes);
         using var linkedCancellation = CancellationTokenSource.CreateLinkedTokenSource(_token);
         var workers = Enumerable.Range(0, segmentCount)
@@ -88,7 +93,7 @@ internal sealed class SegmentedDownloadTransfer
             {
                 try
                 {
-                    await DownloadRangeAsync(ranges[index], partPaths[index], offsets[index],
+                    await DownloadRangeAsync(index, ranges[index], partPaths[index], offsets[index],
                         probe, linkedCancellation.Token).ConfigureAwait(false);
                 }
                 catch (RangeRejectedException)
@@ -121,6 +126,7 @@ internal sealed class SegmentedDownloadTransfer
         }
 
         _token.ThrowIfCancellationRequested();
+        PublishChunks();
         var assemblyPath = _item.Destination + $".{_item.Id:N}.download-manager-assembling";
         try
         {
@@ -186,7 +192,17 @@ internal sealed class SegmentedDownloadTransfer
             etag?.ToString(), lastModified);
     }
 
-    private async Task DownloadRangeAsync(ByteRange range, string path, long existing,
+    private void PublishChunks()
+    {
+        var progress = new double[_chunkSize.Length];
+        for (var index = 0; index < progress.Length; index++)
+            progress[index] = _chunkSize[index] > 0
+                ? Math.Clamp((double)Interlocked.Read(ref _chunkDone[index]) / _chunkSize[index], 0, 1)
+                : 1;
+        _item.ChunkProgress = progress;
+    }
+
+    private async Task DownloadRangeAsync(int chunk, ByteRange range, string path, long existing,
         ProbeResult probe, CancellationToken token)
     {
         var start = range.Start + existing;
@@ -235,7 +251,7 @@ internal sealed class SegmentedDownloadTransfer
                 throw new TransientDownloadException(null);
             }
             if (read == 0) throw new RangeRejectedException();
-            await WriteThrottledAsync(output, buffer.AsMemory(0, read), token).ConfigureAwait(false);
+            await WriteThrottledAsync(chunk, output, buffer.AsMemory(0, read), token).ConfigureAwait(false);
             written += read;
         }
         int trailingRead;
@@ -247,7 +263,7 @@ internal sealed class SegmentedDownloadTransfer
         await output.FlushAsync(token).ConfigureAwait(false);
     }
 
-    private async Task WriteThrottledAsync(Stream output, ReadOnlyMemory<byte> bytes, CancellationToken token)
+    private async Task WriteThrottledAsync(int chunk, Stream output, ReadOnlyMemory<byte> bytes, CancellationToken token)
     {
         await _writeGate.WaitAsync(token).ConfigureAwait(false);
         try
@@ -263,11 +279,13 @@ internal sealed class SegmentedDownloadTransfer
             }
             await output.WriteAsync(bytes, token).ConfigureAwait(false);
             Interlocked.Add(ref _received, bytes.Length);
+            Interlocked.Add(ref _chunkDone[chunk], bytes.Length);
             lock (_progressSync)
             {
                 _rateWindowBytes += bytes.Length;
                 if (_rateClock.Elapsed >= TimeSpan.FromMilliseconds(500))
                 {
+                    PublishChunks();
                     _rateChanged(_rateWindowBytes / Math.Max(_rateClock.Elapsed.TotalSeconds, 0.001));
                     _rateWindowBytes = 0;
                     _rateClock.Restart();

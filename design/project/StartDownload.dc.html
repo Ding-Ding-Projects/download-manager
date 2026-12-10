@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Start download</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1018}
+.dm{position:relative;overflow:hidden;font-family:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;font-size:13px;line-height:1.4;box-sizing:border-box}
+.dm *{box-sizing:border-box}
+.dm button,.dm input{font-family:inherit}
+.dm button{cursor:pointer}
+.dm button:focus-visible,.dm [tabindex]:focus-visible{outline:2px solid #2DD4BF;outline-offset:2px}
+.dm .fld:focus-within{box-shadow:0 0 0 3px rgba(45,212,191,0.35)}
+.dm input::placeholder{color:currentColor;opacity:0.66}
+.dm .ttl{font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;letter-spacing:-0.01em}
+.dm .ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dm .i{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dm .b{padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap}
+.dm .lb{font-size:11px;font-weight:600;letter-spacing:0.06em}
+.dm .kb{font-size:11px;line-height:16px;padding:1px 6px;border-radius:6px;white-space:nowrap}
+.dm .in{flex:1;min-width:0;height:100%;border:0;background:transparent;font-size:13px;outline:none}
+.dm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dm .aur{position:absolute;border-radius:50%;filter:blur(56px);pointer-events:none}
+.dm .a1{animation:dmA 26s ease-in-out infinite alternate}
+.dm .a2{animation:dmB 30s ease-in-out infinite alternate}
+.dm .a3{animation:dmC 19s ease-in-out infinite alternate}
+@keyframes dmA{to{transform:translate(150px,90px) scale(1.12)}}
+@keyframes dmB{to{transform:translate(-170px,-70px) scale(0.9)}}
+@keyframes dmC{to{transform:translate(-90px,120px) scale(1.2)}}
+.dm .sheen{position:relative;overflow:hidden}
+.dm .sheen::after{content:"";position:absolute;inset:0;transform:translateX(-110%);background:linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent);animation:dmSheen 1.9s cubic-bezier(.45,0,.1,1) infinite}
+@keyframes dmSheen{to{transform:translateX(110%)}}
+.dm .pulse{animation:dmPulse 1.6s ease-in-out infinite}
+@keyframes dmPulse{50%{opacity:0.35;transform:scale(0.8)}}
+.dm .rise{animation:dmRise 0.8s cubic-bezier(.25,.8,.25,1) both}
+@keyframes dmRise{from{opacity:0;transform:translateY(10px)}}
+.dm .wc:hover{background:rgba(127,127,127,0.16)!important}
+.dm .wx:hover{background:#C42B1C!important;color:#FFFFFF!important}
+.dm .hv{transition:filter .15s,background-color .2s,color .2s}
+.dm .hv:hover{filter:brightness(1.1)}
+.mo-off *,.mo-off *::before,.mo-off *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.dm *,.dm *::before,.dm *::after{animation:none!important;transition:none!important}}
+.dm .shake{animation:dmShake 5s cubic-bezier(.36,.07,.19,.97) infinite}
+@keyframes dmShake{0%{transform:translateX(0)}2%{transform:translateX(-8px)}4%{transform:translateX(7px)}6%{transform:translateX(-5px)}8%{transform:translateX(3px)}10%,100%{transform:translateX(0)}}
+</style>
+</helmet>
+<div class="{{t.mo}}" style="width:680px;height:690px;background:{{t.ground}};color:{{t.text}}">
+<div class="aur a1" style="width:340px;height:340px;left:-81px;top:-207px;background:{{t.b1g}}"></div><div class="aur a2" style="width:306px;height:306px;left:408px;top:241px;background:{{t.b2g}}"></div><div class="aur a3" style="width:237px;height:237px;left:204px;top:379px;background:{{t.b3g}}"></div>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column"><div style="height:40px;flex:none;display:flex;align-items:center;gap:10px;padding-left:16px;border-bottom:1px solid {{t.line}};background:{{t.glass}};position:relative"><span aria-hidden="true" style="width:24px;height:24px;border-radius:8px;background:{{t.accent}};color:#06121A;display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="14" height="14" viewBox="0 0 24 24" stroke-width="2.25" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></span><span style="font-size:13px;font-weight:600;white-space:nowrap">Start download</span><div style="flex:1"></div><button class="wc wx" aria-label="Close" style="width:46px;height:100%;border:0;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div style="flex:1;min-height:0;padding:20px 24px 24px;display:flex;flex-direction:column;gap:16px"><div><div class="ttl" style="font-size:24px;font-weight:700;line-height:1.25">Start this download</div><div style="font-size:13px;color:{{t.muted}};margin-top:4px">Review the file and destination before the manager starts transferring it.</div></div><div style="flex:1;min-height:0;background:{{t.glass}};border:1px solid {{t.border}};backdrop-filter:blur(24px) saturate(140%);border-radius:20px;padding:{{t.pad}};display:flex;flex-direction:column;gap:{{t.gap}}"><div style="display:flex;gap:12px;align-items:center"><span aria-hidden="true" style="width:44px;height:44px;flex:none;border-radius:12px;background:{{t.accentSoft}};color:{{t.accentInk}};font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">EXE</span><div style="min-width:0"><div class="lb" style="color:{{t.muted}}">FILE</div><div class="ell" style="font-size:16px;font-weight:600;margin-top:2px">VSCodeUserSetup-x64-1.96.2.exe</div><div style="font-size:12px;color:{{t.muted}}">110 MB · application/x-msdownload</div></div></div><div><div class="lb" style="color:{{t.muted}}">SOURCE</div><div class="ell" style="margin-top:4px;color:{{t.muted}}">https://update.code.visualstudio.com/1.96.2/win32-x64-user/stable</div></div><div><div class="lb" style="color:{{t.muted}};margin-bottom:6px">CATEGORY</div><div role="radiogroup" aria-label="Download category" style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{cats}}" as="c" hint-placeholder-count="7"><button role="radio" aria-checked="{{c.on}}" class="hv" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button></sc-for></div></div><div><label for="dest"><div class="lb" style="color:{{t.muted}};margin-bottom:6px">SAVE TO</div></label><div class="{{shakeCls}}" style="display:flex;gap:8px"><div class="fld" style="flex:1;display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:12px;background:{{t.field}};color:{{t.muted}};{{destRing}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg><input id="dest" aria-invalid="{{err}}" aria-describedby="dest-msg" value="{{dest}}" onInput="{{onDest}}" placeholder="Choose a folder and file name" class="in" style="color:{{t.text}}"></input></div><button class="hv b" style="height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}};height:40px">Browse</button></div><div id="dest-msg" role="{{msgRole}}" class="ell" style="height:18px;margin-top:6px;font-size:12px;{{msgStyle}}">{{msg}}</div></div><div style="border-radius:14px;background:{{t.glass}};border:1px solid {{t.border}};padding:12px 14px"><div style="display:flex;align-items:center;gap:8px;font-weight:600"><span style="color:{{t.accentInk}};display:inline-flex"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>Download later</div><div style="font-size:12px;color:{{t.muted}};margin:2px 0 10px">Choose a local time. The file will stay in the queue until then.</div><div style="display:flex;gap:12px"><label class="fld" style="flex:1;display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:12px;background:{{t.field}};border:1px solid {{t.border}};color:{{t.muted}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><span class="sr">Download later date</span><input value="Thu 11 Dec 2026" readonly="readonly" class="in" style="color:{{t.text}}"></input></label><label class="fld" style="width:150px;display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:12px;background:{{t.field}};border:1px solid {{t.border}};color:{{t.muted}}"><span class="sr">Download later time</span><input value="{{time}}" onInput="{{onTime}}" title="24-hour local time, HH:mm" class="in" style="color:{{t.text}}"></input><span style="font-size:11px">HH:mm</span></label></div></div></div><div style="display:flex;justify-content:flex-end;align-items:center;gap:8px"><span role="status" style="margin-right:auto;font-size:12px;color:{{t.muted}}">{{status}}</span><button class="hv b" style="height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}}">Cancel</button><button class="hv" onClick="{{later}}" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}}">Download later</button><button class="hv" onClick="{{go}}" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};padding:0 16px;border:1px solid transparent;background:{{t.accent}};color:#06121A"><svg class="i" width="16" height="16" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>Download</button></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#38BDF8","#F59E0B","#FB7185"]},"motion":{"editor":"boolean","default":true},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"density":{"editor":"enum","options":["comfortable","compact"],"default":"comfortable"},"stage":{"editor":"enum","options":["ready","validation"],"default":"ready"},"$preview":{"width":680,"height":690}}'>
+class Component extends DCLogic {
+  base() {
+    const p = this.props || {}, s = this.state || {};
+    const accent = s.accent ?? p.accent ?? '#2DD4BF';
+    const theme = s.theme ?? p.theme ?? 'dark';
+    const motion = s.motion ?? p.motion ?? true;
+    const density = s.density ?? p.density ?? 'comfortable';
+    const dark = theme !== 'light', compact = density === 'compact';
+    const h = String(accent).replace('#', '');
+    const r = parseInt(h.slice(0, 2), 16) || 0, g = parseInt(h.slice(2, 4), 16) || 0, b = parseInt(h.slice(4, 6), 16) || 0;
+    const hx = (k) => '#' + [r, g, b].map(v => Math.round(v * k).toString(16).padStart(2, '0')).join('');
+    const rgba = (a) => 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+    const t = dark ? {ground:'#0B1018',glass:'rgba(255,255,255,0.06)',glass2:'rgba(255,255,255,0.09)',glass3:'rgba(255,255,255,0.14)',border:'rgba(255,255,255,0.12)',line:'rgba(255,255,255,0.08)',text:'#EEF3F8',muted:'#9AA8B8',field:'rgba(4,8,14,0.38)',scrim:'rgba(5,8,13,0.6)',solid:'#141C27',success:'#4ADE80',warning:'#F59E0B',danger:'#FB7185',warnSoft:'rgba(245,158,11,0.14)',dangerSoft:'rgba(251,113,133,0.14)',successSoft:'rgba(74,222,128,0.14)',b1:'rgba(20,184,166,0.42)',b2:'rgba(56,189,248,0.30)',b3:'rgba(245,158,11,0.20)',shadow:'0 30px 70px rgba(0,0,0,0.5)'}
+      : {ground:'#EEF2F6',glass:'rgba(255,255,255,0.7)',glass2:'rgba(255,255,255,0.88)',glass3:'rgba(15,23,42,0.08)',border:'rgba(15,23,42,0.08)',line:'rgba(15,23,42,0.08)',text:'#0F172A',muted:'#475569',field:'rgba(255,255,255,0.92)',scrim:'rgba(226,232,240,0.6)',solid:'#FFFFFF',success:'#15803D',warning:'#B45309',danger:'#BE123C',warnSoft:'rgba(245,158,11,0.16)',dangerSoft:'rgba(251,113,133,0.16)',successSoft:'rgba(74,222,128,0.2)',b1:'rgba(20,184,166,0.26)',b2:'rgba(56,189,248,0.22)',b3:'rgba(245,158,11,0.16)',shadow:'0 30px 70px rgba(15,23,42,0.18)'};
+    t.accent = accent; t.accentInk = dark ? accent : hx(0.5); t.accentSoft = rgba(dark ? 0.16 : 0.14); t.accentLine = rgba(0.5); t.accentGlow = rgba(0.35);
+    t.mo = motion ? 'dm' : 'dm mo-off'; t.dark = dark; t.compact = compact;
+    t.ctl = compact ? '32px' : '36px'; t.rowH = compact ? '48px' : '62px'; t.pad = compact ? '14px' : '20px'; t.gap = compact ? '10px' : '16px';
+    t.b1g = 'radial-gradient(circle,' + t.b1 + ' 0%,rgba(20,184,166,0) 68%)';
+    t.b2g = 'radial-gradient(circle,' + t.b2 + ' 0%,rgba(56,189,248,0) 68%)';
+    t.b3g = 'radial-gradient(circle,' + t.b3 + ' 0%,rgba(245,158,11,0) 68%)';
+    return t;
+  }
+  renderVals() {
+    const t = this.base(); const p = this.props || {}, s = this.state || {};
+    const stage = s.stage ?? p.stage ?? 'ready';
+    const fn = 'VSCodeUserSetup-x64-1.96.2.exe';
+    const folders = {Software:'D:\\Downloads\\Software',Video:'D:\\Videos',Audio:'D:\\Music',Documents:'D:\\Documents',Archives:'D:\\Downloads\\Archives',Images:'D:\\Pictures',Other:'D:\\Downloads'};
+    const cat = s.cat ?? 'Software';
+    const dest = s.dest ?? (stage === 'validation' ? '' : folders[cat] + '\\' + fn);
+    const err = !dest.trim();
+    const cats = Object.keys(folders).map(c => ({label:c, on:c === cat ? 'true' : 'false',
+      style:'height:30px;padding:0 12px;border-radius:10px;font-size:12px;font-weight:600;border:1px solid ' + (c === cat ? t.accentLine : t.border) + ';background:' + (c === cat ? t.accentSoft : t.glass) + ';color:' + (c === cat ? t.accentInk : t.text),
+      pick:() => this.setState({cat:c, dest:folders[c] + '\\' + fn})}));
+    return {t, accent:t.accent, cats, dest, err:err ? 'true' : 'false',
+      shakeCls:err ? 'shake' : '', destRing:'border:1px solid ' + (err ? t.danger : t.border) + (err ? ';box-shadow:0 0 0 3px ' + t.dangerSoft : ''),
+      msgRole:err ? 'alert' : 'status', msgStyle:'color:' + (err ? t.danger : t.muted),
+      msg:err ? 'Choose where to save the file.' : 'Default folder for ' + cat + ': ' + folders[cat],
+      onDest:(e) => this.setState({dest:e.target.value}), time:s.time ?? '22:00', onTime:(e) => this.setState({time:e.target.value}),
+      status:s.status || '', later:() => this.setState({status:err ? '' : 'Queued for Thu 11 Dec, 22:00.'}),
+      go:() => this.setState({status:err ? '' : 'Added. The progress window opens next.'}), openPalette:() => {}};
+  }
+}
+</script>
+</body>
+</html>

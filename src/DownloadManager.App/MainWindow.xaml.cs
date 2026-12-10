@@ -2,12 +2,15 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO;
 using System.Text.Json;
+using System.Text.RegularExpressions;
+using System.Windows.Controls;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
 using DownloadManager.App.Bridge;
 using DownloadManager.App.Dialogs;
 using DownloadManager.App.Settings;
+using DownloadManager.App.Theme;
 using DownloadManager.Core.Downloads;
 using DownloadManager.Core.Plugins;
 
@@ -21,6 +24,8 @@ public partial class MainWindow : Window
     private readonly NativeCapturePipeServer _captureServer;
     private readonly ICollectionView _itemsView;
     private QueueFilter _filter;
+    private readonly HashSet<Guid> _freshItems = [];
+    private bool _applyingSettings;
 
     public ObservableCollection<DownloadItem> Items => _downloads.Items;
     public DownloadItem? SelectedItem { get; set; }
@@ -28,8 +33,12 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        WindowFrame.Attach(this);
         DataContext = this;
         _settings.Load();
+        WindowFrame.ApplyAccent(_settings.Current.AccentHex);
+        Motion.Initialize(_settings.Current.MotionEnabled);
+        LoadAppearanceControls();
         _downloads = new DownloadCoordinator();
         _downloads.BrotherMode = _settings.Current.BrotherMode;
         _downloads.BrotherModeStartedAt = DateTimeOffset.Now;
@@ -43,13 +52,17 @@ public partial class MainWindow : Window
         Loaded += MainWindow_Loaded;
         UpdateQueueSummary();
         UpdateBrotherButton();
-        if (_downloads.PersistenceError is { } persistenceError) FooterText.Text = persistenceError;
+        if (_downloads.PersistenceError is { } persistenceError) Notify(persistenceError);
     }
 
     private void MainWindow_Loaded(object sender, RoutedEventArgs e)
     {
         _captureServer.Start();
         BridgeStatusText.Text = "Ready for browser requests";
+        BridgeDot.Fill = (System.Windows.Media.Brush)FindResource("AccentBrush");
+        Motion.Cascade(RailPanel, QueuePanel);
+        StartAmbientMotion();
+        Motion.Changed += (_, _) => Dispatcher.BeginInvoke(StartAmbientMotion);
         foreach (var item in Items.Where(item => item.State is not (DownloadState.Completed or DownloadState.Canceled)).ToArray())
             ShowProgressWindow(item);
     }
@@ -58,6 +71,7 @@ public partial class MainWindow : Window
     {
         UrlBox.Focus();
         UrlBox.SelectAll();
+        Motion.Entrance(UrlBar, 0, 8);
     }
 
     private void AddUrl_Click(object sender, RoutedEventArgs e)
@@ -65,7 +79,8 @@ public partial class MainWindow : Window
         var value = UrlBox.Text.Trim();
         if (!Uri.TryCreate(value, UriKind.Absolute, out var source) || source.Scheme is not ("http" or "https"))
         {
-            FooterText.Text = "Enter a direct HTTP or HTTPS download URL.";
+            Notify("Enter a direct HTTP or HTTPS download URL.");
+            Motion.Shake(UrlBar);
             UrlBox.Focus();
             return;
         }
@@ -86,15 +101,16 @@ public partial class MainWindow : Window
         var dialog = new StartDownloadWindow(candidate, _settings) { Owner = this, Topmost = true };
         if (dialog.ShowDialog() != true || dialog.Request is null)
         {
-            FooterText.Text = "No queue item was added.";
+            Notify("No queue item was added.");
             return false;
         }
 
         var item = _downloads.Enqueue(dialog.Request);
+        Motion.Ripple(MarkPulse, 1.9, 900);
         ShowProgressWindow(item);
-        FooterText.Text = item.Request.NotBefore is { } later
+        Notify(item.Request.NotBefore is { } later
             ? $"Added for {later.ToLocalTime():g}."
-            : "Download added to the queue.";
+            : "Download added to the queue.");
         return true;
     }
 
@@ -147,7 +163,10 @@ public partial class MainWindow : Window
     {
         if (e.NewItems is not null)
             foreach (DownloadItem item in e.NewItems)
+            {
                 item.PropertyChanged += Item_PropertyChanged;
+                _freshItems.Add(item.Id);
+            }
         if (e.OldItems is not null)
             foreach (DownloadItem item in e.OldItems)
                 item.PropertyChanged -= Item_PropertyChanged;
@@ -166,7 +185,7 @@ public partial class MainWindow : Window
 
     private void Downloads_PersistenceFailed(string message)
     {
-        Dispatcher.BeginInvoke(() => FooterText.Text = message);
+        Dispatcher.BeginInvoke(() => Notify(message));
     }
 
     private bool MatchesCurrentFilter(object value)
@@ -183,10 +202,12 @@ public partial class MainWindow : Window
 
     private void SetFilter(QueueFilter filter, string title)
     {
+        if (_itemsView is null || QueueTitleText is null) return;
         _filter = filter;
         QueueTitleText.Text = title;
         _itemsView.Refresh();
         UpdateQueueSummary();
+        Motion.Entrance(QueueGrid, 0, 10);
     }
 
     private void ShowAll_Click(object sender, RoutedEventArgs e) => SetFilter(QueueFilter.All, "All downloads");
@@ -202,6 +223,11 @@ public partial class MainWindow : Window
         QueueSummaryText.Text = Items.Count == 0
             ? "No transfers yet"
             : $"{active} active · {completed} complete · {failed} need attention";
+        AllCount.Text = Items.Count.ToString();
+        ActiveCount.Text = active.ToString();
+        CompletedCount.Text = completed.ToString();
+        AttentionCount.Text = failed.ToString();
+        AttentionBadge.Visibility = failed > 0 ? Visibility.Visible : Visibility.Collapsed;
         EmptyState.Visibility = Items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         QueueGrid.Visibility = Items.Count == 0 ? Visibility.Hidden : Visibility.Visible;
     }
@@ -239,7 +265,7 @@ public partial class MainWindow : Window
         var updated = existing with { Enabled = !existing.Enabled };
         if (updated.Enabled && !existing.Enabled) _downloads.BrotherModeStartedAt = DateTimeOffset.Now;
         ApplyBrotherSettings(updated);
-        FooterText.Text = updated.Enabled ? "Brother Mode is active." : "Brother Mode is off.";
+        Notify(updated.Enabled ? "Brother Mode is active." : "Brother Mode is off.");
     }
 
     private void BrotherModeSettings_Click(object sender, RoutedEventArgs e)
@@ -249,7 +275,7 @@ public partial class MainWindow : Window
         var wasEnabled = _settings.Current.BrotherMode.Enabled;
         if (!wasEnabled && dialog.UpdatedSettings.Enabled) _downloads.BrotherModeStartedAt = DateTimeOffset.Now;
         ApplyBrotherSettings(dialog.UpdatedSettings);
-        FooterText.Text = "Brother Mode settings saved.";
+        Notify("Brother Mode settings saved.");
     }
 
     private void ApplyBrotherSettings(BrotherModeSettings settings)
@@ -261,7 +287,10 @@ public partial class MainWindow : Window
 
     private void UpdateBrotherButton()
     {
-        BrotherModeButton.Content = _settings.Current.BrotherMode.Enabled ? "Brother is mad · On" : "Brother is mad";
+        var enabled = _settings.Current.BrotherMode.Enabled;
+        BrotherModeButton.Content = enabled ? "Brother is mad · On" : "Brother is mad";
+        BrotherStateText.Text = enabled ? "Active" : "Off";
+        BrotherStateText.Foreground = (System.Windows.Media.Brush)FindResource(enabled ? "WarmBrush" : "MutedBrush");
     }
 
     private void Window_Closing(object? sender, CancelEventArgs e)
@@ -269,6 +298,250 @@ public partial class MainWindow : Window
         _captureServer.Dispose();
         _downloads.Dispose();
     }
+
+    private void QueueGrid_LoadingRow(object? sender, DataGridRowEventArgs e)
+    {
+        if (e.Row.Item is DownloadItem item && _freshItems.Remove(item.Id))
+            Motion.Entrance(e.Row, 0, 24);
+    }
+
+    private void StartAmbientMotion()
+    {
+        Motion.Ripple(BridgePulse, 2.6, 1800, forever: true);
+        Motion.Ripple(EmptyRing, 1.5, 2400, forever: true);
+    }
+
+    private void Notify(string message)
+    {
+        FooterText.Text = message;
+        var toast = new Border
+        {
+            Style = (Style)FindResource("GlassPanel"),
+            Background = (System.Windows.Media.Brush)FindResource("PopupBrush"),
+            Padding = new Thickness(16, 12, 16, 12),
+            Margin = new Thickness(0, 8, 0, 0),
+            Child = new TextBlock
+            {
+                Text = message,
+                TextWrapping = TextWrapping.Wrap,
+                Foreground = (System.Windows.Media.Brush)FindResource("InkBrush"),
+                FontSize = 13
+            }
+        };
+        System.Windows.Automation.AutomationProperties.SetLiveSetting(toast, System.Windows.Automation.AutomationLiveSetting.Polite);
+        ToastHost.Children.Add(toast);
+        while (ToastHost.Children.Count > 3) ToastHost.Children.RemoveAt(0);
+        Motion.Entrance(toast, 0, 20);
+        var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(4.5) };
+        timer.Tick += (_, _) =>
+        {
+            timer.Stop();
+            Motion.FadeOut(toast, () => ToastHost.Children.Remove(toast));
+        };
+        timer.Start();
+    }
+
+    // Appearance settings
+
+    private void LoadAppearanceControls()
+    {
+        _applyingSettings = true;
+        MotionSwitch.IsChecked = _settings.Current.MotionEnabled;
+        var accent = _settings.Current.AccentHex;
+        foreach (var swatch in new[] { AccentTeal, AccentSky, AccentAmber, AccentCoral })
+            swatch.IsChecked = string.Equals(swatch.Tag as string, accent, StringComparison.OrdinalIgnoreCase);
+        _applyingSettings = false;
+    }
+
+    private void Accent_Checked(object sender, RoutedEventArgs e)
+    {
+        if (_applyingSettings || sender is not RadioButton { Tag: string hex }) return;
+        WindowFrame.ApplyAccent(hex);
+        _settings.Save(_settings.Current with { AccentHex = hex });
+        _itemsView?.Refresh();
+    }
+
+    private void MotionSwitch_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_applyingSettings) return;
+        var enabled = MotionSwitch.IsChecked == true;
+        Motion.SetUserEnabled(enabled);
+        _settings.Save(_settings.Current with { MotionEnabled = enabled });
+        Notify(enabled ? "Animations are on." : "Animations are off.");
+    }
+
+    // Overlays
+
+    private void OpenSettings_Click(object sender, RoutedEventArgs e) => ShowOverlay(SettingsOverlay, SettingsCard, MotionSwitch);
+
+    private void OpenPalette_Click(object sender, RoutedEventArgs e) => OpenPalette();
+
+    private void OpenPalette()
+    {
+        PaletteBox.Text = string.Empty;
+        RefreshPalette();
+        ShowOverlay(PaletteOverlay, PaletteCard, PaletteBox);
+    }
+
+    private void ShowOverlay(Grid overlay, Border card, IInputElement focusTarget)
+    {
+        CloseOverlays();
+        overlay.Visibility = Visibility.Visible;
+        Motion.Entrance(card, 0, -14);
+        Dispatcher.BeginInvoke(() => Keyboard.Focus(focusTarget), System.Windows.Threading.DispatcherPriority.Input);
+    }
+
+    private void CloseOverlays()
+    {
+        PaletteOverlay.Visibility = Visibility.Collapsed;
+        SettingsOverlay.Visibility = Visibility.Collapsed;
+    }
+
+    private void CloseOverlays_Click(object sender, RoutedEventArgs e) => CloseOverlays();
+
+    private void Overlay_MouseDown(object sender, MouseButtonEventArgs e) => CloseOverlays();
+
+    private void Card_MouseDown(object sender, MouseButtonEventArgs e) => e.Handled = true;
+
+    private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.F && Keyboard.Modifiers == (ModifierKeys.Control | ModifierKeys.Shift))
+        {
+            OpenPalette();
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Escape && (PaletteOverlay.IsVisible || SettingsOverlay.IsVisible))
+        {
+            CloseOverlays();
+            e.Handled = true;
+        }
+    }
+
+    // Command palette
+
+    private IEnumerable<PaletteEntry> PaletteEntries()
+    {
+        yield return new("\uE710", "Add a download", "Focus the URL field", "", () => AddDownload_Click(this, new RoutedEventArgs()));
+        yield return new("\uE8FD", "Show all downloads", "Queue filter", "", () => NavAll.IsChecked = true);
+        yield return new("\uE895", "Show downloads in progress", "Queue filter", "", () => NavActive.IsChecked = true);
+        yield return new("\uE930", "Show completed downloads", "Queue filter", "", () => NavCompleted.IsChecked = true);
+        yield return new("\uE7BA", "Show downloads that need attention", "Queue filter", "", () => NavAttention.IsChecked = true);
+        yield return new("\uE769", "Pause the selected download", "Transfer", "", () => PauseSelected_Click(this, new RoutedEventArgs()));
+        yield return new("\uE768", "Resume the selected download", "Transfer", "", () => ResumeSelected_Click(this, new RoutedEventArgs()));
+        yield return new("\uE711", "Cancel the selected download", "Transfer", "", () => CancelSelected_Click(this, new RoutedEventArgs()));
+        yield return new("\uE7E8", _settings.Current.BrotherMode.Enabled ? "Turn Brother Mode off" : "Turn Brother Mode on", "Brother Mode", "", () => BrotherMode_Click(this, new RoutedEventArgs()));
+        yield return new("\uE9E9", "Tune Brother Mode limits", "Brother Mode", "", () => BrotherModeSettings_Click(this, new RoutedEventArgs()));
+        yield return new("\uE713", "Open settings", "Settings", "", () => ShowOverlay(SettingsOverlay, SettingsCard, MotionSwitch));
+        yield return new("\uE916", Motion.UserEnabled ? "Turn animations off" : "Turn animations on", "Settings · Motion", "", () => MotionSwitch.IsChecked = !Motion.UserEnabled);
+        foreach (var swatch in new[] { AccentTeal, AccentSky, AccentAmber, AccentCoral })
+        {
+            var target = swatch;
+            yield return new("\uE790", $"Use the {System.Windows.Automation.AutomationProperties.GetName(target).ToLowerInvariant()}", "Settings · Accent", "", () => target.IsChecked = true);
+        }
+        foreach (var item in Items)
+        {
+            var download = item;
+            yield return new("\uE896", download.FileName, $"Download · {download.SourceHost} · {download.State}", "", () => OpenProgress(download));
+        }
+    }
+
+    private void RefreshPalette()
+    {
+        var query = PaletteBox.Text.Trim();
+        Func<string, bool> matches = _ => true;
+        PaletteStatus.Text = "Enter runs the highlighted item · Esc closes · .* switches to a regular expression";
+        if (query.Length > 0)
+        {
+            if (RegexToggle.IsChecked == true)
+            {
+                try
+                {
+                    var pattern = new Regex(query, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(200));
+                    matches = text => pattern.IsMatch(text);
+                }
+                catch (ArgumentException exception)
+                {
+                    PaletteStatus.Text = $"That pattern is not valid: {exception.Message}";
+                    PaletteList.ItemsSource = Array.Empty<PaletteEntry>();
+                    return;
+                }
+            }
+            else
+            {
+                matches = text => text.Contains(query, StringComparison.OrdinalIgnoreCase);
+            }
+        }
+
+        var results = new List<PaletteEntry>();
+        foreach (var entry in PaletteEntries())
+        {
+            try
+            {
+                if (matches(entry.Title) || matches(entry.Hint)) results.Add(entry);
+            }
+            catch (RegexMatchTimeoutException)
+            {
+                PaletteStatus.Text = "That pattern took too long to run. Try a simpler expression.";
+                break;
+            }
+        }
+        PaletteList.ItemsSource = results;
+        if (results.Count > 0) PaletteList.SelectedIndex = 0;
+        else if (query.Length > 0 && PaletteStatus.Text.StartsWith("Enter", StringComparison.Ordinal))
+            PaletteStatus.Text = "Nothing matches. Try fewer words.";
+    }
+
+    private void PaletteBox_TextChanged(object sender, TextChangedEventArgs e) => RefreshPalette();
+
+    private void RegexToggle_Changed(object sender, RoutedEventArgs e)
+    {
+        if (PaletteBox is null) return;
+        RefreshPalette();
+        PaletteBox.Focus();
+    }
+
+    private void PaletteBox_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        var count = PaletteList.Items.Count;
+        switch (e.Key)
+        {
+            case Key.Down when count > 0:
+                PaletteList.SelectedIndex = (PaletteList.SelectedIndex + 1) % count;
+                PaletteList.ScrollIntoView(PaletteList.SelectedItem);
+                e.Handled = true;
+                break;
+            case Key.Up when count > 0:
+                PaletteList.SelectedIndex = (PaletteList.SelectedIndex - 1 + count) % count;
+                PaletteList.ScrollIntoView(PaletteList.SelectedItem);
+                e.Handled = true;
+                break;
+            case Key.Enter:
+                RunSelectedPaletteEntry();
+                e.Handled = true;
+                break;
+        }
+    }
+
+    private void PaletteList_DoubleClick(object sender, MouseButtonEventArgs e) => RunSelectedPaletteEntry();
+
+    private void RunSelectedPaletteEntry()
+    {
+        if (PaletteList.SelectedItem is not PaletteEntry entry) return;
+        CloseOverlays();
+        entry.Run();
+    }
+
+    private void OpenProgress(DownloadItem item)
+    {
+        if (_progressWindows.TryGetValue(item.Id, out var existing))
+        {
+            existing.Activate();
+            return;
+        }
+        ShowProgressWindow(item);
+    }
+
+    private sealed record PaletteEntry(string Glyph, string Title, string Hint, string Shortcut, Action Run);
 
     private static string NameFrom(Uri uri)
     {

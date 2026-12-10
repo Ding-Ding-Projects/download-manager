@@ -192,6 +192,7 @@ public sealed class DownloadCoordinator : IDisposable
             }
         }
         item.TotalBytes = null;
+        item.ChunkProgress = [];
 
         var existing = File.Exists(temporaryPath) ? new FileInfo(temporaryPath).Length : 0;
         using var response = await SendResumeAwareAsync(item, existing, control.Token, value => existing = value).ConfigureAwait(false);

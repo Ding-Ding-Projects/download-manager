@@ -25,3 +25,7 @@ All segment writes pass through one per-download accounting point. Brother Mode 
 The official JDownloader source exposes per-download chunk controls and a global maximum-chunks setting. This implementation is a bounded source-derived capability slice: it uses a fixed maximum of four, supports HTTP range downloads and part recovery, and does not implement the wider plugin, per-host, per-download chunk policy, or full JDownloader parity.
 
 This lane changes source and documentation only. The built application, interruption and resume behavior, server compatibility fallback, aggregate rate cap, and progress-window behavior have not been verified here.
+
+## Chunk progress in the interface
+
+The transfer exposes each range's completion as `DownloadItem.ChunkProgress`, updated at most every half second and once more before assembly. The queue row shows one thin bar per chunk under the main progress bar, and the progress window lists every chunk with its percentage and how many have finished. A single-connection transfer clears the list, so neither surface shows chunks. This display is source-only; it has not been seen in a built application.

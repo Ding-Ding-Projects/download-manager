@@ -11,6 +11,8 @@ public sealed record UserSettings
         Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads", "Download Manager");
     public Dictionary<DownloadCategory, string> CategoryFolders { get; init; } = [];
     public BrotherModeSettings BrotherMode { get; init; } = new();
+    public bool MotionEnabled { get; init; } = true;
+    public string AccentHex { get; init; } = "#2DD4BF";
 
     public string FolderFor(DownloadCategory category) => CategoryFolders.TryGetValue(category, out var folder)
         ? folder

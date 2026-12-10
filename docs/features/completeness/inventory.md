@@ -26,9 +26,9 @@ The product surfaces are the Windows desktop app, the Chrome extension, the publ
 
 | Feature | Applies to | Current state |
 | --- | --- | --- |
-| material-design | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
+| material-design | Windows app · documentation website · Chrome extension | Partial. The Windows app and documentation website use the new Signal glass look (dark translucent panels over a moving color field, frameless window chrome, rebuilt controls) in source. The Chrome extension is not restyled. Windows build and runtime screenshots are unverified. |
 | workflow-navigation | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
-| motion | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
+| motion | Windows app · documentation website · Chrome extension | Partial. Windows app: window, panel, row, toast, completion, failure and timeline motion with a Settings switch that also respects the Windows animation setting. Website: page, card, progress and background motion that stops under reduced motion or the Motion and Low stimulation settings. Extension not covered; Windows runtime unverified. |
 | live-charts | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
 | clean-mess-reminder | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
 | update-coming-soon | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
@@ -48,7 +48,7 @@ The product surfaces are the Windows desktop app, the Chrome extension, the publ
 | extension-support | Windows app | Not implemented or not verified at this documentation snapshot. |
 | tabs | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
 | regex-search | Windows app · documentation website · Chrome extension · repository (a runnable builder for an repository with no UI) | Not implemented or not verified at this documentation snapshot. |
-| command-palette | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
+| command-palette | Windows app · documentation website · Chrome extension | Partial. The Windows app opens a Ctrl+Shift+F palette that searches actions, settings and downloads with an optional regular expression. The documentation website and extension do not have it yet. Runtime unverified. |
 | context-menus | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
 | menu-shortcuts | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
 | rich-controls | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
@@ -118,7 +118,7 @@ The product surfaces are the Windows desktop app, the Chrome extension, the publ
 | product-evidence | repository · documentation website · Windows app | Not implemented or not verified at this documentation snapshot. |
 | screen-recording | Windows app · repository | Not implemented or not verified at this documentation snapshot. |
 | design-reference-parity | Windows app · documentation website (any UI project with a checked-in design reference) | Not implemented or not verified at this documentation snapshot. |
-| design-folder | repository | Not implemented or not verified at this documentation snapshot. |
+| design-folder | repository | Partial. `design/` holds the redesign canvas index and every artboard source. Review against built screenshots is still open. |
 | cheap-jor-matrix | Windows app · documentation website | Not implemented or not verified at this documentation snapshot. |
 | public-visual-evidence-gallery | repository · documentation website | Not implemented or not verified at this documentation snapshot. |
 

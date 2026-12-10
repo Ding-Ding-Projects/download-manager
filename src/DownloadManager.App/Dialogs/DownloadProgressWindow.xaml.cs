@@ -1,5 +1,7 @@
 using System.ComponentModel;
 using System.Windows;
+using System.Windows.Media;
+using DownloadManager.App.Theme;
 using DownloadManager.Core.Downloads;
 
 namespace DownloadManager.App.Dialogs;
@@ -8,10 +10,12 @@ public partial class DownloadProgressWindow : Window
 {
     private readonly DownloadItem _item;
     private readonly DownloadCoordinator _coordinator;
+    private DownloadState? _shownState;
 
     public DownloadProgressWindow(DownloadItem item, DownloadCoordinator coordinator)
     {
         InitializeComponent();
+        WindowFrame.Attach(this);
         _item = item;
         _coordinator = coordinator;
         Title = $"Download progress - {item.FileName}";
@@ -61,6 +65,54 @@ public partial class DownloadProgressWindow : Window
         ResumeButton.Visibility = _item.State == DownloadState.Paused ? Visibility.Visible : Visibility.Collapsed;
         CancelButton.IsEnabled = active;
         CancelButton.Visibility = active ? Visibility.Visible : Visibility.Collapsed;
+        UpdateChunks();
+        ApplyStateVisuals();
+    }
+
+    private void UpdateChunks()
+    {
+        var chunks = _item.ChunkProgress;
+        ChunkPanel.Visibility = chunks.Count > 1 ? Visibility.Visible : Visibility.Collapsed;
+        if (chunks.Count <= 1) return;
+        var done = chunks.Count(value => value >= 1);
+        ChunkSummaryText.Text = $"{chunks.Count} parallel connections · {done} finished";
+        ChunkList.ItemsSource = chunks.Select((value, index) => new ChunkRow($"Chunk {index + 1}", value, $"{value:P0}")).ToArray();
+    }
+
+    private sealed record ChunkRow(string Label, double Value, string Percent);
+
+    private void ApplyStateVisuals()
+    {
+        var previous = _shownState;
+        _shownState = _item.State;
+        var (glyph, brushKey, softKey) = _item.State switch
+        {
+            DownloadState.Completed => ("\uE73E", "SuccessBrush", "SuccessSoftBrush"),
+            DownloadState.Failed => ("\uE783", "DangerBrush", "DangerSoftBrush"),
+            DownloadState.Paused or DownloadState.Deferred => ("\uE769", "WarmBrush", "WarmSoftBrush"),
+            DownloadState.Canceled => ("\uE711", "MutedBrush", "ButtonBrush"),
+            _ => ("\uE896", "AccentBrush", "AccentSoftBrush")
+        };
+        StateGlyph.Text = glyph;
+        StateGlyph.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, brushKey);
+        StateBadge.SetResourceReference(System.Windows.Controls.Border.BackgroundProperty, softKey);
+        TransferProgress.SetResourceReference(System.Windows.Controls.Control.ForegroundProperty, brushKey);
+
+        if (previous == _item.State || previous is null) return;
+        switch (_item.State)
+        {
+            case DownloadState.Completed:
+                Motion.Pop(StateBadge);
+                Motion.Ripple(BurstRing, 2.0, 900);
+                break;
+            case DownloadState.Failed:
+                Motion.Shake(DetailCard);
+                Motion.Entrance(ErrorPanel, 120, 10);
+                break;
+            default:
+                Motion.Pop(StateBadge);
+                break;
+        }
     }
 
     private void Pause_Click(object sender, RoutedEventArgs e) => _coordinator.Pause(_item);

@@ -1,153 +1,163 @@
 <Window x:Class="DownloadManager.App.Dialogs.BrotherModeDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:theme="clr-namespace:DownloadManager.App.Theme"
         Title="Brother Mode settings"
-        Width="760" Height="720" MinWidth="650" MinHeight="600"
+        Width="780" Height="760" MinWidth="660" MinHeight="620"
         WindowStartupLocation="CenterOwner"
-        Background="#111C26" Foreground="#E7EEF1"
-        FontFamily="Segoe UI Variable Text" FontSize="14"
+        Background="{DynamicResource CanvasBrush}" Foreground="{DynamicResource InkBrush}"
+        FontFamily="{StaticResource TextFont}" FontSize="14"
         ResizeMode="CanResizeWithGrip">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="44" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
     <Window.Resources>
-        <SolidColorBrush x:Key="PanelBrush" Color="#192732" />
-        <SolidColorBrush x:Key="FieldBrush" Color="#22323E" />
-        <SolidColorBrush x:Key="LineBrush" Color="#344651" />
-        <SolidColorBrush x:Key="AccentBrush" Color="#F2B36F" />
-        <Style x:Key="SectionTitle" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="16" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Foreground" Value="#E7EEF1" />
-            <Setter Property="Margin" Value="0,0,0,10" />
-        </Style>
         <Style x:Key="FieldLabel" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#C3D0D5" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="Margin" Value="0,3,16,3" />
+            <Setter Property="Foreground" Value="{DynamicResource InkBrush}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,5,16,5"/>
         </Style>
-        <Style x:Key="ValueBox" TargetType="TextBox">
-            <Setter Property="Background" Value="{StaticResource FieldBrush}" />
-            <Setter Property="Foreground" Value="#F5F8F9" />
-            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="Padding" Value="10,7" />
-            <Setter Property="MinWidth" Value="96" />
-            <Setter Property="HorizontalContentAlignment" Value="Right" />
-            <Setter Property="CaretBrush" Value="#F2B36F" />
+        <Style x:Key="UnitLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="10,0,0,0"/>
         </Style>
-        <Style x:Key="ActionButton" TargetType="Button">
-            <Setter Property="Padding" Value="18,10" />
-            <Setter Property="MinWidth" Value="112" />
-            <Setter Property="Background" Value="#263844" />
-            <Setter Property="Foreground" Value="#F5F8F9" />
-            <Setter Property="BorderBrush" Value="#42545E" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="Cursor" Value="Hand" />
+        <Style x:Key="ValueBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="HorizontalContentAlignment" Value="Right"/>
+            <Setter Property="Margin" Value="0,4"/>
         </Style>
     </Window.Resources>
 
-    <Grid Margin="26">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
+    <Grid>
+        <theme:AuroraBackground/>
+        <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"/>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="44"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0">
+                <TextBlock Text="Settings" Foreground="{DynamicResource MutedBrush}" FontSize="12" VerticalAlignment="Center" Margin="26,0,0,0"/>
+                <Button Style="{StaticResource CloseCaptionButton}" Height="44" Content="&#xE8BB;" HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Command="{x:Static SystemCommands.CloseWindowCommand}" AutomationProperties.Name="Close"/>
+            </Grid>
 
-        <StackPanel Grid.Row="0" Margin="0,0,0,18">
-            <TextBlock Text="Brother Mode" FontSize="28" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" />
-            <TextBlock Text="Set the quiet window, speed schedule, and small-download exception." Margin="0,6,0,0" Foreground="#AFC0C7" />
-        </StackPanel>
-
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-            <StackPanel>
-                <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="14" Padding="18" Margin="0,0,0,14">
-                    <StackPanel>
-                        <CheckBox x:Name="EnabledCheckBox" Content="Enable Brother Mode" FontSize="16" FontWeight="SemiBold" Foreground="#F4F7F8" Padding="3" />
-                        <TextBlock Text="When enabled, downloads get a grace period before the speed limit applies. Scheduled limits and the small-file exception still follow the values below." TextWrapping="Wrap" Foreground="#AFC0C7" Margin="28,5,6,0" />
-                    </StackPanel>
-                </Border>
-
-                <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="14" Padding="18" Margin="0,0,0,14">
-                    <StackPanel>
-                        <TextBlock Text="The room timeline" Style="{StaticResource SectionTitle}" />
-                        <TextBlock Text="These durations run in order. The speed limit begins after the approach, shouting, and return periods, and ends when the mad period expires." TextWrapping="Wrap" Foreground="#AFC0C7" Margin="0,0,0,12" />
-                        <Grid>
-                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="130"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                            <TextBlock Grid.Row="0" Text="Time before he comes downstairs" Style="{StaticResource FieldLabel}" />
-                            <TextBox Grid.Row="0" Grid.Column="1" x:Name="ApproachMinutesBox" Style="{StaticResource ValueBox}" />
-                            <TextBlock Grid.Row="0" Grid.Column="2" Text="minutes" Foreground="#91A5AE" Margin="10,0,0,0" VerticalAlignment="Center" />
-                            <TextBlock Grid.Row="1" Text="Time spent shouting" Style="{StaticResource FieldLabel}" />
-                            <TextBox Grid.Row="1" Grid.Column="1" x:Name="ShoutingMinutesBox" Style="{StaticResource ValueBox}" />
-                            <TextBlock Grid.Row="1" Grid.Column="2" Text="minutes" Foreground="#91A5AE" Margin="10,0,0,0" VerticalAlignment="Center" />
-                            <TextBlock Grid.Row="2" Text="Time to return to his room" Style="{StaticResource FieldLabel}" />
-                            <TextBox Grid.Row="2" Grid.Column="1" x:Name="ReturnMinutesBox" Style="{StaticResource ValueBox}" />
-                            <TextBlock Grid.Row="2" Grid.Column="2" Text="minutes" Foreground="#91A5AE" Margin="10,0,0,0" VerticalAlignment="Center" />
-                            <TextBlock Grid.Row="3" Text="How long he stays mad" Style="{StaticResource FieldLabel}" />
-                            <TextBox Grid.Row="3" Grid.Column="1" x:Name="MadMinutesBox" Style="{StaticResource ValueBox}" />
-                            <TextBlock Grid.Row="3" Grid.Column="2" Text="minutes total" Foreground="#91A5AE" Margin="10,0,0,0" VerticalAlignment="Center" />
-                        </Grid>
-                    </StackPanel>
-                </Border>
-
-                <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="14" Padding="18" Margin="0,0,0,14">
-                    <StackPanel>
-                        <TextBlock Text="Speed limits" Style="{StaticResource SectionTitle}" />
-                        <Grid>
-                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="130"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                            <TextBlock Grid.Row="0" Text="Brother Mode speed" Style="{StaticResource FieldLabel}" />
-                            <TextBox Grid.Row="0" Grid.Column="1" x:Name="SpeedLimitBox" Style="{StaticResource ValueBox}" />
-                            <TextBlock Grid.Row="0" Grid.Column="2" Text="MiB/s" Foreground="#91A5AE" Margin="10,0,0,0" VerticalAlignment="Center" />
-                            <TextBlock Grid.Row="1" Text="Scheduled speed" Style="{StaticResource FieldLabel}" />
-                            <TextBox Grid.Row="1" Grid.Column="1" x:Name="ScheduledSpeedBox" Style="{StaticResource ValueBox}" />
-                            <TextBlock Grid.Row="1" Grid.Column="2" Text="MiB/s" Foreground="#91A5AE" Margin="10,0,0,0" VerticalAlignment="Center" />
-                            <TextBlock Grid.Row="2" Text="Small downloads under" Style="{StaticResource FieldLabel}" />
-                            <TextBox Grid.Row="2" Grid.Column="1" x:Name="SmallFileBox" Style="{StaticResource ValueBox}" />
-                            <TextBlock Grid.Row="2" Grid.Column="2" Text="MiB have no added limit" Foreground="#91A5AE" Margin="10,0,0,0" VerticalAlignment="Center" />
-                        </Grid>
-                    </StackPanel>
-                </Border>
-
-                <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="14" Padding="18" Margin="0,0,0,14">
-                    <StackPanel>
-                        <CheckBox x:Name="BurstCheckBox" Content="Download a bit now, then continue later" FontWeight="SemiBold" Foreground="#F4F7F8" Padding="3" />
-                        <TextBlock Text="After the initial byte budget, the partial file waits until the resume time. The transfer then continues from its saved progress when the server supports resuming." TextWrapping="Wrap" Foreground="#AFC0C7" Margin="28,5,6,12" />
-                        <Grid>
-                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="130"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                            <TextBlock Grid.Row="0" Text="Initial download budget" Style="{StaticResource FieldLabel}" />
-                            <TextBox Grid.Row="0" Grid.Column="1" x:Name="ImmediateBytesBox" Style="{StaticResource ValueBox}" />
-                            <TextBlock Grid.Row="0" Grid.Column="2" Text="MiB" Foreground="#91A5AE" Margin="10,0,0,0" VerticalAlignment="Center" />
-                            <TextBlock Grid.Row="1" Text="Continue at" Style="{StaticResource FieldLabel}" />
-                            <TextBox Grid.Row="1" Grid.Column="1" x:Name="ResumeAtBox" Style="{StaticResource ValueBox}" />
-                            <TextBlock Grid.Row="1" Grid.Column="2" Text="local time, HH:mm" Foreground="#91A5AE" Margin="10,0,0,0" VerticalAlignment="Center" />
-                        </Grid>
-                    </StackPanel>
-                </Border>
-
-                <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="14" Padding="18">
-                    <StackPanel>
-                        <TextBlock Text="Scheduled speed window" Style="{StaticResource SectionTitle}" />
-                        <TextBlock Text="A separate daily window can use its own speed. Outside that window, the Brother Mode speed applies." TextWrapping="Wrap" Foreground="#AFC0C7" Margin="0,0,0,12" />
-                        <Grid>
-                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="130"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                            <TextBlock Grid.Row="0" Text="Window starts" Style="{StaticResource FieldLabel}" />
-                            <TextBox Grid.Row="0" Grid.Column="1" x:Name="ScheduledStartBox" Style="{StaticResource ValueBox}" />
-                            <TextBlock Grid.Row="0" Grid.Column="2" Text="local time, HH:mm" Foreground="#91A5AE" Margin="10,0,0,0" VerticalAlignment="Center" />
-                            <TextBlock Grid.Row="1" Text="Window length" Style="{StaticResource FieldLabel}" />
-                            <TextBox Grid.Row="1" Grid.Column="1" x:Name="ScheduledDurationBox" Style="{StaticResource ValueBox}" />
-                            <TextBlock Grid.Row="1" Grid.Column="2" Text="minutes" Foreground="#91A5AE" Margin="10,0,0,0" VerticalAlignment="Center" />
-                        </Grid>
-                    </StackPanel>
-                </Border>
+            <StackPanel Grid.Row="1" Margin="26,0,26,18">
+                <TextBlock Text="Brother Mode" FontFamily="{StaticResource DisplayFont}" FontSize="30" FontWeight="SemiBold" Foreground="{DynamicResource WarmBrush}"/>
+                <TextBlock Text="Set the quiet window, speed schedule, and small-download exception." Style="{StaticResource BodyCopy}" Margin="0,4,0,0"/>
             </StackPanel>
-        </ScrollViewer>
 
-        <Grid Grid.Row="2" Margin="0,16,0,0">
-            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-            <TextBlock x:Name="ValidationMessage" Foreground="#FFB4A8" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,16,0" AutomationProperties.LiveSetting="Assertive" />
-            <Button Grid.Column="1" Content="Cancel" Style="{StaticResource ActionButton}" Margin="0,0,10,0" IsCancel="True" />
-            <Button Grid.Column="2" Content="Save settings" Style="{StaticResource ActionButton}" Background="{StaticResource AccentBrush}" Foreground="#1D252B" FontWeight="SemiBold" IsDefault="True" Click="Save_Click" />
+            <ScrollViewer x:Name="FormScroll" Grid.Row="2" Margin="26,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel>
+                    <Border Style="{StaticResource GlassPanel}" Margin="0,0,0,14">
+                        <StackPanel>
+                            <CheckBox x:Name="EnabledCheckBox" Content="Enable Brother Mode" FontSize="16" FontWeight="SemiBold"/>
+                            <TextBlock Text="When enabled, downloads get a grace period before the speed limit applies. Scheduled limits and the small-file exception still follow the values below." Style="{StaticResource BodyCopy}" Margin="56,6,6,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource GlassPanel}" Margin="0,0,0,14">
+                        <StackPanel>
+                            <TextBlock Text="The room timeline" Style="{StaticResource SectionTitle}" FontSize="17"/>
+                            <TextBlock Text="These durations run in order. Pick any unit, from seconds to years. The speed limit begins after the approach, shouting, and return periods, and ends when the mad period expires. A month counts as 30 days and a year as 365 days." Style="{StaticResource BodyCopy}" Margin="0,0,0,14"/>
+                            <Grid x:Name="TimelineGrid" Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <Border x:Name="SegApproach" Grid.Column="0" Background="{DynamicResource MutedBrush}" CornerRadius="8" Margin="0,0,4,0" Height="34" ToolTip="Coming downstairs">
+                                    <TextBlock Text="Coming downstairs" FontSize="11" FontWeight="SemiBold" Foreground="#0B1018" Margin="8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                </Border>
+                                <Border x:Name="SegShouting" Grid.Column="1" Background="{DynamicResource DangerBrush}" CornerRadius="8" Margin="0,0,4,0" Height="34" ToolTip="Shouting">
+                                    <TextBlock Text="Shouting" FontSize="11" FontWeight="SemiBold" Foreground="#0B1018" Margin="8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                </Border>
+                                <Border x:Name="SegReturn" Grid.Column="2" Background="{DynamicResource WarmBrush}" CornerRadius="8" Margin="0,0,4,0" Height="34" ToolTip="Back to his room">
+                                    <TextBlock Text="Back to his room" FontSize="11" FontWeight="SemiBold" Foreground="#0B1018" Margin="8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                </Border>
+                                <Border x:Name="SegLimited" Grid.Column="3" Background="{DynamicResource AccentBrush}" CornerRadius="8" Margin="0,0,4,0" Height="34" ToolTip="Speed limit">
+                                    <TextBlock Text="Speed limit" FontSize="11" FontWeight="SemiBold" Foreground="#0B1018" Margin="8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                </Border>
+                            </Grid>
+                            <TextBlock x:Name="TimelineCaption" Style="{StaticResource BodyCopy}" FontSize="12" Margin="0,0,0,14" AutomationProperties.LiveSetting="Polite"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="120"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Text="Time before he comes downstairs" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Grid.Row="0" Grid.Column="1" x:Name="ApproachMinutesBox" Style="{StaticResource ValueBox}" AutomationProperties.Name="Time before he comes downstairs"/>
+                            <ComboBox Grid.Row="0" Grid.Column="2" x:Name="ApproachUnitBox" Width="130" Margin="10,4,0,4" AutomationProperties.Name="Unit"/>
+                            <TextBlock Grid.Row="1" Text="Time spent shouting" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Grid.Row="1" Grid.Column="1" x:Name="ShoutingMinutesBox" Style="{StaticResource ValueBox}" AutomationProperties.Name="Time spent shouting"/>
+                            <ComboBox Grid.Row="1" Grid.Column="2" x:Name="ShoutingUnitBox" Width="130" Margin="10,4,0,4" AutomationProperties.Name="Unit"/>
+                            <TextBlock Grid.Row="2" Text="Time to return to his room" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Grid.Row="2" Grid.Column="1" x:Name="ReturnMinutesBox" Style="{StaticResource ValueBox}" AutomationProperties.Name="Time to return to his room"/>
+                            <ComboBox Grid.Row="2" Grid.Column="2" x:Name="ReturnUnitBox" Width="130" Margin="10,4,0,4" AutomationProperties.Name="Unit"/>
+                            <TextBlock Grid.Row="3" Text="How long he stays mad" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Grid.Row="3" Grid.Column="1" x:Name="MadMinutesBox" Style="{StaticResource ValueBox}" AutomationProperties.Name="How long he stays mad"/>
+                            <ComboBox Grid.Row="3" Grid.Column="2" x:Name="MadUnitBox" Width="130" Margin="10,4,0,4" AutomationProperties.Name="Unit"/>
+                        </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource GlassPanel}" Margin="0,0,0,14">
+                        <StackPanel>
+                            <TextBlock Text="Speed limits" Style="{StaticResource SectionTitle}" FontSize="17" Margin="0,0,0,10"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="120"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Text="Brother Mode speed" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Grid.Row="0" Grid.Column="1" x:Name="SpeedLimitBox" Style="{StaticResource ValueBox}" AutomationProperties.Name="Brother Mode speed"/>
+                            <TextBlock Grid.Row="0" Grid.Column="2" Text="MiB/s" Style="{StaticResource UnitLabel}"/>
+                            <TextBlock Grid.Row="1" Text="Scheduled speed" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Grid.Row="1" Grid.Column="1" x:Name="ScheduledSpeedBox" Style="{StaticResource ValueBox}" AutomationProperties.Name="Scheduled speed"/>
+                            <TextBlock Grid.Row="1" Grid.Column="2" Text="MiB/s" Style="{StaticResource UnitLabel}"/>
+                            <TextBlock Grid.Row="2" Text="Small downloads under" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Grid.Row="2" Grid.Column="1" x:Name="SmallFileBox" Style="{StaticResource ValueBox}" AutomationProperties.Name="Small downloads under"/>
+                            <TextBlock Grid.Row="2" Grid.Column="2" Text="MiB have no added limit" Style="{StaticResource UnitLabel}"/>
+                        </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource GlassPanel}" Margin="0,0,0,14">
+                        <StackPanel>
+                            <CheckBox x:Name="BurstCheckBox" Content="Download a bit now, then continue later" FontWeight="SemiBold"/>
+                            <TextBlock Text="After the initial byte budget, the partial file waits until the resume time. The transfer then continues from its saved progress when the server supports resuming." Style="{StaticResource BodyCopy}" Margin="56,6,6,12"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="120"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Text="Initial download budget" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Grid.Row="0" Grid.Column="1" x:Name="ImmediateBytesBox" Style="{StaticResource ValueBox}" AutomationProperties.Name="Initial download budget"/>
+                            <TextBlock Grid.Row="0" Grid.Column="2" Text="MiB" Style="{StaticResource UnitLabel}"/>
+                            <TextBlock Grid.Row="1" Text="Continue at" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Grid.Row="1" Grid.Column="1" x:Name="ResumeAtBox" Style="{StaticResource ValueBox}" AutomationProperties.Name="Continue at"/>
+                            <TextBlock Grid.Row="1" Grid.Column="2" Text="local time, HH:mm" Style="{StaticResource UnitLabel}"/>
+                        </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource GlassPanel}">
+                        <StackPanel>
+                            <TextBlock Text="Scheduled speed window" Style="{StaticResource SectionTitle}" FontSize="17"/>
+                            <TextBlock Text="A separate daily window can use its own speed, for up to 24 hours. Outside that window, the Brother Mode speed applies." Style="{StaticResource BodyCopy}" Margin="0,0,0,12"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="120"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Text="Window starts" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Grid.Row="0" Grid.Column="1" x:Name="ScheduledStartBox" Style="{StaticResource ValueBox}" AutomationProperties.Name="Window starts"/>
+                            <TextBlock Grid.Row="0" Grid.Column="2" Text="local time, HH:mm" Style="{StaticResource UnitLabel}"/>
+                            <TextBlock Grid.Row="1" Text="Window length" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Grid.Row="1" Grid.Column="1" x:Name="ScheduledDurationBox" Style="{StaticResource ValueBox}" AutomationProperties.Name="Window length"/>
+                            <ComboBox Grid.Row="1" Grid.Column="2" x:Name="ScheduledDurationUnitBox" Width="130" Margin="10,4,0,4" AutomationProperties.Name="Unit"/>
+                        </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Grid Grid.Row="3" Margin="26,16,26,22">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBlock x:Name="ValidationMessage" Foreground="{DynamicResource DangerBrush}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,16,0" AutomationProperties.LiveSetting="Assertive"/>
+                <Button Grid.Column="1" Content="Cancel" Margin="0,0,10,0" IsCancel="True"/>
+                <Button Grid.Column="2" Content="Save settings" Style="{StaticResource WarmButton}" IsDefault="True" Click="Save_Click"/>
+            </Grid>
         </Grid>
     </Grid>
 </Window>
