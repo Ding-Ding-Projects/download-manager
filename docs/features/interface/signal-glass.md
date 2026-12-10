@@ -32,3 +32,9 @@ The source is written. A Windows build, runtime screenshots and review against t
 - **Close protection.** With "Closing the window keeps the app running in the tray" on (the default), the close button hides the window and its progress windows, and a one-time balloon says downloads keep going. With it off, closing asks first: Minimize to tray, Exit and stop downloads, or Cancel. Exit in the tray menu always quits. Signing out or shutting down Windows is never blocked.
 
 These are source changes; the built behavior is unverified.
+
+## Installation moments
+
+Installing or updating plays a full-screen moment, once per version: a confetti burst, an expanding shockwave and a check ring that traces itself, with "Download Manager is installed" (first start after setup) or "Updated to …" (first start of a new version). The browser extension quick install plays the same moment when it succeeds, and a failure moment when it does not: a red flash and shockwave, a shaking card and the reason, which stays until dismissed. Any click or key closes it; a success closes itself after a few seconds. With animations off in Settings or in Windows, the same card appears without movement.
+
+The Deploy Assistant plays the same moments when a download machine is installed (after its health check) or when an installation fails, and follows the Windows reduced-motion setting. Runtime behavior is unverified.

@@ -46,6 +46,8 @@ public sealed record UserSettings
     /// <summary>Programs, notifications or folders to open when downloads finish, fail or are extracted.</summary>
     public IReadOnlyList<DownloadManager.Core.Events.EventActionRule> EventActions { get; init; } = [];
     public FinishedCleanup FinishedCleanup { get; init; } = FinishedCleanup.Keep;
+    /// <summary>The app version that last started, to celebrate a fresh install or an update once.</summary>
+    public string? LastRunVersion { get; init; }
     public FileExistsPolicy FileExists { get; init; } = FileExistsPolicy.Ask;
     public IReadOnlyList<ScheduleEntry> Schedule { get; init; } = [];
     public string? FolderWatchPath { get; init; }

@@ -117,6 +117,7 @@ public partial class MainWindow : Window
 
     private void MainWindow_Loaded(object sender, RoutedEventArgs e)
     {
+        CelebrateInstallation();
         _captureServer.Start();
         BridgeStatusText.Text = "Ready for browser requests";
         BridgeDot.Fill = (System.Windows.Media.Brush)FindResource("AccentBrush");
@@ -1070,7 +1071,24 @@ public partial class MainWindow : Window
     {
         CloseOverlays();
         var result = Browser.ExtensionInstaller.Install();
+        if (result.Problem is null) Celebrate.CelebrationWindow.Success("Browser extension ready", "Native messaging is registered. One step is left in your browser: load the unpacked extension.");
+        else Celebrate.CelebrationWindow.Failure("Extension setup did not finish", result.Problem);
         new Browser.ExtensionInstallWindow(result) { Owner = this }.ShowDialog();
+    }
+
+    /// <summary>Celebrates the first start after an install or an update, once per version.</summary>
+    private void CelebrateInstallation()
+    {
+        var version = typeof(MainWindow).Assembly.GetName().Version?.ToString(3) ?? "1.0.0";
+        var previous = _settings.Current.LastRunVersion;
+        var firstRun = Environment.GetCommandLineArgs().Any(argument => argument.Equals("--squirrel-firstrun", StringComparison.OrdinalIgnoreCase));
+        if (previous == version && !firstRun) return;
+        _settings.Save(_settings.Current with { LastRunVersion = version });
+        if (_startHidden) return;
+        if (firstRun || previous is null)
+            Celebrate.CelebrationWindow.Success("Download Manager is installed", $"Version {version} is ready. Paste a link, or open the LinkGrabber to collect many at once.");
+        else
+            Celebrate.CelebrationWindow.Success($"Updated to {version}", $"You were on {previous}. Your downloads, settings and queue are kept.");
     }
 
     private void OpenStudio_Click(object sender, RoutedEventArgs e) => OpenStudio();

@@ -120,6 +120,17 @@
       <div class="actions"><button class="ghost" id="confirm-cancel">Keep it</button><button class="danger" id="confirm-ok" disabled>Remove</button></div>
     </div>
   </div>
+  <div id="celebrate" class="celebrate" role="alertdialog" aria-live="assertive" hidden>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <div class="shock" aria-hidden="true"></div>
+    <div class="celebrate-card">
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/></svg>
+      <div class="celebrate-glyph" id="celebrate-glyph" aria-hidden="true"></div>
+      <h1 id="celebrate-title"></h1>
+      <p id="celebrate-detail"></p>
+      <p class="hint">Click anywhere or press any key to continue</p>
+    </div>
+  </div>
   <div id="toast" class="toast" role="status" hidden></div>
   <script src="app.js"></script>
 </body>

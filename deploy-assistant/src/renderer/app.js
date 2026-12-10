@@ -154,8 +154,68 @@ function markStep(line) {
   });
 }
 
+// ---- Installation result moment ------------------------------------------------------------------
+
+function celebrate(success, title, detail) {
+  const box = $('#celebrate');
+  box.classList.toggle('failed', !success);
+  $('#celebrate-glyph').textContent = success ? '✓' : '!';
+  $('#celebrate-title').textContent = title;
+  $('#celebrate-detail').textContent = detail;
+  box.hidden = false;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (success && !reduced) burst();
+  const close = () => {
+    box.hidden = true;
+    document.removeEventListener('keydown', close, true);
+    box.removeEventListener('click', close);
+  };
+  document.addEventListener('keydown', close, true);
+  box.addEventListener('click', close);
+  if (success) setTimeout(close, 4500);
+}
+
+function burst() {
+  const canvas = $('#confetti');
+  const context = canvas.getContext('2d');
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+  const colours = ['#2DD4BF', '#38BDF8', '#F59E0B', '#FB7185', '#4ADE80', '#A78BFA'];
+  const pieces = Array.from({ length: 160 }, () => {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 6 + Math.random() * 12;
+    return { x: canvas.width / 2, y: canvas.height / 2, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 6, w: 6 + Math.random() * 8, h: 10 + Math.random() * 12,
+      spin: Math.random() * 360, vs: (Math.random() - 0.5) * 20, colour: colours[Math.floor(Math.random() * colours.length)], life: 1 };
+  });
+  const step = () => {
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+    for (const piece of pieces) {
+      piece.vy += 0.35;
+      piece.vx *= 0.99;
+      piece.x += piece.vx;
+      piece.y += piece.vy;
+      piece.spin += piece.vs;
+      piece.life -= 0.008;
+      if (piece.life <= 0 || piece.y > canvas.height + 40) continue;
+      alive = true;
+      context.save();
+      context.globalAlpha = Math.max(0, piece.life);
+      context.translate(piece.x, piece.y);
+      context.rotate((piece.spin * Math.PI) / 180);
+      context.fillStyle = piece.colour;
+      context.fillRect(-piece.w / 2, -piece.h / 2, piece.w, piece.h);
+      context.restore();
+    }
+    if (alive && !$('#celebrate').hidden) requestAnimationFrame(step);
+    else context.clearRect(0, 0, canvas.width, canvas.height);
+  };
+  requestAnimationFrame(step);
+}
+
 function finishProgress(instance) {
   clearInterval(state.timer);
+  celebrate(true, `${instance.name} is running`, `It answered its health check at ${instance.url}.`);
   state.last = instance;
   $$('#steps li').forEach((item) => { item.classList.remove('active'); item.classList.add('done'); });
   $('#progress-title').textContent = 'Deployed';
@@ -168,6 +228,7 @@ function finishProgress(instance) {
 
 function failProgress(reason) {
   clearInterval(state.timer);
+  celebrate(false, 'The download machine was not installed', reason);
   const active = $('#steps li.active');
   if (active) { active.classList.remove('active'); active.classList.add('failed'); }
   $('#progress-title').textContent = 'Not deployed';
