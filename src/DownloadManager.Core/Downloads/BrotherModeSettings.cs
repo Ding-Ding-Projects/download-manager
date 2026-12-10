@@ -27,12 +27,12 @@ public sealed record BrotherModeSettings
     public long? ScheduledDurationSeconds { get; init; }
 
     /// <summary>
-    /// Named daily speed schedules. When the list is empty the single legacy window above is used,
+    /// Named daily speed schedules. They always apply, whether Brother Mode is on or off. When the list is empty the single legacy window above is used,
     /// so settings saved by earlier versions keep working.
     /// </summary>
     public IReadOnlyList<SpeedSchedule> Schedules { get; init; } = [];
 
-    /// <summary>Speed limits for files whose size falls in a range. They apply whenever Brother Mode is on.</summary>
+    /// <summary>Speed limits for files whose size falls in a range. They always apply, whether Brother Mode is on or off.</summary>
     public IReadOnlyList<SizeSpeedRule> SizeRules { get; init; } = [];
 
     /// <summary>The schedules that apply: the saved list, or one schedule built from the legacy window.</summary>
@@ -58,35 +58,37 @@ public sealed record BrotherModeSettings
     private static TimeSpan Duration(long? seconds, int minutes) =>
         TimeSpan.FromSeconds(Math.Clamp(seconds ?? minutes * 60L, 0, MaximumDurationSeconds));
 
+    /// <summary>
+    /// The speed limit for a file right now, or null for none. Size rules and saved speed schedules always apply,
+    /// whether Brother Mode is on or off. Brother Mode adds its own limit between the end of the grace period and
+    /// the moment the brother gives up. When several limits apply, the slowest wins.
+    /// </summary>
     public long? GetSpeedLimit(DateTimeOffset now, DateTimeOffset modeStartedAt, long? totalBytes, long receivedBytes)
     {
-        if (!Enabled || totalBytes is null) return null;
-        long? sizeLimit = null;
+        if (totalBytes is null) return null;
+        long? limit = null;
+        void Take(long value)
+        {
+            if (value > 0 && (limit is null || value < limit)) limit = value;
+        }
+
         foreach (var rule in SizeRules)
-            if (rule.Covers(totalBytes.Value) && (sizeLimit is null || rule.SpeedLimitBytesPerSecond < sizeLimit))
-                sizeLimit = rule.SpeedLimitBytesPerSecond;
-        var timedLimit = GetTimedSpeedLimit(now, modeStartedAt, totalBytes.Value);
-        // When a file fits several limits, the slowest speed wins.
-        if (sizeLimit is { } bySize) return Math.Max(1, timedLimit is { } byTime ? Math.Min(byTime, bySize) : bySize);
-        return timedLimit;
-    }
+            if (rule.Covers(totalBytes.Value)) Take(rule.SpeedLimitBytesPerSecond);
 
-    private long? GetTimedSpeedLimit(DateTimeOffset now, DateTimeOffset modeStartedAt, long totalBytes)
-    {
-        if (totalBytes <= SmallDownloadExemptionBytes) return null;
+        if (totalBytes.Value > SmallDownloadExemptionBytes)
+        {
+            // Saved schedules run on their own clock. The single legacy window only stands in for them while Brother Mode is on.
+            foreach (var schedule in Enabled ? EffectiveSchedules : Schedules)
+                if (schedule.IsActive(now)) Take(schedule.SpeedLimitBytesPerSecond);
 
-        var elapsed = now - modeStartedAt;
-        var grace = Approach + Shouting + ReturnToRoom;
-        if (elapsed < grace || elapsed >= BrotherMad) return null;
-
-        // When several schedules are active at once, the slowest speed wins.
-        long? scheduled = null;
-        foreach (var schedule in EffectiveSchedules)
-            if (schedule.IsActive(now) && (scheduled is null || schedule.SpeedLimitBytesPerSecond < scheduled))
-                scheduled = schedule.SpeedLimitBytesPerSecond;
-        if (scheduled is { } limit) return Math.Max(1, limit);
-
-        return Math.Max(1, SpeedLimitBytesPerSecond);
+            if (Enabled)
+            {
+                var elapsed = now - modeStartedAt;
+                var grace = Approach + Shouting + ReturnToRoom;
+                if (elapsed >= grace && elapsed < BrotherMad) Take(SpeedLimitBytesPerSecond);
+            }
+        }
+        return limit is { } slowest ? Math.Max(1, slowest) : null;
     }
 
     public DateTimeOffset? GetDeferredResume(DateTimeOffset now, long receivedBytes)

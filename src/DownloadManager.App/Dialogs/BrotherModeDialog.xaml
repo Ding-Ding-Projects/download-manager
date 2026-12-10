@@ -69,7 +69,7 @@
                     <Border x:Name="EnablePanel" Style="{StaticResource GlassPanel}" Margin="0,0,0,14">
                         <StackPanel>
                             <CheckBox x:Name="EnabledCheckBox" Content="Enable Brother Mode" FontSize="16" FontWeight="SemiBold"/>
-                            <TextBlock Text="When enabled, downloads get a grace period before the speed limit applies. Scheduled limits and the small-file exception still follow the values below." Style="{StaticResource BodyCopy}" Margin="56,6,6,0"/>
+                            <TextBlock Text="When enabled, downloads get a grace period before the Brother Mode speed applies. Speed schedules and size rules apply whether this is on or off." Style="{StaticResource BodyCopy}" Margin="56,6,6,0"/>
                         </StackPanel>
                     </Border>
 
@@ -156,7 +156,7 @@
                                     </StackPanel>
                                 </Button>
                             </Grid>
-                            <TextBlock Text="Each schedule is a daily window with its own speed. When schedules overlap, the slowest speed wins. Pick no days to repeat every day. Outside every schedule, the Brother Mode speed applies." Style="{StaticResource BodyCopy}" Margin="0,4,0,6"/>
+                            <TextBlock Text="Each schedule is a daily window with its own speed, and it always applies, even with Brother Mode off. When limits overlap, the slowest speed wins. Pick no days to repeat every day." Style="{StaticResource BodyCopy}" Margin="0,4,0,6"/>
                             <TextBlock x:Name="ScheduleEmptyText" Text="No schedules yet. Add one to slow downloads at set times." Style="{StaticResource BodyCopy}" Margin="0,8,0,0" Visibility="Collapsed"/>
                             <ItemsControl x:Name="ScheduleList" IsTabStop="False">
                                 <ItemsControl.ItemTemplate>
@@ -206,7 +206,7 @@
                                     </StackPanel>
                                 </Button>
                             </Grid>
-                            <TextBlock Text="Rules apply whenever Brother Mode is on. When a file fits several limits, the slowest speed wins. Size rules also apply to files under the small-download exemption." Style="{StaticResource BodyCopy}" Margin="0,4,0,6"/>
+                            <TextBlock Text="Rules always apply, even with Brother Mode off. When a file fits several limits, the slowest speed wins. Size rules also apply to files under the small-download exemption." Style="{StaticResource BodyCopy}" Margin="0,4,0,6"/>
                             <TextBlock x:Name="SizeRuleEmptyText" Text="No size rules yet. Add one to give big or small files their own speed." Style="{StaticResource BodyCopy}" Margin="0,8,0,0" Visibility="Collapsed"/>
                             <ItemsControl x:Name="SizeRuleList" IsTabStop="False">
                                 <ItemsControl.ItemTemplate>

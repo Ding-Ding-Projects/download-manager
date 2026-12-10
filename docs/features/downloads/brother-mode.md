@@ -14,7 +14,7 @@ Each timeline period (time before he comes downstairs, shouting, return to his r
 
 ## Speed schedules
 
-Brother Mode keeps a list of named daily schedules. Each has an on/off switch, a start time, a length from 1 second to 24 hours, its own speed, and optional days of the week (no days means every day). Schedules can be added and removed in the dialog. When more than one schedule is active at the same moment, the slowest speed applies. Outside every schedule the Brother Mode speed applies. Settings saved before this change appear as one schedule built from the earlier single window. Runtime behavior is unverified.
+Brother Mode keeps a list of named daily schedules. Each has an on/off switch, a start time, a length from 1 second to 24 hours, its own speed, and optional days of the week (no days means every day). Schedules can be added and removed in the dialog. Saved schedules always apply, whether Brother Mode is on or off. When more than one limit is active at the same moment (schedules, size rules, or the Brother Mode speed during its window), the slowest speed applies. Files under the small-download exemption are not slowed by schedules. Settings saved before this change appear as one schedule built from the earlier single window; until the dialog is saved, that single window only applies while Brother Mode is on. Runtime behavior is unverified.
 
 ## Search
 
@@ -22,4 +22,4 @@ A search field at the top of the Brother Mode dialog filters its sections and sc
 
 ## Speed by file size
 
-Size rules give files in a size range their own speed. Each rule has an on/off switch, a name, a starting size and an ending size in KB, MB, GB or TB (or "and up" for no upper bound), and a speed. Rules apply whenever Brother Mode is on, including during the grace period and for files under the small-download exemption. When a file fits several limits (size rules, a schedule, or the Brother Mode speed), the slowest speed applies. A transfer whose size is not yet known gets no size rule. Rules are saved as `SizeRules` in the settings file. Runtime behavior is unverified.
+Size rules give files in a size range their own speed. Each rule has an on/off switch, a name, a starting size and an ending size in KB, MB, GB or TB (or "and up" for no upper bound), and a speed. Rules always apply, whether Brother Mode is on or off, including during the grace period and for files under the small-download exemption. When a file fits several limits (size rules, a schedule, or the Brother Mode speed), the slowest speed applies. A transfer whose size is not yet known gets no size rule. Rules are saved as `SizeRules` in the settings file. Runtime behavior is unverified.

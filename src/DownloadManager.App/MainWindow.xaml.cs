@@ -745,6 +745,7 @@ public partial class MainWindow : Window
         yield return new("\uE9E9", "Tune Brother Mode limits", "Brother Mode", "", () => BrotherModeSettings_Click(this, new RoutedEventArgs()));
         yield return new("\uE968", "Manage download machines", "Docker, Ubuntu, Debian, Windows 11 and Windows Server machines", "", OpenMachines);
         yield return new("\uE71B", "Open the LinkGrabber", "Collect links from text or the clipboard", "", () => OpenLinkGrabber());
+        yield return new("\uE8A5", "Open the link file studio", "Build .crawljob files, link lists, web pages and shortcuts", "", () => OpenStudio());
         yield return new("\uE721", "Search downloads", "Queue search", "", () => QueueSearchBox.Focus());
         yield return new("\uE713", "Open settings", "Settings", "", () => ShowOverlay(SettingsOverlay, SettingsCard, MotionSwitch));
         yield return new("\uE916", Motion.UserEnabled ? "Turn animations off" : "Turn animations on", "Settings · Motion", "", () => MotionSwitch.IsChecked = !Motion.UserEnabled);
@@ -890,6 +891,25 @@ public partial class MainWindow : Window
         return _grabber;
     }
 
+    private void OpenStudio_Click(object sender, RoutedEventArgs e) => OpenStudio();
+
+    private Studio.LinkFileStudioWindow OpenStudio()
+    {
+        CloseOverlays();
+        if (_studio is null)
+        {
+            _studio = new Studio.LinkFileStudioWindow(_settings, jobs =>
+            {
+                var grabber = OpenLinkGrabber();
+                foreach (var job in jobs) grabber.AddCrawlJob(job, "Link file studio");
+            }) { Owner = this };
+            _studio.Closed += (_, _) => _studio = null;
+        }
+        _studio.Show();
+        _studio.Activate();
+        return _studio;
+    }
+
     private void OpenMachines_Click(object sender, RoutedEventArgs e) => OpenMachines();
 
     private void OpenMachines()
@@ -897,6 +917,8 @@ public partial class MainWindow : Window
         CloseOverlays();
         new MachinesWindow(_settings) { Owner = this }.ShowDialog();
     }
+
+    private Studio.LinkFileStudioWindow? _studio;
 
     private void AddFromGrabber(IReadOnlyList<DownloadRequest> requests)
     {

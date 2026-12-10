@@ -141,6 +141,13 @@
                                     </Border>
                                 </Grid>
                             </Button>
+                            <Button Style="{StaticResource GhostButton}" HorizontalContentAlignment="Stretch" Click="OpenStudio_Click"
+                                    Padding="12,10" AutomationProperties.Name="Link file studio" ToolTip="Build .crawljob files and link lists">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE8A5;" Style="{StaticResource Icon}" FontSize="14" Margin="0,0,12,0"/>
+                                    <TextBlock Text="Link file studio" VerticalAlignment="Center" FontSize="14"/>
+                                </StackPanel>
+                            </Button>
                             <Button Style="{StaticResource GhostButton}" HorizontalContentAlignment="Stretch" Click="OpenMachines_Click"
                                     Padding="12,10" AutomationProperties.Name="Download machines" ToolTip="Let another computer or a Docker container fetch files">
                                 <StackPanel Orientation="Horizontal">

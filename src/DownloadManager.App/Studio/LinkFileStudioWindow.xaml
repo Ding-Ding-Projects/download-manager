@@ -1,0 +1,213 @@
+<Window x:Class="DownloadManager.App.Studio.LinkFileStudioWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:theme="clr-namespace:DownloadManager.App.Theme"
+        Title="Link file studio" Width="1240" Height="780" MinWidth="900" MinHeight="580"
+        ResizeMode="CanResizeWithGrip" Background="{DynamicResource CanvasBrush}" Foreground="{DynamicResource InkBrush}"
+        FontFamily="{StaticResource TextFont}" WindowStartupLocation="CenterOwner"
+        PreviewKeyDown="Window_PreviewKeyDown" AllowDrop="True" Drop="Window_Drop">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="44" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="Visible"/>
+        <Style x:Key="FieldLabel" TargetType="TextBlock" BasedOn="{StaticResource Eyebrow}">
+            <Setter Property="Margin" Value="2,14,0,6"/>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <theme:AuroraBackground/>
+        <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"/>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="44"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <StackPanel Orientation="Horizontal" Margin="24,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="&#xE8A5;" Style="{StaticResource Icon}" FontSize="13" Foreground="{DynamicResource AccentBrush}" Margin="0,0,10,0"/>
+                    <TextBlock Text="Link file studio" FontFamily="{StaticResource DisplayFont}" FontSize="15" FontWeight="SemiBold"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                    <Button Style="{StaticResource CaptionButton}" Height="44" Content="&#xE921;" Command="{x:Static SystemCommands.MinimizeWindowCommand}" AutomationProperties.Name="Minimize"/>
+                    <Button Style="{StaticResource CaptionButton}" Height="44" Content="&#xE922;" Command="{x:Static SystemCommands.MaximizeWindowCommand}" AutomationProperties.Name="Maximize or restore"/>
+                    <Button Style="{StaticResource CloseCaptionButton}" Height="44" Content="&#xE8BB;" Command="{x:Static SystemCommands.CloseWindowCommand}" AutomationProperties.Name="Close"/>
+                </StackPanel>
+            </Grid>
+
+            <Grid Grid.Row="1" Margin="24,4,24,14">
+                <StackPanel>
+                    <TextBlock Text="Build crawljob and link files" Style="{StaticResource SectionTitle}" FontSize="20"/>
+                    <TextBlock Style="{StaticResource BodyCopy}" FontSize="13" TextWrapping="Wrap"
+                               Text="Each job becomes one crawljob entry or one package of links. Save the file anywhere, drop it into the watch folder, or send it straight to the LinkGrabber."/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                    <Button Content="Open file…" Style="{StaticResource GhostButton}" Click="Open_Click" ToolTip="Open a .crawljob, text, HTML or shortcut file to edit (Ctrl+O)"/>
+                    <Button Content="New file" Style="{StaticResource GhostButton}" Margin="8,0,0,0" Click="NewFile_Click" ToolTip="Start again with one empty job"/>
+                </StackPanel>
+            </Grid>
+
+            <Grid Grid.Row="2" Margin="24,0,24,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="290"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="380"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Jobs -->
+                <Border x:Name="JobsCard" Style="{StaticResource GlassPanel}" Padding="14">
+                    <DockPanel>
+                        <Grid DockPanel.Dock="Top">
+                            <TextBlock Text="JOBS" Style="{StaticResource Eyebrow}" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="JobCountText" HorizontalAlignment="Right" FontSize="12" Foreground="{DynamicResource MutedBrush}"/>
+                        </Grid>
+                        <Border DockPanel.Dock="Top" Margin="0,10,0,0" CornerRadius="12" Background="{DynamicResource FieldBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" Padding="2">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="10,0,0,0"/>
+                                <TextBox x:Name="JobSearchBox" Grid.Column="1" Style="{StaticResource BareTextBox}" FontSize="13" MinHeight="32" Padding="8,3"
+                                         TextChanged="JobSearch_Changed" AutomationProperties.Name="Search jobs" ToolTip="Search package names, links, folders and comments (Ctrl+F)"/>
+                                <ToggleButton x:Name="JobRegexToggle" Grid.Column="2" Style="{StaticResource ChipToggle}" Content=".*" Margin="0,0,3,0"
+                                              Checked="JobSearch_Changed" Unchecked="JobSearch_Changed" AutomationProperties.Name="Regular expression search"/>
+                            </Grid>
+                        </Border>
+                        <TextBlock x:Name="JobSearchError" DockPanel.Dock="Top" Foreground="{DynamicResource DangerBrush}" FontSize="12" Margin="4,4,0,0" Visibility="Collapsed"/>
+                        <UniformGrid DockPanel.Dock="Bottom" Rows="1" Margin="0,10,0,0">
+                            <Button Content="&#xE710;" Style="{StaticResource GhostButton}" FontFamily="{StaticResource IconFont}" Click="AddJob_Click" AutomationProperties.Name="Add a job" ToolTip="Add a job (Ctrl+N)"/>
+                            <Button Content="&#xE8C8;" Style="{StaticResource GhostButton}" FontFamily="{StaticResource IconFont}" Margin="4,0,0,0" Click="DuplicateJob_Click" AutomationProperties.Name="Duplicate the job" ToolTip="Duplicate the selected job"/>
+                            <Button Content="&#xE70E;" Style="{StaticResource GhostButton}" FontFamily="{StaticResource IconFont}" Margin="4,0,0,0" Click="MoveUp_Click" AutomationProperties.Name="Move the job up" ToolTip="Move up"/>
+                            <Button Content="&#xE70D;" Style="{StaticResource GhostButton}" FontFamily="{StaticResource IconFont}" Margin="4,0,0,0" Click="MoveDown_Click" AutomationProperties.Name="Move the job down" ToolTip="Move down"/>
+                            <Button Content="&#xE74D;" Style="{StaticResource GhostButton}" FontFamily="{StaticResource IconFont}" Margin="4,0,0,0" Click="RemoveJob_Click" AutomationProperties.Name="Remove the job" ToolTip="Remove the selected job"/>
+                        </UniformGrid>
+                        <ListBox x:Name="JobList" Margin="0,10,0,0" SelectionChanged="JobList_SelectionChanged" AutomationProperties.Name="Jobs">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="2,4">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding Summary}" FontSize="12" Foreground="{DynamicResource MutedBrush}" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                        <Ellipse Grid.Column="1" Width="8" Height="8" Fill="{DynamicResource WarmBrush}" Margin="8,0,2,0" VerticalAlignment="Center"
+                                                 Visibility="{Binding HasProblem, Converter={StaticResource Visible}}" ToolTip="This job's text holds no link"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </DockPanel>
+                </Border>
+
+                <!-- Editor -->
+                <Border x:Name="EditorCard" Grid.Column="2" Style="{StaticResource GlassPanel}" Padding="18,14">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="Editor">
+                            <TextBlock Text="LINKS" Style="{StaticResource Eyebrow}" Margin="2,0,0,6"/>
+                            <TextBox x:Name="LinksBox" Text="{Binding Links, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="NoWrap"
+                                     Height="150" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                                     FontFamily="Cascadia Mono, Consolas" FontSize="12.5" AutomationProperties.Name="Links"
+                                     ToolTip="Paste links or any text that contains them. Every HTTP, HTTPS and FTP link is kept."/>
+                            <TextBlock x:Name="LinkCountText" Style="{StaticResource BodyCopy}" FontSize="12" Margin="2,6,0,0"/>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="14"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="PACKAGE NAME" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox Text="{Binding PackageName, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Package name"
+                                             ToolTip="The LinkGrabber groups these links under this package"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="FILE NAME (ONE LINK ONLY)" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox Text="{Binding FileName, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="File name"
+                                             ToolTip="Renames the file. Leave empty to keep the name the server gives."/>
+                                </StackPanel>
+                            </Grid>
+
+                            <TextBlock Text="DOWNLOAD FOLDER" Style="{StaticResource FieldLabel}"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox Text="{Binding DownloadFolder, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Download folder"
+                                         ToolTip="Leave empty to use the LinkGrabber's folder"/>
+                                <Button Grid.Column="1" Content="Browse…" Style="{StaticResource GhostButton}" Margin="8,0,0,0" Click="BrowseFolder_Click"/>
+                            </Grid>
+
+                            <TextBlock Text="COMMENT" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding Comment, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Comment"/>
+
+                            <TextBlock Text="ARCHIVE PASSWORDS (ONE PER LINE)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding Passwords, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" Height="64" VerticalContentAlignment="Top"
+                                     VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Archive passwords"
+                                     ToolTip="Added to the extraction password list when the file is loaded"/>
+
+                            <TextBlock Text="WHEN THE FILE IS LOADED" Style="{StaticResource FieldLabel}"/>
+                            <WrapPanel>
+                                <CheckBox Content="Enabled" IsChecked="{Binding Enabled}" Margin="0,4,24,4" ToolTip="A disabled job is read but not added"/>
+                                <CheckBox Content="Start at once" IsChecked="{Binding AutoStart}" Margin="0,4,24,4" ToolTip="Queue the links as soon as they are checked"/>
+                                <CheckBox Content="Confirm automatically" IsChecked="{Binding AutoConfirm}" Margin="0,4,24,4" ToolTip="Move the links to the download list without review"/>
+                                <CheckBox Content="Deep crawl pages" IsChecked="{Binding DeepAnalyse}" Margin="0,4,24,4" ToolTip="Read linked web pages and collect the files on them"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <!-- Preview -->
+                <Border x:Name="PreviewCard" Grid.Column="4" Style="{StaticResource GlassPanel}" Padding="14">
+                    <DockPanel>
+                        <Grid DockPanel.Dock="Top">
+                            <TextBlock Text="PREVIEW" Style="{StaticResource Eyebrow}" VerticalAlignment="Center"/>
+                            <Button Content="Copy" Style="{StaticResource GhostButton}" HorizontalAlignment="Right" MinHeight="30" Padding="10,3" Click="Copy_Click"
+                                    ToolTip="Copy the file's text (Ctrl+Shift+C)"/>
+                        </Grid>
+                        <TextBlock Text="FORMAT" Style="{StaticResource FieldLabel}" DockPanel.Dock="Top"/>
+                        <ComboBox x:Name="FormatBox" DockPanel.Dock="Top" SelectionChanged="Format_Changed" AutomationProperties.Name="File format">
+                            <ComboBoxItem Content="Crawljob · JSON (.crawljob)" Tag="CrawlJobJson"/>
+                            <ComboBoxItem Content="Crawljob · key=value (.crawljob)" Tag="CrawlJobProperties"/>
+                            <ComboBoxItem Content="Link list (.txt)" Tag="LinkList"/>
+                            <ComboBoxItem Content="Web page (.html)" Tag="HtmlPage"/>
+                            <ComboBoxItem Content="Internet shortcut, first link (.url)" Tag="Shortcut"/>
+                        </ComboBox>
+                        <TextBlock x:Name="FormatNote" DockPanel.Dock="Top" Style="{StaticResource BodyCopy}" FontSize="12" TextWrapping="Wrap" Margin="2,8,0,8"/>
+                        <TextBox x:Name="PreviewBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="NoWrap" VerticalContentAlignment="Top"
+                                 VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                                 FontFamily="Cascadia Mono, Consolas" FontSize="12" AutomationProperties.Name="File preview"/>
+                    </DockPanel>
+                </Border>
+            </Grid>
+
+            <Border Grid.Row="3" Margin="24,14,24,20" Style="{StaticResource GlassPanel}" Padding="14,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="StatusText" VerticalAlignment="Center" FontSize="13" Foreground="{DynamicResource MutedBrush}" TextTrimming="CharacterEllipsis"/>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <Button Content="Send to LinkGrabber" Style="{StaticResource GhostButton}" Click="SendToGrabber_Click"
+                                ToolTip="Add every enabled job to the LinkGrabber now, without saving a file"/>
+                        <Button x:Name="WatchButton" Content="Save to watch folder" Style="{StaticResource GhostButton}" Margin="8,0,0,0" Click="SaveToWatch_Click"
+                                ToolTip="Write a .crawljob into the folder the app watches, so it is picked up within seconds"/>
+                        <Button Content="Save as…" Style="{StaticResource PrimaryButton}" Margin="8,0,0,0" Click="SaveAs_Click" ToolTip="Save the file (Ctrl+S)"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
