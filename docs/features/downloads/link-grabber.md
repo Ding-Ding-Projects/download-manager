@@ -73,3 +73,17 @@ Supported keys: `text`, `packageName`, `downloadFolder`, `autoStart`, `forcedSta
 ## Filters
 
 LinkGrabber filters (Settings) are rules like JDownloader's link filters. Each rule has a name, an on/off switch, a regular expression tested against the file name and the address, an optional size condition (under or over a number of MB), and an action: **Do not add** or **Add unchecked**. Presets skip `.sfv` and `.nfo` files, skip sample videos, or add files under 1 MB unchecked. Pattern rules apply as links are found; size rules apply once the check knows the size. Links a filter skipped are counted under the list, and **Show** adds them anyway.
+
+## Packagizer
+
+**Packagizer rules** in the LinkGrabber's side panel (or "Edit Packagizer rules" in the command palette) opens the rule editor. Rules run in order on every link as it is collected; when several match, a later rule overrides the values an earlier one set. Each rule has an on/off switch, a name, a regular expression tested against the file name, the address, or either, and any of:
+
+| Setting | Effect |
+| --- | --- |
+| Save to folder | The package's folder. A relative folder sits inside the download folder. |
+| Package name | The package the link joins, unless a crawljob already named one |
+| Rename to | The saved file name, applied when the download starts so it uses the final name |
+| Priority | The queue priority the download starts with |
+| Start at once | The link goes straight to the queue without review |
+
+Text settings can use `{host}`, `{name}`, `{ext}`, `{package}`, `{date}` and `{1}` to `{9}` for the pattern's capture groups. Token values never add folders or characters Windows rejects in names. Presets cover videos, disk images, one package per host, and TV episodes by season. A search field with a `.*` toggle filters the rules, and **Try a link** shows what the current rules would do with any pasted link. Matching links show "Packagizer: <rule>" as their detail. Rules are saved as `PackagizerRules` in the settings file. Runtime behavior is unverified.

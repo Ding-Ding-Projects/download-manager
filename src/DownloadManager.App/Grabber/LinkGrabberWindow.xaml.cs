@@ -40,7 +40,12 @@ public partial class LinkGrabberWindow : Window
         _addToQueue = addToQueue;
         PackageList.ItemsSource = _packages;
         RefreshMachines();
-        Activated += (_, _) => RefreshMachines();
+        Activated += (_, _) =>
+        {
+            RefreshMachines();
+            UpdatePackagizerLabel();
+        };
+        UpdatePackagizerLabel();
         _clipboardTimer.Tick += ClipboardTimer_Tick;
         UpdateSummary();
     }
@@ -65,6 +70,7 @@ public partial class LinkGrabberWindow : Window
         var known = new HashSet<string>(_packages.SelectMany(package => package.Links).Select(link => link.Source.AbsoluteUri));
         var added = new List<GrabbedLink>();
         var late = new List<DownloadRequest>();
+        var autoStart = new List<GrabbedLink>();
         var filtered = 0;
         foreach (var uri in LinkCrawler.ExtractLinks(text))
         {
@@ -86,16 +92,30 @@ public partial class LinkGrabberWindow : Window
                 if (e.PropertyName is nameof(GrabbedLink.Selected) or nameof(GrabbedLink.Size) or nameof(GrabbedLink.Status))
                     Dispatcher.BeginInvoke(UpdateSummary);
             };
-            var key = packageName ?? LinkCrawler.PackageNameFor(link);
+            var linkPackage = packageName;
+            var linkFolder = folder;
+            if (Packagizer.Apply(_settings.Current.PackagizerRules, uri, link.FileName) is { } packagizer)
+            {
+                link.Packagizer = packagizer;
+                if (linkPackage is null && packagizer.PackageName is { } packageTemplate)
+                    linkPackage = NullIfBlank(Packagizer.Expand(packageTemplate, uri, link.FileName, null, packagizer.Groups));
+                if (string.IsNullOrWhiteSpace(linkFolder) && packagizer.Folder is { } folderTemplate)
+                    linkFolder = ResolveFolder(Packagizer.Expand(folderTemplate, uri, link.FileName, linkPackage, packagizer.Groups));
+                link.StatusDetail ??= "Packagizer: " + string.Join(", ", packagizer.Rules);
+                if (packagizer.AutoStart && link.Selected) autoStart.Add(link);
+            }
+            var key = linkPackage ?? LinkCrawler.PackageNameFor(link);
             if (_prestarted.TryGetValue(key, out var started))
             {
-                late.Add(ToRequest(link, started.Folder, started.MachineId));
+                late.Add(ToRequest(link, started.Folder, started.MachineId, started.Name));
                 added.Add(link);
                 continue;
             }
-            PackageFor(link, packageName, folder).Links.Add(link);
+            PackageFor(link, linkPackage, linkFolder).Links.Add(link);
             added.Add(link);
         }
+        // Links a Packagizer rule marks to start go to the queue now instead of waiting for review.
+        if (autoStart.Count > 0) StartLinks(autoStart);
         if (late.Count > 0)
         {
             _addToQueue(late);
@@ -112,6 +132,23 @@ public partial class LinkGrabberWindow : Window
         }
         if (filtered > 0) UpdateFilteredLine();
         return added;
+    }
+
+    private static string? NullIfBlank(string value) => string.IsNullOrWhiteSpace(value) ? null : value;
+
+    /// <summary>A Packagizer folder may be relative; it then sits inside the download folder.</summary>
+    private string? ResolveFolder(string folder)
+    {
+        if (string.IsNullOrWhiteSpace(folder)) return null;
+        try
+        {
+            var full = Path.IsPathRooted(folder) ? folder : Path.Combine(_settings.Current.DownloadRoot, folder);
+            return Path.GetFullPath(full);
+        }
+        catch (Exception exception) when (exception is ArgumentException or NotSupportedException or PathTooLongException)
+        {
+            return null;
+        }
     }
 
     private LinkFilterRule? MatchingFilter(GrabbedLink link) =>
@@ -149,6 +186,20 @@ public partial class LinkGrabberWindow : Window
         return added.Count;
     }
 
+    private void OpenPackagizer_Click(object sender, RoutedEventArgs e) => OpenPackagizer();
+
+    /// <summary>Opens the Packagizer rules. New rules apply to links added from then on.</summary>
+    public void OpenPackagizer()
+    {
+        if (new Packaging.PackagizerWindow(_settings) { Owner = this }.ShowDialog() == true) UpdatePackagizerLabel();
+    }
+
+    private void UpdatePackagizerLabel()
+    {
+        var count = _settings.Current.PackagizerRules.Count(rule => rule.Enabled);
+        PackagizerButtonText.Text = count == 0 ? "Packagizer rules" : $"Packagizer rules ({count} on)";
+    }
+
     /// <summary>Raised when the user asks to turn the current packages into a link file.</summary>
     public event Action<IReadOnlyList<CrawlJob>>? MakeLinkFileRequested;
 
@@ -181,7 +232,7 @@ public partial class LinkGrabberWindow : Window
             var started = false;
             foreach (var link in package.Links.Where(link => links.Contains(link) && link.Selected).ToArray())
             {
-                requests.Add(ToRequest(link, folder, machineId));
+                requests.Add(ToRequest(link, folder, machineId, package.Name));
                 package.Links.Remove(link);
                 started = true;
             }
@@ -236,13 +287,20 @@ public partial class LinkGrabberWindow : Window
         FoundText.Text = $"{Path.GetFileName(path)} · {count} link{(count == 1 ? "" : "s")}";
     }
 
-    private static DownloadRequest ToRequest(GrabbedLink link, string folder, string? machineId)
+    private static DownloadRequest ToRequest(GrabbedLink link, string folder, string? machineId, string? packageName)
     {
         var name = Path.GetFileName(link.FileName);
         if (string.IsNullOrWhiteSpace(name)) name = "download";
+        // A Packagizer rename uses the final file name, known only after the check.
+        if (link.Packagizer is { RenameTo: { } rename } result)
+        {
+            var renamed = Path.GetFileName(Packagizer.Expand(rename, link.Source, name, packageName, result.Groups));
+            if (!string.IsNullOrWhiteSpace(renamed)) name = renamed;
+        }
         // A link resolved by a site rule downloads from its direct address and keeps the share page as referrer.
         return new DownloadRequest(link.DownloadUri, name, Path.Combine(folder, name), link.Category,
-            link.DirectUri is null ? null : link.Source.AbsoluteUri, link.Size, null, machineId);
+            link.DirectUri is null ? null : link.Source.AbsoluteUri, link.Size, null, machineId,
+            string.IsNullOrWhiteSpace(packageName) ? null : packageName, link.Packagizer?.Priority);
     }
 
     private void RefreshMachines()
@@ -561,7 +619,7 @@ public partial class LinkGrabberWindow : Window
             // Links still being checked are included: they start now instead of waiting for the check.
             foreach (var link in package.Links.Where(link => link.Selected && link.Status != LinkStatus.Offline).ToArray())
             {
-                requests.Add(ToRequest(link, folder, machineId));
+                requests.Add(ToRequest(link, folder, machineId, package.Name));
                 package.Links.Remove(link);
                 startedAny = true;
                 partSet |= !string.Equals(link.Host, package.Key, StringComparison.OrdinalIgnoreCase);

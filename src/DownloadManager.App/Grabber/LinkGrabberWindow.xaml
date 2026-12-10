@@ -120,6 +120,12 @@
                                 <TextBlock Text="Load link file"/>
                             </StackPanel>
                         </Button>
+                        <Button Click="OpenPackagizer_Click" Margin="0,0,0,8" HorizontalAlignment="Stretch" ToolTip="Rules that set the folder, package, name and priority of links as they arrive">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE7B8;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0"/>
+                                <TextBlock x:Name="PackagizerButtonText" Text="Packagizer rules"/>
+                            </StackPanel>
+                        </Button>
                         <Button Click="MakeLinkFile_Click" Margin="0,0,0,8" HorizontalAlignment="Stretch" ToolTip="Open these packages in the link file studio to save them as a crawljob or link list">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE8A5;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0"/>

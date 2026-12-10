@@ -28,3 +28,11 @@ When a download finishes, the app looks for checksum files beside it: `.sha256`,
 Settings › Scheduler lists entries that run at a time: **Once**, **Daily**, **Weekdays** or **Weekly** on a chosen day. Actions are Start all, Pause all, Stop after current, Set global speed limit (MiB/s), Remove speed limit, and Set downloads at the same time. Each entry shows its next run. Entries are checked every 15 seconds; an entry whose time passed while the app was closed does not run late. A Once entry turns itself off after it runs.
 
 All of this is in source; it has not been verified in a built app.
+
+## Packages in the queue
+
+Downloads remember the LinkGrabber package they came from. **Group by package** in the queue toolbar (on by default, saved as `GroupByPackage`) shows each package as a header with its file count done, bytes received of the total, combined speed, failures, and a combined progress bar; the headers refresh once a second. Files added one at a time appear under "Single downloads". The queue search also matches package names. Runtime behavior is unverified.
+
+## Speed graph
+
+Under the queue title, a chart shows the total download speed over the last minute, with the current speed and the minute's peak beside it. When a global speed limit is set under Settings → Downloads, it is drawn as a dashed line. Runtime behavior is unverified.

@@ -13,6 +13,8 @@
         <theme:StateBrushConverter x:Key="StateBrush"/>
         <theme:StateLabelConverter x:Key="StateLabel"/>
         <theme:CategoryGlyphConverter x:Key="CategoryGlyph"/>
+        <theme:PackageGroupSummaryConverter x:Key="PackageSummary"/>
+        <theme:PackageGroupProgressConverter x:Key="PackageProgress"/>
     </Window.Resources>
 
     <Grid>
@@ -227,6 +229,14 @@
                                         <TextBlock Text="Stop after current"/>
                                     </StackPanel>
                                 </Button>
+                                <ToggleButton x:Name="GroupToggle" Style="{StaticResource ChipToggle}" MinHeight="32" Padding="12,3" Margin="0,0,6,0"
+                                              Checked="GroupToggle_Changed" Unchecked="GroupToggle_Changed" AutomationProperties.Name="Group by package"
+                                              ToolTip="Show files under the package they were grabbed in">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE8FD;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,6,0"/>
+                                        <TextBlock Text="Group by package"/>
+                                    </StackPanel>
+                                </ToggleButton>
                             </WrapPanel>
                             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                                 <TextBlock Text="When all finish" Style="{StaticResource BodyCopy}" VerticalAlignment="Center" Margin="0,0,8,0"/>
@@ -248,6 +258,14 @@
                             <StackPanel>
                                 <TextBlock x:Name="QueueTitleText" Text="All downloads" Style="{StaticResource SectionTitle}" FontSize="26"/>
                                 <TextBlock x:Name="QueueSummaryText" Text="No transfers yet" Style="{StaticResource BodyCopy}"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,8,0,0" ToolTip="Total download speed over the last minute">
+                                    <theme:SpeedGraph x:Name="SpeedChart" Width="240" Height="36" AutomationProperties.Name="Speed over the last minute"/>
+                                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="SpeedNowText" Text="0 B/s" FontFamily="{StaticResource DisplayFont}" FontSize="16" FontWeight="SemiBold"
+                                                   AutomationProperties.LiveSetting="Off"/>
+                                        <TextBlock x:Name="SpeedPeakText" Text="Peak 0 B/s in the last minute" FontSize="11" Foreground="{DynamicResource MutedBrush}"/>
+                                    </StackPanel>
+                                </StackPanel>
                             </StackPanel>
                             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                                 <Border CornerRadius="12" Background="{DynamicResource FieldBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"
@@ -260,7 +278,7 @@
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="10,0,0,0"/>
                                         <TextBox x:Name="QueueSearchBox" Grid.Column="1" Style="{StaticResource BareTextBox}" FontSize="13" MinHeight="34" Padding="8,4"
-                                                 TextChanged="QueueSearch_Changed" ToolTip="Search by file, host or destination"
+                                                 TextChanged="QueueSearch_Changed" ToolTip="Search by file, package, host or destination"
                                                  AutomationProperties.Name="Search downloads"/>
                                         <ToggleButton x:Name="QueueRegexToggle" Grid.Column="2" Style="{StaticResource ChipToggle}" Content=".*" Margin="0,0,3,0"
                                                       Checked="QueueSearch_Changed" Unchecked="QueueSearch_Changed" AutomationProperties.Name="Regular expression search"/>
@@ -328,6 +346,43 @@
                                         <MenuItem Header="Remove from list" InputGestureText="Delete" Click="RemoveItem_Click"/>
                                     </ContextMenu>
                                 </DataGrid.ContextMenu>
+                                <DataGrid.GroupStyle>
+                                    <GroupStyle>
+                                        <GroupStyle.HeaderTemplate>
+                                            <DataTemplate>
+                                                <Border Margin="0,10,0,4" Padding="12,8" CornerRadius="12" Background="{DynamicResource AccentSoftBrush}">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="160"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Text="&#xE8B7;" Style="{StaticResource Icon}" FontSize="14" Foreground="{DynamicResource AccentBrush}" Margin="0,0,10,0"/>
+                                                        <StackPanel Grid.Column="1">
+                                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="14" TextTrimming="CharacterEllipsis"/>
+                                                            <TextBlock FontSize="12" Foreground="{DynamicResource MutedBrush}">
+                                                                <TextBlock.Text>
+                                                                    <MultiBinding Converter="{StaticResource PackageSummary}">
+                                                                        <Binding/>
+                                                                        <Binding Path="(theme:Ticker.Tick)"/>
+                                                                    </MultiBinding>
+                                                                </TextBlock.Text>
+                                                            </TextBlock>
+                                                        </StackPanel>
+                                                        <ProgressBar Grid.Column="2" Maximum="1" Height="6" VerticalAlignment="Center" Margin="12,0,0,0">
+                                                            <ProgressBar.Value>
+                                                                <MultiBinding Converter="{StaticResource PackageProgress}">
+                                                                    <Binding/>
+                                                                    <Binding Path="(theme:Ticker.Tick)"/>
+                                                                </MultiBinding>
+                                                            </ProgressBar.Value>
+                                                        </ProgressBar>
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </GroupStyle.HeaderTemplate>
+                                    </GroupStyle>
+                                </DataGrid.GroupStyle>
                                 <DataGrid.Columns>
                                     <DataGridTemplateColumn Header="FILE" Width="2.3*" MinWidth="220" SortMemberPath="FileName">
                                         <DataGridTemplateColumn.CellTemplate>

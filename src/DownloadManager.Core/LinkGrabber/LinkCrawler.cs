@@ -48,6 +48,8 @@ public sealed class GrabbedLink : INotifyPropertyChanged
     public DownloadCategory Category { get => _category; set => Set(ref _category, value); }
     public bool Selected { get => _selected; set => Set(ref _selected, value); }
     public bool Visible { get => _visible; set => Set(ref _visible, value); }
+    /// <summary>What the Packagizer decided for this link, or null when no rule matched.</summary>
+    public PackagizerResult? Packagizer { get; set; }
     public string? ContentType { get => _contentType; set => Set(ref _contentType, value); }
     /// <summary>The direct file address a site rule found; null when the link itself is the file.</summary>
     public Uri? DirectUri { get => _directUri; set => Set(ref _directUri, value); }

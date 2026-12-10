@@ -36,6 +36,8 @@ public partial class MainWindow : Window
     private readonly ObservableCollection<FilterRuleRow> _filterRows = [];
     private readonly ObservableCollection<SchedulerRow> _scheduleRows = [];
     private readonly System.Windows.Threading.DispatcherTimer _scheduleTimer = new() { Interval = TimeSpan.FromSeconds(15) };
+    private readonly System.Windows.Threading.DispatcherTimer _speedTimer = new() { Interval = TimeSpan.FromSeconds(1) };
+    private bool _groupingReady;
     private DateTime _scheduleCheckedAt = DateTime.Now;
     private bool _exiting;
     private bool _trayHintShown;
@@ -63,6 +65,11 @@ public partial class MainWindow : Window
         _downloads.MachineResolver = id => _settings.Current.Machines.FirstOrDefault(machine => machine.Id == id);
         _itemsView = CollectionViewSource.GetDefaultView(Items);
         _itemsView.Filter = MatchesCurrentFilter;
+        GroupToggle.IsChecked = _settings.Current.GroupByPackage;
+        ApplyGrouping();
+        _groupingReady = true;
+        _speedTimer.Tick += SpeedTimer_Tick;
+        _speedTimer.Start();
         foreach (var item in Items) item.PropertyChanged += Item_PropertyChanged;
         Items.CollectionChanged += Items_CollectionChanged;
         _downloads.PersistenceFailed += Downloads_PersistenceFailed;
@@ -285,7 +292,7 @@ public partial class MainWindow : Window
     private bool MatchesCurrentFilter(object value)
     {
         if (value is not DownloadItem item) return false;
-        if (!_queueSearch.Matches(item.FileName, item.SourceHost, item.Destination, item.Category.ToString())) return false;
+        if (!_queueSearch.Matches(item.FileName, item.SourceHost, item.Destination, item.Category.ToString(), item.PackageName)) return false;
         return _filter switch
         {
             QueueFilter.Active => item.State is DownloadState.Downloading or DownloadState.Paused or DownloadState.Queued or DownloadState.Deferred,
@@ -745,6 +752,7 @@ public partial class MainWindow : Window
         yield return new("\uE9E9", "Tune Brother Mode limits", "Brother Mode", "", () => BrotherModeSettings_Click(this, new RoutedEventArgs()));
         yield return new("\uE968", "Manage download machines", "Docker, Ubuntu, Debian, Windows 11 and Windows Server machines", "", OpenMachines);
         yield return new("\uE71B", "Open the LinkGrabber", "Collect links from text or the clipboard", "", () => OpenLinkGrabber());
+        yield return new("\uE7B8", "Edit Packagizer rules", "Set the folder, package, name and priority of links as they arrive", "", () => OpenLinkGrabber().OpenPackagizer());
         yield return new("\uE8A5", "Open the link file studio", "Build .crawljob files, link lists, web pages and shortcuts", "", () => OpenStudio());
         yield return new("\uE721", "Search downloads", "Queue search", "", () => QueueSearchBox.Focus());
         yield return new("\uE713", "Open settings", "Settings", "", () => ShowOverlay(SettingsOverlay, SettingsCard, MotionSwitch));
@@ -890,6 +898,34 @@ public partial class MainWindow : Window
             };
         }
         return _grabber;
+    }
+
+    private void GroupToggle_Changed(object sender, RoutedEventArgs e)
+    {
+        if (!_groupingReady) return;
+        ApplyGrouping();
+        _settings.Save(_settings.Current with { GroupByPackage = GroupToggle.IsChecked == true });
+    }
+
+    /// <summary>Groups the queue by package, the way JDownloader's download list shows packages with their files.</summary>
+    private void ApplyGrouping()
+    {
+        using (_itemsView.DeferRefresh())
+        {
+            _itemsView.GroupDescriptions.Clear();
+            if (GroupToggle.IsChecked == true)
+                _itemsView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(DownloadItem.PackageLabel)));
+        }
+    }
+
+    private void SpeedTimer_Tick(object? sender, EventArgs e)
+    {
+        Theme.Ticker.Tick++;
+        var speed = Items.Where(item => item.State == DownloadState.Downloading).Sum(item => item.BytesPerSecond);
+        SpeedChart.LimitBytesPerSecond = _settings.Current.Limits.GlobalSpeedLimitBytesPerSecond;
+        SpeedChart.Push(speed);
+        SpeedNowText.Text = $"{DownloadManager.Core.LinkGrabber.GrabbedLink.FormatBytes((long)speed)}/s";
+        SpeedPeakText.Text = $"Peak {DownloadManager.Core.LinkGrabber.GrabbedLink.FormatBytes((long)SpeedChart.Peak)}/s in the last minute";
     }
 
     private void OpenStudio_Click(object sender, RoutedEventArgs e) => OpenStudio();

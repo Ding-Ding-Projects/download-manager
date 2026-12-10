@@ -23,7 +23,11 @@ public sealed record UserSettings
     public DownloadLimits Limits { get; init; } = new();
     public ExtractionSettings Extraction { get; init; } = new();
     public IReadOnlyList<LinkFilterRule> LinkFilters { get; init; } = [];
+    /// <summary>Packagizer rules, applied in order to every link the LinkGrabber collects.</summary>
+    public IReadOnlyList<PackagizerRule> PackagizerRules { get; init; } = [];
     public bool FolderWatchEnabled { get; init; } = true;
+    /// <summary>Shows the queue grouped by the package each file was grabbed in.</summary>
+    public bool GroupByPackage { get; init; } = true;
     public FileExistsPolicy FileExists { get; init; } = FileExistsPolicy.Ask;
     public IReadOnlyList<ScheduleEntry> Schedule { get; init; } = [];
     public string? FolderWatchPath { get; init; }

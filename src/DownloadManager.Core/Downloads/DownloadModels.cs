@@ -49,7 +49,9 @@ public sealed record DownloadRequest(
     string? Referrer = null,
     long? ExpectedBytes = null,
     DateTimeOffset? NotBefore = null,
-    string? MachineId = null);
+    string? MachineId = null,
+    string? PackageName = null,
+    DownloadPriority? Priority = null);
 
 public sealed class DownloadItem : INotifyPropertyChanged
 {
@@ -75,6 +77,7 @@ public sealed class DownloadItem : INotifyPropertyChanged
         _receivedBytes = Math.Max(0, receivedBytes);
         _totalBytes = totalBytes ?? request.ExpectedBytes;
         _error = error;
+        _priority = request.Priority ?? DownloadPriority.Normal;
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;
@@ -86,6 +89,10 @@ public sealed class DownloadItem : INotifyPropertyChanged
     public string SourceHost => _request.Source.Host;
     public string Destination => _request.Destination;
     public DownloadCategory Category => _request.Category;
+    /// <summary>The package this file was grabbed in, or null for a single download.</summary>
+    public string? PackageName => string.IsNullOrWhiteSpace(_request.PackageName) ? null : _request.PackageName;
+    /// <summary>The name the queue groups this file under.</summary>
+    public string PackageLabel => PackageName ?? "Single downloads";
     public DateTimeOffset CreatedAt { get; }
     public DownloadState State { get => _state; internal set => Set(ref _state, value); }
     public long ReceivedBytes { get => _receivedBytes; internal set => Set(ref _receivedBytes, value); }
