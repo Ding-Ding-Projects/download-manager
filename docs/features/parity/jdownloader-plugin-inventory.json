@@ -18,8 +18,8 @@
     "total": 1792,
     "hoster": 1132,
     "decrypter": 660,
-    "not ported": 1780,
-    "partially ported": 12,
+    "not ported": 1779,
+    "partially ported": 13,
     "ported": 0
   },
   "excludedSourceFiles": [
@@ -4972,8 +4972,8 @@
       "urlPatterns": [
         "http://[\\\\d\\\\w\\\\.:\\\\-@]*/.*?\\\\.(metalink|meta4)"
       ],
-      "productStatus": "not ported",
-      "statusBasis": "The C# product has no implementation of this upstream hoster or decrypter plugin."
+      "productStatus": "partially ported",
+      "statusBasis": "Metalink 3 and 4 files load one link per file with its name, size, mirrors in priority order and the strongest hash, which is verified after download. Piece hashes, signatures and remote Metalink links remain incomplete."
     },
     {
       "class": "MultiupOrgCrawler",

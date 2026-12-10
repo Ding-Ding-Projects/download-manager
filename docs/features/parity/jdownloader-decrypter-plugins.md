@@ -1,6 +1,6 @@
 # JDownloader decrypter plugin inventory
 
-Complete source-derived list: 660 annotated classes from SVN revision `54297`. It contains 1 partial port and 659 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
+Complete source-derived list: 660 annotated classes from SVN revision `54297`. It contains 2 partial port and 658 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
 
 | Class | Source path | Declared aliases | Port status |
 | --- | --- | --- | --- |
@@ -374,7 +374,7 @@ Complete source-derived list: 660 annotated classes from SVN revision `54297`. I
 | `MountFileNetFolder` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/MountFileNetFolder.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/MountFileNetFolder.java) | `mountfile.net` | Not ported |
 | `MovingImageFansOrg` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/MovingImageFansOrg.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/MovingImageFansOrg.java) | None declared | Not ported |
 | `MtlAreRg` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/MtlAreRg.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/MtlAreRg.java) | `metalarea.org` | Not ported |
-| `MtLnk` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/MtLnk.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/MtLnk.java) | `metalinker.org` | Not ported |
+| `MtLnk` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/MtLnk.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/MtLnk.java) | `metalinker.org` | Partially ported |
 | `MultiupOrgCrawler` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/MultiupOrgCrawler.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/MultiupOrgCrawler.java) | None declared | Not ported |
 | `Music163Com` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/Music163Com.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/Music163Com.java) | `music.163.com` | Not ported |
 | `MycimaCc` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/MycimaCc.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/MycimaCc.java) | `mycima.cc` | Not ported |

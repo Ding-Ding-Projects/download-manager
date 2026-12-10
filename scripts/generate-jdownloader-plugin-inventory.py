@@ -54,6 +54,10 @@ PORT_STATUS_OVERRIDES = {
     ('hoster', 'SourceForgeNet'): (
         'partially ported',
         'The LinkGrabber site rule turns project file links into the mirror-redirecting download address. Folder listings and mirror selection remain incomplete.'
+    ),
+    ('decrypter', 'MtLnk'): (
+        'partially ported',
+        'Metalink 3 and 4 files load one link per file with its name, size, mirrors in priority order and the strongest hash, which is verified after download. Piece hashes, signatures and remote Metalink links remain incomplete.'
     )
 }
 ANNOTATION_START = re.compile(r'@(HostPlugin|DecrypterPlugin)\s*\(')
