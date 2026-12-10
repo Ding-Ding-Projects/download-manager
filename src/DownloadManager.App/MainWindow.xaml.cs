@@ -879,6 +879,7 @@ public partial class MainWindow : Window
                 GrabberCount.Text = count.ToString();
                 GrabberBadge.Visibility = count > 0 ? Visibility.Visible : Visibility.Collapsed;
             };
+            _grabber.MakeLinkFileRequested += jobs => OpenStudio().LoadJobs(jobs, "the LinkGrabber");
             _grabber.PasswordsFound += passwords =>
             {
                 var current = _settings.Current.Extraction;

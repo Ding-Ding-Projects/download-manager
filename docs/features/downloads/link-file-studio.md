@@ -42,6 +42,8 @@ Both crawljob forms use the keys JDownloader's folder watch reads, and this app'
 - **Send to LinkGrabber** adds every enabled job to the LinkGrabber at once, without a file.
 - **Copy** (`Ctrl+Shift+C`) copies the file's text.
 
+**Make link file** in the LinkGrabber opens the studio with one job per package, carrying each package's links, name and folder.
+
 **Open file…** (`Ctrl+O`) or dropping a file on the window loads a `.crawljob`, text, HTML or shortcut file for editing. Dropping text adds it to the selected job's links. Other shortcuts: `Ctrl+N` adds a job and `Ctrl+F` searches jobs.
 
 ## Status

@@ -57,6 +57,8 @@ Resolved rows carry a chip with the rule's name. The download uses the direct ad
 
 ## Link files and folder watch
 
+**Make link file** opens the current packages in the [link file studio](link-file-studio.md), to save them as a crawljob, link list, web page or shortcut.
+
 **Load link file** opens `.crawljob`, text, HTML and Internet shortcut (`.url`) files, several at once. Text, HTML and shortcut files add every link they contain.
 
 `.crawljob` files follow JDownloader's Folder Watch format, in either form:

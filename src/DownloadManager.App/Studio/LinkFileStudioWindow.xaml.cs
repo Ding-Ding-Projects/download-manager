@@ -56,6 +56,18 @@ public partial class LinkFileStudioWindow : Window
         if (packageName is not null) job.PackageName = packageName;
     }
 
+    /// <summary>Replaces the studio's jobs with the given ones, for example the LinkGrabber's packages.</summary>
+    public void LoadJobs(IReadOnlyList<CrawlJob> jobs, string source)
+    {
+        foreach (var job in _jobs.ToArray()) Detach(job);
+        _jobs.Clear();
+        _currentPath = null;
+        foreach (var job in jobs) AddJob(StudioJob.From(job));
+        if (_jobs.Count == 0) AddJob(new StudioJob());
+        JobList.SelectedIndex = 0;
+        SetStatus($"{jobs.Count} job{(jobs.Count == 1 ? "" : "s")} from {source} · not saved yet", false);
+    }
+
     public void LoadFile(string path)
     {
         string content;

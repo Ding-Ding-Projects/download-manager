@@ -149,6 +149,25 @@ public partial class LinkGrabberWindow : Window
         return added.Count;
     }
 
+    /// <summary>Raised when the user asks to turn the current packages into a link file.</summary>
+    public event Action<IReadOnlyList<CrawlJob>>? MakeLinkFileRequested;
+
+    private void MakeLinkFile_Click(object sender, RoutedEventArgs e)
+    {
+        var jobs = _packages.Where(package => package.Links.Count > 0).Select(package => new CrawlJob
+        {
+            Text = string.Join("\n", package.Links.Select(link => link.Source.AbsoluteUri)),
+            PackageName = package.Name,
+            DownloadFolder = package.Folder
+        }).ToList();
+        if (jobs.Count == 0)
+        {
+            FoundText.Text = "Add links first, then make a link file from them.";
+            return;
+        }
+        MakeLinkFileRequested?.Invoke(jobs);
+    }
+
     /// <summary>Raised when a crawljob brings archive passwords, so they join the extraction password list.</summary>
     public event Action<IReadOnlyList<string>>? PasswordsFound;
 

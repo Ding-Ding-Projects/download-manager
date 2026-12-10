@@ -120,6 +120,12 @@
                                 <TextBlock Text="Load link file"/>
                             </StackPanel>
                         </Button>
+                        <Button Click="MakeLinkFile_Click" Margin="0,0,0,8" HorizontalAlignment="Stretch" ToolTip="Open these packages in the link file studio to save them as a crawljob or link list">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE8A5;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0"/>
+                                <TextBlock Text="Make link file"/>
+                            </StackPanel>
+                        </Button>
                         <Button Click="PasteClipboard_Click" Margin="0,0,0,8" HorizontalAlignment="Stretch">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE77F;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0"/>
