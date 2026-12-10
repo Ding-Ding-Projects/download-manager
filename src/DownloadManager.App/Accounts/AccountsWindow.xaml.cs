@@ -17,6 +17,7 @@ public partial class AccountsWindow : Window
     private readonly Reconnector _reconnector;
     private readonly Action _applied;
     private readonly ObservableCollection<AccountRow> _rows = [];
+    private readonly ObservableCollection<ProxyRow> _proxies = [];
     private SearchMatcher _search = SearchMatcher.Everything;
     private CancellationTokenSource? _reconnecting;
 
@@ -30,6 +31,11 @@ public partial class AccountsWindow : Window
         foreach (var saved in settings.Current.Accounts) _rows.Add(AccountRow.From(AccountSecrets.Load(saved)));
         AccountList.ItemsSource = _rows;
         _rows.CollectionChanged += (_, _) => Refresh();
+        var proxy = AccountSecrets.UnprotectProxies(settings.Current.Proxy);
+        foreach (var entry in proxy.Proxies) _proxies.Add(ProxyRow.From(entry));
+        ProxyList.ItemsSource = _proxies;
+        _proxies.CollectionChanged += (_, _) => Refresh();
+        ProxyModeBox.SelectedIndex = (int)proxy.Mode;
 
         var reconnect = settings.Current.Reconnect;
         ReconnectSwitch.IsChecked = reconnect.Enabled;
@@ -61,6 +67,14 @@ public partial class AccountsWindow : Window
         var shown = _rows.Count(row => row.Visible);
         AccountsEmpty.Visibility = shown == 0 ? Visibility.Visible : Visibility.Collapsed;
         AccountsEmpty.Text = _rows.Count == 0 ? "No accounts yet." : "No account matches the search.";
+        foreach (var row in _proxies) row.Visible = _search.Matches(row.Name, row.Host, row.Hosts);
+        var proxiesShown = _proxies.Count(row => row.Visible);
+        ProxyEmpty.Visibility = proxiesShown == 0 ? Visibility.Visible : Visibility.Collapsed;
+        ProxyEmpty.Text = _proxies.Count == 0
+            ? (ProxyModeBox.SelectedIndex == 2 ? "No proxies yet, so every host connects directly." : "No proxies yet.")
+            : "No proxy matches the search.";
+        ProxySection.Visibility = _search.IsEmpty || proxiesShown > 0 || _search.Matches("proxy proxies socks http connect directly windows")
+            ? Visibility.Visible : Visibility.Collapsed;
         ReconnectSection.Visibility = _search.IsEmpty || _search.Matches("reconnect router internet address program page hour")
             ? Visibility.Visible : Visibility.Collapsed;
         var enabled = ReconnectSwitch.IsChecked == true;
@@ -93,6 +107,33 @@ public partial class AccountsWindow : Window
     private void Secret_Changed(object sender, RoutedEventArgs e)
     {
         if (sender is PasswordBox { Tag: AccountRow row } box) row.Secret = box.Password;
+    }
+
+    private void AddProxy_Click(object sender, RoutedEventArgs e)
+    {
+        if (SearchBox.Text.Length > 0) SearchBox.Text = string.Empty;
+        _proxies.Add(new ProxyRow { Name = $"Proxy {_proxies.Count + 1}" });
+        if (ProxyModeBox.SelectedIndex != 2) ProxyModeBox.SelectedIndex = 2;
+    }
+
+    private void RemoveProxy_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.Tag is ProxyRow row) _proxies.Remove(row);
+    }
+
+    private void ProxyPassword_Loaded(object sender, RoutedEventArgs e)
+    {
+        if (sender is PasswordBox { Tag: ProxyRow row } box && box.Password != row.Password) box.Password = row.Password;
+    }
+
+    private void ProxyPassword_Changed(object sender, RoutedEventArgs e)
+    {
+        if (sender is PasswordBox { Tag: ProxyRow row } box) row.Password = box.Password;
+    }
+
+    private void ProxyMode_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (IsLoaded) Refresh();
     }
 
     private void Reconnect_Changed(object sender, RoutedEventArgs e)
@@ -159,11 +200,24 @@ public partial class AccountsWindow : Window
             Motion.Shake(StatusText);
             return false;
         }
+        if (_proxies.Select(row => row.Problem).FirstOrDefault(problem => problem is not null) is { } proxyProblem)
+        {
+            StatusText.Text = proxyProblem;
+            StatusText.Foreground = (System.Windows.Media.Brush)FindResource("WarmBrush");
+            Motion.Shake(StatusText);
+            return false;
+        }
         if (ReadReconnect() is not { } reconnect) return false;
+        var proxy = new DownloadManager.Core.Network.ProxySettings
+        {
+            Mode = (DownloadManager.Core.Network.ProxyMode)Math.Clamp(ProxyModeBox.SelectedIndex, 0, 2),
+            Proxies = _proxies.Select(row => row.Build()).ToArray()
+        };
         _settings.Save(_settings.Current with
         {
             Accounts = _rows.Select(row => AccountSecrets.Save(row.Build())).ToArray(),
-            Reconnect = reconnect
+            Reconnect = reconnect,
+            Proxy = AccountSecrets.ProtectProxies(proxy)
         });
         _applied();
         return true;

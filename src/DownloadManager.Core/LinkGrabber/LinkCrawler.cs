@@ -109,6 +109,8 @@ public static class LinkCrawler
 
     private static readonly HttpClient Client = new(new SocketsHttpHandler
     {
+        Proxy = Network.AppProxy.Instance,
+        UseProxy = true,
         AutomaticDecompression = DecompressionMethods.None,
         AllowAutoRedirect = true,
         PooledConnectionLifetime = TimeSpan.FromMinutes(5)

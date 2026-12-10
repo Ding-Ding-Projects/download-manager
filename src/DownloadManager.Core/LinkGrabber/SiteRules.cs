@@ -18,6 +18,8 @@ public static class SiteRules
 {
     private static readonly HttpClient Client = new(new SocketsHttpHandler
     {
+        Proxy = Network.AppProxy.Instance,
+        UseProxy = true,
         AllowAutoRedirect = true,
         AutomaticDecompression = DecompressionMethods.All,
         PooledConnectionLifetime = TimeSpan.FromMinutes(5)

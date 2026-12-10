@@ -37,6 +37,13 @@ public static class AccountSecrets
         }
     }
 
+    /// <summary>Proxy passwords are stored encrypted in place of the plain text.</summary>
+    public static DownloadManager.Core.Network.ProxySettings ProtectProxies(DownloadManager.Core.Network.ProxySettings settings) =>
+        settings with { Proxies = settings.Proxies.Select(proxy => proxy with { Password = proxy.Password is { Length: > 0 } password ? Protect(password) : null }).ToArray() };
+
+    public static DownloadManager.Core.Network.ProxySettings UnprotectProxies(DownloadManager.Core.Network.ProxySettings settings) =>
+        settings with { Proxies = settings.Proxies.Select(proxy => proxy with { Password = proxy.Password is { Length: > 0 } password ? Unprotect(password) : null }).ToArray() };
+
     public static SavedAccount Save(HostAccount account) =>
         new(account.Name, account.Enabled, account.Host, account.Kind, account.UserName, Protect(account.Secret), account.HeaderName);
 

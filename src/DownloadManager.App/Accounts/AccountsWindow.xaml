@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:theme="clr-namespace:DownloadManager.App.Theme"
         xmlns:local="clr-namespace:DownloadManager.App.Accounts"
-        Title="Accounts and reconnect" Width="900" Height="800" MinWidth="720" MinHeight="560"
+        Title="Accounts, proxies and reconnect" Width="900" Height="800" MinWidth="720" MinHeight="560"
         ResizeMode="CanResizeWithGrip" Background="{DynamicResource CanvasBrush}" Foreground="{DynamicResource InkBrush}"
         FontFamily="{StaticResource TextFont}" WindowStartupLocation="CenterOwner" PreviewKeyDown="Window_PreviewKeyDown">
     <WindowChrome.WindowChrome>
@@ -29,7 +29,7 @@
             <Grid Grid.Row="0">
                 <StackPanel Orientation="Horizontal" Margin="24,0,0,0" VerticalAlignment="Center">
                     <TextBlock Text="&#xE77B;" Style="{StaticResource Icon}" FontSize="13" Foreground="{DynamicResource AccentBrush}" Margin="0,0,10,0"/>
-                    <TextBlock Text="Accounts and reconnect" FontFamily="{StaticResource DisplayFont}" FontSize="15" FontWeight="SemiBold"/>
+                    <TextBlock Text="Accounts, proxies and reconnect" FontFamily="{StaticResource DisplayFont}" FontSize="15" FontWeight="SemiBold"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
                     <Button Style="{StaticResource CaptionButton}" Height="44" Content="&#xE921;" Command="{x:Static SystemCommands.MinimizeWindowCommand}" AutomationProperties.Name="Minimize"/>
@@ -125,6 +125,89 @@
                                                         <TextBlock Text="{Binding SecretLabel}" Style="{StaticResource FieldLabel}"/>
                                                         <PasswordBox Tag="{Binding}" Loaded="Secret_Loaded" PasswordChanged="Secret_Changed" MinHeight="34"
                                                                      AutomationProperties.Name="Secret"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Proxies -->
+                    <Border x:Name="ProxySection" Style="{StaticResource GlassPanel}" Padding="16" Margin="0,0,0,14">
+                        <StackPanel>
+                            <Grid>
+                                <TextBlock Text="Proxies" Style="{StaticResource SectionTitle}" FontSize="17"/>
+                                <Button HorizontalAlignment="Right" Content="Add proxy" Style="{StaticResource GhostButton}" MinHeight="30" Padding="12,3" Click="AddProxy_Click"/>
+                            </Grid>
+                            <TextBlock Style="{StaticResource BodyCopy}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,8"
+                                       Text="Downloads, link checks and site rules connect through the proxy you choose here. With rules, the first proxy whose hosts match is used and other hosts connect directly. Download machines and reconnect always connect directly."/>
+                            <TextBlock Text="CONNECT" Style="{StaticResource FieldLabel}"/>
+                            <ComboBox x:Name="ProxyModeBox" Width="320" HorizontalAlignment="Left" SelectionChanged="ProxyMode_Changed" AutomationProperties.Name="How to connect">
+                                <ComboBoxItem Content="Use the Windows proxy settings"/>
+                                <ComboBoxItem Content="Connect directly"/>
+                                <ComboBoxItem Content="Use the proxies below"/>
+                            </ComboBox>
+                            <TextBlock x:Name="ProxyEmpty" Style="{StaticResource BodyCopy}" Margin="2,10,2,0" Text="No proxies yet."/>
+                            <ItemsControl x:Name="ProxyList" IsTabStop="False" Margin="0,10,0,0">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="{x:Type local:ProxyRow}">
+                                        <Border Style="{StaticResource GlassCard}" Margin="0,0,0,10" Visibility="{Binding Visible, Converter={StaticResource Visible}}">
+                                            <StackPanel>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <CheckBox IsChecked="{Binding Enabled}" VerticalAlignment="Center" AutomationProperties.Name="Proxy on"/>
+                                                    <TextBox Grid.Column="1" Margin="12,0,8,0" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Proxy name"/>
+                                                    <Button Grid.Column="2" Content="&#xE74D;" FontFamily="{StaticResource IconFont}" Style="{StaticResource GhostButton}" MinHeight="30" Padding="8,3"
+                                                            Tag="{Binding}" Click="RemoveProxy_Click" AutomationProperties.Name="Remove the proxy"/>
+                                                </Grid>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="120"/>
+                                                        <ColumnDefinition Width="12"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="12"/>
+                                                        <ColumnDefinition Width="100"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel>
+                                                        <TextBlock Text="TYPE" Style="{StaticResource FieldLabel}"/>
+                                                        <ComboBox ItemsSource="{x:Static local:ProxyRow.KindOptions}" SelectedIndex="{Binding KindIndex}" AutomationProperties.Name="Proxy type"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="2">
+                                                        <TextBlock Text="HOST" Style="{StaticResource FieldLabel}"/>
+                                                        <TextBox Text="{Binding Host, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Proxy host" ToolTip="For example proxy.example.com or 10.0.0.5"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="4">
+                                                        <TextBlock Text="PORT" Style="{StaticResource FieldLabel}"/>
+                                                        <TextBox Text="{Binding Port, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Proxy port"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="12"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="12"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel>
+                                                        <TextBlock Text="USER NAME (OPTIONAL)" Style="{StaticResource FieldLabel}"/>
+                                                        <TextBox Text="{Binding UserName, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Proxy user name"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="2">
+                                                        <TextBlock Text="PASSWORD" Style="{StaticResource FieldLabel}"/>
+                                                        <PasswordBox Tag="{Binding}" Loaded="ProxyPassword_Loaded" PasswordChanged="ProxyPassword_Changed" MinHeight="34" AutomationProperties.Name="Proxy password"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="4">
+                                                        <TextBlock Text="USE FOR HOSTS" Style="{StaticResource FieldLabel}"/>
+                                                        <TextBox Text="{Binding Hosts, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" Height="58" VerticalContentAlignment="Top"
+                                                                 AutomationProperties.Name="Hosts for this proxy" ToolTip="One per line: * for every host, example.com for it and its subdomains, or *.cdn.example"/>
                                                     </StackPanel>
                                                 </Grid>
                                             </StackPanel>

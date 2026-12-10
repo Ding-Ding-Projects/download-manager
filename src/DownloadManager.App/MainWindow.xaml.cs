@@ -757,6 +757,7 @@ public partial class MainWindow : Window
         yield return new("\uE968", "Manage download machines", "Docker, Ubuntu, Debian, Windows 11 and Windows Server machines", "", OpenMachines);
         yield return new("\uE71B", "Open the LinkGrabber", "Collect links from text or the clipboard", "", () => OpenLinkGrabber());
         yield return new("\uE77B", "Manage accounts", "Sign in to hosts with a password, token, cookie or header", "", OpenAccounts);
+        yield return new("\uE968", "Set up proxies", "HTTP and SOCKS proxies, with the hosts each one is used for", "", OpenAccounts);
         yield return new("\uE895", "Reconnect now", "Ask the router for a new internet address", "", ReconnectNow);
         yield return new("\uE7B8", "Edit Packagizer rules", "Set the folder, package, name and priority of links as they arrive", "", () => OpenLinkGrabber().OpenPackagizer());
         yield return new("\uE8A5", "Open the link file studio", "Build .crawljob files, link lists, web pages and shortcuts", "", () => OpenStudio());
@@ -939,6 +940,7 @@ public partial class MainWindow : Window
     {
         DownloadManager.Core.Accounts.HostAccounts.Current = _settings.Current.Accounts.Select(Accounts.AccountSecrets.Load).ToArray();
         _reconnector.Settings = _settings.Current.Reconnect;
+        DownloadManager.Core.Network.AppProxy.Settings = Accounts.AccountSecrets.UnprotectProxies(_settings.Current.Proxy);
     }
 
     private void OpenAccounts_Click(object sender, RoutedEventArgs e) => OpenAccounts();

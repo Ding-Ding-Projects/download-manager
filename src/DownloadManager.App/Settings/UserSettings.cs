@@ -28,6 +28,8 @@ public sealed record UserSettings
     /// <summary>Host accounts; each secret is encrypted for the current Windows user.</summary>
     public IReadOnlyList<DownloadManager.App.Accounts.SavedAccount> Accounts { get; init; } = [];
     public DownloadManager.Core.Reconnect.ReconnectSettings Reconnect { get; init; } = new();
+    /// <summary>Proxy mode and servers; each proxy password is encrypted for the current Windows user.</summary>
+    public DownloadManager.Core.Network.ProxySettings Proxy { get; init; } = new();
     public bool FolderWatchEnabled { get; init; } = true;
     /// <summary>Shows the queue grouped by the package each file was grabbed in.</summary>
     public bool GroupByPackage { get; init; } = true;

@@ -13,11 +13,15 @@ public sealed class DownloadCoordinator : IDisposable
 {
     private static readonly HttpClient Client = new(new SocketsHttpHandler
     {
+        Proxy = Network.AppProxy.Instance,
+        UseProxy = true,
         AutomaticDecompression = DecompressionMethods.All,
         PooledConnectionLifetime = TimeSpan.FromMinutes(10)
     });
     private static readonly HttpClient RangeClient = new(new SocketsHttpHandler
     {
+        Proxy = Network.AppProxy.Instance,
+        UseProxy = true,
         AutomaticDecompression = DecompressionMethods.None,
         PooledConnectionLifetime = TimeSpan.FromMinutes(10)
     });

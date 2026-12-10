@@ -151,10 +151,10 @@
                                 </StackPanel>
                             </Button>
                             <Button Style="{StaticResource GhostButton}" HorizontalContentAlignment="Stretch" Click="OpenAccounts_Click"
-                                    Padding="12,10" AutomationProperties.Name="Accounts and reconnect" ToolTip="Host sign-ins and router reconnect">
+                                    Padding="12,10" AutomationProperties.Name="Accounts, proxies and reconnect" ToolTip="Host sign-ins, proxies and router reconnect">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE77B;" Style="{StaticResource Icon}" FontSize="14" Margin="0,0,12,0"/>
-                                    <TextBlock Text="Accounts and reconnect" VerticalAlignment="Center" FontSize="14"/>
+                                    <TextBlock Text="Accounts, proxies" VerticalAlignment="Center" FontSize="14"/>
                                 </StackPanel>
                             </Button>
                             <Button Style="{StaticResource GhostButton}" HorizontalContentAlignment="Stretch" Click="OpenMachines_Click"
