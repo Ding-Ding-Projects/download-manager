@@ -26,4 +26,4 @@ The plugin requests only the user-supplied Paste2Org page. It does not store cre
 
 ## Source and verification
 
-The behavior is derived from `Paste2Org` and `Paste2OrgCrawler` in the pinned JDownloader SVN revision `54297`; their upstream Java files and license notices remain under `vendor/jdownloader/`. Source implementation is present. The local build and runtime behavior remain pending.
+The behavior is derived from `Paste2Org` and `Paste2OrgCrawler` in the pinned JDownloader SVN revision `54297`; their upstream Java files and license notices remain under `vendor/jdownloader/`. `build-installer.bat /s /no-publish` compiled and packaged this source successfully on `4357009`. Runtime behavior remains unverified.

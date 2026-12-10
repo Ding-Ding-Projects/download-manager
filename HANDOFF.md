@@ -6,14 +6,14 @@ Build a WPF download manager, Chrome extension, and native messaging host. Deriv
 
 ## Current source state
 
-- Anotepad and Paste2Org hoster behavior have partial implementations. The Anotepad handler compiled on local source `712230cda61a30d1f9bc5e84e6cd5254a98113e6`; the Paste2Org handler has not yet been built or runtime verified.
+- Anotepad and Paste2Org hoster behavior have partial implementations. The Anotepad handler compiled on source `712230cda61a30d1f9bc5e84e6cd5254a98113e6`; Paste2Org compiled and packaged locally on source `4357009` with `/no-publish`. Runtime behavior remains unverified.
 - Source implementations include the WPF queue and category paths, separate always-on-top start and progress windows, Brother Mode controls, Chrome MV3 capture, the native messaging host, queue persistence, segmented transfers, bounded transient retries, a hoster response registry, and public Anotepad and Paste2Org text extraction.
 - These source changes do not prove the required built user flows. The no-test/no-check direction remains in effect.
 
 ## JDownloader source and parity
 
 - The official SVN snapshot is integrated under `vendor/jdownloader/`, using JDownloader, JDBrowser, and MyJDownloaderClient revision `54297` plus AppWorkUtils revision `4857`.
-- The plugin inventory lists 1,792 annotated hoster and decrypter classes. DirectHTTP, AnotepadCom, and Paste2Org are partial ports; 1,789 plugin classes remain unported. The Anotepad slice compiled locally; Paste2Org build and runtime behavior remain pending.
+- The plugin inventory lists 1,792 annotated hoster and decrypter classes. DirectHTTP, AnotepadCom, and Paste2Org are partial ports; 1,789 plugin classes remain unported. The local installer build on `4357009` exited `0` and created a Squirrel package using `/no-publish`; Paste2Org runtime behavior is unverified.
 - The import records 9,832 files. Ten large tool binaries are held in an external source manifest and restore helper. Eight binaries from the initial source commit remain in public history.
 - The older GitHub mirror revision `f274b29897aad2e0ff0d4fd148e42aadf8b622fa` is historical reference only.
 
@@ -24,7 +24,7 @@ Build a WPF download manager, Chrome extension, and native messaging host. Deriv
 - `build-installer.bat /s /no-publish` completed with exit code `0` on `fecbbdae352213b40f38ea4ff37ea4c4efe4614d`. It created package version `1.0.219050381`, `Setup.exe`, and `RELEASES`; the public release tag was `1.0.20261210.26381087`. Publication was skipped as requested by the command.
 - `build-installer.bat /s /no-publish` completed with exit code `0` on `712230cda61a30d1f9bc5e84e6cd5254a98113e6`. It created package version `1.0.219053096`, `Setup.exe`, and `RELEASES`; publication was skipped.
 - Runs `48495232868` and `48496101925` built the Squirrel package, then failed in `Publish normal release` because the workflow queried the absent `started_at` field. Run `48496642204` succeeded after the workflow switched to `run_started_at`.
-- Normal release `v1.0.21.1` was published from source `4fd98982765d68644e081ca4a7e3e3ccfe9124a3`. Readback confirmed the release is neither draft nor prerelease and contains `Setup.exe`, `RELEASES`, and `DownloadManager-1.0.21-full.nupkg`.
+- Normal release `v1.0.22.1` was published from source `af713ea19bfc68f091c68adfd4f0c38d45461dfd`. Readback confirmed the release is neither draft nor prerelease and contains `Setup.exe`, `RELEASES`, and `DownloadManager-1.0.22-full.nupkg`.
 - Restore reported three SharpCompress advisories and one DeltaCompressionDotNet framework compatibility warning. They remain unresolved.
 - No matching local installation was present, so no installation update was performed. The released package is available; installation lifecycle behavior remains unverified.
 

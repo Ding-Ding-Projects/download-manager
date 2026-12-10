@@ -6,7 +6,7 @@ Continue the public WPF download manager and Chrome extension on `main`. Use the
 
 ## Current baseline
 
-- Anotepad and Paste2Org hoster behavior have partial implementations. The Anotepad handler compiled on local source `712230cda61a30d1f9bc5e84e6cd5254a98113e6`; the Paste2Org handler has not yet been built or runtime verified.
+- Anotepad and Paste2Org hoster behavior have partial implementations. Anotepad compiled on `712230cda61a30d1f9bc5e84e6cd5254a98113e6`; Paste2Org compiled and packaged locally on `4357009`. Runtime behavior remains unverified.
 - The current source includes the queue, category paths, separate always-on-top dialogs, Chrome capture, native messaging, queue persistence, segmented transfers, retry handling, the source-derived plugin inventory, and partial Anotepad and Paste2Org note handlers.
 - The plugin inventory contains 1,792 hoster and decrypter classes. DirectHTTP, AnotepadCom, and Paste2Org are partial; 1,789 classes remain unported. Full JDownloader parity remains incomplete.
 
@@ -14,8 +14,8 @@ Continue the public WPF download manager and Chrome extension on `main`. Use the
 
 - `build.bat /s` completed with exit code `0` on `dc2f8ec1b488dbba6e3100173bbcb62096ca9a01`, publishing the WPF app and native host. This is not runtime evidence.
 - Runs `48495232868` and `48496101925` built the Squirrel package, then failed at `Publish normal release` because the workflow requested the absent `started_at` field. Run `48496642204` succeeded after the workflow switched to `run_started_at`.
-- Normal release `v1.0.21.1` targets `4fd98982765d68644e081ca4a7e3e3ccfe9124a3`, is neither draft nor prerelease, and includes `Setup.exe`, `RELEASES`, and `DownloadManager-1.0.21-full.nupkg`.
-- `build-installer.bat /s /no-publish` completed with exit code `0` on `712230cda61a30d1f9bc5e84e6cd5254a98113e6`, compiling the partial Anotepad implementation and creating a Squirrel package. The Paste2Org changes are later and remain unbuilt; runtime behavior is unverified.
+- Normal release `v1.0.22.1` targets `af713ea19bfc68f091c68adfd4f0c38d45461dfd`, is neither draft nor prerelease, and includes `Setup.exe`, `RELEASES`, and `DownloadManager-1.0.22-full.nupkg`.
+- `build-installer.bat /s /no-publish` completed with exit code `0` on `712230cda61a30d1f9bc5e84e6cd5254a98113e6` for Anotepad and `4357009` for Paste2Org. The local commands skipped publication; runtime behavior remains unverified.
 - No matching local installation was found, so no installation update was performed. The installation lifecycle remains unverified.
 - The documentation homepage is `https://ding-ding-projects.github.io/download-manager/`. The configured address was read back, but the latest content deployment is unverified; no active documentation workflow appears in the workflow list.
 - The current tracked-file scan found no public-language findings. One earlier public commit message remains in history, and no history rewrite has been performed. No additional findings were present in issues, comments, Discussions, or releases. The wiki feature is enabled but the wiki repository is not initialized.

@@ -21,13 +21,13 @@ const featureRows = [
   ["JDownloader capability and plugin parity", "All product surfaces", "Three partial ports; 1,789 not ported", "The pinned inventory has 1,792 classes. DirectHTTP, public Anotepad notes, and Paste2Org pastes are partial; the rest remain unported."],
   ["Search with adjacent full regex workbench", "GitHub Pages and product surfaces", "Unfinished", "This guide search has a bounded JavaScript engine workbench; full RegexBuddy parity is not claimed."],
   ["Docker-hosted web app builder", "application and GitHub Pages", "Unbuilt", "No verified builder workflow exists yet."],
-  ["WPF installer and build companion", "repository", "Installer released; companion unbuilt", "Normal release v1.0.21.1 includes Setup.exe; the dedicated build companion remains unbuilt."],
+  ["WPF installer and build companion", "repository", "Installer released; companion unbuilt", "Normal release v1.0.22.1 includes Setup.exe; the dedicated build companion remains unbuilt."],
   ["Hosted documentation and exact homepage URL", "repository", "Address configured; deployment unverified", "The homepage address is configured; the current live content has not been read back."],
   ["Complete documentation and wiki content", "GitHub Pages and repository", "Partial", "Initial task guides exist here; complete feature articles and wiki inventory remain open."],
   ["Portable offline documentation companion", "repository", "Unbuilt", "No companion package has been built or released."],
   ["Personalization, accessibility, and recovery", "All applicable surfaces", "Unfinished", "The guide settings are local examples; product-level parity is not implemented."],
   ["Design reference and built-surface evidence", "All visual surfaces", "Unavailable", "No reviewed design boards or current built screenshots are available."],
-  ["Release, installation, and update path", "repository", "Release published; installation unverified", "Normal release v1.0.21.1 was verified; no matching local installation was present to update."]
+  ["Release, installation, and update path", "repository", "Release published; installation unverified", "Normal release v1.0.22.1 was verified; no matching local installation was present to update."]
 ];
 const articleSnippets = [
   { route: "downloads", title: "Set a destination by category", text: "Every accepted download begins with its own always-on-top Start Download dialog. The category selects the default folder. The complete destination can be edited or browsed. Download adds that exact candidate to the queue. Cancel adds nothing." },
@@ -151,7 +151,7 @@ function taskLink(route, icon, title, description) {
 
 function pageHome() {
   return `<div class="page-heading-row"><div><span class="page-kicker">A working guide to real tasks</span><h1>Start where the download starts.</h1><p class="page-lede">Find a file, decide where it belongs, and understand what the manager will do before the transfer begins. This guide documents the current implementation and its open work.</p></div><div class="guide-actions"><a class="primary-button" href="#capture" data-route="capture">Capture from Chrome</a></div></div>
-  <div class="callout"><strong>Current delivery: normal release v1.0.21.1 published</strong><p>The WPF queue, separate dialogs, Chrome handoff, and native host have source implementations. Built user flows, complete JDownloader plugin parity, and current documentation deployment remain unverified or incomplete.</p></div>
+  <div class="callout"><strong>Current delivery: normal release v1.0.22.1 published</strong><p>The WPF queue, separate dialogs, Chrome handoff, and native host have source implementations. Built user flows, complete JDownloader plugin parity, and current documentation deployment remain unverified or incomplete.</p></div>
   <div class="feature-strip"><div class="feature-cell"><strong>2 dialogs</strong><span>Start choice and per-transfer progress</span></div><div class="feature-cell"><strong>1 local bridge</strong><span>Chrome Native Messaging to the WPF app</span></div><div class="feature-cell"><strong>1,792 plugins</strong><span>Three partial ports; 1,789 remain unported</span></div></div>
   <div class="section-title"><h2>Pick your next step</h2><p>Each guide has its own local checklist</p></div>
   <div class="task-list">${taskLink("downloads", "⇩", "Choose where a file goes", "Category-based folder, editable destination, and the separate progress window.")}${taskLink("capture", "⌁", "Bring a Chrome download over", "Pause the browser item, review details, and decide before the manager queues it.")}${taskLink("brother-mode", "◷", "Set a quieter download window", "Tune grace periods, speed limits, deferred bytes, and the small-file exception.")}</div>
