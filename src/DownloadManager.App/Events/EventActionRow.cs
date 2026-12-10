@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using DownloadManager.Core.Events;
+using EventTrigger = DownloadManager.Core.Events.EventTrigger;
 
 namespace DownloadManager.App.Events;
 

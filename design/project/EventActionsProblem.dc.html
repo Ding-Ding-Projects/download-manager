@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Event actions — needs a program</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1018}
+.dm{position:relative;overflow:hidden;font-family:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;font-size:13px;line-height:1.4;box-sizing:border-box}
+.dm *{box-sizing:border-box}
+.dm button,.dm input{font-family:inherit}
+.dm button{cursor:pointer}
+.dm button:focus-visible,.dm [tabindex]:focus-visible{outline:2px solid #2DD4BF;outline-offset:2px}
+.dm .fld:focus-within{box-shadow:0 0 0 3px rgba(45,212,191,0.35)}
+.dm input::placeholder{color:currentColor;opacity:0.66}
+.dm .ttl{font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;letter-spacing:-0.01em}
+.dm .ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dm .i{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dm .b{padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap}
+.dm .lb{font-size:11px;font-weight:600;letter-spacing:0.06em}
+.dm .kb{font-size:11px;line-height:16px;padding:1px 6px;border-radius:6px;white-space:nowrap}
+.dm .in{flex:1;min-width:0;height:100%;border:0;background:transparent;font-size:13px;outline:none}
+.dm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dm .aur{position:absolute;border-radius:50%;filter:blur(56px);pointer-events:none}
+.dm .a1{animation:dmA 26s ease-in-out infinite alternate}
+.dm .a2{animation:dmB 30s ease-in-out infinite alternate}
+.dm .a3{animation:dmC 19s ease-in-out infinite alternate}
+@keyframes dmA{to{transform:translate(150px,90px) scale(1.12)}}
+@keyframes dmB{to{transform:translate(-170px,-70px) scale(0.9)}}
+@keyframes dmC{to{transform:translate(-90px,120px) scale(1.2)}}
+.dm .sheen{position:relative;overflow:hidden}
+.dm .sheen::after{content:"";position:absolute;inset:0;transform:translateX(-110%);background:linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent);animation:dmSheen 1.9s cubic-bezier(.45,0,.1,1) infinite}
+@keyframes dmSheen{to{transform:translateX(110%)}}
+.dm .pulse{animation:dmPulse 1.6s ease-in-out infinite}
+@keyframes dmPulse{50%{opacity:0.35;transform:scale(0.8)}}
+.dm .rise{animation:dmRise 0.8s cubic-bezier(.25,.8,.25,1) both}
+@keyframes dmRise{from{opacity:0;transform:translateY(10px)}}
+.dm .wc:hover{background:rgba(127,127,127,0.16)!important}
+.dm .wx:hover{background:#C42B1C!important;color:#FFFFFF!important}
+.dm .hv{transition:filter .15s,background-color .2s,color .2s}
+.dm .hv:hover{filter:brightness(1.1)}
+.mo-off *,.mo-off *::before,.mo-off *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.dm *,.dm *::before,.dm *::after{animation:none!important;transition:none!important}}
+.dm .shake{animation:dmShake 5s cubic-bezier(.36,.07,.19,.97) infinite}
+@keyframes dmShake{0%{transform:translateX(0)}2%{transform:translateX(-8px)}4%{transform:translateX(7px)}6%{transform:translateX(-5px)}8%{transform:translateX(3px)}10%,100%{transform:translateX(0)}}
+</style>
+</helmet>
+<div class="{{t.mo}}" style="width:900px;height:780px;background:{{t.ground}};color:{{t.text}}">
+<div class="aur a1" style="width:450px;height:450px;left:-108px;top:-234px;background:{{t.b1g}}"></div><div class="aur a2" style="width:405px;height:405px;left:540px;top:273px;background:{{t.b2g}}"></div><div class="aur a3" style="width:315px;height:315px;left:270px;top:429px;background:{{t.b3g}}"></div>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column"><div style="height:44px;flex:none;display:flex;align-items:center;gap:10px;padding-left:16px;border-bottom:1px solid {{t.line}};background:{{t.glass}};position:relative"><span aria-hidden="true" style="width:24px;height:24px;border-radius:8px;background:{{t.accent}};color:#06121A;display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="14" height="14" viewBox="0 0 24 24" stroke-width="2.25" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></span><span style="font-size:13px;font-weight:600;white-space:nowrap">Event actions</span><div style="flex:1"></div><button class="wc" aria-label="Minimize" style="width:46px;height:100%;border:0;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button><button class="wc wx" aria-label="Close" style="width:46px;height:100%;border:0;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div style="display:flex;align-items:flex-end;gap:12px;padding:16px 24px 10px"><div style="flex:1;min-width:0"><div class="ttl" style="font-size:22px;font-weight:700">Do something when downloads finish</div><div style="font-size:12px;color:{{t.muted}};margin-top:2px">Placeholders: {file} {path} {folder} {package} {url} {host} {size} {error}</div></div><div class="fld" style="width:230px;flex:none;display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:12px;background:{{t.field}};border:1px solid {{t.border}};color:{{t.muted}};height:36px;padding:0 4px 0 12px"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><label for="eq" class="sr">Search actions</label><input id="eq" type="search" value="{{eq}}" onInput="{{onEq}}" placeholder="Search actions" title="Search action names, patterns, programs and messages (Ctrl+F)" class="in" style="color:{{t.text}}"></input><button aria-label="Regular expression search" aria-pressed="{{erx}}" onClick="{{toggleErx}}" style="{{erxStyle}}">.*</button></div><button class="hv" onClick="{{addRule}}" title="Add a rule (Ctrl+N)" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};padding:0 16px;border:1px solid transparent;background:{{t.accent}};color:#06121A"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>Add action</button></div><div style="display:flex;align-items:center;gap:8px;padding:0 24px 10px"><span class="lb" style="color:{{t.muted}}">PRESETS</span><sc-for list="{{presets}}" as="pr" hint-placeholder-count="3"><button class="hv" onClick="{{pr.add}}" style="{{pr.style}}"><svg class="i" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>{{pr.label}}</button></sc-for></div><div style="display:flex;align-items:center;gap:12px;padding:0 24px 12px"><span class="lb" style="color:{{t.muted}};white-space:nowrap">FINISHED DOWNLOADS</span><select aria-label="Remove finished downloads from the list" value="{{clean}}" onChange="{{onClean}}" style="height:34px;width:100%;padding:0 8px;border-radius:10px;border:1px solid {{t.border}};background:{{t.field}};color:{{t.text}};font-size:13px;font-family:inherit;width:330px"><option value="keep" style="background:{{t.solid}};color:{{t.text}}">Keep finished downloads in the list</option><option value="now" style="background:{{t.solid}};color:{{t.text}}">Remove finished downloads at once</option><option value="start" style="background:{{t.solid}};color:{{t.text}}">Remove finished downloads when the app starts</option></select><span style="font-size:12px;color:{{t.muted}}">Removing a finished download only clears it from the list; the file stays on disk.</span></div><div style="position:relative;flex:1;min-height:0;overflow:hidden;padding:0 24px"><div style="{{listStyle}}"><sc-for list="{{rules}}" as="r" hint-placeholder-count="3"><div role="group" aria-label="{{r.name}}" class="{{r.cls}}" style="{{r.style}}"><div style="display:flex;align-items:center;gap:10px"><button role="switch" aria-checked="{{r.on}}" aria-label="Action on" onClick="{{r.flip}}" style="{{r.sw}}"><span style="{{r.knob}}"></span></button><div class="fld" style="flex:1;display:flex;align-items:center;height:32px;padding:0 8px;border-radius:9px"><input aria-label="Action name" value="{{r.name}}" onInput="{{r.onName}}" class="in" style="color:{{t.text}};font-weight:700;font-size:14px"></input></div><button class="wc" aria-label="Remove the action" onClick="{{r.remove}}" style="width:32px;height:32px;border:0;border-radius:9px;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></div><div style="display:grid;grid-template-columns:1fr 180px 1fr;gap:10px;margin-top:8px"><div><div class="lb" style="color:{{t.muted}};margin-bottom:4px">WHEN</div><select aria-label="When" value="{{r.when}}" onChange="{{r.onWhen}}" style="height:34px;width:100%;padding:0 8px;border-radius:10px;border:1px solid {{t.border}};background:{{t.field}};color:{{t.text}};font-size:13px;font-family:inherit"><option value="0" style="background:{{t.solid}};color:{{t.text}}">A download finishes</option><option value="1" style="background:{{t.solid}};color:{{t.text}}">A download fails</option><option value="2" style="background:{{t.solid}};color:{{t.text}}">Every file of a package finishes</option><option value="3" style="background:{{t.solid}};color:{{t.text}}">An archive is extracted</option><option value="4" style="background:{{t.solid}};color:{{t.text}}">All downloads finish</option></select></div><div><div class="lb" style="color:{{t.muted}};margin-bottom:4px">DO</div><select aria-label="Do" value="{{r.act}}" onChange="{{r.onAct}}" style="height:34px;width:100%;padding:0 8px;border-radius:10px;border:1px solid {{t.border}};background:{{t.field}};color:{{t.text}};font-size:13px;font-family:inherit"><option value="0" style="background:{{t.solid}};color:{{t.text}}">Run a program</option><option value="1" style="background:{{t.solid}};color:{{t.text}}">Show a notification</option><option value="2" style="background:{{t.solid}};color:{{t.text}}">Open the folder</option></select></div><div><div class="lb" style="color:{{t.muted}};margin-bottom:4px">ONLY FOR FILES OR ADDRESSES MATCHING (OPTIONAL)</div><div class="fld" style="display:flex;align-items:center;height:34px;padding:0 10px;border-radius:10px;background:{{t.field}};border:1px solid {{t.border}};min-width:0;gap:6px;padding-right:3px"><input aria-label="Pattern" value="{{r.rx}}" onInput="{{r.onRx}}" class="in" style="color:{{t.text}};font-family:Consolas,monospace;font-size:12px"></input><span aria-hidden="true" style="height:26px;padding:0 6px;border-radius:7px;display:inline-flex;align-items:center;font-family:Consolas,monospace;font-size:12px;font-weight:700;background:{{t.accentSoft}};color:{{t.accentInk}}">.*</span></div></div></div><sc-if value="{{r.isRun}}" hint-placeholder-val="{{ false }}"><div style="display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin-top:8px"><div><div class="lb" style="color:{{t.muted}};margin-bottom:4px">PROGRAM</div><div class="fld" style="display:flex;align-items:center;height:34px;padding:0 10px;border-radius:10px;background:{{t.field}};border:1px solid {{t.border}};min-width:0;{{r.progBorder}}"><input aria-label="Program" value="{{r.prog}}" onInput="{{r.onProg}}" placeholder="C:\Path\to\program.exe" class="in" style="color:{{t.text}};font-family:Consolas,monospace;font-size:12px"></input></div></div><div><div class="lb" style="color:{{t.muted}};margin-bottom:4px">ARGUMENTS</div><div class="fld" style="display:flex;align-items:center;height:34px;padding:0 10px;border-radius:10px;background:{{t.field}};border:1px solid {{t.border}};min-width:0"><input aria-label="Arguments" value="{{r.args}}" onInput="{{r.onArgs}}" class="in" style="color:{{t.text}};font-family:Consolas,monospace;font-size:12px"></input></div></div></div></sc-if><sc-if value="{{r.isMsg}}" hint-placeholder-val="{{ true }}"><div style="margin-top:8px"><div class="lb" style="color:{{t.muted}};margin-bottom:4px">MESSAGE</div><div class="fld" style="display:flex;align-items:center;height:34px;padding:0 10px;border-radius:10px;background:{{t.field}};border:1px solid {{t.border}};min-width:0"><input aria-label="Message" value="{{r.msg}}" onInput="{{r.onMsg}}" class="in" style="color:{{t.text}}"></input></div></div></sc-if></div></sc-for><sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><div style="padding:20px;text-align:center;color:{{t.muted}}">{{emptyText}}</div></sc-if></div></div><div style="display:flex;align-items:center;gap:8px;padding:12px 24px 16px;border-top:1px solid {{t.line}}"><span role="status" class="{{footCls}}" style="flex:1;font-size:13px;{{footStyle}}">{{foot}}</span><button class="hv b" style="height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}}">Cancel</button><button class="hv" onClick="{{save}}" title="Save (Ctrl+S)" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};padding:0 16px;border:1px solid transparent;background:{{t.accent}};color:#06121A">Save actions</button></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#38BDF8","#F59E0B","#FB7185"]},"motion":{"editor":"boolean","default":true},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"density":{"editor":"enum","options":["comfortable","compact"],"default":"comfortable"},"stage":{"editor":"enum","options":["list","problem"],"default":"problem"},"$preview":{"width":900,"height":780}}'>
+class Component extends DCLogic {
+  base() {
+    const p = this.props || {}, s = this.state || {};
+    const accent = s.accent ?? p.accent ?? '#2DD4BF';
+    const theme = s.theme ?? p.theme ?? 'dark';
+    const motion = s.motion ?? p.motion ?? true;
+    const density = s.density ?? p.density ?? 'comfortable';
+    const dark = theme !== 'light', compact = density === 'compact';
+    const h = String(accent).replace('#', '');
+    const r = parseInt(h.slice(0, 2), 16) || 0, g = parseInt(h.slice(2, 4), 16) || 0, b = parseInt(h.slice(4, 6), 16) || 0;
+    const hx = (k) => '#' + [r, g, b].map(v => Math.round(v * k).toString(16).padStart(2, '0')).join('');
+    const rgba = (a) => 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+    const t = dark ? {ground:'#0B1018',glass:'rgba(255,255,255,0.06)',glass2:'rgba(255,255,255,0.09)',glass3:'rgba(255,255,255,0.14)',border:'rgba(255,255,255,0.12)',line:'rgba(255,255,255,0.08)',text:'#EEF3F8',muted:'#9AA8B8',field:'rgba(4,8,14,0.38)',scrim:'rgba(5,8,13,0.6)',solid:'#141C27',success:'#4ADE80',warning:'#F59E0B',danger:'#FB7185',warnSoft:'rgba(245,158,11,0.14)',dangerSoft:'rgba(251,113,133,0.14)',successSoft:'rgba(74,222,128,0.14)',b1:'rgba(20,184,166,0.42)',b2:'rgba(56,189,248,0.30)',b3:'rgba(245,158,11,0.20)',shadow:'0 30px 70px rgba(0,0,0,0.5)'}
+      : {ground:'#EEF2F6',glass:'rgba(255,255,255,0.7)',glass2:'rgba(255,255,255,0.88)',glass3:'rgba(15,23,42,0.08)',border:'rgba(15,23,42,0.08)',line:'rgba(15,23,42,0.08)',text:'#0F172A',muted:'#475569',field:'rgba(255,255,255,0.92)',scrim:'rgba(226,232,240,0.6)',solid:'#FFFFFF',success:'#15803D',warning:'#B45309',danger:'#BE123C',warnSoft:'rgba(245,158,11,0.16)',dangerSoft:'rgba(251,113,133,0.16)',successSoft:'rgba(74,222,128,0.2)',b1:'rgba(20,184,166,0.26)',b2:'rgba(56,189,248,0.22)',b3:'rgba(245,158,11,0.16)',shadow:'0 30px 70px rgba(15,23,42,0.18)'};
+    t.accent = accent; t.accentInk = dark ? accent : hx(0.5); t.accentSoft = rgba(dark ? 0.16 : 0.14); t.accentLine = rgba(0.5); t.accentGlow = rgba(0.35);
+    t.mo = motion ? 'dm' : 'dm mo-off'; t.dark = dark; t.compact = compact;
+    t.ctl = compact ? '32px' : '36px'; t.rowH = compact ? '48px' : '62px'; t.pad = compact ? '14px' : '20px'; t.gap = compact ? '10px' : '16px';
+    t.b1g = 'radial-gradient(circle,' + t.b1 + ' 0%,rgba(20,184,166,0) 68%)';
+    t.b2g = 'radial-gradient(circle,' + t.b2 + ' 0%,rgba(56,189,248,0) 68%)';
+    t.b3g = 'radial-gradient(circle,' + t.b3 + ' 0%,rgba(245,158,11,0) 68%)';
+    return t;
+  }
+  renderVals() {
+    const t = this.base(); const p = this.props || {}, s = this.state || {};
+    const sw = (on) => 'position:relative;width:40px;height:22px;flex:none;border-radius:11px;padding:0;border:1px solid ' + (on ? 'transparent' : t.border) + ';background:' + (on ? t.accent : t.glass3) + ';transition:background-color .2s';
+    const knob = (on) => 'position:absolute;top:2px;left:' + (on ? '20px' : '2px') + ';width:16px;height:16px;border-radius:50%;background:' + (on ? '#06121A' : t.text) + ';transition:left .2s cubic-bezier(.25,.8,.25,1)';
+    const stage = s.stage ?? p.stage ?? 'list';
+    const P = {package:{name:'Package finished', when:'2', act:'1', rx:'', prog:'', args:'', msg:'{package} is complete', on:true},
+      extract:{name:'Open extracted folder', when:'3', act:'2', rx:'', prog:'', args:'', msg:'Finished {file}', on:true},
+      scan:{name:'Scan with Microsoft Defender', when:'0', act:'0', rx:'', prog:'C:\\Program Files\\Windows Defender\\MpCmdRun.exe', args:'-Scan -ScanType 3 -File {path}', msg:'Finished {file}', on:true}};
+    let base = ['package','extract','scan'].map(k => Object.assign({id:k}, P[k]));
+    if (stage === 'problem') base.push({id:'a4', name:'Action 4', when:'0', act:'0', rx:'', prog:'', args:'', msg:'Finished {file}', on:true, added:true});
+    const all = s.rules || base;
+    const set = (i, patch) => { const a = all.map(x => Object.assign({}, x)); Object.assign(a[i], patch); this.setState({rules:a, foot:null}); };
+    const probOf = x => { if (x.act === '0' && !x.prog.trim()) return '\u201c' + x.name + '\u201d needs a program to run.'; if (x.act === '1' && !x.msg.trim()) return '\u201c' + x.name + '\u201d needs a message.';
+      if (x.rx) { try { new RegExp(x.rx); } catch (e) { return '\u201c' + x.name + '\u201d has a pattern that cannot be read.'; } } return null; };
+    const eq = s.eq ?? '', erx = !!s.erx; let re = null; if (erx && eq) { try { re = new RegExp(eq, 'i'); } catch (e) { re = null; } }
+    const hit = (txt) => !eq || (erx ? (re ? re.test(txt) : false) : txt.toLowerCase().indexOf(eq.toLowerCase()) >= 0);
+    const rows = all.map((x, i) => ({x, i})).filter(o => hit([o.x.name, o.x.rx, o.x.prog, o.x.args, o.x.msg].join(' '))).map(({x, i}) => { const pb = probOf(x);
+      return {name:x.name, when:x.when, act:x.act, rx:x.rx, prog:x.prog, args:x.args, msg:x.msg, isRun:x.act === '0', isMsg:x.act === '1', on:x.on ? 'true' : 'false', sw:sw(x.on), knob:knob(x.on), cls:x.added ? 'rise' : '',
+        progBorder:'border-color:' + (pb && x.act === '0' ? t.warning : t.border),
+        style:'padding:12px 14px;border-radius:14px;background:' + t.glass + ';border:1px solid ' + (pb ? 'rgba(245,158,11,0.5)' : t.border) + ';opacity:' + (x.on ? '1' : '0.75'),
+        flip:() => set(i, {on:!x.on}), onName:(e) => set(i, {name:e.target.value}), onWhen:(e) => set(i, {when:e.target.value}), onAct:(e) => set(i, {act:e.target.value}),
+        onRx:(e) => set(i, {rx:e.target.value}), onProg:(e) => set(i, {prog:e.target.value}), onArgs:(e) => set(i, {args:e.target.value}), onMsg:(e) => set(i, {msg:e.target.value}),
+        remove:() => this.setState({rules:all.filter((y, k) => k !== i)})}; });
+    const have = {}; all.forEach(x => { have[x.id] = true; });
+    const PL = {package:'Notify when a package finishes', extract:'Open the folder after extraction', scan:'Scan finished files with Defender'};
+    const presets = ['package','extract','scan'].map(k => ({label:PL[k], add:() => this.setState({rules:all.concat([Object.assign({id:k + all.length, added:true}, P[k])])}),
+      style:'height:30px;padding:0 9px;border-radius:9px;font-size:12px;white-space:nowrap;font-weight:600;display:inline-flex;align-items:center;gap:6px;border:1px solid ' + t.accentLine + ';background:' + t.accentSoft + ';color:' + t.accentInk}));
+    const firstProb = all.map(probOf).filter(Boolean)[0];
+    const hidden = all.length - rows.length;
+    const defFoot = stage === 'problem' ? firstProb : all.length + (all.length === 1 ? ' action' : ' actions') + (hidden > 0 ? ' · ' + hidden + ' hidden by the search' : '');
+    const foot = s.foot ?? defFoot;
+    const warm = !!firstProb && foot === firstProb;
+    const scroll = s.scroll ?? (stage === 'problem' ? 210 : 0);
+    return {t, accent:t.accent, rules:rows, presets, none:rows.length === 0, emptyText:all.length ? 'No action matches the search.' : 'No actions yet. Add one, or start from a preset.',
+      eq, onEq:(e) => this.setState({eq:e.target.value}), erx:erx ? 'true' : 'false', toggleErx:() => this.setState({erx:!erx}),
+      erxStyle:'width:30px;height:28px;flex:none;border-radius:8px;padding:0;font-family:Consolas,monospace;font-size:12px;font-weight:700;border:1px solid ' + (erx ? t.accentLine : 'transparent') + ';background:' + (erx ? t.accentSoft : 'transparent') + ';color:' + (erx ? t.accentInk : t.muted),
+      addRule:() => this.setState({rules:all.concat([{id:'n' + all.length, name:'Action ' + (all.length + 1), when:'0', act:'1', rx:'', prog:'', args:'', msg:'Finished {file}', on:true, added:true}])}),
+      clean:s.clean ?? 'keep', onClean:(e) => this.setState({clean:e.target.value}),
+      listStyle:'display:flex;flex-direction:column;gap:10px;padding-bottom:12px;margin-top:-' + scroll + 'px',
+      foot, footCls:warm ? 'shake' : '', footStyle:'color:' + (warm ? t.warning : t.muted) + (warm ? ';font-weight:600' : ''),
+      save:() => this.setState({foot:firstProb || 'Saved.'}), openPalette:() => {}};
+  }
+}
+</script>
+</body>
+</html>

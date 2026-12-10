@@ -5,6 +5,7 @@ using System.Windows.Input;
 using DownloadManager.App.Settings;
 using DownloadManager.App.Theme;
 using DownloadManager.Core.Events;
+using EventTrigger = DownloadManager.Core.Events.EventTrigger;
 
 namespace DownloadManager.App.Events;
 
