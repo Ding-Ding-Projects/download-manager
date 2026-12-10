@@ -132,6 +132,16 @@ public partial class MainWindow : Window
             ShowProgressWindow(item);
     }
 
+    /// <summary>Called when the app is started again while this copy is running.</summary>
+    public void ShowFromOtherInstance()
+    {
+        ShowInTaskbar = true;
+        ShowFromTray();
+        Topmost = true;
+        Topmost = false;
+        Focus();
+    }
+
     private void ShowFromTray()
     {
         Show();
