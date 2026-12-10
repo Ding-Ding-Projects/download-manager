@@ -118,101 +118,51 @@ public sealed class DownloadCoordinator : IDisposable
             await _slotGate.WaitAsync(control.Token).ConfigureAwait(false);
             slotAcquired = true;
             item.State = DownloadState.Downloading;
+            item.Error = null;
             _ = PersistAsync();
-            Directory.CreateDirectory(Path.GetDirectoryName(item.Destination)!);
-            var segmented = new SegmentedDownloadTransfer(RangeClient, item, BrotherMode,
-                BrotherModeStartedAt, control.Token, control.WaitIfPausedAsync,
-                value => item.TotalBytes = value,
-                value => item.ReceivedBytes = value,
-                value => item.BytesPerSecond = value,
-                () => _ = PersistAsync());
-            if (await segmented.TryRunAsync().ConfigureAwait(false))
+            for (var attempt = 1; ; attempt++)
             {
-                item.TotalBytes = segmented.TotalBytes;
-                item.ReceivedBytes = segmented.ReceivedBytes;
-                item.BytesPerSecond = 0;
-                item.State = DownloadState.Completed;
-                _ = PersistAsync();
-                return;
-            }
-            item.TotalBytes = null;
-
-            var existing = File.Exists(temporaryPath) ? new FileInfo(temporaryPath).Length : 0;
-            using var response = await SendResumeAwareAsync(item, existing, control.Token, value => existing = value).ConfigureAwait(false);
-            response.EnsureSuccessStatusCode();
-            item.TotalBytes = response.Content.Headers.ContentRange?.Length ??
-                              (response.Content.Headers.ContentLength is long length ? existing + length : item.TotalBytes);
-
-            await using var input = await response.Content.ReadAsStreamAsync(control.Token).ConfigureAwait(false);
-            await using var output = new FileStream(temporaryPath, existing > 0 ? FileMode.Append : FileMode.Create,
-                FileAccess.Write, FileShare.Read, 128 * 1024, FileOptions.Asynchronous | FileOptions.SequentialScan);
-            var buffer = new byte[128 * 1024];
-            var clock = Stopwatch.StartNew();
-            var persistenceClock = Stopwatch.StartNew();
-            var windowBytes = 0L;
-            var lastPersisted = TimeSpan.Zero;
-            item.ReceivedBytes = existing;
-            _ = PersistAsync();
-
-            while (true)
-            {
-                await control.WaitIfPausedAsync(control.Token).ConfigureAwait(false);
-                var now = DateTimeOffset.Now;
-                if (!control.InitialBurstDeferred && BrotherMode.GetDeferredResume(now, item.ReceivedBytes) is { } resumeAt)
+                try
                 {
-                    control.InitialBurstDeferred = true;
-                    item.State = DownloadState.Deferred;
+                    await TransferAttemptAsync(item, control, temporaryPath).ConfigureAwait(false);
+                    item.RetryStatus = null;
+                    item.BytesPerSecond = 0;
+                    item.State = DownloadState.Completed;
                     _ = PersistAsync();
-                    await Task.Delay(resumeAt - now, control.Token).ConfigureAwait(false);
-                    item.State = DownloadState.Downloading;
+                    return;
                 }
-                var read = await input.ReadAsync(buffer, control.Token).ConfigureAwait(false);
-                if (read == 0) break;
-                await output.WriteAsync(buffer.AsMemory(0, read), control.Token).ConfigureAwait(false);
-                item.ReceivedBytes += read;
-                windowBytes += read;
-
-                if (clock.Elapsed >= TimeSpan.FromMilliseconds(500))
+                catch (Exception ex)
                 {
-                    item.BytesPerSecond = windowBytes / Math.Max(clock.Elapsed.TotalSeconds, 0.001);
-                    windowBytes = 0;
-                    clock.Restart();
-                }
-
-                if (persistenceClock.Elapsed - lastPersisted >= TimeSpan.FromSeconds(2))
-                {
-                    await output.FlushAsync(control.Token).ConfigureAwait(false);
-                    lastPersisted = persistenceClock.Elapsed;
+                    if (attempt >= DownloadRetryPolicy.MaximumAttempts ||
+                        !DownloadRetryPolicy.TryGetDelay(ex, attempt, control.Token, out var delay)) throw;
+                    item.RetryStatus = $"Temporary network issue. Retrying in {Math.Max(1, (int)Math.Ceiling(delay.TotalSeconds))} seconds (attempt {attempt + 1} of {DownloadRetryPolicy.MaximumAttempts}).";
+                    item.BytesPerSecond = 0;
+                    _ = PersistAsync();
+                    await WaitForRetryAsync(control, delay).ConfigureAwait(false);
+                    item.RetryStatus = $"Retrying download (attempt {attempt + 1} of {DownloadRetryPolicy.MaximumAttempts}).";
                     _ = PersistAsync();
                 }
-
-                var speedLimit = BrotherMode.GetSpeedLimit(DateTimeOffset.Now, BrotherModeStartedAt, item.TotalBytes, item.ReceivedBytes);
-                if (speedLimit is > 0)
-                {
-                    var expected = TimeSpan.FromSeconds(item.ReceivedBytes / (double)speedLimit.Value);
-                    var actual = TimeSpan.FromSeconds((DateTimeOffset.UtcNow - item.CreatedAt).TotalSeconds);
-                    var delay = expected - actual;
-                    if (delay > TimeSpan.FromMilliseconds(15)) await Task.Delay(delay, control.Token).ConfigureAwait(false);
-                }
             }
-
-            await output.FlushAsync(control.Token).ConfigureAwait(false);
-            output.Close();
-            File.Move(temporaryPath, item.Destination, overwrite: true);
-            item.BytesPerSecond = 0;
-            item.State = DownloadState.Completed;
-            _ = PersistAsync();
         }
         catch (OperationCanceledException)
         {
             item.BytesPerSecond = 0;
+            item.RetryStatus = null;
             item.State = control.CanceledByUser ? DownloadState.Canceled : DownloadState.Queued;
+            _ = PersistAsync();
+        }
+        catch (Exception) when (control.CanceledByUser)
+        {
+            item.BytesPerSecond = 0;
+            item.RetryStatus = null;
+            item.State = DownloadState.Canceled;
             _ = PersistAsync();
         }
         catch (Exception ex)
         {
-            item.Error = ex.Message;
+            item.Error = DownloadRetryPolicy.GetSafeErrorMessage(ex);
             item.BytesPerSecond = 0;
+            item.RetryStatus = null;
             item.State = DownloadState.Failed;
             _ = PersistAsync();
         }
@@ -222,11 +172,111 @@ public sealed class DownloadCoordinator : IDisposable
         }
     }
 
+    private async Task TransferAttemptAsync(DownloadItem item, TransferControl control, string temporaryPath)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(item.Destination)!);
+        var segmented = new SegmentedDownloadTransfer(RangeClient, item, BrotherMode,
+            BrotherModeStartedAt, control.Token, control.WaitIfPausedAsync,
+            value => item.TotalBytes = value,
+            value => item.ReceivedBytes = value,
+            value => item.BytesPerSecond = value,
+            () => _ = PersistAsync());
+        if (await segmented.TryRunAsync().ConfigureAwait(false))
+        {
+            item.TotalBytes = segmented.TotalBytes;
+            item.ReceivedBytes = segmented.ReceivedBytes;
+            return;
+        }
+        item.TotalBytes = null;
+
+        var existing = File.Exists(temporaryPath) ? new FileInfo(temporaryPath).Length : 0;
+        using var response = await SendResumeAwareAsync(item, existing, control.Token, value => existing = value).ConfigureAwait(false);
+        response.EnsureSuccessStatusCode();
+        item.TotalBytes = response.Content.Headers.ContentRange?.Length ??
+                          (response.Content.Headers.ContentLength is long length ? existing + length : item.TotalBytes);
+
+        await using var input = await response.Content.ReadAsStreamAsync(control.Token).ConfigureAwait(false);
+        await using var output = new FileStream(temporaryPath, existing > 0 ? FileMode.Append : FileMode.Create,
+            FileAccess.Write, FileShare.Read, 128 * 1024, FileOptions.Asynchronous | FileOptions.SequentialScan);
+        var buffer = new byte[128 * 1024];
+        var clock = Stopwatch.StartNew();
+        var persistenceClock = Stopwatch.StartNew();
+        var windowBytes = 0L;
+        var lastPersisted = TimeSpan.Zero;
+        item.ReceivedBytes = existing;
+        _ = PersistAsync();
+
+        while (true)
+        {
+            await control.WaitIfPausedAsync(control.Token).ConfigureAwait(false);
+            var now = DateTimeOffset.Now;
+            if (!control.InitialBurstDeferred && BrotherMode.GetDeferredResume(now, item.ReceivedBytes) is { } resumeAt)
+            {
+                control.InitialBurstDeferred = true;
+                item.State = DownloadState.Deferred;
+                _ = PersistAsync();
+                await Task.Delay(resumeAt - now, control.Token).ConfigureAwait(false);
+                item.State = DownloadState.Downloading;
+            }
+            int read;
+            try { read = await input.ReadAsync(buffer, control.Token).ConfigureAwait(false); }
+            catch (Exception ex) when (DownloadRetryPolicy.IsNetworkReadFailure(ex, control.Token))
+            { throw new TransientDownloadException(null); }
+            if (read == 0) break;
+            await output.WriteAsync(buffer.AsMemory(0, read), control.Token).ConfigureAwait(false);
+            item.ReceivedBytes += read;
+            windowBytes += read;
+
+            if (clock.Elapsed >= TimeSpan.FromMilliseconds(500))
+            {
+                item.BytesPerSecond = windowBytes / Math.Max(clock.Elapsed.TotalSeconds, 0.001);
+                windowBytes = 0;
+                clock.Restart();
+            }
+
+            if (persistenceClock.Elapsed - lastPersisted >= TimeSpan.FromSeconds(2))
+            {
+                await output.FlushAsync(control.Token).ConfigureAwait(false);
+                lastPersisted = persistenceClock.Elapsed;
+                _ = PersistAsync();
+            }
+
+            var speedLimit = BrotherMode.GetSpeedLimit(DateTimeOffset.Now, BrotherModeStartedAt, item.TotalBytes, item.ReceivedBytes);
+            if (speedLimit is > 0)
+            {
+                var expected = TimeSpan.FromSeconds(item.ReceivedBytes / (double)speedLimit.Value);
+                var actual = TimeSpan.FromSeconds((DateTimeOffset.UtcNow - item.CreatedAt).TotalSeconds);
+                var delay = expected - actual;
+                if (delay > TimeSpan.FromMilliseconds(15)) await Task.Delay(delay, control.Token).ConfigureAwait(false);
+            }
+        }
+
+        await output.FlushAsync(control.Token).ConfigureAwait(false);
+        if (item.TotalBytes is { } expectedBytes && item.ReceivedBytes != expectedBytes)
+            throw new InvalidDataException("The received length did not match the expected download size; the partial file was preserved.");
+        output.Close();
+        File.Move(temporaryPath, item.Destination, overwrite: true);
+    }
+
+    private static async Task WaitForRetryAsync(TransferControl control, TimeSpan delay)
+    {
+        var remaining = delay;
+        while (remaining > TimeSpan.Zero)
+        {
+            await control.WaitIfPausedAsync(control.Token).ConfigureAwait(false);
+            var slice = remaining > TimeSpan.FromMilliseconds(200) ? TimeSpan.FromMilliseconds(200) : remaining;
+            var started = Stopwatch.GetTimestamp();
+            await Task.Delay(slice, control.Token).ConfigureAwait(false);
+            remaining -= Stopwatch.GetElapsedTime(started);
+        }
+    }
+
     private static async Task<HttpResponseMessage> SendResumeAwareAsync(DownloadItem item, long existing,
         CancellationToken cancellationToken, Action<long> actualOffset)
     {
         var response = await SendAsync(item, existing, cancellationToken).ConfigureAwait(false);
         if (existing == 0) return RequireCompleteResponse(response);
+        if (!response.IsSuccessStatusCode) return response;
 
         var range = response.Content.Headers.ContentRange;
         var expectedContentLength = range is { From: not null, To: not null }
@@ -265,7 +315,17 @@ public sealed class DownloadCoordinator : IDisposable
         if (offset > 0) message.Headers.Range = new RangeHeaderValue(offset, null);
         if (!string.IsNullOrWhiteSpace(item.Request.Referrer) && Uri.TryCreate(item.Request.Referrer, UriKind.Absolute, out var referrer))
             message.Headers.Referrer = referrer;
-        return await Client.SendAsync(message, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+        var response = await Client.SendAsync(message, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+        try
+        {
+            DownloadRetryPolicy.ThrowIfTransientResponse(response);
+            return response;
+        }
+        catch
+        {
+            response.Dispose();
+            throw;
+        }
     }
 
     private async Task PersistAsync()

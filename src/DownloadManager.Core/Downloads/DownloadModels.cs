@@ -49,6 +49,7 @@ public sealed class DownloadItem : INotifyPropertyChanged
     private long? _totalBytes;
     private double _bytesPerSecond;
     private string? _error;
+    private string? _retryStatus;
 
     public DownloadItem(DownloadRequest request, Guid? id = null, DateTimeOffset? createdAt = null,
         DownloadState state = DownloadState.Queued, long receivedBytes = 0, long? totalBytes = null, string? error = null)
@@ -77,6 +78,7 @@ public sealed class DownloadItem : INotifyPropertyChanged
     public long? TotalBytes { get => _totalBytes; internal set => Set(ref _totalBytes, value); }
     public double BytesPerSecond { get => _bytesPerSecond; internal set => Set(ref _bytesPerSecond, value); }
     public string? Error { get => _error; internal set => Set(ref _error, value); }
+    public string? RetryStatus { get => _retryStatus; internal set => Set(ref _retryStatus, value); }
     public double? Progress => TotalBytes is > 0 ? Math.Clamp((double)ReceivedBytes / TotalBytes.Value, 0, 1) : null;
     public string ProgressText => Progress is { } value ? $"{value:P0}" : "Size unknown";
     public string SizeText => TotalBytes is { } total

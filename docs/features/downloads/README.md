@@ -6,5 +6,6 @@
 | [Brother Mode and scheduled limits](brother-mode.md) | Limit a transfer for a period, defer remaining bytes, and exempt small files. |
 | [Restore the download queue](queue-persistence.md) | Recover saved queue state and continue an interrupted transfer from its partial file. |
 | [Multi-connection downloads](multi-connection.md) | Use validated HTTP byte ranges, resumable segment files, aggregate progress, and a single-connection fallback. |
+| [Retry transient transfer failures](retry-policy.md) | Recover from temporary network failures without discarding valid partial data. |
 
 These articles document the requested behavior and current delivery gaps. They are not built-surface verification.

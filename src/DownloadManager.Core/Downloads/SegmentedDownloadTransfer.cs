@@ -99,8 +99,10 @@ internal sealed class SegmentedDownloadTransfer
                 catch (OperationCanceledException) when (linkedCancellation.IsCancellationRequested && !_token.IsCancellationRequested)
                 {
                 }
-                catch (OperationCanceledException) when (linkedCancellation.IsCancellationRequested && !_token.IsCancellationRequested)
+                catch
                 {
+                    linkedCancellation.Cancel();
+                    throw;
                 }
             })
             .ToArray();
@@ -155,6 +157,8 @@ internal sealed class SegmentedDownloadTransfer
         request.Headers.Range = new RangeHeaderValue(0, 0);
         using var response = await _client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, _token)
             .ConfigureAwait(false);
+        DownloadRetryPolicy.ThrowIfTransientResponse(response);
+        response.EnsureSuccessStatusCode();
         var range = response.Content.Headers.ContentRange;
         if (response.StatusCode != HttpStatusCode.PartialContent || response.Content.Headers.ContentEncoding.Count != 0 || range is not
             { From: 0, To: 0, Length: > 1 } || !string.Equals(range.Unit, "bytes", StringComparison.OrdinalIgnoreCase) ||
@@ -166,8 +170,18 @@ internal sealed class SegmentedDownloadTransfer
         var lastModified = response.Content.Headers.LastModified?.ToString("R");
         await using var body = await response.Content.ReadAsStreamAsync(_token).ConfigureAwait(false);
         var first = new byte[1];
-        if (await body.ReadAsync(first, _token).ConfigureAwait(false) != 1 ||
-            await body.ReadAsync(first, _token).ConfigureAwait(false) != 0) return null;
+        int firstRead;
+        int trailingRead;
+        try
+        {
+            firstRead = await body.ReadAsync(first, _token).ConfigureAwait(false);
+            trailingRead = await body.ReadAsync(first, _token).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (DownloadRetryPolicy.IsNetworkReadFailure(ex, _token))
+        {
+            throw new TransientDownloadException(null);
+        }
+        if (firstRead != 1 || trailingRead != 0) return null;
         return new ProbeResult(finalUri, range.Length!.Value, stableEtag, lastModified,
             etag?.ToString(), lastModified);
     }
@@ -186,6 +200,8 @@ internal sealed class SegmentedDownloadTransfer
 
         using var response = await _client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, token)
             .ConfigureAwait(false);
+        DownloadRetryPolicy.ThrowIfTransientResponse(response);
+        response.EnsureSuccessStatusCode();
         var expectedLength = range.End - start + 1;
         var contentRange = response.Content.Headers.ContentRange;
         var valid = response.StatusCode == HttpStatusCode.PartialContent &&
@@ -208,13 +224,25 @@ internal sealed class SegmentedDownloadTransfer
         while (written < expectedLength)
         {
             await _waitIfPaused(token).ConfigureAwait(false);
-            var read = await input.ReadAsync(buffer.AsMemory(0, (int)Math.Min(buffer.Length, expectedLength - written)), token)
-                .ConfigureAwait(false);
+            int read;
+            try
+            {
+                read = await input.ReadAsync(buffer.AsMemory(0, (int)Math.Min(buffer.Length, expectedLength - written)), token)
+                    .ConfigureAwait(false);
+            }
+            catch (Exception ex) when (DownloadRetryPolicy.IsNetworkReadFailure(ex, token))
+            {
+                throw new TransientDownloadException(null);
+            }
             if (read == 0) throw new RangeRejectedException();
             await WriteThrottledAsync(output, buffer.AsMemory(0, read), token).ConfigureAwait(false);
             written += read;
         }
-        if (await input.ReadAsync(buffer.AsMemory(0, 1), token).ConfigureAwait(false) != 0)
+        int trailingRead;
+        try { trailingRead = await input.ReadAsync(buffer.AsMemory(0, 1), token).ConfigureAwait(false); }
+        catch (Exception ex) when (DownloadRetryPolicy.IsNetworkReadFailure(ex, token))
+        { throw new TransientDownloadException(null); }
+        if (trailingRead != 0)
             throw new RangeRejectedException();
         await output.FlushAsync(token).ConfigureAwait(false);
     }

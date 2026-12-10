@@ -43,7 +43,11 @@ public partial class DownloadProgressWindow : Window
             DownloadState.Deferred => "Scheduled for later",
             _ => _item.State.ToString()
         };
-        BytesText.Text = _item.SizeText;
+        if (_item.State == DownloadState.Downloading && !string.IsNullOrWhiteSpace(_item.RetryStatus))
+            StateText.Text = _item.RetryStatus;
+        BytesText.Text = _item.State == DownloadState.Paused && !string.IsNullOrWhiteSpace(_item.RetryStatus)
+            ? "Retry pending; transfer paused."
+            : _item.SizeText;
         PercentText.Text = _item.ProgressText;
         RateText.Text = _item.RateText;
         RemainingText.Text = _item.RemainingText;
