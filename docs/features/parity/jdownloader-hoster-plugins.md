@@ -1,6 +1,6 @@
 # JDownloader hoster plugin inventory
 
-Complete source-derived list: 1132 annotated classes from SVN revision `54297`. Every row is currently `not ported` in the C# product. The exact URL regular expressions and all annotation values are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
+Complete source-derived list: 1132 annotated classes from SVN revision `54297`. It contains 2 partial port and 1130 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
 
 | Class | Source path | Declared aliases | Port status |
 | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ Complete source-derived list: 1132 annotated classes from SVN revision `54297`. 
 | `AnonymfileCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/AnonymfileCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/AnonymfileCom.java) | None declared | Not ported |
 | `AnonymNinja` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/AnonymNinja.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/AnonymNinja.java) | None declared | Not ported |
 | `AnonzipCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/AnonzipCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/AnonzipCom.java) | None declared | Not ported |
-| `AnotepadCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/AnotepadCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/AnotepadCom.java) | None declared | Not ported |
+| `AnotepadCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/AnotepadCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/AnotepadCom.java) | None declared | Partially ported |
 | `AnyhentaiCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/AnyhentaiCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/AnyhentaiCom.java) | `anyhentai.com` | Not ported |
 | `AnypornCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/AnypornCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/AnypornCom.java) | None declared | Not ported |
 | `AnysexCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/AnysexCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/AnysexCom.java) | None declared | Not ported |
@@ -170,7 +170,7 @@ Complete source-derived list: 1132 annotated classes from SVN revision `54297`. 
 | `DevdriveCloud` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DevdriveCloud.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DevdriveCloud.java) | None declared | Not ported |
 | `DeviantArtCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DeviantArtCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DeviantArtCom.java) | None declared | Not ported |
 | `DigitalcomicmuseumCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DigitalcomicmuseumCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DigitalcomicmuseumCom.java) | `digitalcomicmuseum.com` | Not ported |
-| `DirectHTTP` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DirectHTTP.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DirectHTTP.java) | `DirectHTTP`, `http links` | Not ported |
+| `DirectHTTP` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DirectHTTP.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DirectHTTP.java) | `DirectHTTP`, `http links` | Partially ported |
 | `DirectUploadNet` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DirectUploadNet.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DirectUploadNet.java) | None declared | Not ported |
 | `DirtyshipCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DirtyshipCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DirtyshipCom.java) | `dirtyship.com` | Not ported |
 | `DiskYandexNet` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DiskYandexNet.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DiskYandexNet.java) | None declared | Not ported |

@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Text.Json;
+using DownloadManager.Core.Plugins;
 
 namespace DownloadManager.Core.Downloads;
 
@@ -175,17 +176,20 @@ public sealed class DownloadCoordinator : IDisposable
     private async Task TransferAttemptAsync(DownloadItem item, TransferControl control, string temporaryPath)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(item.Destination)!);
-        var segmented = new SegmentedDownloadTransfer(RangeClient, item, BrotherMode,
-            BrotherModeStartedAt, control.Token, control.WaitIfPausedAsync,
-            value => item.TotalBytes = value,
-            value => item.ReceivedBytes = value,
-            value => item.BytesPerSecond = value,
-            () => _ = PersistAsync());
-        if (await segmented.TryRunAsync().ConfigureAwait(false))
+        if (!HosterPluginRegistry.Default.CanHandle(item.Source))
         {
-            item.TotalBytes = segmented.TotalBytes;
-            item.ReceivedBytes = segmented.ReceivedBytes;
-            return;
+            var segmented = new SegmentedDownloadTransfer(RangeClient, item, BrotherMode,
+                BrotherModeStartedAt, control.Token, control.WaitIfPausedAsync,
+                value => item.TotalBytes = value,
+                value => item.ReceivedBytes = value,
+                value => item.BytesPerSecond = value,
+                () => _ = PersistAsync());
+            if (await segmented.TryRunAsync().ConfigureAwait(false))
+            {
+                item.TotalBytes = segmented.TotalBytes;
+                item.ReceivedBytes = segmented.ReceivedBytes;
+                return;
+            }
         }
         item.TotalBytes = null;
 
@@ -311,6 +315,22 @@ public sealed class DownloadCoordinator : IDisposable
 
     private static async Task<HttpResponseMessage> SendAsync(DownloadItem item, long offset, CancellationToken cancellationToken)
     {
+        var pluginResponse = await HosterPluginRegistry.Default
+            .TryCreateResponseAsync(Client, item, cancellationToken).ConfigureAwait(false);
+        if (pluginResponse is not null)
+        {
+            try
+            {
+                DownloadRetryPolicy.ThrowIfTransientResponse(pluginResponse);
+                return pluginResponse;
+            }
+            catch
+            {
+                pluginResponse.Dispose();
+                throw;
+            }
+        }
+
         using var message = new HttpRequestMessage(HttpMethod.Get, item.Source);
         if (offset > 0) message.Headers.Range = new RangeHeaderValue(offset, null);
         if (!string.IsNullOrWhiteSpace(item.Request.Referrer) && Uri.TryCreate(item.Request.Referrer, UriKind.Absolute, out var referrer))

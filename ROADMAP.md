@@ -7,6 +7,7 @@ This checklist reports work state, not product promises. A visible feature stays
 - [x] Import the official SVN source snapshot pinned at JDownloader, JDBrowser, and MyJDownloaderClient revision `54297`, plus AppWorkUtils revision `4857`. The source prefix contains 9,822 tracked files and the adjacent manifest records all 9,832. The restore helper fetched all ten external tool binaries from official SVN in a fresh checkout and verified their pinned sizes and SHA-256 values. Eight binary blobs from the initial source commit remain in public history; no history rewrite was performed.
 - [ ] Inventory every official source capability, hoster plugin, decrypter plugin, extension, API, and supported workflow against the pinned snapshot.
 - [ ] Build the source-derived parity map and preserve applicable upstream license and notice files for every copied or modified file.
+- [ ] Port the source-derived plugin inventory. DirectHTTP and the Anotepad public-note hoster have partial C# support; 1,790 classes remain unported. The Anotepad build and runtime flow remain unverified.
 
 ## WPF application
 
@@ -27,15 +28,15 @@ This checklist reports work state, not product promises. A visible feature stays
 
 ## Delivery and documentation
 
-- [x] Build the Squirrel package and publish a normal release. Run `48496642204` succeeded on source `3e2bed96b36dd91e82936b67b66aa8f82be4f9a8`. Release `v1.0.20.1` is not draft or prerelease and contains `Setup.exe`, `RELEASES`, and `DownloadManager-1.0.20-full.nupkg`.
+- [x] Build the Squirrel package and publish a normal release. Run `48498574174` succeeded on source `4fd98982765d68644e081ca4a7e3e3ccfe9124a3`. Release `v1.0.21.1` is not draft or prerelease and contains `Setup.exe`, `RELEASES`, and `DownloadManager-1.0.21-full.nupkg`.
 - [ ] Build and exercise queue restoration and segmented transfers. Their source implementations are integrated on `main`, but built-application recovery and transfer flows remain unverified.
 
 - [ ] Run the WPF application through the root `build.bat` entrypoint. `build.bat /s` completed with exit code `0` and published the WPF application and native messaging host; the runtime was not launched.
-- [ ] Verify installation and update behavior through `build-installer.bat`. Release `v1.0.20.1` is available with the expected Squirrel assets; no matching local installation was present to update.
+- [ ] Verify installation and update behavior through `build-installer.bat`. Release `v1.0.21.1` is available with the expected Squirrel assets; no matching local installation was present to update.
 - [ ] Publish the GitHub Pages documentation website and set the exact repository homepage URL.
 - [ ] Deliver the portable offline documentation companion and complete PDF edition.
 - [ ] Publish complete documentation articles and wiki content with working internal routes.
 - [ ] Build the required browser-based hosted-app builder and document each supported deployment form.
-- [x] Publish a normal release with source-bound, downloadable application artifacts. Release `v1.0.20.1` targets `3e2bed96b36dd91e82936b67b66aa8f82be4f9a8`; the normal-release readback and asset inventory are verified.
+- [x] Publish a normal release with source-bound, downloadable application artifacts. Release `v1.0.21.1` targets `4fd98982765d68644e081ca4a7e3e3ccfe9124a3`; the normal-release readback and asset inventory are verified.
 - [ ] Capture and inspect real built-surface evidence after the current no-test/no-check restriction changes.
 - [ ] Complete all remaining applicable feature rows and their required evidence.

@@ -28,7 +28,7 @@ Run `48493415709` on source `4280b491a979ca44ab85d78c25cf3abfb2616702` reached t
 
 Runs `48495232868` and `48496101925` completed Squirrel packaging successfully but failed in `Publish normal release` because the workflow requested the absent `started_at` field. A readback through `gh api` confirmed the response field is `run_started_at`.
 
-Run `48496642204` succeeded on source `3e2bed96b36dd91e82936b67b66aa8f82be4f9a8`. The workflow read `run_started_at`, completed Squirrel packaging, and published normal release `v1.0.20.1`. Release readback confirmed `isDraft: false`, `isPrerelease: false`, the exact source target, and `Setup.exe`, `RELEASES`, and `DownloadManager-1.0.20-full.nupkg` assets.
+Run `48496642204` succeeded on source `3e2bed96b36dd91e82936b67b66aa8f82be4f9a8`, and run `48498574174` succeeded on source `4fd98982765d68644e081ca4a7e3e3ccfe9124a3`. Both runs read `run_started_at`, completed Squirrel packaging, and published normal releases. The latest release `v1.0.21.1` is neither draft nor prerelease and has `Setup.exe`, `RELEASES`, and `DownloadManager-1.0.21-full.nupkg` assets.
 
 ## Current delivery gaps
 

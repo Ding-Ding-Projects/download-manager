@@ -9,6 +9,7 @@ using DownloadManager.App.Bridge;
 using DownloadManager.App.Dialogs;
 using DownloadManager.App.Settings;
 using DownloadManager.Core.Downloads;
+using DownloadManager.Core.Plugins;
 
 namespace DownloadManager.App;
 
@@ -271,6 +272,8 @@ public partial class MainWindow : Window
 
     private static string NameFrom(Uri uri)
     {
+        var pluginName = HosterPluginRegistry.Default.GetSuggestedFileName(uri);
+        if (!string.IsNullOrWhiteSpace(pluginName)) return pluginName;
         var name = Uri.UnescapeDataString(Path.GetFileName(uri.AbsolutePath));
         return string.IsNullOrWhiteSpace(name) ? "download" : name;
     }

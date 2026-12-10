@@ -6,6 +6,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 VENDOR = ROOT / 'vendor' / 'jdownloader' / 'JDownloader' / 'src' / 'jd' / 'plugins'
 OUT = ROOT / 'docs' / 'features' / 'parity'
+PORT_STATUS_OVERRIDES = {
+    ('hoster', 'DirectHTTP'): (
+        'partially ported',
+        'The C# transfer engine supports direct HTTP and HTTPS downloads, byte-range resumption, segmented transfers, bounded retries, and referrers. JDownloader-specific URL extraction, cookies, per-link headers, and the directhttp scheme remain incomplete.'
+    ),
+    ('hoster', 'AnotepadCom'): (
+        'partially ported',
+        'The C# plugin downloads public Anotepad note text through the transfer queue. Private or password-protected notes and crawler extraction of embedded URLs remain incomplete.'
+    )
+}
 ANNOTATION_START = re.compile(r'@(HostPlugin|DecrypterPlugin)\s*\(')
 CLASS_DECLARATION = re.compile(r'\bclass\s+([A-Za-z_$][\w$]*)')
 ARRAY_START = re.compile(r'\b(names|urls)\s*=\s*\{')
@@ -70,19 +80,25 @@ for family, annotation_name in (('hoster', 'HostPlugin'), ('decrypter', 'Decrypt
                 raise ValueError(f'Could not identify plugin class following annotation in {path}')
             body = text[match.end():end]
             arrays = annotation_arrays(body)
+            plugin_class = class_match.group(1)
+            status, status_basis = PORT_STATUS_OVERRIDES.get(
+                (family, plugin_class),
+                ('not ported', 'The C# product has no implementation of this upstream hoster or decrypter plugin.')
+            )
             records.append({
-                'class': class_match.group(1),
+                'class': plugin_class,
                 'family': family,
                 'sourcePath': path.relative_to(ROOT).as_posix(),
                 'sourceAnnotation': annotation_name,
                 'sourceRevision': '54297',
                 'aliases': arrays.get('names', []),
                 'urlPatterns': arrays.get('urls', []),
-                'productStatus': 'not ported',
-                'statusBasis': 'The C# product has generic direct-download and HTTP range-transfer behavior, but no hoster/decrypter plugin implementation for this upstream class.'
+                'productStatus': status,
+                'statusBasis': status_basis
             })
 records.sort(key=lambda row: (row['family'], row['class'].casefold(), row['sourcePath']))
 counts = {name: sum(1 for r in records if r['family'] == name) for name in ('hoster', 'decrypter')}
+status_counts = {name: sum(1 for r in records if r['productStatus'] == name) for name in ('not ported', 'partially ported', 'ported')}
 manifest = {
     'schemaVersion': 1,
     'title': 'JDownloader plugin source inventory',
@@ -99,7 +115,7 @@ manifest = {
         'aliases': 'names arrays from the class annotation; strings are preserved as declared and empty arrays remain empty.',
         'urlPatterns': 'urls arrays from the class annotation; regex text is preserved exactly as declared in source.'
     },
-    'counts': {'total': len(records), **counts},
+    'counts': {'total': len(records), **counts, **status_counts},
     'excludedSourceFiles': excluded,
     'records': records
 }
@@ -107,11 +123,13 @@ manifest = {
 
 def write_category(family: str, title: str) -> None:
     subset = [record for record in records if record['family'] == family]
-    lines = [f'# {title}', '', f"Complete source-derived list: {len(subset)} annotated classes from SVN revision `54297`. Every row is currently `not ported` in the C# product. The exact URL regular expressions and all annotation values are in the [machine-readable manifest](jdownloader-plugin-inventory.json).", '', '| Class | Source path | Declared aliases | Port status |', '| --- | --- | --- | --- |']
+    partial = sum(1 for record in subset if record['productStatus'] == 'partially ported')
+    not_ported = sum(1 for record in subset if record['productStatus'] == 'not ported')
+    lines = [f'# {title}', '', f"Complete source-derived list: {len(subset)} annotated classes from SVN revision `54297`. It contains {partial} partial port and {not_ported} not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).", '', '| Class | Source path | Declared aliases | Port status |', '| --- | --- | --- | --- |']
     for record in subset:
         aliases = ', '.join(f'`{value}`' for value in record['aliases']) if record['aliases'] else 'None declared'
         source = record['sourcePath'].replace('\\', '/')
-        lines.append(f"| `{record['class']}` | [`{source}`](../../../{source}) | {aliases} | Not ported |")
+        lines.append(f"| `{record['class']}` | [`{source}`](../../../{source}) | {aliases} | {record['productStatus'].capitalize()} |")
     (OUT / f'jdownloader-{family}-plugins.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 write_category('hoster', 'JDownloader hoster plugin inventory')
@@ -122,7 +140,7 @@ overview = f"""# JDownloader plugin inventory
 
 This inventory enumerates plugin classes directly annotated in the pinned JDownloader SVN source. It is a porting backlog, not a claim that upstream code was ported or that generic URL downloads provide equivalent support.
 
-The C# product currently has no hoster or decrypter plugin framework. Its generic direct-download and HTTP range-transfer paths do not implement the per-service login, resolution, account, throttling, captcha, URL recognition, or extraction behavior represented by these plugins. All listed classes are therefore `not ported`; no complete or partial plugin status is claimed.
+The C# product has a small hoster response registry. `DirectHTTP` is partially ported through the HTTP transfer engine, including range resumption, segmented transfer, bounded retries, and referrers. `AnotepadCom` is partially ported for public note text downloads. JDownloader's direct-link extraction, cookie and per-link header handling, private paste handling, and embedded-link crawling remain incomplete. The remaining {status_counts['not ported']} classes are `not ported`; neither partial port is complete.
 
 ## Browse by family
 
@@ -131,6 +149,8 @@ The C# product currently has no hoster or decrypter plugin framework. Its generi
 | Hoster | {counts['hoster']} | [All hoster plugins](jdownloader-hoster-plugins.md) | `jd.plugins.hoster`, `@HostPlugin` |
 | Decrypter | {counts['decrypter']} | [All decrypter plugins](jdownloader-decrypter-plugins.md) | `jd.plugins.decrypter`, `@DecrypterPlugin` |
 | **Total** | **{len(records)}** | [JSON manifest](jdownloader-plugin-inventory.json) | Pinned SVN revision `54297` |
+
+Port status: {status_counts['ported']} ported, {status_counts['partially ported']} partially ported, and {status_counts['not ported']} not ported.
 
 Each category index lists every annotated class, its stable source path, declared aliases, and port status. The JSON also preserves the exact `names` and `urls` annotation arrays. Empty arrays are retained as source facts rather than guessed from comments or generic behavior.
 

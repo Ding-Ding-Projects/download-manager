@@ -1,6 +1,6 @@
 # JDownloader decrypter plugin inventory
 
-Complete source-derived list: 660 annotated classes from SVN revision `54297`. Every row is currently `not ported` in the C# product. The exact URL regular expressions and all annotation values are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
+Complete source-derived list: 660 annotated classes from SVN revision `54297`. It contains 0 partial port and 660 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
 
 | Class | Source path | Declared aliases | Port status |
 | --- | --- | --- | --- |
