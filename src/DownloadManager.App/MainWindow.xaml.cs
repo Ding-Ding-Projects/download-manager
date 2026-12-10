@@ -10,6 +10,8 @@ using System.Windows.Input;
 using DownloadManager.App.Bridge;
 using DownloadManager.App.Dialogs;
 using DownloadManager.App.Grabber;
+using DownloadManager.App.Machines;
+using DownloadManager.App.Shell;
 using DownloadManager.App.Settings;
 using DownloadManager.App.Theme;
 using DownloadManager.Core.Downloads;
@@ -29,6 +31,10 @@ public partial class MainWindow : Window
     private bool _applyingSettings;
     private SearchMatcher _queueSearch = SearchMatcher.Everything;
     private LinkGrabberWindow? _grabber;
+    private TrayIcon? _tray;
+    private bool _exiting;
+    private bool _trayHintShown;
+    private readonly bool _startHidden;
 
     public ObservableCollection<DownloadItem> Items => _downloads.Items;
     public DownloadItem? SelectedItem { get; set; }
@@ -45,6 +51,7 @@ public partial class MainWindow : Window
         _downloads = new DownloadCoordinator();
         _downloads.BrotherMode = _settings.Current.BrotherMode;
         _downloads.BrotherModeStartedAt = DateTimeOffset.Now;
+        _downloads.MachineResolver = id => _settings.Current.Machines.FirstOrDefault(machine => machine.Id == id);
         _itemsView = CollectionViewSource.GetDefaultView(Items);
         _itemsView.Filter = MatchesCurrentFilter;
         foreach (var item in Items) item.PropertyChanged += Item_PropertyChanged;
@@ -53,6 +60,19 @@ public partial class MainWindow : Window
         _downloads.StartRestoredTransfers();
         _captureServer = new NativeCapturePipeServer(HandleBridgeMessageAsync);
         Loaded += MainWindow_Loaded;
+        _startHidden = StartupRegistration.StartedMinimized && _settings.Current.StartMinimized;
+        if (_startHidden)
+        {
+            ShowInTaskbar = false;
+            ShowActivated = false;
+            WindowState = WindowState.Minimized;
+        }
+        if (StartupRegistration.Apply(_settings.Current.StartWithWindows) is { } startupError) Notify(startupError);
+        // Signing out or shutting down must never be blocked by the close protection.
+        Application.Current.SessionEnding += (_, _) => _exiting = true;
+        _tray = new TrayIcon(ShowFromTray, () => { ShowFromTray(); AddDownload_Click(this, new RoutedEventArgs()); },
+            PauseAll, ResumeAll, () => BrotherMode_Click(this, new RoutedEventArgs()),
+            () => _settings.Current.BrotherMode.Enabled, ExitApplication);
         UpdateQueueSummary();
         UpdateBrotherButton();
         if (_downloads.PersistenceError is { } persistenceError) Notify(persistenceError);
@@ -66,8 +86,53 @@ public partial class MainWindow : Window
         Motion.Cascade(RailPanel, QueuePanel);
         StartAmbientMotion();
         Motion.Changed += (_, _) => Dispatcher.BeginInvoke(StartAmbientMotion);
+        if (_startHidden)
+        {
+            // Started with Windows: stay in the notification area until the user opens the window.
+            Hide();
+            WindowState = WindowState.Normal;
+            ShowInTaskbar = true;
+            ShowActivated = true;
+            return;
+        }
         foreach (var item in Items.Where(item => item.State is not (DownloadState.Completed or DownloadState.Canceled)).ToArray())
             ShowProgressWindow(item);
+    }
+
+    private void ShowFromTray()
+    {
+        Show();
+        if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
+        Activate();
+    }
+
+    private void PauseAll()
+    {
+        foreach (var item in Items.Where(item => item.State is DownloadState.Downloading or DownloadState.Queued).ToArray())
+            _downloads.Pause(item);
+        Notify("Every running download is paused.");
+    }
+
+    private void ResumeAll()
+    {
+        foreach (var item in Items.Where(item => item.State == DownloadState.Paused).ToArray())
+            _downloads.Resume(item);
+        Notify("Paused downloads are resuming.");
+    }
+
+    private void HideToTray()
+    {
+        Hide();
+        foreach (var window in _progressWindows.Values.ToArray()) window.Hide();
+        if (_trayHintShown) return;
+        _trayHintShown = true;
+        _tray?.Notify("Still running", "Download Manager is in the notification area. Downloads keep going.");
+    }
+
+    private void ExitApplication()
+    {
+        _exiting = true;
+        Close();
     }
 
     private void AddDownload_Click(object sender, RoutedEventArgs e)
@@ -258,6 +323,7 @@ public partial class MainWindow : Window
         if (SelectedItem is not { } item) return;
         if (_progressWindows.TryGetValue(item.Id, out var existing))
         {
+            existing.Show();
             existing.Activate();
             existing.Topmost = true;
             return;
@@ -301,6 +367,33 @@ public partial class MainWindow : Window
 
     private void Window_Closing(object? sender, CancelEventArgs e)
     {
+        if (!_exiting)
+        {
+            e.Cancel = true;
+            if (_settings.Current.CloseToTray)
+            {
+                HideToTray();
+                return;
+            }
+            var running = Items.Count(item => item.State is DownloadState.Downloading or DownloadState.Queued);
+            var guard = new CloseGuardDialog(running) { Owner = this };
+            if (guard.ShowDialog() != true) return;
+            if (guard.AlwaysMinimize && guard.Choice == CloseChoice.MinimizeToTray)
+            {
+                _settings.Save(_settings.Current with { CloseToTray = true });
+                LoadAppearanceControls();
+            }
+            if (guard.Choice == CloseChoice.MinimizeToTray)
+            {
+                HideToTray();
+                return;
+            }
+            _exiting = true;
+            Dispatcher.BeginInvoke(Close);
+            return;
+        }
+        _tray?.Dispose();
+        _tray = null;
         if (_grabber is not null)
         {
             _grabber.AllowClose = true;
@@ -323,9 +416,11 @@ public partial class MainWindow : Window
         var search = SearchMatcher.Create(SettingsSearchBox.Text, false);
         var accent = search.Matches("accent colour color teal sky amber coral theme");
         var motion = search.Matches("motion animations transitions reduce movement");
+        var startup = search.Matches("startup start with windows minimized tray notification area close protection exit");
+        StartupSection.Visibility = startup ? Visibility.Visible : Visibility.Collapsed;
         AccentSection.Visibility = accent ? Visibility.Visible : Visibility.Collapsed;
         MotionSection.Visibility = motion ? Visibility.Visible : Visibility.Collapsed;
-        SettingsSearchEmpty.Visibility = accent || motion ? Visibility.Collapsed : Visibility.Visible;
+        SettingsSearchEmpty.Visibility = accent || motion || startup ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private void QueueGrid_LoadingRow(object? sender, DataGridRowEventArgs e)
@@ -376,6 +471,9 @@ public partial class MainWindow : Window
     {
         _applyingSettings = true;
         MotionSwitch.IsChecked = _settings.Current.MotionEnabled;
+        StartWithWindowsSwitch.IsChecked = _settings.Current.StartWithWindows;
+        StartMinimizedSwitch.IsChecked = _settings.Current.StartMinimized;
+        CloseToTraySwitch.IsChecked = _settings.Current.CloseToTray;
         var accent = _settings.Current.AccentHex;
         foreach (var swatch in new[] { AccentTeal, AccentSky, AccentAmber, AccentCoral })
             swatch.IsChecked = string.Equals(swatch.Tag as string, accent, StringComparison.OrdinalIgnoreCase);
@@ -397,6 +495,19 @@ public partial class MainWindow : Window
         Motion.SetUserEnabled(enabled);
         _settings.Save(_settings.Current with { MotionEnabled = enabled });
         Notify(enabled ? "Animations are on." : "Animations are off.");
+    }
+
+    private void StartupSwitch_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_applyingSettings) return;
+        var updated = _settings.Current with
+        {
+            StartWithWindows = StartWithWindowsSwitch.IsChecked == true,
+            StartMinimized = StartMinimizedSwitch.IsChecked == true,
+            CloseToTray = CloseToTraySwitch.IsChecked == true
+        };
+        _settings.Save(updated);
+        if (StartupRegistration.Apply(updated.StartWithWindows) is { } error) Notify(error);
     }
 
     // Overlays
@@ -465,6 +576,7 @@ public partial class MainWindow : Window
         yield return new("\uE711", "Cancel the selected download", "Transfer", "", () => CancelSelected_Click(this, new RoutedEventArgs()));
         yield return new("\uE7E8", _settings.Current.BrotherMode.Enabled ? "Turn Brother Mode off" : "Turn Brother Mode on", "Brother Mode", "", () => BrotherMode_Click(this, new RoutedEventArgs()));
         yield return new("\uE9E9", "Tune Brother Mode limits", "Brother Mode", "", () => BrotherModeSettings_Click(this, new RoutedEventArgs()));
+        yield return new("\uE968", "Manage download machines", "Docker, Ubuntu, Debian, Windows 11 and Windows Server machines", "", OpenMachines);
         yield return new("\uE71B", "Open the LinkGrabber", "Collect links from text or the clipboard", "", () => OpenLinkGrabber());
         yield return new("\uE721", "Search downloads", "Queue search", "", () => QueueSearchBox.Focus());
         yield return new("\uE713", "Open settings", "Settings", "", () => ShowOverlay(SettingsOverlay, SettingsCard, MotionSwitch));
@@ -571,6 +683,7 @@ public partial class MainWindow : Window
     {
         if (_progressWindows.TryGetValue(item.Id, out var existing))
         {
+            existing.Show();
             existing.Activate();
             return;
         }
@@ -593,6 +706,14 @@ public partial class MainWindow : Window
         _grabber.Show();
         _grabber.Activate();
         return _grabber;
+    }
+
+    private void OpenMachines_Click(object sender, RoutedEventArgs e) => OpenMachines();
+
+    private void OpenMachines()
+    {
+        CloseOverlays();
+        new MachinesWindow(_settings) { Owner = this }.ShowDialog();
     }
 
     private void AddFromGrabber(IReadOnlyList<DownloadRequest> requests)

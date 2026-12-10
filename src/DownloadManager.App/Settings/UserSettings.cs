@@ -2,6 +2,7 @@ using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using DownloadManager.Core.Downloads;
+using DownloadManager.Core.Machines;
 
 namespace DownloadManager.App.Settings;
 
@@ -13,6 +14,10 @@ public sealed record UserSettings
     public BrotherModeSettings BrotherMode { get; init; } = new();
     public bool MotionEnabled { get; init; } = true;
     public string AccentHex { get; init; } = "#2DD4BF";
+    public bool StartWithWindows { get; init; } = true;
+    public bool StartMinimized { get; init; } = true;
+    public bool CloseToTray { get; init; } = true;
+    public IReadOnlyList<DownloadMachine> Machines { get; init; } = [];
 
     public string FolderFor(DownloadCategory category) => CategoryFolders.TryGetValue(category, out var folder)
         ? folder

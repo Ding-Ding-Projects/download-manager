@@ -1,0 +1,46 @@
+name: Download agent
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/DownloadManager.Agent/**'
+      - 'scripts/agent/**'
+      - '.github/workflows/agent.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Publish Linux and Windows agents
+        run: |
+          dotnet publish src/DownloadManager.Agent/DownloadManager.Agent.csproj -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -o out/linux-x64
+          dotnet publish src/DownloadManager.Agent/DownloadManager.Agent.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o out/win-x64
+
+      - name: Check that the agent starts and refuses requests without its token
+        run: |
+          AGENT_TOKEN=ci-check-token-0123456789 AGENT_DATA="$RUNNER_TEMP/agent" AGENT_URLS=http://127.0.0.1:8765 out/linux-x64/download-manager-agent &
+          for attempt in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8765/api/status && break; sleep 1; done
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8765/api/status)" = "401"
+          curl -sf -H "Authorization: Bearer ci-check-token-0123456789" http://127.0.0.1:8765/api/status
+
+      - name: Build the Docker image
+        run: docker build -t download-manager-agent:ci -f src/DownloadManager.Agent/Dockerfile .
+
+      - name: Upload agent builds
+        uses: actions/upload-artifact@v4
+        with:
+          name: download-manager-agent
+          path: out/

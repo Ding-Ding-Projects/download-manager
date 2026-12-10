@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
+using DownloadManager.App.Machines;
 using DownloadManager.App.Settings;
 using DownloadManager.App.Theme;
 using DownloadManager.Core.Downloads;
@@ -28,7 +29,7 @@ public partial class LinkGrabberWindow : Window
     private SearchMatcher _search = SearchMatcher.Everything;
     private int _checking;
     // Packages the user already started. Parts found later join the queue straight away.
-    private readonly Dictionary<string, (string Folder, string Name)> _prestarted = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, (string Folder, string Name, string? MachineId)> _prestarted = new(StringComparer.Ordinal);
 
     public LinkGrabberWindow(SettingsStore settings, Action<IReadOnlyList<DownloadRequest>> addToQueue)
     {
@@ -37,6 +38,8 @@ public partial class LinkGrabberWindow : Window
         _settings = settings;
         _addToQueue = addToQueue;
         PackageList.ItemsSource = _packages;
+        RefreshMachines();
+        Activated += (_, _) => RefreshMachines();
         _clipboardTimer.Tick += ClipboardTimer_Tick;
         UpdateSummary();
     }
@@ -62,9 +65,9 @@ public partial class LinkGrabberWindow : Window
                     Dispatcher.BeginInvoke(UpdateSummary);
             };
             var key = LinkCrawler.PackageNameFor(link);
-            if (PrestartSwitch.IsChecked == true && _prestarted.TryGetValue(key, out var started))
+            if (_prestarted.TryGetValue(key, out var started))
             {
-                late.Add(ToRequest(link, started.Folder));
+                late.Add(ToRequest(link, started.Folder, started.MachineId));
                 continue;
             }
             PackageFor(link).Links.Add(link);
@@ -87,11 +90,19 @@ public partial class LinkGrabberWindow : Window
         return added.Count + late.Count;
     }
 
-    private static DownloadRequest ToRequest(GrabbedLink link, string folder)
+    private static DownloadRequest ToRequest(GrabbedLink link, string folder, string? machineId)
     {
         var name = Path.GetFileName(link.FileName);
         if (string.IsNullOrWhiteSpace(name)) name = "download";
-        return new DownloadRequest(link.Source, name, Path.Combine(folder, name), link.Category, null, link.Size);
+        return new DownloadRequest(link.Source, name, Path.Combine(folder, name), link.Category, null, link.Size, null, machineId);
+    }
+
+    private void RefreshMachines()
+    {
+        var selected = (MachineBox.SelectedItem as MachineChoice)?.MachineId;
+        var choices = MachineChoice.From(_settings);
+        MachineBox.ItemsSource = choices;
+        MachineBox.SelectedItem = choices.FirstOrDefault(choice => choice.MachineId == selected) ?? choices[0];
     }
 
     private GrabbedPackage PackageFor(GrabbedLink link)
@@ -146,20 +157,49 @@ public partial class LinkGrabberWindow : Window
 
     // Input
 
+    private readonly ObservableCollection<FoundLinkRow> _found = [];
+
     private void PasteBox_TextChanged(object sender, TextChangedEventArgs e)
     {
-        var count = LinkCrawler.ExtractLinks(PasteBox.Text).Count;
-        FoundText.Text = count switch
+        var known = new HashSet<string>(_packages.SelectMany(package => package.Links).Select(link => link.Source.AbsoluteUri));
+        _found.Clear();
+        foreach (var uri in LinkCrawler.ExtractLinks(PasteBox.Text))
+            _found.Add(new FoundLinkRow(uri, LinkCrawler.SuggestFileName(uri), known.Contains(uri.AbsoluteUri)));
+        FoundList.ItemsSource ??= _found;
+        FoundPanel.Visibility = _found.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        ApplyFoundSearch();
+        var fresh = _found.Count(row => !row.IsDuplicate);
+        FoundText.Text = _found.Count switch
         {
             0 => "Paste text that contains links, or press Ctrl+V anywhere in this window.",
-            1 => "1 link found in the text. Choose Find links to add it.",
-            _ => $"{count} links found in the text. Choose Find links to add them."
+            1 => fresh == 1 ? "1 link found · 1 new" : "1 link found · already in the list",
+            _ => $"{_found.Count} links found · {fresh} new"
         };
+    }
+
+    private void FoundSearch_Changed(object sender, RoutedEventArgs e) => ApplyFoundSearch();
+
+    private void ApplyFoundSearch()
+    {
+        if (FoundSearchBox is null || FoundRegexToggle is null) return;
+        var search = SearchMatcher.Create(FoundSearchBox.Text, FoundRegexToggle.IsChecked == true);
+        foreach (var row in _found) row.Visible = search.Matches(row.Source.AbsoluteUri, row.FileName);
+    }
+
+    private void FoundSelectAll_Click(object sender, RoutedEventArgs e)
+    {
+        foreach (var row in _found.Where(row => row.Visible)) row.Checked = true;
+    }
+
+    private void FoundSelectNone_Click(object sender, RoutedEventArgs e)
+    {
+        foreach (var row in _found.Where(row => row.Visible)) row.Checked = false;
     }
 
     private void FindLinks_Click(object sender, RoutedEventArgs e)
     {
-        var added = AddFromText(PasteBox.Text);
+        var chosen = _found.Where(row => row.Checked).Select(row => row.Source.AbsoluteUri);
+        var added = AddFromText(string.Join("\n", chosen));
         if (added > 0)
         {
             PasteBox.Clear();
@@ -292,6 +332,8 @@ public partial class LinkGrabberWindow : Window
     private void AddSelected_Click(object sender, RoutedEventArgs e)
     {
         var requests = new List<DownloadRequest>();
+        // Every link in one start uses the same machine, so a multi-part set is never split across computers.
+        var machineId = (MachineBox.SelectedItem as MachineChoice)?.MachineId;
         foreach (var package in _packages.ToArray())
         {
             var folder = string.IsNullOrWhiteSpace(package.Folder) ? _settings.Current.DownloadRoot : package.Folder.Trim();
@@ -300,21 +342,20 @@ public partial class LinkGrabberWindow : Window
             // Links still being checked are included: they start now instead of waiting for the check.
             foreach (var link in package.Links.Where(link => link.Selected && link.Status != LinkStatus.Offline).ToArray())
             {
-                requests.Add(ToRequest(link, folder));
+                requests.Add(ToRequest(link, folder, machineId));
                 package.Links.Remove(link);
                 startedAny = true;
                 partSet |= !string.Equals(link.Host, package.Key, StringComparison.OrdinalIgnoreCase);
             }
             // Only multi-part sets keep collecting late parts; a host group never starts unrelated links on its own.
-            if (startedAny && partSet) _prestarted[package.Key] = (folder, package.Name);
+            if (startedAny && partSet) _prestarted[package.Key] = (folder, package.Name, machineId);
             if (package.Links.Count == 0) _packages.Remove(package);
         }
         if (requests.Count == 0) return;
         _addToQueue(requests);
         UpdateSummary();
         LinkCountChanged?.Invoke(LinkCount);
-        FoundText.Text = $"Started {requests.Count} download{(requests.Count == 1 ? "" : "s")}." +
-            (PrestartSwitch.IsChecked == true ? " Parts found later for these packages start automatically." : string.Empty);
+        FoundText.Text = $"Started {requests.Count} download{(requests.Count == 1 ? "" : "s")}. Parts found later for these packages start automatically.";
     }
 
     /// <summary>When false, closing only hides the window so the collected links stay for later.</summary>

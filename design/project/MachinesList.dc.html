@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Download machines</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1018}
+.dm{position:relative;overflow:hidden;font-family:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;font-size:13px;line-height:1.4;box-sizing:border-box}
+.dm *{box-sizing:border-box}
+.dm button,.dm input{font-family:inherit}
+.dm button{cursor:pointer}
+.dm button:focus-visible,.dm [tabindex]:focus-visible{outline:2px solid #2DD4BF;outline-offset:2px}
+.dm .fld:focus-within{box-shadow:0 0 0 3px rgba(45,212,191,0.35)}
+.dm input::placeholder{color:currentColor;opacity:0.66}
+.dm .ttl{font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;letter-spacing:-0.01em}
+.dm .ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dm .i{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dm .b{padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap}
+.dm .lb{font-size:11px;font-weight:600;letter-spacing:0.06em}
+.dm .kb{font-size:11px;line-height:16px;padding:1px 6px;border-radius:6px;white-space:nowrap}
+.dm .in{flex:1;min-width:0;height:100%;border:0;background:transparent;font-size:13px;outline:none}
+.dm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dm .aur{position:absolute;border-radius:50%;filter:blur(56px);pointer-events:none}
+.dm .a1{animation:dmA 26s ease-in-out infinite alternate}
+.dm .a2{animation:dmB 30s ease-in-out infinite alternate}
+.dm .a3{animation:dmC 19s ease-in-out infinite alternate}
+@keyframes dmA{to{transform:translate(150px,90px) scale(1.12)}}
+@keyframes dmB{to{transform:translate(-170px,-70px) scale(0.9)}}
+@keyframes dmC{to{transform:translate(-90px,120px) scale(1.2)}}
+.dm .sheen{position:relative;overflow:hidden}
+.dm .sheen::after{content:"";position:absolute;inset:0;transform:translateX(-110%);background:linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent);animation:dmSheen 1.9s cubic-bezier(.45,0,.1,1) infinite}
+@keyframes dmSheen{to{transform:translateX(110%)}}
+.dm .pulse{animation:dmPulse 1.6s ease-in-out infinite}
+@keyframes dmPulse{50%{opacity:0.35;transform:scale(0.8)}}
+.dm .rise{animation:dmRise 0.8s cubic-bezier(.25,.8,.25,1) both}
+@keyframes dmRise{from{opacity:0;transform:translateY(10px)}}
+.dm .wc:hover{background:rgba(127,127,127,0.16)!important}
+.dm .wx:hover{background:#C42B1C!important;color:#FFFFFF!important}
+.dm .hv{transition:filter .15s,background-color .2s,color .2s}
+.dm .hv:hover{filter:brightness(1.1)}
+.mo-off *,.mo-off *::before,.mo-off *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.dm *,.dm *::before,.dm *::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="{{t.mo}}" style="width:1260px;height:780px;background:{{t.ground}};color:{{t.text}}">
+<div class="aur a1" style="width:630px;height:630px;left:-151px;top:-234px;background:{{t.b1g}}"></div><div class="aur a2" style="width:567px;height:567px;left:756px;top:273px;background:{{t.b2g}}"></div><div class="aur a3" style="width:441px;height:441px;left:378px;top:429px;background:{{t.b3g}}"></div>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column"><div style="height:40px;flex:none;display:flex;align-items:center;gap:10px;padding-left:16px;border-bottom:1px solid {{t.line}};background:{{t.glass}};position:relative"><span aria-hidden="true" style="width:24px;height:24px;border-radius:8px;background:{{t.accent}};color:#06121A;display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="14" height="14" viewBox="0 0 24 24" stroke-width="2.25" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></span><span style="font-size:13px;font-weight:600;white-space:nowrap">Settings</span><div style="flex:1"></div><button class="wc wx" aria-label="Close" style="width:46px;height:100%;border:0;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div style="flex:1;min-height:0;display:flex;gap:16px;padding:16px"><nav aria-label="Settings sections" style="width:210px;flex:none;background:{{t.glass}};border:1px solid {{t.border}};backdrop-filter:blur(24px) saturate(140%);border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:2px"><button aria-current="false" style="{{navOff}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>Appearance</button><button aria-current="false" style="{{navOff}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10"></path><path d="M18.4 6.6a9 9 0 1 1-12.77.04"></path></svg>Startup and tray</button><button aria-current="false" style="{{navOff}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>Downloads</button><button aria-current="page" style="{{navOn}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"></rect><rect x="2" y="14" width="20" height="8" rx="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>Download machines</button><button aria-current="false" style="{{navOff}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>Browser capture</button><button aria-current="false" style="{{navOff}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>Brother Mode</button></nav><section aria-label="Download machines" style="flex:1;min-width:0;background:{{t.glass}};border:1px solid {{t.border}};backdrop-filter:blur(24px) saturate(140%);border-radius:20px;padding:18px 22px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:center;gap:12px"><div style="flex:1"><div class="ttl" style="font-size:22px;font-weight:700">Download machines</div><div style="font-size:13px;color:{{t.muted}};margin-top:2px">Other computers that download for you, then copy the file back here.</div></div><button class="hv" onClick="{{add}}" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};padding:0 16px;border:1px solid transparent;background:{{t.accent}};color:#06121A"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>Add machine</button></div><div class="fld" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:12px;background:{{t.field}};border:1px solid {{t.border}};color:{{t.muted}};height:38px;padding:0 4px 0 12px"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><label for="bq" class="sr">Search machines by name, type or address</label><input id="bq" type="search" value="{{bq}}" onInput="{{onBq}}" placeholder="Search machines by name, type or address" class="in" style="color:{{t.text}}"></input><span style="font-size:12px;white-space:nowrap;{{bqFoundStyle}}">{{bqFound}}</span><button aria-label="Regular expression" aria-pressed="{{bqRx}}" title="Regular expression" onClick="{{toggleBqRx}}" style="{{bqRxStyle}}">.*</button></div><div style="flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start"><sc-for list="{{ms}}" as="m" hint-placeholder-count="5"><article aria-label="{{m.name}}" class="rise" style="{{m.style}}"><div style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="width:40px;height:40px;flex:none;border-radius:12px;background:{{t.accentSoft}};color:{{t.accentInk}};display:inline-flex;align-items:center;justify-content:center"><sc-if value="{{m.isDocker}}" hint-placeholder-val="{{ false }}"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg></sc-if><sc-if value="{{m.isLinux}}" hint-placeholder-val="{{ false }}"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"></rect><rect x="2" y="14" width="20" height="8" rx="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg></sc-if><sc-if value="{{m.isWin}}" hint-placeholder-val="{{ true }}"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></sc-if></span><div style="flex:1;min-width:0"><div class="ell" style="font-weight:700;font-size:15px">{{m.name}}</div><div class="ell" style="font-size:12px;color:{{t.muted}}">{{m.type}}</div></div><span style="{{m.pill}}"><span class="{{m.dotCls}}" style="{{m.dot}}"></span>{{m.status}}</span></div><div class="ell" style="font-family:Consolas,monospace;font-size:12px;color:{{t.muted}}">{{m.addr}} · {{m.seen}}</div><div style="display:flex;align-items:center;gap:8px;min-height:24px"><sc-if value="{{m.hasVpn}}" hint-placeholder-val="{{ false }}"><span style="{{m.vpnStyle}}"><svg class="i" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>{{m.vpn}}</span></sc-if><span style="flex:1"></span><span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:{{t.muted}}"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><line x1="22" y1="12" x2="2" y2="12"></line><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><line x1="6" y1="16" x2="6.01" y2="16"></line><line x1="10" y1="16" x2="10.01" y2="16"></line></svg>{{m.free}}</span></div><div style="height:4px;border-radius:2px;background:{{t.glass3}};overflow:hidden"><div style="{{m.disk}}"></div></div><div style="display:flex;gap:6px;align-items:center"><span role="status" class="ell" style="flex:1;font-size:12px;{{m.msgStyle}}">{{m.msg}}</span><button class="hv" onClick="{{m.test}}" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}};height:30px;padding:0 10px;font-size:12px"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>Test</button><button class="hv" onClick="{{m.edit}}" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}};height:30px;padding:0 10px;font-size:12px"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path></svg>Edit</button><sc-if value="{{m.removable}}" hint-placeholder-val="{{ true }}"><button class="hv" onClick="{{m.remove}}" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}};height:30px;padding:0 10px;font-size:12px;color:{{t.danger}}"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Remove</button></sc-if></div></article></sc-for></div><sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><div style="padding:20px;text-align:center;color:{{t.muted}}">No machine matches. Clear the search to see every machine.</div></sc-if></section></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#38BDF8","#F59E0B","#FB7185"]},"motion":{"editor":"boolean","default":true},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"density":{"editor":"enum","options":["comfortable","compact"],"default":"comfortable"},"itemCount":{"editor":"int","default":5,"min":1,"max":7},"$preview":{"width":1260,"height":780}}'>
+class Component extends DCLogic {
+  base() {
+    const p = this.props || {}, s = this.state || {};
+    const accent = s.accent ?? p.accent ?? '#2DD4BF';
+    const theme = s.theme ?? p.theme ?? 'dark';
+    const motion = s.motion ?? p.motion ?? true;
+    const density = s.density ?? p.density ?? 'comfortable';
+    const dark = theme !== 'light', compact = density === 'compact';
+    const h = String(accent).replace('#', '');
+    const r = parseInt(h.slice(0, 2), 16) || 0, g = parseInt(h.slice(2, 4), 16) || 0, b = parseInt(h.slice(4, 6), 16) || 0;
+    const hx = (k) => '#' + [r, g, b].map(v => Math.round(v * k).toString(16).padStart(2, '0')).join('');
+    const rgba = (a) => 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+    const t = dark ? {ground:'#0B1018',glass:'rgba(255,255,255,0.06)',glass2:'rgba(255,255,255,0.09)',glass3:'rgba(255,255,255,0.14)',border:'rgba(255,255,255,0.12)',line:'rgba(255,255,255,0.08)',text:'#EEF3F8',muted:'#9AA8B8',field:'rgba(4,8,14,0.38)',scrim:'rgba(5,8,13,0.6)',solid:'#141C27',success:'#4ADE80',warning:'#F59E0B',danger:'#FB7185',warnSoft:'rgba(245,158,11,0.14)',dangerSoft:'rgba(251,113,133,0.14)',successSoft:'rgba(74,222,128,0.14)',b1:'rgba(20,184,166,0.42)',b2:'rgba(56,189,248,0.30)',b3:'rgba(245,158,11,0.20)',shadow:'0 30px 70px rgba(0,0,0,0.5)'}
+      : {ground:'#EEF2F6',glass:'rgba(255,255,255,0.7)',glass2:'rgba(255,255,255,0.88)',glass3:'rgba(15,23,42,0.08)',border:'rgba(15,23,42,0.08)',line:'rgba(15,23,42,0.08)',text:'#0F172A',muted:'#475569',field:'rgba(255,255,255,0.92)',scrim:'rgba(226,232,240,0.6)',solid:'#FFFFFF',success:'#15803D',warning:'#B45309',danger:'#BE123C',warnSoft:'rgba(245,158,11,0.16)',dangerSoft:'rgba(251,113,133,0.16)',successSoft:'rgba(74,222,128,0.2)',b1:'rgba(20,184,166,0.26)',b2:'rgba(56,189,248,0.22)',b3:'rgba(245,158,11,0.16)',shadow:'0 30px 70px rgba(15,23,42,0.18)'};
+    t.accent = accent; t.accentInk = dark ? accent : hx(0.5); t.accentSoft = rgba(dark ? 0.16 : 0.14); t.accentLine = rgba(0.5); t.accentGlow = rgba(0.35);
+    t.mo = motion ? 'dm' : 'dm mo-off'; t.dark = dark; t.compact = compact;
+    t.ctl = compact ? '32px' : '36px'; t.rowH = compact ? '48px' : '62px'; t.pad = compact ? '14px' : '20px'; t.gap = compact ? '10px' : '16px';
+    t.b1g = 'radial-gradient(circle,' + t.b1 + ' 0%,rgba(20,184,166,0) 68%)';
+    t.b2g = 'radial-gradient(circle,' + t.b2 + ' 0%,rgba(56,189,248,0) 68%)';
+    t.b3g = 'radial-gradient(circle,' + t.b3 + ' 0%,rgba(245,158,11,0) 68%)';
+    return t;
+  }
+  search(t, extra) {
+    const s = this.state || {};
+    const q = s.bq ?? '', rx = !!s.bqRx;
+    let re = null, bad = false;
+    if (rx && q) { try { re = new RegExp(q, 'i'); } catch (e) { bad = true; } }
+    const hit = (txt) => !q || bad || (re ? re.test(txt) : txt.toLowerCase().indexOf(q.toLowerCase()) >= 0);
+    return {hit, q, bad, bq:q, bqRx:rx ? 'true' : 'false', onBq:(e) => this.setState({bq:e.target.value}), toggleBqRx:() => this.setState({bqRx:!rx}),
+      bqRxStyle:'width:30px;height:28px;flex:none;border-radius:8px;padding:0;font-family:Consolas,monospace;font-size:12px;font-weight:700;border:1px solid ' + (rx ? t.accentLine : 'transparent') + ';background:' + (rx ? t.accentSoft : 'transparent') + ';color:' + (rx ? t.accentInk : t.muted),
+      bqFoundStyle:'color:' + (bad ? t.danger : t.muted)};
+  }
+  renderVals() {
+    const t = this.base(); const p = this.props || {}, s = this.state || {};
+    const data = [["This PC", "win11", "Windows 11", "Local \u00b7 always available", "Online", "Always available", null, "412 GB", "1 TB"], ["Media server", "docker", "Docker image", "https://media.local:8765", "Online", "Seen just now", ["Canada", true], "1.6 TB", "4 TB"], ["ubuntu-garage", "ubuntu", "Ubuntu", "https://192.168.1.40:8765", "Busy", "Seen just now \u00b7 2 transfers", ["Netherlands", true], "220 GB", "500 GB"], ["debian-nas", "debian", "Debian", "https://nas.local:8765", "Offline", "Last seen 2 h ago", ["Japan", false], "3.1 TB", "8 TB"], ["win11-lab", "win11", "Windows 11", "https://lab-pc.local:8765", "Online", "Seen 1 min ago", null, "96 GB", "512 GB"], ["core-01", "wscore", "Windows Server Core", "https://core-01.local:8765", "Busy", "Seen just now \u00b7 1 transfer", null, "740 GB", "2 TB"], ["studio-ws", "wsdesk", "Windows Server with Desktop Experience", "https://studio.local:8765", "Online", "Seen 3 min ago", null, "1.2 TB", "2 TB"]];
+    const n = Math.max(1, Math.min(7, p.itemCount ?? 5));
+    const S = this.search(t);
+    const removed = s.removed || {}, msgs = s.msgs || {};
+    const col = {Online:[t.success, t.successSoft], Offline:[t.danger, t.dangerSoft], Busy:[t.warning, t.warnSoft]};
+    const list = data.slice(0, n).filter(m => !removed[m[0]]);
+    const ms = list.filter(m => S.hit(m.join(' '))).map((m, i) => { const c = col[m[4]], vpn = m[6], used = 1 - parseFloat(m[7]) / (parseFloat(m[8]) * (/TB/.test(m[8]) && /GB/.test(m[7]) ? 1024 : 1));
+      const msg = msgs[m[0]] || '';
+      return {name:m[0], type:m[2], addr:m[3], seen:m[5], status:m[4], free:m[7] + ' free of ' + m[8],
+        isDocker:m[1] === 'docker', isLinux:m[1] === 'ubuntu' || m[1] === 'debian', isWin:/^w/.test(m[1]), removable:m[0] !== 'This PC',
+        hasVpn:!!vpn, vpn:vpn ? 'NordVPN · ' + vpn[0] + ' · ' + (vpn[1] ? 'connected' : 'disconnected') : '',
+        vpnStyle:'display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:9px;font-size:12px;font-weight:600;background:' + (vpn && vpn[1] ? t.accentSoft : t.glass2) + ';color:' + (vpn && vpn[1] ? t.accentInk : t.muted),
+        pill:'display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:9px;font-size:12px;font-weight:600;color:' + c[0] + ';background:' + c[1],
+        dot:'width:7px;height:7px;border-radius:50%;background:' + c[0], dotCls:m[4] === 'Busy' ? 'pulse' : '',
+        disk:'height:100%;border-radius:2px;background:' + (used > 0.8 ? t.warning : '#38BDF8') + ';width:' + Math.round(Math.max(0.03, used) * 100) + '%',
+        style:'display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:16px;background:' + t.glass + ';border:1px solid ' + (i === 0 ? t.accentLine : t.border) + ';animation-delay:' + (i * 0.06).toFixed(2) + 's',
+        msg, msgStyle:'color:' + (/not|could/i.test(msg) ? t.danger : t.muted),
+        test:() => { const o = Object.assign({}, msgs); o[m[0]] = m[4] === 'Offline' ? 'Could not reach ' + m[0] + ' (timed out after 10 s).' : 'Connected · agent 1.4 · ' + m[7] + ' free'; this.setState({msgs:o}); },
+        edit:() => {}, remove:() => { const o = Object.assign({}, removed); o[m[0]] = true; this.setState({removed:o}); }}; });
+    const navS = (on) => 'display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:10px;border:0;font-size:13px;font-weight:600;text-align:left;background:' + (on ? t.accentSoft : 'transparent') + ';color:' + (on ? t.accentInk : t.text);
+    return Object.assign(S, {t, accent:t.accent, ms, none:ms.length === 0, navOn:navS(true), navOff:navS(false), add:() => {},
+      bqFound:S.bad ? 'Pattern cannot be read' : (S.q ? ms.length + ' of ' + list.length + ' machines' : ''), openPalette:() => {}});
+  }
+}
+</script>
+</body>
+</html>

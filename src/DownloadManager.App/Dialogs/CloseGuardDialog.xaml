@@ -1,0 +1,34 @@
+<Window x:Class="DownloadManager.App.Dialogs.CloseGuardDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:theme="clr-namespace:DownloadManager.App.Theme"
+        Title="Close Download Manager?" Width="560" SizeToContent="Height" ResizeMode="NoResize"
+        Background="{DynamicResource CanvasBrush}" Foreground="{DynamicResource InkBrush}"
+        FontFamily="{StaticResource TextFont}" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="40" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+    <Grid>
+        <theme:AuroraBackground/>
+        <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"/>
+        <StackPanel Margin="28,30,28,24">
+            <StackPanel Orientation="Horizontal">
+                <Border Width="48" Height="48" CornerRadius="16" Background="{DynamicResource WarmSoftBrush}" Margin="0,0,16,0">
+                    <TextBlock Text="&#xE7BA;" Style="{StaticResource Icon}" FontSize="20" Foreground="{DynamicResource WarmBrush}"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Close Download Manager?" FontFamily="{StaticResource DisplayFont}" FontSize="22" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="RunningText" Style="{StaticResource BodyCopy}" Margin="0,3,0,0"/>
+                </StackPanel>
+            </StackPanel>
+            <TextBlock Text="Minimizing keeps every transfer going with a small icon in the notification area. Exiting stops them; they resume the next time you open the app."
+                       Style="{StaticResource BodyCopy}" Margin="0,18,0,0"/>
+            <CheckBox x:Name="AlwaysMinimizeBox" Content="Always minimize to the tray when I close the window" IsChecked="True" Margin="0,18,0,0"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
+                <Button Content="Cancel" IsCancel="True" Margin="0,0,8,0" Click="Cancel_Click"/>
+                <Button Content="Exit and stop downloads" Style="{StaticResource DangerButton}" Margin="0,0,8,0" Click="Exit_Click"/>
+                <Button Content="Minimize to tray" Style="{StaticResource PrimaryButton}" IsDefault="True" Click="Minimize_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Download progress — download machine</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1018}
+.dm{position:relative;overflow:hidden;font-family:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;font-size:13px;line-height:1.4;box-sizing:border-box}
+.dm *{box-sizing:border-box}
+.dm button,.dm input{font-family:inherit}
+.dm button{cursor:pointer}
+.dm button:focus-visible,.dm [tabindex]:focus-visible{outline:2px solid #2DD4BF;outline-offset:2px}
+.dm .fld:focus-within{box-shadow:0 0 0 3px rgba(45,212,191,0.35)}
+.dm input::placeholder{color:currentColor;opacity:0.66}
+.dm .ttl{font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;letter-spacing:-0.01em}
+.dm .ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dm .i{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dm .b{padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap}
+.dm .lb{font-size:11px;font-weight:600;letter-spacing:0.06em}
+.dm .kb{font-size:11px;line-height:16px;padding:1px 6px;border-radius:6px;white-space:nowrap}
+.dm .in{flex:1;min-width:0;height:100%;border:0;background:transparent;font-size:13px;outline:none}
+.dm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dm .aur{position:absolute;border-radius:50%;filter:blur(56px);pointer-events:none}
+.dm .a1{animation:dmA 26s ease-in-out infinite alternate}
+.dm .a2{animation:dmB 30s ease-in-out infinite alternate}
+.dm .a3{animation:dmC 19s ease-in-out infinite alternate}
+@keyframes dmA{to{transform:translate(150px,90px) scale(1.12)}}
+@keyframes dmB{to{transform:translate(-170px,-70px) scale(0.9)}}
+@keyframes dmC{to{transform:translate(-90px,120px) scale(1.2)}}
+.dm .sheen{position:relative;overflow:hidden}
+.dm .sheen::after{content:"";position:absolute;inset:0;transform:translateX(-110%);background:linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent);animation:dmSheen 1.9s cubic-bezier(.45,0,.1,1) infinite}
+@keyframes dmSheen{to{transform:translateX(110%)}}
+.dm .pulse{animation:dmPulse 1.6s ease-in-out infinite}
+@keyframes dmPulse{50%{opacity:0.35;transform:scale(0.8)}}
+.dm .rise{animation:dmRise 0.8s cubic-bezier(.25,.8,.25,1) both}
+@keyframes dmRise{from{opacity:0;transform:translateY(10px)}}
+.dm .wc:hover{background:rgba(127,127,127,0.16)!important}
+.dm .wx:hover{background:#C42B1C!important;color:#FFFFFF!important}
+.dm .hv{transition:filter .15s,background-color .2s,color .2s}
+.dm .hv:hover{filter:brightness(1.1)}
+.mo-off *,.mo-off *::before,.mo-off *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.dm *,.dm *::before,.dm *::after{animation:none!important;transition:none!important}}
+.dm .s1{transform-origin:left center;animation:dmS1 10s cubic-bezier(.45,0,.1,1) infinite}
+.dm .s2{transform-origin:left center;animation:dmS2 10s cubic-bezier(.45,0,.1,1) infinite}
+@keyframes dmS1{0%{transform:scaleX(0.3)}45%,100%{transform:scaleX(1)}}
+@keyframes dmS2{0%,48%{transform:scaleX(0)}92%,100%{transform:scaleX(1)}}
+.dm .hop{opacity:0;animation:dmHop 10s ease-in-out infinite}
+@keyframes dmHop{0%,42%{opacity:0;transform:translateY(0)}46%{opacity:1}52%{opacity:1;transform:translateY(8px)}56%,100%{opacity:0;transform:translateY(8px)}}
+</style>
+</helmet>
+<div class="{{t.mo}}" style="width:660px;height:600px;background:{{t.ground}};color:{{t.text}}">
+<div class="aur a1" style="width:330px;height:330px;left:-79px;top:-180px;background:{{t.b1g}}"></div><div class="aur a2" style="width:297px;height:297px;left:396px;top:210px;background:{{t.b2g}}"></div><div class="aur a3" style="width:230px;height:230px;left:198px;top:330px;background:{{t.b3g}}"></div>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column"><div style="height:40px;flex:none;display:flex;align-items:center;gap:10px;padding-left:16px;border-bottom:1px solid {{t.line}};background:{{t.glass}};position:relative"><span aria-hidden="true" style="width:24px;height:24px;border-radius:8px;background:{{t.accent}};color:#06121A;display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="14" height="14" viewBox="0 0 24 24" stroke-width="2.25" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></span><span style="font-size:13px;font-weight:600;white-space:nowrap">Download progress</span><div style="flex:1"></div><button class="wc wx" aria-label="Close" style="width:46px;height:100%;border:0;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div style="flex:1;min-height:0;padding:20px 24px 24px;display:flex;flex-direction:column;gap:16px"><div style="display:flex;align-items:center;gap:12px"><div style="flex:1;min-width:0"><div class="ttl" style="font-size:22px;font-weight:700">Transfer details</div><div role="status" style="font-size:13px;color:{{t.muted}};margin-top:4px">{{stateText}}</div></div><span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:12px;background:{{t.accentSoft}};color:{{t.accentInk}};font-weight:600;font-size:12px"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"></rect><rect x="2" y="14" width="20" height="8" rx="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>Downloading on Media server · NordVPN Canada</span></div><div style="flex:1;min-height:0;background:{{t.glass}};border:1px solid {{t.border}};backdrop-filter:blur(24px) saturate(140%);border-radius:20px;padding:{{t.pad}};display:flex;flex-direction:column;gap:16px"><div style="display:flex;gap:12px;align-items:center"><span aria-hidden="true" style="width:44px;height:44px;flex:none;border-radius:12px;background:{{t.glass2}};border:1px solid {{t.border}};color:{{t.muted}};font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">ZIP</span><div style="min-width:0"><div class="ell" style="font-size:17px;font-weight:600">dataset-images-v3.zip</div><div class="ell" style="font-size:12px;color:{{t.muted}}">https://files.example.org/datasets/dataset-images-v3.zip</div></div></div><div style="display:flex;gap:12px;align-items:flex-start"><span style="{{badge1}}">1</span><div style="flex:1;min-width:0"><div style="display:flex;gap:8px"><span class="ell" style="flex:1;font-weight:600">Machine downloads from the source</span><span style="font-weight:600;font-variant-numeric:tabular-nums">{{pct1}}</span></div><div style="height:8px;border-radius:4px;background:{{t.glass3}};overflow:hidden;margin-top:6px"><div class="s1 {{sheen1}}" style="{{fill1}}"></div></div><div class="ell" style="font-size:12px;color:{{t.muted}};margin-top:4px">{{sub1}}</div></div></div><div aria-hidden="true" style="position:relative;height:14px;margin:-6px 0 -6px 13px;border-left:2px dashed {{t.border}}"><span class="hop" style="position:absolute;left:-5px;top:0;width:8px;height:8px;border-radius:50%;background:{{t.accent}}"></span></div><div style="display:flex;gap:12px;align-items:flex-start"><span style="{{badge2}}">2</span><div style="flex:1;min-width:0"><div style="display:flex;gap:8px"><span class="ell" style="flex:1;font-weight:600">Copying back to D:\Downloads\Data\dataset-images-v3.zip</span><span style="font-weight:600;font-variant-numeric:tabular-nums">{{pct2}}</span></div><div style="height:8px;border-radius:4px;background:{{t.glass3}};overflow:hidden;margin-top:6px"><div class="s2 {{sheen2}}" style="{{fill2}}"></div></div><div class="ell" style="font-size:12px;color:{{t.muted}};margin-top:4px">{{sub2}}</div></div></div><div style="font-size:12px;color:{{t.muted}};margin-top:auto">The machine keeps its copy until this PC has the whole file, so a broken copy can resume.</div></div><div style="display:flex;align-items:center;gap:8px"><span style="flex:1;font-size:12px;color:{{t.muted}}">Closing this window does not stop the transfer.</span><button class="hv b" style="height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}}"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>Pause</button><button class="hv b" style="height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}}">Cancel transfer</button><button class="hv b" style="height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}}">Close</button></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#38BDF8","#F59E0B","#FB7185"]},"motion":{"editor":"boolean","default":true},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"density":{"editor":"enum","options":["comfortable","compact"],"default":"comfortable"},"stage":{"editor":"enum","options":["machine","copying","done"],"default":"machine"},"$preview":{"width":660,"height":600}}'>
+class Component extends DCLogic {
+  base() {
+    const p = this.props || {}, s = this.state || {};
+    const accent = s.accent ?? p.accent ?? '#2DD4BF';
+    const theme = s.theme ?? p.theme ?? 'dark';
+    const motion = s.motion ?? p.motion ?? true;
+    const density = s.density ?? p.density ?? 'comfortable';
+    const dark = theme !== 'light', compact = density === 'compact';
+    const h = String(accent).replace('#', '');
+    const r = parseInt(h.slice(0, 2), 16) || 0, g = parseInt(h.slice(2, 4), 16) || 0, b = parseInt(h.slice(4, 6), 16) || 0;
+    const hx = (k) => '#' + [r, g, b].map(v => Math.round(v * k).toString(16).padStart(2, '0')).join('');
+    const rgba = (a) => 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+    const t = dark ? {ground:'#0B1018',glass:'rgba(255,255,255,0.06)',glass2:'rgba(255,255,255,0.09)',glass3:'rgba(255,255,255,0.14)',border:'rgba(255,255,255,0.12)',line:'rgba(255,255,255,0.08)',text:'#EEF3F8',muted:'#9AA8B8',field:'rgba(4,8,14,0.38)',scrim:'rgba(5,8,13,0.6)',solid:'#141C27',success:'#4ADE80',warning:'#F59E0B',danger:'#FB7185',warnSoft:'rgba(245,158,11,0.14)',dangerSoft:'rgba(251,113,133,0.14)',successSoft:'rgba(74,222,128,0.14)',b1:'rgba(20,184,166,0.42)',b2:'rgba(56,189,248,0.30)',b3:'rgba(245,158,11,0.20)',shadow:'0 30px 70px rgba(0,0,0,0.5)'}
+      : {ground:'#EEF2F6',glass:'rgba(255,255,255,0.7)',glass2:'rgba(255,255,255,0.88)',glass3:'rgba(15,23,42,0.08)',border:'rgba(15,23,42,0.08)',line:'rgba(15,23,42,0.08)',text:'#0F172A',muted:'#475569',field:'rgba(255,255,255,0.92)',scrim:'rgba(226,232,240,0.6)',solid:'#FFFFFF',success:'#15803D',warning:'#B45309',danger:'#BE123C',warnSoft:'rgba(245,158,11,0.16)',dangerSoft:'rgba(251,113,133,0.16)',successSoft:'rgba(74,222,128,0.2)',b1:'rgba(20,184,166,0.26)',b2:'rgba(56,189,248,0.22)',b3:'rgba(245,158,11,0.16)',shadow:'0 30px 70px rgba(15,23,42,0.18)'};
+    t.accent = accent; t.accentInk = dark ? accent : hx(0.5); t.accentSoft = rgba(dark ? 0.16 : 0.14); t.accentLine = rgba(0.5); t.accentGlow = rgba(0.35);
+    t.mo = motion ? 'dm' : 'dm mo-off'; t.dark = dark; t.compact = compact;
+    t.ctl = compact ? '32px' : '36px'; t.rowH = compact ? '48px' : '62px'; t.pad = compact ? '14px' : '20px'; t.gap = compact ? '10px' : '16px';
+    t.b1g = 'radial-gradient(circle,' + t.b1 + ' 0%,rgba(20,184,166,0) 68%)';
+    t.b2g = 'radial-gradient(circle,' + t.b2 + ' 0%,rgba(56,189,248,0) 68%)';
+    t.b3g = 'radial-gradient(circle,' + t.b3 + ' 0%,rgba(245,158,11,0) 68%)';
+    return t;
+  }
+  renderVals() {
+    const t = this.base(); const p = this.props || {}, s = this.state || {};
+    const st = s.stage ?? p.stage ?? 'machine';
+    const D = {machine:[62, 0, 'Downloading on Media server through NordVPN (Canada)', '2.98 GB of 4.8 GB · 18.4 MB/s on the machine', 'Starts when the machine has the whole file'],
+      copying:[100, 40, 'Copying back from Media server', '4.8 GB downloaded on the machine', '1.92 GB of 4.8 GB · 92 MB/s over the local network'],
+      done:[100, 100, 'Download complete', '4.8 GB downloaded on the machine', '4.8 GB copied · the machine removed its copy']}[st];
+    const badge = (on, done) => 'width:28px;height:28px;flex:none;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;border:1px solid ' + (on || done ? 'transparent' : t.border) + ';background:' + (done ? t.success : (on ? t.accent : 'transparent')) + ';color:' + (on || done ? '#06121A' : t.muted);
+    return {t, accent:t.accent, stateText:D[2], pct1:D[0] + '%', pct2:D[1] + '%', sub1:D[3], sub2:D[4],
+      fill1:'height:100%;border-radius:4px;background:' + (D[0] === 100 ? t.success : t.accent) + ';width:' + D[0] + '%',
+      fill2:'height:100%;border-radius:4px;background:' + (D[1] === 100 ? t.success : '#38BDF8') + ';width:' + Math.max(D[1], st === 'machine' ? 0 : 2) + '%',
+      sheen1:D[0] < 100 ? 'sheen' : '', sheen2:D[1] > 0 && D[1] < 100 ? 'sheen' : '',
+      badge1:badge(D[0] < 100, D[0] === 100), badge2:badge(D[0] === 100 && D[1] < 100, D[1] === 100), openPalette:() => {}};
+  }
+}
+</script>
+</body>
+</html>

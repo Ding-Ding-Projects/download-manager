@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Download machine</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1018}
+.dm{position:relative;overflow:hidden;font-family:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;font-size:13px;line-height:1.4;box-sizing:border-box}
+.dm *{box-sizing:border-box}
+.dm button,.dm input{font-family:inherit}
+.dm button{cursor:pointer}
+.dm button:focus-visible,.dm [tabindex]:focus-visible{outline:2px solid #2DD4BF;outline-offset:2px}
+.dm .fld:focus-within{box-shadow:0 0 0 3px rgba(45,212,191,0.35)}
+.dm input::placeholder{color:currentColor;opacity:0.66}
+.dm .ttl{font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;letter-spacing:-0.01em}
+.dm .ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dm .i{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dm .b{padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap}
+.dm .lb{font-size:11px;font-weight:600;letter-spacing:0.06em}
+.dm .kb{font-size:11px;line-height:16px;padding:1px 6px;border-radius:6px;white-space:nowrap}
+.dm .in{flex:1;min-width:0;height:100%;border:0;background:transparent;font-size:13px;outline:none}
+.dm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dm .aur{position:absolute;border-radius:50%;filter:blur(56px);pointer-events:none}
+.dm .a1{animation:dmA 26s ease-in-out infinite alternate}
+.dm .a2{animation:dmB 30s ease-in-out infinite alternate}
+.dm .a3{animation:dmC 19s ease-in-out infinite alternate}
+@keyframes dmA{to{transform:translate(150px,90px) scale(1.12)}}
+@keyframes dmB{to{transform:translate(-170px,-70px) scale(0.9)}}
+@keyframes dmC{to{transform:translate(-90px,120px) scale(1.2)}}
+.dm .sheen{position:relative;overflow:hidden}
+.dm .sheen::after{content:"";position:absolute;inset:0;transform:translateX(-110%);background:linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent);animation:dmSheen 1.9s cubic-bezier(.45,0,.1,1) infinite}
+@keyframes dmSheen{to{transform:translateX(110%)}}
+.dm .pulse{animation:dmPulse 1.6s ease-in-out infinite}
+@keyframes dmPulse{50%{opacity:0.35;transform:scale(0.8)}}
+.dm .rise{animation:dmRise 0.8s cubic-bezier(.25,.8,.25,1) both}
+@keyframes dmRise{from{opacity:0;transform:translateY(10px)}}
+.dm .wc:hover{background:rgba(127,127,127,0.16)!important}
+.dm .wx:hover{background:#C42B1C!important;color:#FFFFFF!important}
+.dm .hv{transition:filter .15s,background-color .2s,color .2s}
+.dm .hv:hover{filter:brightness(1.1)}
+.mo-off *,.mo-off *::before,.mo-off *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.dm *,.dm *::before,.dm *::after{animation:none!important;transition:none!important}}
+.dm .spin{animation:dmSpin 1s linear infinite}
+@keyframes dmSpin{to{transform:rotate(360deg)}}
+</style>
+</helmet>
+<div class="{{t.mo}}" style="width:760px;height:760px;background:{{t.ground}};color:{{t.text}}">
+<div class="aur a1" style="width:380px;height:380px;left:-91px;top:-228px;background:{{t.b1g}}"></div><div class="aur a2" style="width:342px;height:342px;left:456px;top:266px;background:{{t.b2g}}"></div><div class="aur a3" style="width:266px;height:266px;left:228px;top:418px;background:{{t.b3g}}"></div>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column"><div style="height:40px;flex:none;display:flex;align-items:center;gap:10px;padding-left:16px;border-bottom:1px solid {{t.line}};background:{{t.glass}};position:relative"><span aria-hidden="true" style="width:24px;height:24px;border-radius:8px;background:{{t.accent}};color:#06121A;display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="14" height="14" viewBox="0 0 24 24" stroke-width="2.25" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></span><span style="font-size:13px;font-weight:600;white-space:nowrap">Download machine</span><div style="flex:1"></div><button class="wc wx" aria-label="Close" style="width:46px;height:100%;border:0;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div style="flex:1;min-height:0;padding:18px 24px 20px;display:flex;flex-direction:column;gap:14px"><div><div class="ttl" style="font-size:24px;font-weight:700">{{title}}</div><div style="font-size:13px;color:{{t.muted}};margin-top:2px">The machine runs the Download Manager agent. It downloads the file, then this PC copies it back.</div></div><div style="background:{{t.glass}};border:1px solid {{t.border}};backdrop-filter:blur(24px) saturate(140%);border-radius:20px;border-radius:16px;padding:{{t.pad}};display:flex;flex-direction:column;gap:14px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div style="display:flex;flex-direction:column;gap:6px"><label for="mn" style="font-size:12px;font-weight:600;color:{{t.muted}}">Name</label><div class="fld" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:12px;background:{{t.field}};border:1px solid {{t.border}};color:{{t.muted}}"><input id="mn" value="{{name}}" onInput="{{onName}}" class="in" style="color:{{t.text}}"></input></div></div><div style="display:flex;flex-direction:column;gap:6px"><label for="mt" style="font-size:12px;font-weight:600;color:{{t.muted}}">Type</label><select id="mt" value="{{type}}" onChange="{{onType}}" style="height:40px;padding:0 10px;border-radius:12px;border:1px solid {{t.border}};background:{{t.field}};color:{{t.text}};font-size:13px;font-family:inherit"><option value="docker" style="background:{{t.solid}};color:{{t.text}}">Docker image</option><option value="ubuntu" style="background:{{t.solid}};color:{{t.text}}">Ubuntu</option><option value="debian" style="background:{{t.solid}};color:{{t.text}}">Debian</option><option value="win11" style="background:{{t.solid}};color:{{t.text}}">Windows 11</option><option value="wscore" style="background:{{t.solid}};color:{{t.text}}">Windows Server Core</option><option value="wsdesk" style="background:{{t.solid}};color:{{t.text}}">Windows Server with Desktop Experience</option></select></div></div><div style="display:flex;flex-direction:column;gap:6px"><label for="ma" style="font-size:12px;font-weight:600;color:{{t.muted}}">Address</label><div class="fld" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:12px;background:{{t.field}};border:1px solid {{t.border}};color:{{t.muted}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg><input id="ma" value="{{addr}}" onInput="{{onAddr}}" placeholder="https://host:port" class="in" style="color:{{t.text}};font-family:Consolas,monospace"></input></div><div style="font-size:12px;color:{{t.muted}}">Use https://host:port. The agent listens on port 8765 by default.</div></div><div style="display:flex;flex-direction:column;gap:6px"><label for="mk" style="font-size:12px;font-weight:600;color:{{t.muted}}">Access token</label><div class="fld" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:12px;background:{{t.field}};border:1px solid {{t.border}};color:{{t.muted}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg><input id="mk" type="{{tokType}}" value="{{token}}" onInput="{{onToken}}" autocomplete="off" class="in" style="color:{{t.text}};font-family:Consolas,monospace"></input><button aria-label="Show token" aria-pressed="{{shown}}" onClick="{{toggleShow}}" style="width:30px;height:30px;flex:none;border:0;border-radius:8px;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div><div style="font-size:12px;color:{{t.muted}}">Stored on this PC only and sent to the machine with each request.</div></div></div><sc-if value="{{vpnOk}}" hint-placeholder-val="{{ true }}"><div class="rise" style="background:{{t.glass}};border:1px solid {{t.border}};backdrop-filter:blur(24px) saturate(140%);border-radius:20px;border-radius:16px;padding:{{t.pad}};display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:center;gap:10px"><span style="display:inline-flex;color:{{t.accentInk}}"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg></span><span id="vl" style="flex:1;font-weight:600">Download through NordVPN on that machine</span><button role="switch" aria-checked="{{vpn}}" aria-labelledby="vl" onClick="{{toggleVpn}}" style="{{swV}}"><span style="{{knobV}}"></span></button></div><div style="display:flex;align-items:center;gap:12px;opacity:{{vpnOp}}"><label for="vc" style="font-size:12px;font-weight:600;color:{{t.muted}}">Country</label><select id="vc" value="{{country}}" onChange="{{onCountry}}" style="height:40px;padding:0 10px;border-radius:12px;border:1px solid {{t.border}};background:{{t.field}};color:{{t.text}};font-size:13px;font-family:inherit;width:200px"><option style="background:{{t.solid}};color:{{t.text}}">Canada</option><option style="background:{{t.solid}};color:{{t.text}}">Japan</option><option style="background:{{t.solid}};color:{{t.text}}">Netherlands</option><option style="background:{{t.solid}};color:{{t.text}}">Switzerland</option><option style="background:{{t.solid}};color:{{t.text}}">United Kingdom</option><option style="background:{{t.solid}};color:{{t.text}}">United States</option></select><span style="font-size:12px;color:{{t.muted}}">Uses the NordVPN account token stored on that machine.</span></div></div></sc-if><sc-if value="{{vpnNo}}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:8px;font-size:12px;color:{{t.muted}};padding:0 4px"><span style="display:inline-flex"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg></span>NordVPN on the machine is available for Ubuntu, Debian and the Docker image.</div></sc-if><div style="display:flex;align-items:center;gap:12px"><button class="hv" onClick="{{test}}" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}}"><span class="{{spinCls}}" style="display:inline-flex"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg></span>Test connection</button><span role="status" style="flex:1;font-size:13px;{{resStyle}}">{{result}}</span></div><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:auto"><button class="hv b" style="height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}}">Cancel</button><button class="hv" onClick="{{save}}" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};padding:0 16px;border:1px solid transparent;background:{{t.accent}};color:#06121A">Save machine</button></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#38BDF8","#F59E0B","#FB7185"]},"motion":{"editor":"boolean","default":true},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"density":{"editor":"enum","options":["comfortable","compact"],"default":"comfortable"},"stage":{"editor":"enum","options":["edit","add","testFailed"],"default":"edit"},"$preview":{"width":760,"height":760}}'>
+class Component extends DCLogic {
+  base() {
+    const p = this.props || {}, s = this.state || {};
+    const accent = s.accent ?? p.accent ?? '#2DD4BF';
+    const theme = s.theme ?? p.theme ?? 'dark';
+    const motion = s.motion ?? p.motion ?? true;
+    const density = s.density ?? p.density ?? 'comfortable';
+    const dark = theme !== 'light', compact = density === 'compact';
+    const h = String(accent).replace('#', '');
+    const r = parseInt(h.slice(0, 2), 16) || 0, g = parseInt(h.slice(2, 4), 16) || 0, b = parseInt(h.slice(4, 6), 16) || 0;
+    const hx = (k) => '#' + [r, g, b].map(v => Math.round(v * k).toString(16).padStart(2, '0')).join('');
+    const rgba = (a) => 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+    const t = dark ? {ground:'#0B1018',glass:'rgba(255,255,255,0.06)',glass2:'rgba(255,255,255,0.09)',glass3:'rgba(255,255,255,0.14)',border:'rgba(255,255,255,0.12)',line:'rgba(255,255,255,0.08)',text:'#EEF3F8',muted:'#9AA8B8',field:'rgba(4,8,14,0.38)',scrim:'rgba(5,8,13,0.6)',solid:'#141C27',success:'#4ADE80',warning:'#F59E0B',danger:'#FB7185',warnSoft:'rgba(245,158,11,0.14)',dangerSoft:'rgba(251,113,133,0.14)',successSoft:'rgba(74,222,128,0.14)',b1:'rgba(20,184,166,0.42)',b2:'rgba(56,189,248,0.30)',b3:'rgba(245,158,11,0.20)',shadow:'0 30px 70px rgba(0,0,0,0.5)'}
+      : {ground:'#EEF2F6',glass:'rgba(255,255,255,0.7)',glass2:'rgba(255,255,255,0.88)',glass3:'rgba(15,23,42,0.08)',border:'rgba(15,23,42,0.08)',line:'rgba(15,23,42,0.08)',text:'#0F172A',muted:'#475569',field:'rgba(255,255,255,0.92)',scrim:'rgba(226,232,240,0.6)',solid:'#FFFFFF',success:'#15803D',warning:'#B45309',danger:'#BE123C',warnSoft:'rgba(245,158,11,0.16)',dangerSoft:'rgba(251,113,133,0.16)',successSoft:'rgba(74,222,128,0.2)',b1:'rgba(20,184,166,0.26)',b2:'rgba(56,189,248,0.22)',b3:'rgba(245,158,11,0.16)',shadow:'0 30px 70px rgba(15,23,42,0.18)'};
+    t.accent = accent; t.accentInk = dark ? accent : hx(0.5); t.accentSoft = rgba(dark ? 0.16 : 0.14); t.accentLine = rgba(0.5); t.accentGlow = rgba(0.35);
+    t.mo = motion ? 'dm' : 'dm mo-off'; t.dark = dark; t.compact = compact;
+    t.ctl = compact ? '32px' : '36px'; t.rowH = compact ? '48px' : '62px'; t.pad = compact ? '14px' : '20px'; t.gap = compact ? '10px' : '16px';
+    t.b1g = 'radial-gradient(circle,' + t.b1 + ' 0%,rgba(20,184,166,0) 68%)';
+    t.b2g = 'radial-gradient(circle,' + t.b2 + ' 0%,rgba(56,189,248,0) 68%)';
+    t.b3g = 'radial-gradient(circle,' + t.b3 + ' 0%,rgba(245,158,11,0) 68%)';
+    return t;
+  }
+  renderVals() {
+    const t = this.base(); const p = this.props || {}, s = this.state || {};
+    const sw = (on) => 'position:relative;width:40px;height:22px;flex:none;border-radius:11px;padding:0;border:1px solid ' + (on ? 'transparent' : t.border) + ';background:' + (on ? t.accent : t.glass3) + ';transition:background-color .2s';
+    const knob = (on) => 'position:absolute;top:2px;left:' + (on ? '20px' : '2px') + ';width:16px;height:16px;border-radius:50%;background:' + (on ? '#06121A' : t.text) + ';transition:left .2s cubic-bezier(.25,.8,.25,1)';
+    const stage = s.stage ?? p.stage ?? 'edit';
+    const isAdd = stage === 'add';
+    const type = s.type ?? (isAdd ? 'win11' : 'docker');
+    const vpnOk = ['docker','ubuntu','debian'].indexOf(type) >= 0;
+    const vpn = s.vpn ?? true, shown = !!s.shown;
+    const res = s.res ?? (stage === 'testFailed' ? 'fail' : (isAdd ? '' : 'ok'));
+    const addr = s.addr ?? (isAdd ? 'https://' : 'https://media.local:8765');
+    return {t, accent:t.accent, title:isAdd ? 'Add a download machine' : 'Edit Media server',
+      name:s.name ?? (isAdd ? '' : 'Media server'), onName:(e) => this.setState({name:e.target.value}),
+      type, onType:(e) => this.setState({type:e.target.value}), addr, onAddr:(e) => this.setState({addr:e.target.value}),
+      token:s.token ?? (isAdd ? '' : 'sample-token-4f9c-d21e'), onToken:(e) => this.setState({token:e.target.value}),
+      tokType:shown ? 'text' : 'password', shown:shown ? 'true' : 'false', toggleShow:() => this.setState({shown:!shown}),
+      vpnOk, vpnNo:!vpnOk, vpn:vpn ? 'true' : 'false', swV:sw(vpn), knobV:knob(vpn), toggleVpn:() => this.setState({vpn:!vpn}), vpnOp:vpn ? '1' : '0.45',
+      country:s.country ?? 'Canada', onCountry:(e) => this.setState({country:e.target.value}),
+      spinCls:res === 'testing' ? 'spin' : '',
+      result:{ok:'Connected in 84 ms · Ubuntu 24.04 in Docker · agent 1.4 · 1.6 TB free · NordVPN ' + (s.country ?? 'Canada') + ' connected', fail:'Could not reach ' + addr + ' (timed out after 10 s). Check the address and that the agent is running.', testing:'Testing…', '':'Test before saving to check the address, token and NordVPN.'}[res],
+      resStyle:'color:' + (res === 'ok' ? t.success : (res === 'fail' ? t.danger : t.muted)) + (res === 'ok' || res === 'fail' ? ';font-weight:600' : ''),
+      test:() => this.setState({res:/^https?:\/\/[^\s\/]+:\d+/.test(addr) ? 'ok' : 'fail'}), save:() => {}, openPalette:() => {}};
+  }
+}
+</script>
+</body>
+</html>

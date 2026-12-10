@@ -1,0 +1,121 @@
+<Window x:Class="DownloadManager.App.Machines.MachinesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:theme="clr-namespace:DownloadManager.App.Theme"
+        Title="Download machines" Width="980" Height="720" MinWidth="760" MinHeight="520"
+        ResizeMode="CanResizeWithGrip" Background="{DynamicResource CanvasBrush}" Foreground="{DynamicResource InkBrush}"
+        FontFamily="{StaticResource TextFont}" WindowStartupLocation="CenterOwner">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="44" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="Visible"/>
+    </Window.Resources>
+    <Grid>
+        <theme:AuroraBackground/>
+        <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"/>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="44"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid>
+                <TextBlock Text="Download machines" Foreground="{DynamicResource MutedBrush}" FontSize="12" VerticalAlignment="Center" Margin="24,0,0,0"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                    <Button Style="{StaticResource CaptionButton}" Height="44" Content="&#xE921;" Command="{x:Static SystemCommands.MinimizeWindowCommand}" AutomationProperties.Name="Minimize"/>
+                    <Button Style="{StaticResource CloseCaptionButton}" Height="44" Content="&#xE8BB;" Command="{x:Static SystemCommands.CloseWindowCommand}" AutomationProperties.Name="Close"/>
+                </StackPanel>
+            </Grid>
+            <Grid Grid.Row="1" Margin="24,0,24,14">
+                <StackPanel>
+                    <TextBlock Text="Download machines" FontFamily="{StaticResource DisplayFont}" FontSize="26" FontWeight="SemiBold"/>
+                    <TextBlock Text="Let another computer or a Docker container fetch files. The finished file is always copied back to the folder you chose."
+                               Style="{StaticResource BodyCopy}" Margin="0,3,0,0"/>
+                </StackPanel>
+                <Button HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource PrimaryButton}" Click="Add_Click" AutomationProperties.Name="Add machine">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE710;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0"/>
+                        <TextBlock Text="Add machine"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+            <Border Grid.Row="2" Margin="24,0,24,12" CornerRadius="14" Background="{DynamicResource FieldBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" Padding="4">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" Foreground="{DynamicResource MutedBrush}" Margin="10,0,2,0"/>
+                    <TextBox x:Name="SearchBox" Grid.Column="1" Style="{StaticResource BareTextBox}" FontSize="14" TextChanged="Search_Changed" AutomationProperties.Name="Search machines"/>
+                    <ToggleButton x:Name="SearchRegexToggle" Grid.Column="2" Style="{StaticResource ChipToggle}" Content=".*" Margin="0,0,4,0"
+                                  Checked="Search_Changed" Unchecked="Search_Changed" AutomationProperties.Name="Regular expression search"/>
+                </Grid>
+            </Border>
+            <ScrollViewer Grid.Row="3" Margin="24,0,24,22" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <Border Style="{StaticResource GlassPanel}" Padding="18" Margin="0,0,0,10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Width="44" Height="44" CornerRadius="14" Background="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0">
+                                <TextBlock Text="&#xE7F4;" Style="{StaticResource Icon}" Foreground="{DynamicResource AccentBrush}"/>
+                            </Border>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="This PC" FontSize="16" FontWeight="SemiBold"/>
+                                <TextBlock Text="Always available. Downloads run directly on this computer." Style="{StaticResource BodyCopy}"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                    <TextBlock x:Name="EmptyText" Style="{StaticResource BodyCopy}" Margin="4,10,0,0"
+                               Text="No download machines yet. Add a Docker container, an Ubuntu or Debian server, or a Windows 11 or Windows Server computer running the agent."/>
+                    <ItemsControl x:Name="MachineList" IsTabStop="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource GlassPanel}" Padding="18" Margin="0,0,0,10" Visibility="{Binding Visible, Converter={StaticResource Visible}}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Width="44" Height="44" CornerRadius="14" Background="{DynamicResource GlassStrongBrush}" Margin="0,0,14,0" VerticalAlignment="Top">
+                                            <TextBlock Text="&#xE968;" Style="{StaticResource Icon}" Foreground="{DynamicResource SkyBrush}"/>
+                                        </Border>
+                                        <StackPanel Grid.Column="1">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold"/>
+                                                <Border CornerRadius="8" Padding="8,1" Margin="10,0,0,0" Background="{DynamicResource ButtonBrush}" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Status}" FontSize="11" FontWeight="SemiBold"/>
+                                                </Border>
+                                                <Border CornerRadius="8" Padding="8,1" Margin="6,0,0,0" Background="{DynamicResource WarmSoftBrush}" VerticalAlignment="Center"
+                                                        Visibility="{Binding HasVpn, Converter={StaticResource Visible}}">
+                                                    <TextBlock Text="{Binding Vpn}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource WarmBrush}"/>
+                                                </Border>
+                                            </StackPanel>
+                                            <TextBlock Style="{StaticResource BodyCopy}" Margin="0,3,0,0">
+                                                <Run Text="{Binding KindLabel, Mode=OneWay}"/><Run Text=" · "/><Run Text="{Binding Address, Mode=OneWay}"/>
+                                            </TextBlock>
+                                            <TextBlock Text="{Binding Detail}" Style="{StaticResource BodyCopy}" FontSize="12" Margin="0,3,0,0"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Button Content="Test" Margin="0,0,8,0" Click="Test_Click" Tag="{Binding}"/>
+                                            <Button Content="Edit" Margin="0,0,8,0" Click="Edit_Click" Tag="{Binding}"/>
+                                            <Button Style="{StaticResource DangerButton}" Click="Remove_Click" Tag="{Binding}" AutomationProperties.Name="Remove machine" ToolTip="Remove this machine">
+                                                <TextBlock Text="&#xE74D;" Style="{StaticResource Icon}" FontSize="13"/>
+                                            </Button>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>

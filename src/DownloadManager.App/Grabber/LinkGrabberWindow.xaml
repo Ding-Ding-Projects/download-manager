@@ -53,6 +53,61 @@
                                  AutomationProperties.Name="Text with links" ToolTip="Paste any text. Every HTTP and HTTPS link in it is collected."/>
                         <TextBlock x:Name="FoundText" Style="{StaticResource BodyCopy}" FontSize="12" Margin="2,6,0,0"
                                    Text="Paste text that contains links, or press Ctrl+V anywhere in this window."/>
+                        <StackPanel x:Name="FoundPanel" Visibility="Collapsed" Margin="0,8,0,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Border CornerRadius="12" Background="{DynamicResource FieldBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" Padding="2">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="10,0,0,0"/>
+                                        <TextBox x:Name="FoundSearchBox" Grid.Column="1" Style="{StaticResource BareTextBox}" FontSize="13" MinHeight="32" Padding="8,3"
+                                                 TextChanged="FoundSearch_Changed" AutomationProperties.Name="Search found links"/>
+                                        <ToggleButton x:Name="FoundRegexToggle" Grid.Column="2" Style="{StaticResource ChipToggle}" Content=".*" Margin="0,0,3,0"
+                                                      Checked="FoundSearch_Changed" Unchecked="FoundSearch_Changed" AutomationProperties.Name="Regular expression search"/>
+                                    </Grid>
+                                </Border>
+                                <Button Grid.Column="1" Content="Select all" Style="{StaticResource GhostButton}" MinHeight="32" Padding="10,4" Margin="8,0,0,0" Click="FoundSelectAll_Click"/>
+                                <Button Grid.Column="2" Content="Select none" Style="{StaticResource GhostButton}" MinHeight="32" Padding="10,4" Click="FoundSelectNone_Click"/>
+                            </Grid>
+                            <ListBox x:Name="FoundList" MaxHeight="170" Margin="0,6,0,0" AutomationProperties.Name="Links found in the text">
+                                <ListBox.ItemContainerStyle>
+                                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                                        <Setter Property="Padding" Value="8,5"/>
+                                        <Setter Property="Visibility" Value="{Binding Visible, Converter={StaticResource Visible}}"/>
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <CheckBox IsChecked="{Binding Checked}" VerticalAlignment="Center" AutomationProperties.Name="{Binding FileName}"/>
+                                            <StackPanel Grid.Column="1" Margin="10,0,8,0">
+                                                <TextBlock TextTrimming="CharacterEllipsis" FontSize="12">
+                                                    <Run Text="{Binding Host, Mode=OneWay}" FontWeight="SemiBold"/><Run Text="{Binding PathText, Mode=OneWay}" Foreground="{DynamicResource MutedBrush}"/>
+                                                </TextBlock>
+                                                <TextBlock Text="{Binding FileName}" Style="{StaticResource BodyCopy}" FontSize="11" TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                            <Border Grid.Column="2" CornerRadius="8" Padding="8,1" Background="{DynamicResource ButtonBrush}" VerticalAlignment="Center"
+                                                    Visibility="{Binding IsDuplicate, Converter={StaticResource Visible}}">
+                                                <TextBlock Text="already in list" FontSize="11" Foreground="{DynamicResource MutedBrush}"/>
+                                            </Border>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </StackPanel>
                     </StackPanel>
                     <StackPanel Grid.Column="2" VerticalAlignment="Bottom">
                         <CheckBox x:Name="WatchClipboardSwitch" Content="Watch clipboard" Checked="WatchClipboard_Changed" Unchecked="WatchClipboard_Changed"
@@ -63,10 +118,10 @@
                                 <TextBlock Text="Paste from clipboard"/>
                             </StackPanel>
                         </Button>
-                        <Button Style="{StaticResource PrimaryButton}" Click="FindLinks_Click" HorizontalAlignment="Stretch" AutomationProperties.Name="Find links">
+                        <Button Style="{StaticResource PrimaryButton}" Click="FindLinks_Click" HorizontalAlignment="Stretch" AutomationProperties.Name="Add checked links">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0"/>
-                                <TextBlock Text="Find links"/>
+                                <TextBlock Text="Add checked links"/>
                             </StackPanel>
                         </Button>
                     </StackPanel>
@@ -197,11 +252,11 @@
                 </Grid.ColumnDefinitions>
                 <StackPanel VerticalAlignment="Center">
                     <TextBlock x:Name="SelectionText" Style="{StaticResource BodyCopy}" Text="Nothing collected yet"/>
-                    <TextBlock Style="{StaticResource BodyCopy}" FontSize="12" Text="Links still being checked start right away; you don't have to wait."/>
+                    <TextBlock Style="{StaticResource BodyCopy}" FontSize="12" Text="Links still being checked start right away; parts found later join their started package automatically."/>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
-                    <CheckBox x:Name="PrestartSwitch" Content="Prestart" IsChecked="True" Margin="0,0,16,0" VerticalAlignment="Center"
-                              ToolTip="Parts found later join their started package automatically, so multi-part sets are never left unfinished."/>
+                    <ComboBox x:Name="MachineBox" Width="190" Margin="0,0,12,0" AutomationProperties.Name="Download with"
+                              ToolTip="All links from one start use the same machine. The files are copied back to each package folder."/>
                     <Button Content="Remove offline" Click="RemoveOffline_Click" Margin="0,0,8,0"/>
                     <Button Content="Clear list" Style="{StaticResource DangerButton}" Click="Clear_Click" Margin="0,0,8,0"/>
                     <Button x:Name="AddSelectedButton" Style="{StaticResource PrimaryButton}" Click="AddSelected_Click" AutomationProperties.Name="Start selected now">

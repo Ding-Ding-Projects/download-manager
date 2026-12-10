@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Text.Json;
+using DownloadManager.Core.Machines;
 using DownloadManager.Core.Plugins;
 
 namespace DownloadManager.Core.Downloads;
@@ -43,6 +44,8 @@ public sealed class DownloadCoordinator : IDisposable
     public ObservableCollection<DownloadItem> Items { get; } = [];
     public BrotherModeSettings BrotherMode { get; set; } = new();
     public DateTimeOffset BrotherModeStartedAt { get; set; } = DateTimeOffset.Now;
+    /// <summary>Finds a configured download machine by id; set by the app from its settings.</summary>
+    public Func<string, DownloadMachine?>? MachineResolver { get; set; }
     public string? PersistenceError { get; private set; }
     public event EventHandler<DownloadItem>? ItemAdded;
     public event Action<string>? PersistenceFailed;
@@ -176,6 +179,15 @@ public sealed class DownloadCoordinator : IDisposable
     private async Task TransferAttemptAsync(DownloadItem item, TransferControl control, string temporaryPath)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(item.Destination)!);
+        if (item.Request.MachineId is { } machineId)
+        {
+            var machine = MachineResolver?.Invoke(machineId) ?? throw new InvalidOperationException(
+                "The download machine chosen for this file is no longer set up. Add it again or download on this PC.");
+            item.ChunkProgress = [];
+            await RemoteTransfer.RunAsync(item, machine, control.WaitIfPausedAsync, () => _ = PersistAsync(), control.Token)
+                .ConfigureAwait(false);
+            return;
+        }
         if (!HosterPluginRegistry.Default.CanHandle(item.Source))
         {
             var segmented = new SegmentedDownloadTransfer(RangeClient, item, BrotherMode,

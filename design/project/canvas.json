@@ -2,7 +2,7 @@
  "v": 3,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-10T11:14:43Z"
+  "at": "2026-12-10T11:25:16Z"
  },
  "title": "Download Manager redesign",
  "launch": {
@@ -29,6 +29,14 @@
   {
    "id": "palette",
    "name": "Palette, settings and notifications"
+  },
+  {
+   "id": "system",
+   "name": "Tray and startup"
+  },
+  {
+   "id": "machines",
+   "name": "Download machines"
   },
   {
    "id": "grabber",
@@ -202,6 +210,51 @@
    "page": "palette",
    "is_interactive": true
   },
+  "SystemTray.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1260,
+   "h": 780,
+   "title": "Tray icon and menu",
+   "page": "system",
+   "is_interactive": true
+  },
+  "SystemCloseGuard.dc.html": {
+   "x": 1680,
+   "y": 0,
+   "w": 680,
+   "h": 420,
+   "title": "Close guard dialog",
+   "page": "system",
+   "is_interactive": true
+  },
+  "MachinesList.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1260,
+   "h": 780,
+   "title": "Download machines — list",
+   "page": "machines",
+   "is_interactive": true
+  },
+  "MachineEdit.dc.html": {
+   "x": 1680,
+   "y": 0,
+   "w": 760,
+   "h": 760,
+   "title": "Download machine — add or edit",
+   "page": "machines",
+   "is_interactive": true
+  },
+  "MachineTransfer.dc.html": {
+   "x": 2860,
+   "y": 0,
+   "w": 660,
+   "h": 600,
+   "title": "Transfer window — download machine",
+   "page": "machines",
+   "is_interactive": true
+  },
   "GrabberAdd.dc.html": {
    "x": 0,
    "y": 0,
@@ -312,6 +365,11 @@
   "CommandPalette.dc.html",
   "SettingsPanel.dc.html",
   "Notifications.dc.html",
+  "SystemTray.dc.html",
+  "SystemCloseGuard.dc.html",
+  "MachinesList.dc.html",
+  "MachineEdit.dc.html",
+  "MachineTransfer.dc.html",
   "GrabberAdd.dc.html",
   "GrabberList.dc.html",
   "GrabberChecking.dc.html",
@@ -368,7 +426,7 @@
    "x": 720,
    "y": 0,
    "w": 300,
-   "text": "Start download dialog: file, source, category chips, Save to with Browse, Download later. Try picking a category (destination follows), stage validation, editing the path. Tweaks: accent, motion, theme, density. Stands for StartDownloadWindow.xaml; messages are the real ValidationText strings. Category chips replace the ComboBox. Design only; Windows runtime unverified.",
+   "text": "Start download dialog: file, source, category chips, Save to with Browse, Download later, and Download with (This PC or a download machine). Try picking a category, a machine, stage validation, editing the path. Tweaks: accent, motion, theme, density. Stands for StartDownloadWindow.xaml; messages are the real ValidationText strings. Category chips replace the ComboBox. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "capture"
   },
@@ -488,7 +546,7 @@
    "x": 2680,
    "y": 0,
    "w": 300,
-   "text": "Settings window with a search bar at the top that filters the rows. Appearance settings: theme, accent, motion switch, density, language mode (English, Cantonese-style, bilingual) with live preview. Every control restyles this board. Tweaks: accent, motion, theme, density. No Settings window exists; UserSettings.cs holds only download data. Cantonese copy needs a native reviewer. Design only; Windows runtime unverified.",
+   "text": "Settings window with a search bar that filters rows across sections, and a Startup and tray section (Start with Windows, Start minimized to the tray, Closing the window minimizes to the tray; all on). Try stage appearance/startup or the nav. Appearance settings: theme, accent, motion switch, density, language mode (English, Cantonese-style, bilingual) with live preview. Every control restyles this board. Tweaks: accent, motion, theme, density. No Settings window exists; UserSettings.cs holds only download data. Cantonese copy needs a native reviewer. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "palette"
   },
@@ -508,11 +566,67 @@
    "maxW": 4660,
    "page": "palette"
   },
+  "n_SystemTray": {
+   "x": 1300,
+   "y": 0,
+   "w": 300,
+   "text": "Taskbar corner with the app icon (badge 3) in the notification area, its right-click menu (Open Download Manager, Add link…, Pause all, Resume all, Brother Mode switch, Exit), and a toast: Still running in the notification area, downloads keep going. Try stage menu/toast, clicking the tray icon and menu items. Tweaks: accent, motion, theme, density. Tray icon, menu and toast are proposed; the taskbar is a plain stand-in, not drawn Windows chrome. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "system"
+  },
+  "n_SystemCloseGuard": {
+   "x": 2400,
+   "y": 0,
+   "w": 300,
+   "text": "Close Download Manager? with 3 downloads still running, Minimize to tray (primary), Exit and stop downloads (danger), and Always minimize to tray when I close the window (checked). Try the checkbox and both buttons. Tweaks: accent, motion, theme, density. Today Window_Closing has no tray; this dialog is proposed. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "system"
+  },
+  "t_system": {
+   "x": 0,
+   "y": -300,
+   "text": "Tray and startup — The app keeps running in the Windows notification area: tray icon with a right-click menu, a running-in-the-tray toast, a close guard while transfers run, and startup switches in Settings.",
+   "kind": "title1",
+   "maxW": 2700,
+   "page": "system"
+  },
+  "n_MachinesList": {
+   "x": 1300,
+   "y": 0,
+   "w": 300,
+   "text": "Settings list of download machines with search: This PC first and always available, then cards with type, address, status (Online, Offline, Busy, last seen), NordVPN chip on Linux and Docker machines, free disk, and Test, Edit, Remove. Try itemCount (1-7), search and .*, Test (an offline machine fails), Remove. Tweaks: accent, motion, theme, density. Types and labels follow MachineKind; the list UI and status polling are proposed. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "machines"
+  },
+  "n_MachineEdit": {
+   "x": 2480,
+   "y": 0,
+   "w": 300,
+   "text": "Add or edit form: name, type, address (https://host:port), masked access token with a show toggle, NordVPN section only for Ubuntu, Debian and the Docker image (switch, country, uses the NordVPN token stored on that machine), Test connection with a result line. Try stage edit/add/testFailed, changing type, Test. Tweaks: accent, motion, theme, density. Fields follow DownloadMachine and MachineStatus; the form is proposed. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "machines"
+  },
+  "n_MachineTransfer": {
+   "x": 3560,
+   "y": 0,
+   "w": 300,
+   "text": "Progress window for a transfer on a download machine: chip Downloading on Media server · NordVPN Canada, stage 1 the machine downloads from the source, stage 2 copying back to D:\\Downloads; motion carries progress from stage 1 into stage 2. Try stage machine/copying/done. Tweaks: accent, motion, theme, density. Stands for RemoteTransfer (Downloading on, Copying back from). Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "machines"
+  },
+  "t_machines": {
+   "x": 0,
+   "y": -300,
+   "text": "Download machines — Other computers download for the app and copy files back: machine list, add and edit with NordVPN on Linux machines and the Docker image, and a two-stage transfer window. Source: Machines/DownloadMachine.cs and RemoteTransfer.cs.",
+   "kind": "title1",
+   "maxW": 3860,
+   "page": "machines"
+  },
   "n_GrabberAdd": {
    "x": 1300,
    "y": 0,
    "w": 300,
-   "text": "Add links panel: a big paste box with prose and 7 URLs, Watch clipboard switch, Paste from clipboard, Find links, a live \"7 links found in the text\" line and host chips. Try editing the text (the count updates), the switch, Paste from clipboard. Tweaks: accent, motion, theme, density. Built today per LinkCrawler.cs: link extraction from text, package names, online check through DirectHTTP plus the Anotepad and Paste2Org site plugins. Not built: deep decrypt for container or folder links, and per-host plugins beyond DirectHTTP, Anotepad and Paste2Org. Design only; Windows runtime unverified.",
+   "text": "Add links panel: paste box with prose and 7 URLs, Watch clipboard, Paste from clipboard, Find links. Found links fill a list box: \"7 links found · 6 new\", search with .*, rows with checkbox, host and path, suggested file name, and an already in list tag; Select all, Select none, Add checked links. Try editing the text, ticking, search. Tweaks: accent, motion, theme, density. Built (LinkCrawler.cs): link extraction, package names, online check via DirectHTTP, Anotepad and Paste2Org. Not built: deep decrypt of container or folder links; host plugins beyond those three. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "grabber"
   },
@@ -520,7 +634,7 @@
    "x": 2980,
    "y": 0,
    "w": 300,
-   "text": "LinkGrabber list: search with .*, packages (checkbox, editable name, count, size, destination with Browse, chevron) and file rows (checkbox, name, host, size, status pill, category). Bottom bar: 12 selected · 4.3 GB, Remove offline, Clear list, Prestart switch (on) and Start selected now, with lines saying checking links start right away and later parts join their package. photos-2026-12 is Prestarted: 2 parts started, part 3 arrives and flies to the queue. Try stage, itemCount (packages 1-7), Prestart off, ticking, collapsing, renaming, search. Tweaks: accent, motion, theme, density. Built today per LinkCrawler.cs: link extraction from text, package names, online check through DirectHTTP plus the Anotepad and Paste2Org site plugins. Not built: deep decrypt for container or folder links, and per-host plugins beyond DirectHTTP, Anotepad and Paste2Org. Design only; Windows runtime unverified.",
+   "text": "LinkGrabber list: search with .*, packages (checkbox, editable name, count, size, destination with Browse, chevron) and file rows (checkbox, name, host, size, status pill, category). Bottom bar: 12 selected · 4.3 GB, Remove offline, Clear list, Download with (machine select) and Start selected now; prestart is always on. photos-2026-12 is Prestarted and its late part 3 flies to the queue. Try stage, itemCount (packages 1-7), the machine select, ticking, collapsing, search. Tweaks: accent, motion, theme, density. Built (LinkCrawler.cs): link extraction, package names, online check via DirectHTTP, Anotepad and Paste2Org. Not built: deep decrypt of container or folder links; host plugins beyond those three. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "grabber"
   },
@@ -528,7 +642,7 @@
    "x": 4660,
    "y": 0,
    "w": 300,
-   "text": "Online check: rows flip from Checking… to Online one after another under a \"Checking 5 of 12\" progress line; Start selected now works mid-check, and the Prestarted photos package takes its late part 3. Motion off shows the checked result. Tweaks: accent, motion, theme, density. Stands for LinkCrawler.CheckAsync (size and status per link, status detail as a tooltip). Built today per LinkCrawler.cs: link extraction from text, package names, online check through DirectHTTP plus the Anotepad and Paste2Org site plugins. Not built: deep decrypt for container or folder links, and per-host plugins beyond DirectHTTP, Anotepad and Paste2Org. Design only; Windows runtime unverified.",
+   "text": "Online check: rows flip from Checking… to Online one after another under a \"Checking 5 of 12\" progress line; Start selected now works mid-check, and the Prestarted photos package takes its late part 3. Motion off shows the checked result. Tweaks: accent, motion, theme, density. Stands for LinkCrawler.CheckAsync (size and status per link, status detail as a tooltip). Built (LinkCrawler.cs): link extraction, package names, online check via DirectHTTP, Anotepad and Paste2Org. Not built: deep decrypt of container or folder links; host plugins beyond those three. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "grabber"
   },
@@ -536,7 +650,7 @@
    "x": 6340,
    "y": 0,
    "w": 300,
-   "text": "Prestart story: package lecture is Prestarted with part1 to part3 started; part4 arrives as Checking…, turns to Joined the queue, slides out of the list and a Joined the queue toast appears. Motion off holds the joined state. Try the Prestart switch (off leaves late parts waiting). Tweaks: accent, motion, theme, density. Stands for LinkGrabberWindow AddSelected_Click and AddFromText: prestart and late-part joining are in source (multi-part sets only); the toast and fly-out are design only. Design only; Windows runtime unverified.",
+   "text": "Prestart story: package lecture is Prestarted with part1 to part3 started; part4 arrives as Checking…, turns to Joined the queue, slides out of the list and a Joined the queue toast appears. Motion off holds the joined state. Prestart is always on; there is no switch. Tweaks: accent, motion, theme, density. Prestart and late-part joining are proposed; nothing in LinkCrawler.cs starts packages early today. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "grabber"
   },
@@ -544,14 +658,14 @@
    "x": 8020,
    "y": 0,
    "w": 300,
-   "text": "Empty LinkGrabber: dashed drop area \"Paste or drop links here\", the hint \"Ctrl+V anywhere in the window adds links\", Watch clipboard switch and Paste from clipboard. Tweaks: accent, motion, theme, density. Window-wide Ctrl+V and dropping text are in source (LinkGrabberWindow); the dashed drop target styling is design only. Design only; Windows runtime unverified.",
+   "text": "Empty LinkGrabber: dashed drop area \"Paste or drop links here\", the hint \"Ctrl+V anywhere in the window adds links\", Watch clipboard switch and Paste from clipboard. Tweaks: accent, motion, theme, density. Window-wide Ctrl+V capture and drag-and-drop are proposed, not built. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "grabber"
   },
   "t_grabber": {
    "x": 0,
    "y": -300,
-   "text": "LinkGrabber — JDownloader-style LinkGrabber in the app: add links from pasted text, packages grouped by host or file stem, online checks, then add or start. Source: LinkCrawler.cs (link extraction, package names, online check). Prestart starts selected links while checking continues, and later parts join their started package. A new rail entry with a count badge sits between the queue filters and Brother Mode on every main-window board.",
+   "text": "LinkGrabber — JDownloader-style LinkGrabber in the app: add links from pasted text, packages grouped by host or file stem, online checks, then add or start. Source: LinkCrawler.cs (link extraction, package names, online check). Prestart is always on: selected links start while checking continues, and later parts join their started package. A new rail entry with a count badge sits between the queue filters and Brother Mode on every main-window board.",
    "kind": "title1",
    "maxW": 8320,
    "page": "grabber"

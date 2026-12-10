@@ -39,7 +39,8 @@ public sealed record DownloadRequest(
     DownloadCategory Category,
     string? Referrer = null,
     long? ExpectedBytes = null,
-    DateTimeOffset? NotBefore = null);
+    DateTimeOffset? NotBefore = null,
+    string? MachineId = null);
 
 public sealed class DownloadItem : INotifyPropertyChanged
 {

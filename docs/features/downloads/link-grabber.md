@@ -4,7 +4,7 @@ The LinkGrabber collects links before they become downloads, in the style of the
 
 ## Adding links
 
-- Paste any text into the **Add links** box. Every distinct HTTP and HTTPS link in it is found, and the line under the box says how many. **Find links** adds them.
+- Paste any text into the **Add links** box. Every distinct HTTP and HTTPS link in it appears in a list under the box with its host, path and suggested file name, and the line above it says how many are new. Links already in the LinkGrabber are marked "already in list" and start unchecked. A search field with a `.*` toggle filters the list, **Select all** and **Select none** act on the visible rows, and **Add checked links** adds the checked ones.
 - **Paste from clipboard** copies the clipboard into the box.
 - **Ctrl+V** anywhere else in the window adds links from the clipboard directly.
 - Dropping text onto the window adds its links.
@@ -30,4 +30,4 @@ This is a first slice of JDownloader LinkGrabber parity. Deep decryption of cont
 
 ## Prestart
 
-**Start selected now** does not wait for checks: links that are still being checked start right away with everything else that is selected and not offline. With the **Prestart** switch on (the default), a multi-part set that has started keeps collecting its late parts. When a later paste, drop or clipboard change finds another part of that set (for example `name.part4.rar` after parts 1 to 3 started), the part goes straight to the queue in the same folder instead of waiting in the list, so the set is not left unfinished. Packages grouped only by host never start new links on their own. A package with started parts shows a **Prestarted** chip. **Clear list** forgets prestarted sets.
+**Start selected now** does not wait for checks: links that are still being checked start right away with everything else that is selected and not offline. Prestart is always on: a multi-part set that has started keeps collecting its late parts. When a later paste, drop or clipboard change finds another part of that set (for example `name.part4.rar` after parts 1 to 3 started), the part goes straight to the queue in the same folder instead of waiting in the list, so the set is not left unfinished. Packages grouped only by host never start new links on their own. A package with started parts shows a **Prestarted** chip. **Clear list** forgets prestarted sets.

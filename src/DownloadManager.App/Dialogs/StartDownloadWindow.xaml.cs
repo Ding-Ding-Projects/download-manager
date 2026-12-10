@@ -2,6 +2,7 @@ using System.Globalization;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using DownloadManager.App.Machines;
 using DownloadManager.App.Settings;
 using DownloadManager.App.Theme;
 using DownloadManager.Core.Downloads;
@@ -34,6 +35,8 @@ public partial class StartDownloadWindow : Window
         CategoryBox.ItemsSource = Enum.GetValues<DownloadCategory>();
         CategoryBox.SelectedItem = DownloadClassifier.From(candidate);
         LaterDatePicker.SelectedDate = DateTime.Today;
+        MachineBox.ItemsSource = MachineChoice.From(settings);
+        MachineBox.SelectedIndex = 0;
         UpdateDestinationForCategory();
     }
 
@@ -132,7 +135,8 @@ public partial class StartDownloadWindow : Window
                 category,
                 _candidate.Referrer,
                 _candidate.ExpectedBytes,
-                notBefore);
+                notBefore,
+                (MachineBox.SelectedItem as MachineChoice)?.MachineId);
             DialogResult = true;
         }
         catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)

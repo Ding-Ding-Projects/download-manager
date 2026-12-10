@@ -23,3 +23,12 @@ The website uses the same tokens. Dark is now the default theme; light remains a
 ## Status
 
 The source is written. A Windows build, runtime screenshots and review against the design boards have not been done yet. The Chrome extension has not been restyled.
+
+## Startup, tray and close protection
+
+- **Start with Windows** (on by default) adds a per-user Run entry. An installed copy starts through Squirrel's `Update.exe` so it always opens the newest version. The entry passes `--minimized`.
+- **Start minimized** (on by default): a start with `--minimized` keeps the window hidden and the app in the notification area.
+- **Notification-area icon.** Double-click opens the window. The menu has Open, Add link, Pause all, Resume all, Brother Mode and Exit.
+- **Close protection.** With "Closing the window keeps the app running in the tray" on (the default), the close button hides the window and its progress windows, and a one-time balloon says downloads keep going. With it off, closing asks first: Minimize to tray, Exit and stop downloads, or Cancel. Exit in the tray menu always quits. Signing out or shutting down Windows is never blocked.
+
+These are source changes; the built behavior is unverified.
