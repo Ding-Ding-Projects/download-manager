@@ -11,7 +11,7 @@ This folder holds the Signal glass redesign for the Windows app and the document
 | Transfer windows | `ProgressActive`, `ProgressPaused`, `ProgressFailed`, `ProgressDone` |
 | Brother Mode | `BrotherSettings`, `BrotherSchedules`, `BrotherSizeRules`, `BrotherActive` |
 | Palette, settings and notifications | `CommandPalette`, `SettingsPanel`, `Notifications` |
-| LinkGrabber | `GrabberAdd`, `GrabberList`, `GrabberChecking`, `GrabberEmpty` |
+| LinkGrabber | `GrabberAdd`, `GrabberList`, `GrabberChecking`, `GrabberPrestart`, `GrabberEmpty` |
 | Documentation website | `SiteHome`, `SiteGuide`, `SiteFeatures`, `SiteSettings`, `SitePhone` |
 
 Every board declares the same Tweaks: `accent` (default `#2DD4BF`), `motion` (on), `theme` (dark or light) and `density` (comfortable or compact). Some boards add a `stage` or `itemCount` Tweak. Each board has a note beside it describing what it shows, what to try, the source surface it stands for, and what is not built.

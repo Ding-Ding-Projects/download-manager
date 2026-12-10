@@ -2,7 +2,7 @@
  "v": 3,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-10T11:08:11Z"
+  "at": "2026-12-10T11:14:43Z"
  },
  "title": "Download Manager redesign",
  "launch": {
@@ -229,8 +229,17 @@
    "page": "grabber",
    "is_interactive": true
   },
-  "GrabberEmpty.dc.html": {
+  "GrabberPrestart.dc.html": {
    "x": 5040,
+   "y": 0,
+   "w": 1260,
+   "h": 780,
+   "title": "LinkGrabber — prestart",
+   "page": "grabber",
+   "is_interactive": true
+  },
+  "GrabberEmpty.dc.html": {
+   "x": 6720,
    "y": 0,
    "w": 1260,
    "h": 780,
@@ -306,6 +315,7 @@
   "GrabberAdd.dc.html",
   "GrabberList.dc.html",
   "GrabberChecking.dc.html",
+  "GrabberPrestart.dc.html",
   "GrabberEmpty.dc.html",
   "SiteHome.dc.html",
   "SiteGuide.dc.html",
@@ -510,7 +520,7 @@
    "x": 2980,
    "y": 0,
    "w": 300,
-   "text": "LinkGrabber list: search with .*, packages (checkbox, editable name, count, size, destination with Browse, chevron) and file rows (checkbox, name, host, size, status pill, category). Bottom bar: 12 selected · 4.3 GB, Remove offline, Clear list, Add selected to queue, Start selected. Try stage checking/checked/mixedOffline, itemCount (packages 1-7), ticking, collapsing, renaming, search, the buttons. Tweaks: accent, motion, theme, density. Built today per LinkCrawler.cs: link extraction from text, package names, online check through DirectHTTP plus the Anotepad and Paste2Org site plugins. Not built: deep decrypt for container or folder links, and per-host plugins beyond DirectHTTP, Anotepad and Paste2Org. Design only; Windows runtime unverified.",
+   "text": "LinkGrabber list: search with .*, packages (checkbox, editable name, count, size, destination with Browse, chevron) and file rows (checkbox, name, host, size, status pill, category). Bottom bar: 12 selected · 4.3 GB, Remove offline, Clear list, Prestart switch (on) and Start selected now, with lines saying checking links start right away and later parts join their package. photos-2026-12 is Prestarted: 2 parts started, part 3 arrives and flies to the queue. Try stage, itemCount (packages 1-7), Prestart off, ticking, collapsing, renaming, search. Tweaks: accent, motion, theme, density. Built today per LinkCrawler.cs: link extraction from text, package names, online check through DirectHTTP plus the Anotepad and Paste2Org site plugins. Not built: deep decrypt for container or folder links, and per-host plugins beyond DirectHTTP, Anotepad and Paste2Org. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "grabber"
   },
@@ -518,24 +528,32 @@
    "x": 4660,
    "y": 0,
    "w": 300,
-   "text": "Online check: rows flip from Checking… to Online one after another under a \"Checking 5 of 12\" progress line; motion off shows the checked result. Tweaks: accent, motion, theme, density. Stands for LinkCrawler.CheckAsync (size and status per link, status detail as a tooltip). Built today per LinkCrawler.cs: link extraction from text, package names, online check through DirectHTTP plus the Anotepad and Paste2Org site plugins. Not built: deep decrypt for container or folder links, and per-host plugins beyond DirectHTTP, Anotepad and Paste2Org. Design only; Windows runtime unverified.",
+   "text": "Online check: rows flip from Checking… to Online one after another under a \"Checking 5 of 12\" progress line; Start selected now works mid-check, and the Prestarted photos package takes its late part 3. Motion off shows the checked result. Tweaks: accent, motion, theme, density. Stands for LinkCrawler.CheckAsync (size and status per link, status detail as a tooltip). Built today per LinkCrawler.cs: link extraction from text, package names, online check through DirectHTTP plus the Anotepad and Paste2Org site plugins. Not built: deep decrypt for container or folder links, and per-host plugins beyond DirectHTTP, Anotepad and Paste2Org. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "grabber"
+  },
+  "n_GrabberPrestart": {
+   "x": 6340,
+   "y": 0,
+   "w": 300,
+   "text": "Prestart story: package lecture is Prestarted with part1 to part3 started; part4 arrives as Checking…, turns to Joined the queue, slides out of the list and a Joined the queue toast appears. Motion off holds the joined state. Try the Prestart switch (off leaves late parts waiting). Tweaks: accent, motion, theme, density. Stands for LinkGrabberWindow AddSelected_Click and AddFromText: prestart and late-part joining are in source (multi-part sets only); the toast and fly-out are design only. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "grabber"
   },
   "n_GrabberEmpty": {
-   "x": 6340,
+   "x": 8020,
    "y": 0,
    "w": 300,
-   "text": "Empty LinkGrabber: dashed drop area \"Paste or drop links here\", the hint \"Ctrl+V anywhere in the window adds links\", Watch clipboard switch and Paste from clipboard. Tweaks: accent, motion, theme, density. Window-wide Ctrl+V capture and drag-and-drop are proposed, not built. Design only; Windows runtime unverified.",
+   "text": "Empty LinkGrabber: dashed drop area \"Paste or drop links here\", the hint \"Ctrl+V anywhere in the window adds links\", Watch clipboard switch and Paste from clipboard. Tweaks: accent, motion, theme, density. Window-wide Ctrl+V and dropping text are in source (LinkGrabberWindow); the dashed drop target styling is design only. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "grabber"
   },
   "t_grabber": {
    "x": 0,
    "y": -300,
-   "text": "LinkGrabber — JDownloader-style LinkGrabber in the app: add links from pasted text, packages grouped by host or file stem, online checks, then add or start. Source: LinkCrawler.cs (link extraction, package names, online check). A new rail entry with a count badge sits between the queue filters and Brother Mode on every main-window board.",
+   "text": "LinkGrabber — JDownloader-style LinkGrabber in the app: add links from pasted text, packages grouped by host or file stem, online checks, then add or start. Source: LinkCrawler.cs (link extraction, package names, online check). Prestart starts selected links while checking continues, and later parts join their started package. A new rail entry with a count badge sits between the queue filters and Brother Mode on every main-window board.",
    "kind": "title1",
-   "maxW": 6640,
+   "maxW": 8320,
    "page": "grabber"
   },
   "n_SiteHome": {

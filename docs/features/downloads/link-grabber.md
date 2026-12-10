@@ -22,8 +22,12 @@ Links are grouped into packages. Multi-part sets such as `name.part1.rar` and `n
 
 ## Search and actions
 
-The search field filters links by file name, host, package, status or category, with a `.*` toggle for regular expressions. **Remove offline** drops every offline link, **Clear list** empties the grabber, and **Add selected to queue** adds every selected link that is not offline to the download queue in its package folder. Added links leave the grabber.
+The search field filters links by file name, host, package, status or category, with a `.*` toggle for regular expressions. **Remove offline** drops every offline link, **Clear list** empties the grabber, and **Start selected now** adds every selected link that is not offline to the download queue in its package folder. Added links leave the grabber.
 
 ## Not built yet
 
 This is a first slice of JDownloader LinkGrabber parity. Deep decryption of container files (DLC, RSDF, CCF), folder and playlist links, per-host decrypter and hoster plugins beyond DirectHTTP, Anotepad and Paste2Org, link filters, priorities, archive password lists, and automatic extraction are not built. Runtime behavior has not been verified in a built application.
+
+## Prestart
+
+**Start selected now** does not wait for checks: links that are still being checked start right away with everything else that is selected and not offline. With the **Prestart** switch on (the default), a multi-part set that has started keeps collecting its late parts. When a later paste, drop or clipboard change finds another part of that set (for example `name.part4.rar` after parts 1 to 3 started), the part goes straight to the queue in the same folder instead of waiting in the list, so the set is not left unfinished. Packages grouped only by host never start new links on their own. A package with started parts shows a **Prestarted** chip. **Clear list** forgets prestarted sets.

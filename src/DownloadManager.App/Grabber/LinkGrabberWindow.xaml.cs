@@ -27,6 +27,8 @@ public partial class LinkGrabberWindow : Window
     private string? _lastClipboardText;
     private SearchMatcher _search = SearchMatcher.Everything;
     private int _checking;
+    // Packages the user already started. Parts found later join the queue straight away.
+    private readonly Dictionary<string, (string Folder, string Name)> _prestarted = new(StringComparer.Ordinal);
 
     public LinkGrabberWindow(SettingsStore settings, Action<IReadOnlyList<DownloadRequest>> addToQueue)
     {
@@ -49,6 +51,7 @@ public partial class LinkGrabberWindow : Window
     {
         var known = new HashSet<string>(_packages.SelectMany(package => package.Links).Select(link => link.Source.AbsoluteUri));
         var added = new List<GrabbedLink>();
+        var late = new List<DownloadRequest>();
         foreach (var uri in LinkCrawler.ExtractLinks(text))
         {
             if (!known.Add(uri.AbsoluteUri)) continue;
@@ -58,8 +61,21 @@ public partial class LinkGrabberWindow : Window
                 if (e.PropertyName is nameof(GrabbedLink.Selected) or nameof(GrabbedLink.Size) or nameof(GrabbedLink.Status))
                     Dispatcher.BeginInvoke(UpdateSummary);
             };
+            var key = LinkCrawler.PackageNameFor(link);
+            if (PrestartSwitch.IsChecked == true && _prestarted.TryGetValue(key, out var started))
+            {
+                late.Add(ToRequest(link, started.Folder));
+                continue;
+            }
             PackageFor(link).Links.Add(link);
             added.Add(link);
+        }
+        if (late.Count > 0)
+        {
+            _addToQueue(late);
+            FoundText.Text = late.Count == 1
+                ? "1 late part joined its started package in the queue."
+                : $"{late.Count} late parts joined their started packages in the queue.";
         }
         if (added.Count > 0)
         {
@@ -68,7 +84,14 @@ public partial class LinkGrabberWindow : Window
             LinkCountChanged?.Invoke(LinkCount);
             foreach (var link in added) _ = CheckAsync(link);
         }
-        return added.Count;
+        return added.Count + late.Count;
+    }
+
+    private static DownloadRequest ToRequest(GrabbedLink link, string folder)
+    {
+        var name = Path.GetFileName(link.FileName);
+        if (string.IsNullOrWhiteSpace(name)) name = "download";
+        return new DownloadRequest(link.Source, name, Path.Combine(folder, name), link.Category, null, link.Size);
     }
 
     private GrabbedPackage PackageFor(GrabbedLink link)
@@ -115,6 +138,8 @@ public partial class LinkGrabberWindow : Window
             : $"{selected.Length} of {links.Length} selected · {GrabbedLink.FormatBytes(bytes)}" +
               (offline > 0 ? $" · {offline} offline" : string.Empty);
         AddSelectedButton.IsEnabled = selected.Length > 0;
+        foreach (var package in _packages)
+            package.Prestarted = _prestarted.ContainsKey(package.Key);
         var checking = Volatile.Read(ref _checking);
         CheckProgressText.Text = checking > 0 ? $"Checking {checking} link{(checking == 1 ? "" : "s")}…" : string.Empty;
     }
@@ -259,6 +284,7 @@ public partial class LinkGrabberWindow : Window
     private void Clear_Click(object sender, RoutedEventArgs e)
     {
         _packages.Clear();
+        _prestarted.Clear();
         UpdateSummary();
         LinkCountChanged?.Invoke(LinkCount);
     }
@@ -269,20 +295,26 @@ public partial class LinkGrabberWindow : Window
         foreach (var package in _packages.ToArray())
         {
             var folder = string.IsNullOrWhiteSpace(package.Folder) ? _settings.Current.DownloadRoot : package.Folder.Trim();
+            var startedAny = false;
+            var partSet = false;
+            // Links still being checked are included: they start now instead of waiting for the check.
             foreach (var link in package.Links.Where(link => link.Selected && link.Status != LinkStatus.Offline).ToArray())
             {
-                var name = Path.GetFileName(link.FileName);
-                if (string.IsNullOrWhiteSpace(name)) name = "download";
-                requests.Add(new DownloadRequest(link.Source, name, Path.Combine(folder, name), link.Category, null, link.Size));
+                requests.Add(ToRequest(link, folder));
                 package.Links.Remove(link);
+                startedAny = true;
+                partSet |= !string.Equals(link.Host, package.Key, StringComparison.OrdinalIgnoreCase);
             }
+            // Only multi-part sets keep collecting late parts; a host group never starts unrelated links on its own.
+            if (startedAny && partSet) _prestarted[package.Key] = (folder, package.Name);
             if (package.Links.Count == 0) _packages.Remove(package);
         }
         if (requests.Count == 0) return;
         _addToQueue(requests);
         UpdateSummary();
         LinkCountChanged?.Invoke(LinkCount);
-        FoundText.Text = $"Added {requests.Count} download{(requests.Count == 1 ? "" : "s")} to the queue.";
+        FoundText.Text = $"Started {requests.Count} download{(requests.Count == 1 ? "" : "s")}." +
+            (PrestartSwitch.IsChecked == true ? " Parts found later for these packages start automatically." : string.Empty);
     }
 
     /// <summary>When false, closing only hides the window so the collected links stay for later.</summary>

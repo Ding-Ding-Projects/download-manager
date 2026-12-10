@@ -123,7 +123,14 @@
                                                 <StackPanel Grid.Column="2" Margin="4,0,12,0" VerticalAlignment="Center">
                                                     <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource BareTextBox}" FontSize="15"
                                                              FontWeight="SemiBold" MinHeight="30" Padding="4,2" AutomationProperties.Name="Package name"/>
-                                                    <TextBlock Text="{Binding Summary}" Style="{StaticResource BodyCopy}" FontSize="12" Margin="6,0,0,0"/>
+                                                    <StackPanel Orientation="Horizontal" Margin="6,0,0,0">
+                                                        <Border CornerRadius="8" Padding="8,1" Margin="0,0,8,0" Background="{DynamicResource WarmSoftBrush}"
+                                                                Visibility="{Binding Prestarted, Converter={StaticResource Visible}}"
+                                                                ToolTip="Some parts already started. Parts found later start automatically.">
+                                                            <TextBlock Text="Prestarted" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource WarmBrush}"/>
+                                                        </Border>
+                                                        <TextBlock Text="{Binding Summary}" Style="{StaticResource BodyCopy}" FontSize="12"/>
+                                                    </StackPanel>
                                                 </StackPanel>
                                                 <TextBlock Grid.Column="3" Text="&#xE8B7;" Style="{StaticResource Icon}" FontSize="13" Foreground="{DynamicResource MutedBrush}" Margin="0,0,8,0"/>
                                                 <TextBox Grid.Column="4" Text="{Binding Folder, UpdateSourceTrigger=PropertyChanged}" FontSize="12" MinHeight="34"
@@ -188,14 +195,19 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <TextBlock x:Name="SelectionText" Style="{StaticResource BodyCopy}" VerticalAlignment="Center" Text="Nothing collected yet"/>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="SelectionText" Style="{StaticResource BodyCopy}" Text="Nothing collected yet"/>
+                    <TextBlock Style="{StaticResource BodyCopy}" FontSize="12" Text="Links still being checked start right away; you don't have to wait."/>
+                </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <CheckBox x:Name="PrestartSwitch" Content="Prestart" IsChecked="True" Margin="0,0,16,0" VerticalAlignment="Center"
+                              ToolTip="Parts found later join their started package automatically, so multi-part sets are never left unfinished."/>
                     <Button Content="Remove offline" Click="RemoveOffline_Click" Margin="0,0,8,0"/>
                     <Button Content="Clear list" Style="{StaticResource DangerButton}" Click="Clear_Click" Margin="0,0,8,0"/>
-                    <Button x:Name="AddSelectedButton" Style="{StaticResource PrimaryButton}" Click="AddSelected_Click" AutomationProperties.Name="Add selected to queue">
+                    <Button x:Name="AddSelectedButton" Style="{StaticResource PrimaryButton}" Click="AddSelected_Click" AutomationProperties.Name="Start selected now">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="&#xE896;" Style="{StaticResource Icon}" FontSize="13" Margin="0,0,8,0"/>
-                            <TextBlock Text="Add selected to queue"/>
+                            <TextBlock Text="&#xE768;" Style="{StaticResource Icon}" FontSize="13" Margin="0,0,8,0"/>
+                            <TextBlock Text="Start selected now"/>
                         </StackPanel>
                     </Button>
                 </StackPanel>

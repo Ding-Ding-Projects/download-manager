@@ -12,6 +12,7 @@ public sealed class GrabbedPackage : INotifyPropertyChanged
     private string _folder;
     private bool _expanded = true;
     private bool _visible = true;
+    private bool _prestarted;
 
     public GrabbedPackage(string key, string name, string folder)
     {
@@ -36,6 +37,8 @@ public sealed class GrabbedPackage : INotifyPropertyChanged
     public string Folder { get => _folder; set => Set(ref _folder, value); }
     public bool Expanded { get => _expanded; set => Set(ref _expanded, value); }
     public bool Visible { get => _visible; set => Set(ref _visible, value); }
+    /// <summary>True when some of this package already started; its remaining parts start as soon as they are found.</summary>
+    public bool Prestarted { get => _prestarted; set => Set(ref _prestarted, value); }
 
     /// <summary>True when every link is selected, false when none is, and null for a mix.</summary>
     public bool? AllSelected
