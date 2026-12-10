@@ -1,1131 +1,1131 @@
 {
- "v": 3,
- "createdOnFiles": {
-  "v": 1,
-  "at": "2026-12-10T16:09:05Z"
- },
- "title": "Download Manager redesign",
- "launch": {
-  "view": "canvas",
-  "page": "front"
- },
- "pages": [
-  {
-   "id": "front",
-   "name": "Front door: the queue"
-  },
-  {
-   "id": "capture",
-   "name": "Capture and start"
-  },
-  {
-   "id": "transfer",
-   "name": "Transfer windows"
-  },
-  {
-   "id": "brother",
-   "name": "Brother Mode"
-  },
-  {
-   "id": "palette",
-   "name": "Palette, settings and notifications"
-  },
-  {
-   "id": "system",
-   "name": "Tray and startup"
-  },
-  {
-   "id": "machines",
-   "name": "Download machines"
-  },
-  {
-   "id": "grabber",
-   "name": "LinkGrabber"
-  },
-  {
-   "id": "parity",
-   "name": "JDownloader parity"
-  },
-  {
-   "id": "queue",
-   "name": "Queue control"
-  },
-  {
-   "id": "packages",
-   "name": "Packages and Packagizer"
-  },
-  {
-   "id": "studio",
-   "name": "Link file studio"
-  },
-  {
-   "id": "site",
-   "name": "Documentation website"
-  }
- ],
- "boards": {
-  "Main.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1260,
-   "h": 780,
-   "title": "Queue — populated",
-   "page": "front",
-   "is_interactive": true
-  },
-  "QueueEmpty.dc.html": {
-   "x": 1680,
-   "y": 0,
-   "w": 1260,
-   "h": 780,
-   "title": "Queue — empty",
-   "page": "front",
-   "is_interactive": false
-  },
-  "QueueLoading.dc.html": {
-   "x": 3360,
-   "y": 0,
-   "w": 1260,
-   "h": 780,
-   "title": "Queue — loading",
-   "page": "front",
-   "is_interactive": false
-  },
-  "QueueOffline.dc.html": {
-   "x": 5040,
-   "y": 0,
-   "w": 1260,
-   "h": 780,
-   "title": "Queue — browser bridge offline",
-   "page": "front",
-   "is_interactive": true
-  },
-  "StartDownload.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 680,
-   "h": 690,
-   "title": "Start download dialog",
-   "page": "capture",
-   "is_interactive": true
-  },
-  "CaptureArrive.dc.html": {
-   "x": 1100,
-   "y": 0,
-   "w": 1120,
-   "h": 722,
-   "title": "Capture arriving from Chrome",
-   "page": "capture",
-   "is_interactive": true
-  },
-  "StartInvalid.dc.html": {
-   "x": 2640,
-   "y": 0,
-   "w": 1260,
-   "h": 780,
-   "title": "URL box — invalid URL",
-   "page": "capture",
-   "is_interactive": true
-  },
-  "ProgressActive.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 660,
-   "h": 600,
-   "title": "Transfer window — downloading",
-   "page": "transfer",
-   "is_interactive": true
-  },
-  "ProgressPaused.dc.html": {
-   "x": 1080,
-   "y": 0,
-   "w": 660,
-   "h": 600,
-   "title": "Transfer window — paused",
-   "page": "transfer",
-   "is_interactive": true
-  },
-  "ProgressFailed.dc.html": {
-   "x": 2160,
-   "y": 0,
-   "w": 660,
-   "h": 600,
-   "title": "Transfer window — failed",
-   "page": "transfer",
-   "is_interactive": true
-  },
-  "ProgressDone.dc.html": {
-   "x": 3240,
-   "y": 0,
-   "w": 660,
-   "h": 600,
-   "title": "Transfer window — completed",
-   "page": "transfer",
-   "is_interactive": true
-  },
-  "BrotherSettings.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 760,
-   "h": 1360,
-   "title": "Brother Mode settings",
-   "page": "brother",
-   "is_interactive": true
-  },
-  "BrotherSchedules.dc.html": {
-   "x": 1180,
-   "y": 0,
-   "w": 780,
-   "h": 760,
-   "title": "Brother Mode speed schedules",
-   "page": "brother",
-   "is_interactive": true
-  },
-  "BrotherSizeRules.dc.html": {
-   "x": 2380,
-   "y": 0,
-   "w": 780,
-   "h": 760,
-   "title": "Brother Mode speed by file size",
-   "page": "brother",
-   "is_interactive": true
-  },
-  "BrotherActive.dc.html": {
-   "x": 3580,
-   "y": 0,
-   "w": 1260,
-   "h": 780,
-   "title": "Queue — Brother Mode active",
-   "page": "brother",
-   "is_interactive": true
-  },
-  "CommandPalette.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1260,
-   "h": 780,
-   "title": "Command palette",
-   "page": "palette",
-   "is_interactive": true
-  },
-  "SettingsPanel.dc.html": {
-   "x": 1680,
-   "y": 0,
-   "w": 960,
-   "h": 660,
-   "title": "Settings window",
-   "page": "palette",
-   "is_interactive": true
-  },
-  "Notifications.dc.html": {
-   "x": 3060,
-   "y": 0,
-   "w": 1260,
-   "h": 780,
-   "title": "Notification centre",
-   "page": "palette",
-   "is_interactive": true
-  },
-  "SystemTray.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1260,
-   "h": 780,
-   "title": "Tray icon and menu",
-   "page": "system",
-   "is_interactive": true
-  },
-  "SystemCloseGuard.dc.html": {
-   "x": 1680,
-   "y": 0,
-   "w": 680,
-   "h": 420,
-   "title": "Close guard dialog",
-   "page": "system",
-   "is_interactive": true
-  },
-  "MachinesList.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1260,
-   "h": 780,
-   "title": "Download machines — list",
-   "page": "machines",
-   "is_interactive": true
-  },
-  "MachineEdit.dc.html": {
-   "x": 1680,
-   "y": 0,
-   "w": 760,
-   "h": 760,
-   "title": "Download machine — add or edit",
-   "page": "machines",
-   "is_interactive": true
-  },
-  "MachineTransfer.dc.html": {
-   "x": 2860,
-   "y": 0,
-   "w": 660,
-   "h": 600,
-   "title": "Transfer window — download machine",
-   "page": "machines",
-   "is_interactive": true
-  },
-  "GrabberAdd.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1260,
-   "h": 780,
-   "title": "LinkGrabber — add links",
-   "page": "grabber",
-   "is_interactive": true
-  },
-  "GrabberList.dc.html": {
-   "x": 1680,
-   "y": 0,
-   "w": 1260,
-   "h": 780,
-   "title": "LinkGrabber — list",
-   "page": "grabber",
-   "is_interactive": true
-  },
-  "GrabberChecking.dc.html": {
-   "x": 3360,
-   "y": 0,
-   "w": 1260,
-   "h": 780,
-   "title": "LinkGrabber — checking",
-   "page": "grabber",
-   "is_interactive": true
-  },
-  "GrabberPrestart.dc.html": {
-   "x": 5040,
-   "y": 0,
-   "w": 1260,
-   "h": 780,
-   "title": "LinkGrabber — prestart",
-   "page": "grabber",
-   "is_interactive": true
-  },
-  "GrabberEmpty.dc.html": {
-   "x": 6720,
-   "y": 0,
-   "w": 1260,
-   "h": 780,
-   "title": "LinkGrabber — empty",
-   "page": "grabber",
-   "is_interactive": true
-  },
-  "CrawlerDeep.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1260,
-   "h": 780,
-   "title": "Deep crawl in LinkGrabber",
-   "page": "parity",
-   "is_interactive": true
-  },
-  "ExtractionSettings.dc.html": {
-   "x": 1680,
-   "y": 0,
-   "w": 760,
-   "h": 760,
-   "title": "Settings — Extract archives",
-   "page": "parity",
-   "is_interactive": true
-  },
-  "ExtractionProgress.dc.html": {
-   "x": 2860,
-   "y": 0,
-   "w": 660,
-   "h": 600,
-   "title": "Package window — extraction",
-   "page": "parity",
-   "is_interactive": true
-  },
-  "DownloadSettings.dc.html": {
-   "x": 3940,
-   "y": 0,
-   "w": 760,
-   "h": 760,
-   "title": "Settings — Downloads",
-   "page": "parity",
-   "is_interactive": true
-  },
-  "FolderWatch.dc.html": {
-   "x": 0,
-   "y": 900,
-   "w": 760,
-   "h": 760,
-   "title": "Settings — Folder watch",
-   "page": "parity",
-   "is_interactive": true
-  },
-  "GrabberLoadFile.dc.html": {
-   "x": 1180,
-   "y": 900,
-   "w": 1260,
-   "h": 780,
-   "title": "LinkGrabber — load link file",
-   "page": "parity",
-   "is_interactive": true
-  },
-  "FilterRules.dc.html": {
-   "x": 2860,
-   "y": 900,
-   "w": 760,
-   "h": 760,
-   "title": "Settings — LinkGrabber filters",
-   "page": "parity",
-   "is_interactive": true
-  },
-  "QueueControl.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1260,
-   "h": 780,
-   "title": "Queue — queue control",
-   "page": "queue",
-   "is_interactive": true
-  },
-  "FileExists.dc.html": {
-   "x": 1680,
-   "y": 0,
-   "w": 680,
-   "h": 560,
-   "title": "This file already exists",
-   "page": "queue",
-   "is_interactive": true
-  },
-  "Checksums.dc.html": {
-   "x": 2780,
-   "y": 0,
-   "w": 660,
-   "h": 600,
-   "title": "Transfer window — checksum",
-   "page": "queue",
-   "is_interactive": true
-  },
-  "Scheduler.dc.html": {
-   "x": 3860,
-   "y": 0,
-   "w": 760,
-   "h": 760,
-   "title": "Settings — Scheduler",
-   "page": "queue",
-   "is_interactive": true
-  },
-  "QueuePackages.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1260,
-   "h": 780,
-   "title": "Queue — grouped by package",
-   "page": "packages",
-   "is_interactive": true
-  },
-  "Packagizer.dc.html": {
-   "x": 1680,
-   "y": 0,
-   "w": 760,
-   "h": 760,
-   "title": "Settings — Packagizer rules",
-   "page": "packages",
-   "is_interactive": true
-  },
-  "SpeedGraph.dc.html": {
-   "x": 2860,
-   "y": 0,
-   "w": 1260,
-   "h": 780,
-   "title": "Queue — speed graph",
-   "page": "packages",
-   "is_interactive": true
-  },
-  "SiteRules.dc.html": {
-   "x": 4540,
-   "y": 0,
-   "w": 760,
-   "h": 760,
-   "title": "Site rules reference",
-   "page": "packages",
-   "is_interactive": true
-  },
-  "StudioMain.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1260,
-   "h": 780,
-   "title": "Link file studio",
-   "page": "studio",
-   "is_interactive": true
-  },
-  "StudioProperties.dc.html": {
-   "x": 1680,
-   "y": 0,
-   "w": 1260,
-   "h": 780,
-   "title": "Link file studio — key=value",
-   "page": "studio",
-   "is_interactive": true
-  },
-  "StudioShortcut.dc.html": {
-   "x": 3360,
-   "y": 0,
-   "w": 1260,
-   "h": 780,
-   "title": "Link file studio — shortcut",
-   "page": "studio",
-   "is_interactive": true
-  },
-  "StudioProblem.dc.html": {
-   "x": 5040,
-   "y": 0,
-   "w": 1260,
-   "h": 780,
-   "title": "Link file studio — no link",
-   "page": "studio",
-   "is_interactive": true
-  },
-  "StudioSaved.dc.html": {
-   "x": 6720,
-   "y": 0,
-   "w": 1260,
-   "h": 780,
-   "title": "Link file studio — saved",
-   "page": "studio",
-   "is_interactive": true
-  },
-  "SiteHome.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1440,
-   "h": 900,
-   "title": "Website — home",
-   "page": "site",
-   "is_interactive": true
-  },
-  "SiteGuide.dc.html": {
-   "x": 1860,
-   "y": 0,
-   "w": 1440,
-   "h": 900,
-   "title": "Website — guide article",
-   "page": "site",
-   "is_interactive": true
-  },
-  "SiteFeatures.dc.html": {
-   "x": 3720,
-   "y": 0,
-   "w": 1440,
-   "h": 900,
-   "title": "Website — feature status",
-   "page": "site",
-   "is_interactive": true
-  },
-  "SiteSettings.dc.html": {
-   "x": 5580,
-   "y": 0,
-   "w": 1440,
-   "h": 900,
-   "title": "Website — settings",
-   "page": "site",
-   "is_interactive": true
-  },
-  "SitePhone.dc.html": {
-   "x": 0,
-   "y": 1020,
-   "w": 390,
-   "h": 844,
-   "title": "Website — mobile home",
-   "page": "site",
-   "is_interactive": true
-  }
- },
- "order": [
-  "Main.dc.html",
-  "QueueEmpty.dc.html",
-  "QueueLoading.dc.html",
-  "QueueOffline.dc.html",
-  "StartDownload.dc.html",
-  "CaptureArrive.dc.html",
-  "StartInvalid.dc.html",
-  "ProgressActive.dc.html",
-  "ProgressPaused.dc.html",
-  "ProgressFailed.dc.html",
-  "ProgressDone.dc.html",
-  "BrotherSettings.dc.html",
-  "BrotherSchedules.dc.html",
-  "BrotherSizeRules.dc.html",
-  "BrotherActive.dc.html",
-  "CommandPalette.dc.html",
-  "SettingsPanel.dc.html",
-  "Notifications.dc.html",
-  "SystemTray.dc.html",
-  "SystemCloseGuard.dc.html",
-  "MachinesList.dc.html",
-  "MachineEdit.dc.html",
-  "MachineTransfer.dc.html",
-  "GrabberAdd.dc.html",
-  "GrabberList.dc.html",
-  "GrabberChecking.dc.html",
-  "GrabberPrestart.dc.html",
-  "GrabberEmpty.dc.html",
-  "CrawlerDeep.dc.html",
-  "ExtractionSettings.dc.html",
-  "ExtractionProgress.dc.html",
-  "DownloadSettings.dc.html",
-  "FolderWatch.dc.html",
-  "GrabberLoadFile.dc.html",
-  "FilterRules.dc.html",
-  "QueueControl.dc.html",
-  "FileExists.dc.html",
-  "Checksums.dc.html",
-  "Scheduler.dc.html",
-  "QueuePackages.dc.html",
-  "Packagizer.dc.html",
-  "SpeedGraph.dc.html",
-  "SiteRules.dc.html",
-  "StudioMain.dc.html",
-  "StudioProperties.dc.html",
-  "StudioShortcut.dc.html",
-  "StudioProblem.dc.html",
-  "StudioSaved.dc.html",
-  "SiteHome.dc.html",
-  "SiteGuide.dc.html",
-  "SiteFeatures.dc.html",
-  "SiteSettings.dc.html",
-  "SitePhone.dc.html"
- ],
- "notes": {
-  "n_Main": {
-   "x": 1300,
-   "y": 0,
-   "w": 300,
-   "text": "Main window, 6 transfers in mixed states; the top row slides in and pushes the rest down. Downloading rows show 4 sky chunk bars for parallel range chunks. Header search with a .* chip filters file, source and folder. Try: stage (populated/searching/empty/loading; searching shows 3 of 6 with matches marked), typing in search, itemCount, filter rail, click a row then Pause/Resume/Cancel, Brother is mad. Tweaks: accent, motion, theme, density. Stands for MainWindow.xaml: filters, URL box, DataGrid, footer status. Frameless title bar and palette search are new. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "front"
-  },
-  "n_QueueEmpty": {
-   "x": 2980,
-   "y": 0,
-   "w": 300,
-   "text": "Empty queue: \"Your queue is clear\" with breathing ring and two entry hints; the queue search stays in the header. Tweaks: accent, motion, theme, density. Stands for the real EmptyState border shown when Items is empty. Design board; Windows runtime unverified.",
-   "fill": "gray",
-   "page": "front"
-  },
-  "n_QueueLoading": {
-   "x": 4660,
-   "y": 0,
-   "w": 300,
-   "text": "Skeleton rows while saved transfers restore; capture status shows the real \"Waiting for the browser bridge\". The header queue search is present but idle. Try itemCount (1-8). Tweaks: accent, motion, theme, density. Stands for startup before StartRestoredTransfers. Check the repository for the built loading state. Design board; Windows runtime unverified.",
-   "fill": "gray",
-   "page": "front"
-  },
-  "n_QueueOffline": {
-   "x": 6340,
-   "y": 0,
-   "w": 300,
-   "text": "Browser capture unavailable banner; pasted URLs still work. Try stage offline/reconnecting/online, Retry connection, or the header queue search. Tweaks: accent, motion, theme, density. Stands for BridgeStatusText and the native pipe server. The banner, retry and \"not responding\" text were not found in the source on 10 Dec 2026. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "front"
-  },
-  "t_front": {
-   "x": 0,
-   "y": -300,
-   "text": "Front door: the queue — Main window of the download manager app, Signal glass: dark-first glass over a drifting aurora. Queue, empty, loading and capture-offline states. Each board is a design; the app source is being built in parallel, so check the repository for what exists.",
-   "kind": "title1",
-   "maxW": 6640,
-   "page": "front"
-  },
-  "n_StartDownload": {
-   "x": 720,
-   "y": 0,
-   "w": 300,
-   "text": "Start download dialog: file, source, category chips, Save to with Browse, Download later, and Download with (This PC or a download machine). Try picking a category, a machine, stage validation, editing the path. Tweaks: accent, motion, theme, density. Stands for StartDownloadWindow.xaml; messages are the real ValidationText strings. Category chips replace the ComboBox. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "capture"
-  },
-  "n_CaptureArrive": {
-   "x": 2260,
-   "y": 0,
-   "w": 300,
-   "text": "A paused Chrome download flies as a chip into the start dialog, then fields land in order. Tweaks: accent, motion, theme, density; motion off shows the landed dialog. Stands for the extension, native host and OpenStartDialog. Browser is a quiet stand-in, not real Chrome. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "capture"
-  },
-  "n_StartInvalid": {
-   "x": 3940,
-   "y": 0,
-   "w": 300,
-   "text": "Inline error on the URL box: coral ring, shake, message lane that never moves the layout. Try stage notHttp/malformed/fixed, type a URL, press Add URL. Tweaks: accent, motion, theme, density. Stands for AddUrl_Click, which today only writes the message to the footer. Check the repository for the inline field error. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "capture"
-  },
-  "t_capture": {
-   "x": 0,
-   "y": -300,
-   "text": "Capture and start — How a download enters: the Start download dialog, a Chrome capture flying in, and the URL error state. Real fields from StartDownloadWindow.xaml.",
-   "kind": "title1",
-   "maxW": 4240,
-   "page": "capture"
-  },
-  "n_ProgressActive": {
-   "x": 700,
-   "y": 0,
-   "w": 300,
-   "text": "Progress window downloading: bar with moving sheen, bytes, speed, remaining, then CHUNKS: 4 range chunks filling at different speeds. Try Pause, Cancel transfer, stage, chunkCount (1 hides chunks). Tweaks: accent, motion, theme, density. Stands for DownloadProgressWindow: StateText, BytesText, RateText, RemainingText, plus the new per-chunk progress. Window drawn 600 tall to fit chunks. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "transfer"
-  },
-  "n_ProgressPaused": {
-   "x": 1780,
-   "y": 0,
-   "w": 300,
-   "text": "Paused: amber bar, pulsing state dot, real \"Waiting for data\" and \"Time remaining unknown\"; chunk bars hold still. Try Resume, stage, chunkCount. Tweaks: accent, motion, theme, density. Stands for the Paused state and ResumeButton. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "transfer"
-  },
-  "n_ProgressFailed": {
-   "x": 2860,
-   "y": 0,
-   "w": 300,
-   "text": "Failed: card shake, coral pulse on \"The transfer needs attention\" panel, Retry; chunks show where each range stopped. Try Retry, stage, chunkCount. Tweaks: accent, motion, theme, density. Stands for ErrorPanel and RetryStatus. The error copy is sample text; check the repository for Retry. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "transfer"
-  },
-  "n_ProgressDone": {
-   "x": 3940,
-   "y": 0,
-   "w": 300,
-   "text": "Completed: ring and check draw on with a burst; Open file and Show in folder; all 4 chunks finished. Try stage, chunkCount. Tweaks: accent, motion, theme, density. Stands for \"Download complete\". Open file and Show in folder were not found in the source on 10 Dec 2026. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "transfer"
-  },
-  "t_transfer": {
-   "x": 0,
-   "y": -300,
-   "text": "Transfer windows — The per-transfer progress window in its four states: downloading, paused, error, completed, with per-chunk progress for range downloads. Real fields from DownloadProgressWindow.xaml.",
-   "kind": "title1",
-   "maxW": 4240,
-   "page": "transfer"
-  },
-  "n_BrotherSettings": {
-   "x": 800,
-   "y": 0,
-   "w": 300,
-   "text": "Settings with a search bar that filters sections and schedules; speed schedules and size rules always apply, even with Brother Mode off, and the slowest limit wins. Also: the room timeline (any unit, seconds to years) with a live caption, speed limits, download a bit now, a Speed schedules list (2 shown here), and Speed by file size with a size-range ruler and 3 compact rules. Try search and .*, stage (Now marker), editing values, schedule switches and day chips, Add schedule, Save settings for validation. Tweaks: accent, motion, theme, density. Stands for BrotherModeDialog.xaml; the single scheduled window became a list. Example values, not defaults. Drawn 1360 tall; the real dialog would scroll. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "brother"
-  },
-  "n_BrotherSchedules": {
-   "x": 2000,
-   "y": 0,
-   "w": 300,
-   "text": "Speed schedules always apply, even with Brother Mode off; when limits overlap the slowest wins. Each row has a switch, name, start, length (seconds to hours, max 24 h), speed, Mon-Sun chips (none means every day) and remove. Movie night and Night window overlap; the slower one shows Slowest wins. The last row slides in; Add schedule adds another. Try scheduleCount (1-6), search and .*, editing, day chips, Add. Tweaks: accent, motion, theme, density. Source: Dialogs/ScheduleRow.cs and BrotherModeSettings. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "brother"
-  },
-  "n_BrotherSizeRules": {
-   "x": 3200,
-   "y": 0,
-   "w": 300,
-   "text": "Speed by file size, always applied even with Brother Mode off (slowest limit wins): search bar, hint, a log-scale ruler (0 to 100 GB) whose coloured bands animate in and show overlaps, then rules with switch, name, From size, To size or and up, speed and remove. Huge videos overlaps Big games; Big games shows Slowest wins. Try ruleCount (1-6), search and .*, units, and up, Add size rule, Save. Tweaks: accent, motion, theme, density. Source: Dialogs/SizeRuleRow.cs and BrotherModeSettings. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "brother"
-  },
-  "n_BrotherActive": {
-   "x": 4880,
-   "y": 0,
-   "w": 300,
-   "text": "Brother Mode banner with timeline, throttled rows in amber with their chunk bars, a single-connection small file marked exempt, queue search in the header. Try stage grace/limited/window, Turn off, searching. Tweaks: accent, motion, theme, density. Stands for GetSpeedLimit and the \"Brother is mad · On\" button. Check the repository for the banner and per-row limit labels. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "brother"
-  },
-  "t_brother": {
-   "x": 0,
-   "y": -300,
-   "text": "Brother Mode — Brother Mode settings with the room timeline, and the queue while the limit is active. Durations take any unit from seconds to years; speed schedules and file-size rules always apply, even with Brother Mode off, and where they overlap the slowest speed wins. Search bars keep each surface uncluttered.",
-   "kind": "title1",
-   "maxW": 5180,
-   "page": "brother"
-  },
-  "n_CommandPalette": {
-   "x": 1300,
-   "y": 0,
-   "w": 300,
-   "text": "Ctrl+Shift+F palette over the queue: actions, settings and downloads, scope chips, regex toggle with an inline error for a bad pattern. Try typing, the .* toggle, scopes, stage typing/regex/noResults. Tweaks: accent, motion, theme, density. Not in the app; needs a real command registry. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "palette"
-  },
-  "n_SettingsPanel": {
-   "x": 2680,
-   "y": 0,
-   "w": 300,
-   "text": "Settings window with a search bar that filters rows across sections, and a Startup and tray section (Start with Windows, Start minimized to the tray, Closing the window minimizes to the tray; all on). Try stage appearance/startup or the nav. Appearance settings: theme, accent, motion switch, density, language mode (English, Cantonese-style, bilingual) with live preview. Every control restyles this board. Tweaks: accent, motion, theme, density. UserSettings.cs carries motion, accent and startup values. Cantonese copy needs a native reviewer. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "palette"
-  },
-  "n_Notifications": {
-   "x": 4360,
-   "y": 0,
-   "w": 300,
-   "text": "Non-blocking notification centre and a toast stack with a countdown. Try stage centre/toasts, itemCount, dismiss and Clear all. Tweaks: accent, motion, theme, density. Stands for FooterText messages promoted to notifications; the main window source now has toasts. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "palette"
-  },
-  "t_palette": {
-   "x": 0,
-   "y": -300,
-   "text": "Palette, settings and notifications — Surfaces beyond the original window: Ctrl+Shift+F command palette with regex, a Settings window and a notification centre.",
-   "kind": "title1",
-   "maxW": 4660,
-   "page": "palette"
-  },
-  "n_SystemTray": {
-   "x": 1300,
-   "y": 0,
-   "w": 300,
-   "text": "Taskbar corner with the app icon (badge 3) in the notification area, its right-click menu (Open Download Manager, Add link…, Pause all, Resume all, Brother Mode switch, Exit), and a toast: Still running in the notification area, downloads keep going. Try stage menu/toast, clicking the tray icon and menu items. Tweaks: accent, motion, theme, density. Source: Shell/TrayIcon.cs and Shell/StartupRegistration.cs; the taskbar is a plain stand-in, not drawn Windows chrome. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "system"
-  },
-  "n_SystemCloseGuard": {
-   "x": 2400,
-   "y": 0,
-   "w": 300,
-   "text": "Close Download Manager? with 3 downloads still running, Minimize to tray (primary), Exit and stop downloads (danger), and Always minimize to tray when I close the window (checked). Try the checkbox and both buttons. Tweaks: accent, motion, theme, density. Source: Dialogs/CloseGuardDialog. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "system"
-  },
-  "t_system": {
-   "x": 0,
-   "y": -300,
-   "text": "Tray and startup — The app keeps running in the Windows notification area: tray icon with a right-click menu, a running-in-the-tray toast, a close guard while transfers run, and startup switches in Settings.",
-   "kind": "title1",
-   "maxW": 2700,
-   "page": "system"
-  },
-  "n_MachinesList": {
-   "x": 1300,
-   "y": 0,
-   "w": 300,
-   "text": "Settings list of download machines with search: This PC first and always available, then cards with type, address, status (Online, Offline, Busy, last seen), NordVPN chip on Linux and Docker machines, free disk, and Test, Edit, Remove. Try itemCount (1-7), search and .*, Test (an offline machine fails), Remove. Tweaks: accent, motion, theme, density. Types and labels follow MachineKind; source: Machines/MachinesWindow. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "machines"
-  },
-  "n_MachineEdit": {
-   "x": 2480,
-   "y": 0,
-   "w": 300,
-   "text": "Add or edit form: name, type, address (https://host:port), masked access token with a show toggle, NordVPN section only for Ubuntu, Debian and the Docker image (switch, country, uses the NordVPN token stored on that machine), Test connection with a result line. Try stage edit/add/testFailed, changing type, Test. Tweaks: accent, motion, theme, density. Fields follow DownloadMachine and MachineStatus; source: Machines/MachineEditDialog. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "machines"
-  },
-  "n_MachineTransfer": {
-   "x": 3560,
-   "y": 0,
-   "w": 300,
-   "text": "Progress window for a transfer on a download machine: chip Downloading on Media server · NordVPN Canada, stage 1 the machine downloads from the source, stage 2 copying back to D:\\Downloads; motion carries progress from stage 1 into stage 2. Try stage machine/copying/done. Tweaks: accent, motion, theme, density. Stands for RemoteTransfer (Downloading on, Copying back from). Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "machines"
-  },
-  "t_machines": {
-   "x": 0,
-   "y": -300,
-   "text": "Download machines — Other computers download for the app and copy files back: machine list, add and edit with NordVPN on Linux machines and the Docker image, and a two-stage transfer window. Source: Machines/DownloadMachine.cs and RemoteTransfer.cs.",
-   "kind": "title1",
-   "maxW": 3860,
-   "page": "machines"
-  },
-  "n_GrabberAdd": {
-   "x": 1300,
-   "y": 0,
-   "w": 300,
-   "text": "Add links panel: paste box with prose and 7 URLs, Watch clipboard, Paste from clipboard, Find links. Found links fill a list box: \"7 links found · 6 new\", search with .*, rows with checkbox, host and path, suggested file name, and an already in list tag; Select all, Select none, Add checked links. Try editing the text, ticking, search. Tweaks: accent, motion, theme, density. Source (LinkCrawler.cs, SiteRules.cs): link extraction, package names, online check, six site rules. Not supported yet per LinkCrawler.cs: container files, folder links and per-host decrypter plugins. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "grabber"
-  },
-  "n_GrabberList": {
-   "x": 2980,
-   "y": 0,
-   "w": 300,
-   "text": "LinkGrabber list: search with .*, packages (checkbox, editable name, count, size, destination with Browse, chevron) and file rows (checkbox, name, host, size, status pill, category). Bottom bar: 12 selected · 4.3 GB, Remove offline, Clear list, Download with (machine select) and Start selected now; prestart is always on; a dim line says 2 links hidden by filters · Show (LinkFilter.cs). photos-2026-12 is Prestarted and its late part 3 flies to the queue. Try stage, itemCount (packages 1-7), the machine select, ticking, collapsing, search. Tweaks: accent, motion, theme, density. Source (LinkCrawler.cs, SiteRules.cs): link extraction, package names, online check, six site rules. Not supported yet per LinkCrawler.cs: container files, folder links and per-host decrypter plugins. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "grabber"
-  },
-  "n_GrabberChecking": {
-   "x": 4660,
-   "y": 0,
-   "w": 300,
-   "text": "Online check: rows flip from Checking… to Online one after another under a \"Checking 5 of 12\" progress line; Start selected now works mid-check, and the Prestarted photos package takes its late part 3. Motion off shows the checked result. Tweaks: accent, motion, theme, density. Stands for LinkCrawler.CheckAsync (size and status per link, status detail as a tooltip). Source (LinkCrawler.cs, SiteRules.cs): link extraction, package names, online check, six site rules. Not supported yet per LinkCrawler.cs: container files, folder links and per-host decrypter plugins. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "grabber"
-  },
-  "n_GrabberPrestart": {
-   "x": 6340,
-   "y": 0,
-   "w": 300,
-   "text": "Prestart story: package lecture is Prestarted with part1 to part3 started; part4 arrives as Checking…, turns to Joined the queue, slides out of the list and a Joined the queue toast appears. Motion off holds the joined state. Prestart is always on; there is no switch. Tweaks: accent, motion, theme, density. Source: prestart in Grabber/GrabbedPackage.cs and LinkGrabberWindow. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "grabber"
-  },
-  "n_GrabberEmpty": {
-   "x": 8020,
-   "y": 0,
-   "w": 300,
-   "text": "Empty LinkGrabber: dashed drop area \"Paste or drop links here\", the hint \"Ctrl+V anywhere in the window adds links\", Watch clipboard switch and Paste from clipboard. Tweaks: accent, motion, theme, density. Drag-and-drop source is in LinkGrabberWindow; check the repository for window-wide Ctrl+V. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "grabber"
-  },
-  "t_grabber": {
-   "x": 0,
-   "y": -300,
-   "text": "LinkGrabber — JDownloader-style LinkGrabber in the app: add links from pasted text, packages grouped by host or file stem, online checks, then add or start. Source: LinkCrawler.cs (link extraction, package names, online check). Prestart is always on: selected links start while checking continues, and later parts join their started package. A new rail entry with a count badge sits between the queue filters and Brother Mode on every main-window board.",
-   "kind": "title1",
-   "maxW": 8320,
-   "page": "grabber"
-  },
-  "n_CrawlerDeep": {
-   "x": 1300,
-   "y": 0,
-   "w": 300,
-   "text": "Deep crawl: the Add links card holds a page URL with the Deep crawl pages switch (pages that are not files are searched for links to files). A crawler job row reads Looking for files on example.org/downloads · 14 found with progress; found files rise into a package, and Site rules chips mark Dropbox, Google Drive, OneDrive, Pixeldrain, GitHub release and MediaFire links. Try stage crawling/done, itemCount (1-9), Stop, the switch, search. Tweaks: accent, motion, theme, density. Source: deep crawl in LinkCrawler.cs and six rules in SiteRules.cs. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "parity"
-  },
-  "n_ExtractionSettings": {
-   "x": 2480,
-   "y": 0,
-   "w": 300,
-   "text": "Extract archives settings with search: Extract archives when a package finishes (on), Delete archives after successful extraction (off), Extract to same folder or a subfolder named after the archive, a password list with search, add, remove and masked values with a show toggle, and supported formats ZIP, 7z, RAR, TAR, GZip. Try itemCount (passwords 0-6), the switches, adding a password. Tweaks: accent, motion, theme, density. Source: Extraction/ArchiveExtractor.cs. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "parity"
-  },
-  "n_ExtractionProgress": {
-   "x": 3560,
-   "y": 0,
-   "w": 300,
-   "text": "Package window for movie (3 RAR parts downloaded): Extracting movie.part1.rar · 62% with the password from the list, then Extracted 3 files to D:\\Downloads\\Video\\movie with Open folder, or a error panel when no saved password works. Try stage extracting/done/password. Tweaks: accent, motion, theme, density. Source: Extraction/ArchiveExtractor.cs. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "parity"
-  },
-  "n_DownloadSettings": {
-   "x": 4740,
-   "y": 0,
-   "w": 300,
-   "text": "Downloads settings with search: steppers for Downloads at the same time (1-20, default 4), Chunks per file (1-20, default 4) and Per host downloads at the same time (0 = no limit), plus a Global speed limit switch with MiB/s. A live summary shows the most connections at once as a dot grid. Try the steppers, the switch, search. Tweaks: accent, motion, theme, density. Source: Downloads/DownloadLimits.cs (defaults 4 and 4). Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "parity"
-  },
-  "n_FolderWatch": {
-   "x": 800,
-   "y": 900,
-   "w": 300,
-   "text": "Folder watch settings with search: Watch a folder for .crawljob files (on), the folder with Browse, Processed jobs move to the added subfolder, an example holiday.crawljob (text, packageName, downloadFolder with a doubled backslash, autoStart, extractPasswords), and Recent jobs with their own search and Started or Added to LinkGrabber pills. Try itemCount (jobs 0-5), searches, the switch. Tweaks: accent, motion, theme, density. Source: CrawlJob.cs and Grabber/FolderWatcher.cs; format and 10-second check follow JDownloader folderwatchV2. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "parity"
-  },
-  "n_GrabberLoadFile": {
-   "x": 2480,
-   "y": 900,
-   "w": 300,
-   "text": "LinkGrabber with Load link file next to Paste from clipboard; an open-file stand-in lists .crawljob, .txt, .html and .url files; after Open, a toast says holiday.crawljob · 12 links into package Holiday photos and the new package is outlined. Try stage picker/loaded, picking files, Open. Tweaks: accent, motion, theme, density. Source: Load link file in LinkGrabberWindow; the picker is a stand-in, not the Windows dialog. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "parity"
-  },
-  "n_FilterRules": {
-   "x": 3660,
-   "y": 900,
-   "w": 300,
-   "text": "LinkGrabber filters with search: rules with switch, name, If file name or address matches (regex with .* chip) or a size condition (under or over, number, unit), action Do not add or Add unchecked, matches today, remove; presets Skip .sfv/.nfo files, Skip sample videos, Skip under 1 MB; Add rule. A broken pattern turns the rule off with a error line (itemCount 5). GrabberList shows 2 links hidden by filters · Show. Tweaks: accent, motion, theme, density. Source: LinkGrabber/LinkFilter.cs. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "parity"
-  },
-  "t_parity": {
-   "x": 0,
-   "y": -300,
-   "text": "JDownloader parity — JDownloader parity slice for the app: deep crawl of web pages with site rules, archive extraction with a password list, and download concurrency settings. As of 10 Dec 2026 the repository has source for most of them (SiteRules.cs and deep crawl in LinkCrawler.cs, ArchiveExtractor.cs, DownloadLimits.cs, CrawlJob.cs with FolderWatcher.cs, LinkFilter.cs, Load link file in LinkGrabberWindow); none is runtime verified. The .crawljob format follows JDownloader folder watch.",
-   "kind": "title1",
-   "maxW": 5040,
-   "page": "parity"
-  },
-  "n_QueueControl": {
-   "x": 1300,
-   "y": 0,
-   "w": 300,
-   "text": "Main window with a queue toolbar: Start all, Pause all, Stop all, a Stop after current downloads chip and When all finish (Do nothing, Close the app, Sleep, Hibernate, Shut down). Rows carry priority pills; a context menu is open on lecture-07 with Move to top/up/down/bottom, Priority submenu, Open folder, Copy address, Remove. Try stage normal/countdown (Shut down in 0:42 · Cancel), clicking rows, the menu, the chip. Tweaks: accent, motion, theme, density. Source: DownloadPriority, StopAfterCurrent and the when-finished action in MainWindow. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "queue"
-  },
-  "n_FileExists": {
-   "x": 2400,
-   "y": 0,
-   "w": 300,
-   "text": "File-exists dialog for D:\\Downloads\\Video\\lecture-07.mp4 (existing 412 MB vs new 412 MB) with Overwrite, Keep both (lecture-07 (2).mp4), Skip and Do this for every file; below it the settings row If a file exists: Ask, Overwrite, Keep both, Skip. Board is 680x560 to fit the strip under the 680x420 dialog. Try each choice and the settings row. Tweaks: accent, motion, theme, density. Source: Dialogs/FileExistsDialog and the FileExistsPolicy setting. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "queue"
-  },
-  "n_Checksums": {
-   "x": 3480,
-   "y": 0,
-   "w": 300,
-   "text": "Finished transfer with a Checking the file stage: SHA-256 matches lecture-07.sha256 (pill appears after the check bar fills), or a error panel CRC32 does not match release.sfv with expected and actual values and Download again, or no checksum file. Try stage verified/mismatch/none. Tweaks: accent, motion, theme, density. Source: Downloads/Checksums.cs. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "queue"
-  },
-  "n_Scheduler": {
-   "x": 4660,
-   "y": 0,
-   "w": 300,
-   "text": "Scheduler settings with search: entries with switch, time, repeat (Once, Daily, Weekdays, Weekly with a day), action (Start all, Pause all, Stop all, Set global speed limit with MiB/s, Remove speed limit, Set downloads at the same time with a number) and a live next-run line; Add entry. Try itemCount (1-6), editing times (a bad time shows a error line), search. Tweaks: accent, motion, theme, density. Source: scheduler rows in MainWindow. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "queue"
-  },
-  "t_queue": {
-   "x": 0,
-   "y": -300,
-   "text": "Queue control — Queue control for the app: start, pause and stop everything, priorities and ordering, what happens when all downloads finish, file-exists choices, checksum verification and a scheduler. As of 10 Dec 2026 the repository has source for priorities, stop after current, the when-finished action, the file-exists dialog and policy, Checksums.cs and scheduler rows; none is runtime verified.",
-   "kind": "title1",
-   "maxW": 4960,
-   "page": "queue"
-  },
-  "n_QueuePackages": {
-   "x": 1300,
-   "y": 0,
-   "w": 300,
-   "text": "Queue grouped by package: collapsible package headers (chevron, name, files done of total, total size, combined progress, combined speed, priority pill) with indented file rows; a Group by package chip in the toolbar switches to a flat file list. Try the chip, collapsing packages, itemCount (1-5). Tweaks: accent, motion, theme, density. Design, implementation next. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "packages"
-  },
-  "n_Packagizer": {
-   "x": 2480,
-   "y": 0,
-   "w": 300,
-   "text": "Packagizer rules with search: each rule has a switch, name, If file name or address matches (regex with .* chip) and any of Save to folder ({package} and {host} tokens), Package name, Rename to ({name}{ext} tokens), Priority and Start automatically; presets Videos to D:\\Videos and Linux ISOs to D:\\ISO; Add rule. Try itemCount (1-3), presets, editing. Tweaks: accent, motion, theme, density. Design, implementation next. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "packages"
-  },
-  "n_SpeedGraph": {
-   "x": 4160,
-   "y": 0,
-   "w": 300,
-   "text": "Live speed strip above the queue: last 60 s as an accent area line, 18.4 MiB/s now, a peak marker at 24.1 and a dashed global-limit line; running rows carry the same sparkline. The line streams in; motion off shows it drawn. Try stage limit/noLimit, itemCount (1-6). Tweaks: accent, motion, theme, density. Design, implementation next. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "packages"
-  },
-  "n_SiteRules": {
-   "x": 5340,
-   "y": 0,
-   "w": 300,
-   "text": "Reference card for the 12 site rules with search: Dropbox, Google Drive, OneDrive, Pixeldrain, MediaFire, GitHub release, GitHub file (blob to raw.githubusercontent), GitLab file (/-/blob/ to /-/raw/), Internet Archive (details page to metadata API to the original files), Pastebin (/raw/<id>), SourceForge (downloads.sourceforge.net mirror), WeTransfer (we.tl to the transfer download API). Generic glyphs, no brand marks; each row has a Partial port pill. Tweaks: accent, motion, theme, density. Source: LinkGrabber/SiteRules.cs; runtime unverified. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "packages"
-  },
-  "t_packages": {
-   "x": 0,
-   "y": -300,
-   "text": "Packages and Packagizer — Packages in the queue, Packagizer rules, a live speed graph and the site-rule reference for the app. Site rules are in source (LinkGrabber/SiteRules.cs, 12 rules, runtime unverified). Package grouping, the Packagizer and the speed graph are design, implementation next.",
-   "kind": "title1",
-   "maxW": 5640,
-   "page": "packages"
-  },
-  "n_StudioMain": {
-   "x": 1300,
-   "y": 0,
-   "w": 300,
-   "text": "Link file studio: jobs column (search with .*, add, duplicate, up, down, remove) with Holiday photos (3 links, auto start) and Linux ISOs (2 links); editor with Links, Package name, File name, Download folder with Browse, Comment, Archive passwords and four switches; preview with Copy, a 5-format select, a note and the JSON crawljob. Footer: status, Send to LinkGrabber, Save to watch folder, Save as. Try format, jobCount (1-4), editing, the job buttons. Tweaks: accent, motion, theme, density. Source: Studio/LinkFileStudioWindow and LinkFileWriter.cs; runtime unverified. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "studio"
-  },
-  "n_StudioProperties": {
-   "x": 2980,
-   "y": 0,
-   "w": 300,
-   "text": "Same studio with Crawljob key=value selected: each job is a block starting with text=, links share one line, and backslashes in downloadFolder are doubled (D:\\\\Photos\\\\Holiday 2026). Tweaks: accent, motion, theme, density, format, jobCount. Source: Studio/LinkFileStudioWindow and LinkFileWriter.cs; runtime unverified. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "studio"
-  },
-  "n_StudioShortcut": {
-   "x": 4660,
-   "y": 0,
-   "w": 300,
-   "text": "Internet shortcut (.url) selected with one job of 3 links: the preview holds only the first address and the note says 2 other links are left out. Tweaks: accent, motion, theme, density, format, jobCount. Source: Studio/LinkFileStudioWindow and LinkFileWriter.cs; runtime unverified. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "studio"
-  },
-  "n_StudioProblem": {
-   "x": 6340,
-   "y": 0,
-   "w": 300,
-   "text": "A job whose text holds no link: warm dot in the jobs list, a warm No link found line under Links, and saving shakes the status Add at least one link first. Try stage normal/problem/saved and pasting a link to clear it. Tweaks: accent, motion, theme, density, format, jobCount. Source: Studio/LinkFileStudioWindow and LinkFileWriter.cs; runtime unverified. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "studio"
-  },
-  "n_StudioSaved": {
-   "x": 8020,
-   "y": 0,
-   "w": 300,
-   "text": "After Save to watch folder: the status reads Saved to the watch folder as Holiday-photos-20261210-110412.crawljob. The LinkGrabber picks it up within a few seconds. Tweaks: accent, motion, theme, density, format, jobCount, stage. Source: Studio/LinkFileStudioWindow and LinkFileWriter.cs; runtime unverified. Design board; Windows runtime unverified.",
-   "fill": "teal",
-   "page": "studio"
-  },
-  "t_studio": {
-   "x": 0,
-   "y": -300,
-   "text": "Link file studio — Link file studio builds .crawljob and link files from jobs. It is in source (Studio/LinkFileStudioWindow, StudioJob.cs, LinkGrabber/LinkFileWriter.cs, docs/features/downloads/link-file-studio.md) and builds in CI; runtime and JDownloader round trips are unverified. The boards follow the real three-column layout.",
-   "kind": "title1",
-   "maxW": 8320,
-   "page": "studio"
-  },
-  "n_SiteHome": {
-   "x": 1480,
-   "y": 0,
-   "w": 300,
-   "text": "Guides home filling the page: hero, delivery callout, status strip, task cards, walkthrough rail. Try ticking steps, Reset, the .* toggle, theme button. Tweaks: accent, motion, theme, density. Stands for pageHome() in site/app.js. Design only; the website is not deployed or checked.",
-   "fill": "teal",
-   "page": "site"
-  },
-  "n_SiteGuide": {
-   "x": 3340,
-   "y": 0,
-   "w": 300,
-   "text": "Capture from Chrome article: numbered capture path with a drawing line, recovery, On this page, checklist with two steps done. Try the checklist. Tweaks: accent, motion, theme, density. Stands for the capture route in app.js. Build and install remain pending; design only.",
-   "fill": "teal",
-   "page": "site"
-  },
-  "n_SiteFeatures": {
-   "x": 5200,
-   "y": 0,
-   "w": 300,
-   "text": "Feature status table with state pills (unverified, partial, unbuilt) and a counted legend; search filters rows, .* switches to pattern. Try itemCount (3-13) and searching. Tweaks: accent, motion, theme, density. Rows copied from featureRows in app.js; no row is marked complete. Design only.",
-   "fill": "teal",
-   "page": "site"
-  },
-  "n_SiteSettings": {
-   "x": 7060,
-   "y": 0,
-   "w": 300,
-   "text": "Guide settings: theme, accent, shell language, text size, six attention switches including Motion, reset. Controls restyle the board. Tweaks: accent, motion, theme, density. Stands for pageSettings() in app.js; accent is new. These settings do not configure the app. Design only.",
-   "fill": "teal",
-   "page": "site"
-  },
-  "n_SitePhone": {
-   "x": 430,
-   "y": 1020,
-   "w": 300,
-   "text": "Mobile home at 390 wide: collapsed nav behind the menu button, hero, callout, task cards, walkthrough pill. Try the menu (or stage navOpen) and the pill. Tweaks: accent, motion, theme, density. The current styles.css has no designed phone layout; this is proposed. Design only.",
-   "fill": "teal",
-   "page": "site"
-  },
-  "t_site": {
-   "x": 0,
-   "y": -300,
-   "text": "Documentation website — Redesign of the guides website (site/index.html, styles.css, app.js): left rail with regex search, top bar with tabs, right walkthrough rail. Desktop and mobile layouts.",
-   "kind": "title1",
-   "maxW": 7360,
-   "page": "site"
-  }
- },
- "designSystems": []
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-10T16:09:05Z"
+  },
+  "title": "Download Manager redesign",
+  "launch": {
+    "view": "canvas",
+    "page": "front"
+  },
+  "pages": [
+    {
+      "id": "front",
+      "name": "Front door: the queue"
+    },
+    {
+      "id": "capture",
+      "name": "Capture and start"
+    },
+    {
+      "id": "transfer",
+      "name": "Transfer windows"
+    },
+    {
+      "id": "brother",
+      "name": "Brother Mode"
+    },
+    {
+      "id": "palette",
+      "name": "Palette, settings and notifications"
+    },
+    {
+      "id": "system",
+      "name": "Tray and startup"
+    },
+    {
+      "id": "machines",
+      "name": "Download machines"
+    },
+    {
+      "id": "grabber",
+      "name": "LinkGrabber"
+    },
+    {
+      "id": "parity",
+      "name": "JDownloader parity"
+    },
+    {
+      "id": "queue",
+      "name": "Queue control"
+    },
+    {
+      "id": "packages",
+      "name": "Packages and Packagizer"
+    },
+    {
+      "id": "studio",
+      "name": "Link file studio"
+    },
+    {
+      "id": "site",
+      "name": "Documentation website"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1260,
+      "h": 780,
+      "title": "Queue — populated",
+      "page": "front",
+      "is_interactive": true
+    },
+    "QueueEmpty.dc.html": {
+      "x": 1680,
+      "y": 0,
+      "w": 1260,
+      "h": 780,
+      "title": "Queue — empty",
+      "page": "front",
+      "is_interactive": false
+    },
+    "QueueLoading.dc.html": {
+      "x": 3360,
+      "y": 0,
+      "w": 1260,
+      "h": 780,
+      "title": "Queue — loading",
+      "page": "front",
+      "is_interactive": false
+    },
+    "QueueOffline.dc.html": {
+      "x": 5040,
+      "y": 0,
+      "w": 1260,
+      "h": 780,
+      "title": "Queue — browser bridge offline",
+      "page": "front",
+      "is_interactive": true
+    },
+    "StartDownload.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 680,
+      "h": 690,
+      "title": "Start download dialog",
+      "page": "capture",
+      "is_interactive": true
+    },
+    "CaptureArrive.dc.html": {
+      "x": 1100,
+      "y": 0,
+      "w": 1120,
+      "h": 722,
+      "title": "Capture arriving from Chrome",
+      "page": "capture",
+      "is_interactive": true
+    },
+    "StartInvalid.dc.html": {
+      "x": 2640,
+      "y": 0,
+      "w": 1260,
+      "h": 780,
+      "title": "URL box — invalid URL",
+      "page": "capture",
+      "is_interactive": true
+    },
+    "ProgressActive.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 660,
+      "h": 600,
+      "title": "Transfer window — downloading",
+      "page": "transfer",
+      "is_interactive": true
+    },
+    "ProgressPaused.dc.html": {
+      "x": 1080,
+      "y": 0,
+      "w": 660,
+      "h": 600,
+      "title": "Transfer window — paused",
+      "page": "transfer",
+      "is_interactive": true
+    },
+    "ProgressFailed.dc.html": {
+      "x": 2160,
+      "y": 0,
+      "w": 660,
+      "h": 600,
+      "title": "Transfer window — failed",
+      "page": "transfer",
+      "is_interactive": true
+    },
+    "ProgressDone.dc.html": {
+      "x": 3240,
+      "y": 0,
+      "w": 660,
+      "h": 600,
+      "title": "Transfer window — completed",
+      "page": "transfer",
+      "is_interactive": true
+    },
+    "BrotherSettings.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 760,
+      "h": 1360,
+      "title": "Brother Mode settings",
+      "page": "brother",
+      "is_interactive": true
+    },
+    "BrotherSchedules.dc.html": {
+      "x": 1180,
+      "y": 0,
+      "w": 780,
+      "h": 760,
+      "title": "Brother Mode speed schedules",
+      "page": "brother",
+      "is_interactive": true
+    },
+    "BrotherSizeRules.dc.html": {
+      "x": 2380,
+      "y": 0,
+      "w": 780,
+      "h": 760,
+      "title": "Brother Mode speed by file size",
+      "page": "brother",
+      "is_interactive": true
+    },
+    "BrotherActive.dc.html": {
+      "x": 3580,
+      "y": 0,
+      "w": 1260,
+      "h": 780,
+      "title": "Queue — Brother Mode active",
+      "page": "brother",
+      "is_interactive": true
+    },
+    "CommandPalette.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1260,
+      "h": 780,
+      "title": "Command palette",
+      "page": "palette",
+      "is_interactive": true
+    },
+    "SettingsPanel.dc.html": {
+      "x": 1680,
+      "y": 0,
+      "w": 960,
+      "h": 660,
+      "title": "Settings window",
+      "page": "palette",
+      "is_interactive": true
+    },
+    "Notifications.dc.html": {
+      "x": 3060,
+      "y": 0,
+      "w": 1260,
+      "h": 780,
+      "title": "Notification centre",
+      "page": "palette",
+      "is_interactive": true
+    },
+    "SystemTray.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1260,
+      "h": 780,
+      "title": "Tray icon and menu",
+      "page": "system",
+      "is_interactive": true
+    },
+    "SystemCloseGuard.dc.html": {
+      "x": 1680,
+      "y": 0,
+      "w": 680,
+      "h": 420,
+      "title": "Close guard dialog",
+      "page": "system",
+      "is_interactive": true
+    },
+    "MachinesList.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1260,
+      "h": 780,
+      "title": "Download machines — list",
+      "page": "machines",
+      "is_interactive": true
+    },
+    "MachineEdit.dc.html": {
+      "x": 1680,
+      "y": 0,
+      "w": 760,
+      "h": 760,
+      "title": "Download machine — add or edit",
+      "page": "machines",
+      "is_interactive": true
+    },
+    "MachineTransfer.dc.html": {
+      "x": 2860,
+      "y": 0,
+      "w": 660,
+      "h": 600,
+      "title": "Transfer window — download machine",
+      "page": "machines",
+      "is_interactive": true
+    },
+    "GrabberAdd.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1260,
+      "h": 780,
+      "title": "LinkGrabber — add links",
+      "page": "grabber",
+      "is_interactive": true
+    },
+    "GrabberList.dc.html": {
+      "x": 1680,
+      "y": 0,
+      "w": 1260,
+      "h": 780,
+      "title": "LinkGrabber — list",
+      "page": "grabber",
+      "is_interactive": true
+    },
+    "GrabberChecking.dc.html": {
+      "x": 3360,
+      "y": 0,
+      "w": 1260,
+      "h": 780,
+      "title": "LinkGrabber — checking",
+      "page": "grabber",
+      "is_interactive": true
+    },
+    "GrabberPrestart.dc.html": {
+      "x": 5040,
+      "y": 0,
+      "w": 1260,
+      "h": 780,
+      "title": "LinkGrabber — prestart",
+      "page": "grabber",
+      "is_interactive": true
+    },
+    "GrabberEmpty.dc.html": {
+      "x": 6720,
+      "y": 0,
+      "w": 1260,
+      "h": 780,
+      "title": "LinkGrabber — empty",
+      "page": "grabber",
+      "is_interactive": true
+    },
+    "CrawlerDeep.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1260,
+      "h": 780,
+      "title": "Deep crawl in LinkGrabber",
+      "page": "parity",
+      "is_interactive": true
+    },
+    "ExtractionSettings.dc.html": {
+      "x": 1680,
+      "y": 0,
+      "w": 760,
+      "h": 760,
+      "title": "Settings — Extract archives",
+      "page": "parity",
+      "is_interactive": true
+    },
+    "ExtractionProgress.dc.html": {
+      "x": 2860,
+      "y": 0,
+      "w": 660,
+      "h": 600,
+      "title": "Package window — extraction",
+      "page": "parity",
+      "is_interactive": true
+    },
+    "DownloadSettings.dc.html": {
+      "x": 3940,
+      "y": 0,
+      "w": 760,
+      "h": 760,
+      "title": "Settings — Downloads",
+      "page": "parity",
+      "is_interactive": true
+    },
+    "FolderWatch.dc.html": {
+      "x": 0,
+      "y": 900,
+      "w": 760,
+      "h": 760,
+      "title": "Settings — Folder watch",
+      "page": "parity",
+      "is_interactive": true
+    },
+    "GrabberLoadFile.dc.html": {
+      "x": 1180,
+      "y": 900,
+      "w": 1260,
+      "h": 780,
+      "title": "LinkGrabber — load link file",
+      "page": "parity",
+      "is_interactive": true
+    },
+    "FilterRules.dc.html": {
+      "x": 2860,
+      "y": 900,
+      "w": 760,
+      "h": 760,
+      "title": "Settings — LinkGrabber filters",
+      "page": "parity",
+      "is_interactive": true
+    },
+    "QueueControl.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1260,
+      "h": 780,
+      "title": "Queue — queue control",
+      "page": "queue",
+      "is_interactive": true
+    },
+    "FileExists.dc.html": {
+      "x": 1680,
+      "y": 0,
+      "w": 680,
+      "h": 560,
+      "title": "This file already exists",
+      "page": "queue",
+      "is_interactive": true
+    },
+    "Checksums.dc.html": {
+      "x": 2780,
+      "y": 0,
+      "w": 660,
+      "h": 600,
+      "title": "Transfer window — checksum",
+      "page": "queue",
+      "is_interactive": true
+    },
+    "Scheduler.dc.html": {
+      "x": 3860,
+      "y": 0,
+      "w": 760,
+      "h": 760,
+      "title": "Settings — Scheduler",
+      "page": "queue",
+      "is_interactive": true
+    },
+    "QueuePackages.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1260,
+      "h": 780,
+      "title": "Queue — grouped by package",
+      "page": "packages",
+      "is_interactive": true
+    },
+    "Packagizer.dc.html": {
+      "x": 1680,
+      "y": 0,
+      "w": 760,
+      "h": 760,
+      "title": "Settings — Packagizer rules",
+      "page": "packages",
+      "is_interactive": true
+    },
+    "SpeedGraph.dc.html": {
+      "x": 2860,
+      "y": 0,
+      "w": 1260,
+      "h": 780,
+      "title": "Queue — speed graph",
+      "page": "packages",
+      "is_interactive": true
+    },
+    "SiteRules.dc.html": {
+      "x": 4540,
+      "y": 0,
+      "w": 760,
+      "h": 760,
+      "title": "Site rules reference",
+      "page": "packages",
+      "is_interactive": true
+    },
+    "StudioMain.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1260,
+      "h": 780,
+      "title": "Link file studio",
+      "page": "studio",
+      "is_interactive": true
+    },
+    "StudioProperties.dc.html": {
+      "x": 1680,
+      "y": 0,
+      "w": 1260,
+      "h": 780,
+      "title": "Link file studio — key=value",
+      "page": "studio",
+      "is_interactive": true
+    },
+    "StudioShortcut.dc.html": {
+      "x": 3360,
+      "y": 0,
+      "w": 1260,
+      "h": 780,
+      "title": "Link file studio — shortcut",
+      "page": "studio",
+      "is_interactive": true
+    },
+    "StudioProblem.dc.html": {
+      "x": 5040,
+      "y": 0,
+      "w": 1260,
+      "h": 780,
+      "title": "Link file studio — no link",
+      "page": "studio",
+      "is_interactive": true
+    },
+    "StudioSaved.dc.html": {
+      "x": 6720,
+      "y": 0,
+      "w": 1260,
+      "h": 780,
+      "title": "Link file studio — saved",
+      "page": "studio",
+      "is_interactive": true
+    },
+    "SiteHome.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Website — home",
+      "page": "site",
+      "is_interactive": true
+    },
+    "SiteGuide.dc.html": {
+      "x": 1860,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Website — guide article",
+      "page": "site",
+      "is_interactive": true
+    },
+    "SiteFeatures.dc.html": {
+      "x": 3720,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Website — feature status",
+      "page": "site",
+      "is_interactive": true
+    },
+    "SiteSettings.dc.html": {
+      "x": 5580,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Website — settings",
+      "page": "site",
+      "is_interactive": true
+    },
+    "SitePhone.dc.html": {
+      "x": 0,
+      "y": 1020,
+      "w": 390,
+      "h": 844,
+      "title": "Website — mobile home",
+      "page": "site",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "QueueEmpty.dc.html",
+    "QueueLoading.dc.html",
+    "QueueOffline.dc.html",
+    "StartDownload.dc.html",
+    "CaptureArrive.dc.html",
+    "StartInvalid.dc.html",
+    "ProgressActive.dc.html",
+    "ProgressPaused.dc.html",
+    "ProgressFailed.dc.html",
+    "ProgressDone.dc.html",
+    "BrotherSettings.dc.html",
+    "BrotherSchedules.dc.html",
+    "BrotherSizeRules.dc.html",
+    "BrotherActive.dc.html",
+    "CommandPalette.dc.html",
+    "SettingsPanel.dc.html",
+    "Notifications.dc.html",
+    "SystemTray.dc.html",
+    "SystemCloseGuard.dc.html",
+    "MachinesList.dc.html",
+    "MachineEdit.dc.html",
+    "MachineTransfer.dc.html",
+    "GrabberAdd.dc.html",
+    "GrabberList.dc.html",
+    "GrabberChecking.dc.html",
+    "GrabberPrestart.dc.html",
+    "GrabberEmpty.dc.html",
+    "CrawlerDeep.dc.html",
+    "ExtractionSettings.dc.html",
+    "ExtractionProgress.dc.html",
+    "DownloadSettings.dc.html",
+    "FolderWatch.dc.html",
+    "GrabberLoadFile.dc.html",
+    "FilterRules.dc.html",
+    "QueueControl.dc.html",
+    "FileExists.dc.html",
+    "Checksums.dc.html",
+    "Scheduler.dc.html",
+    "QueuePackages.dc.html",
+    "Packagizer.dc.html",
+    "SpeedGraph.dc.html",
+    "SiteRules.dc.html",
+    "StudioMain.dc.html",
+    "StudioProperties.dc.html",
+    "StudioShortcut.dc.html",
+    "StudioProblem.dc.html",
+    "StudioSaved.dc.html",
+    "SiteHome.dc.html",
+    "SiteGuide.dc.html",
+    "SiteFeatures.dc.html",
+    "SiteSettings.dc.html",
+    "SitePhone.dc.html"
+  ],
+  "notes": {
+    "n_Main": {
+      "x": 1300,
+      "y": 0,
+      "w": 300,
+      "text": "Main window, 6 transfers in mixed states; the top row slides in and pushes the rest down. Downloading rows show 4 sky chunk bars for parallel range chunks. Header search with a .* chip filters file, source and folder. Try: stage (populated/searching/empty/loading; searching shows 3 of 6 with matches marked), typing in search, itemCount, filter rail, click a row then Pause/Resume/Cancel, Brother is mad. Tweaks: accent, motion, theme, density. Stands for MainWindow.xaml: filters, URL box, DataGrid, footer status. Frameless title bar and palette search are new. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "front"
+    },
+    "n_QueueEmpty": {
+      "x": 2980,
+      "y": 0,
+      "w": 300,
+      "text": "Empty queue: \"Your queue is clear\" with breathing ring and two entry hints; the queue search stays in the header. Tweaks: accent, motion, theme, density. Stands for the real EmptyState border shown when Items is empty. Design board; Windows runtime unverified.",
+      "fill": "gray",
+      "page": "front"
+    },
+    "n_QueueLoading": {
+      "x": 4660,
+      "y": 0,
+      "w": 300,
+      "text": "Skeleton rows while saved transfers restore; capture status shows the real \"Waiting for the browser bridge\". The header queue search is present but idle. Try itemCount (1-8). Tweaks: accent, motion, theme, density. Stands for startup before StartRestoredTransfers. Check the repository for the built loading state. Design board; Windows runtime unverified.",
+      "fill": "gray",
+      "page": "front"
+    },
+    "n_QueueOffline": {
+      "x": 6340,
+      "y": 0,
+      "w": 300,
+      "text": "Browser capture unavailable banner; pasted URLs still work. Try stage offline/reconnecting/online, Retry connection, or the header queue search. Tweaks: accent, motion, theme, density. Stands for BridgeStatusText and the native pipe server. The banner, retry and \"not responding\" text were not found in the source on 10 Dec 2026. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "front"
+    },
+    "t_front": {
+      "x": 0,
+      "y": -300,
+      "text": "Front door: the queue — Main window of the download manager app, Signal glass: dark-first glass over a drifting aurora. Queue, empty, loading and capture-offline states. Each board is a design; the app source is being built in parallel, so check the repository for what exists.",
+      "kind": "title1",
+      "maxW": 6640,
+      "page": "front"
+    },
+    "n_StartDownload": {
+      "x": 720,
+      "y": 0,
+      "w": 300,
+      "text": "Start download dialog: file, source, category chips, Save to with Browse, Download later, and Download with (This PC or a download machine). Try picking a category, a machine, stage validation, editing the path. Tweaks: accent, motion, theme, density. Stands for StartDownloadWindow.xaml; messages are the real ValidationText strings. Category chips replace the ComboBox. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "capture"
+    },
+    "n_CaptureArrive": {
+      "x": 2260,
+      "y": 0,
+      "w": 300,
+      "text": "A paused Chrome download flies as a chip into the start dialog, then fields land in order. Tweaks: accent, motion, theme, density; motion off shows the landed dialog. Stands for the extension, native host and OpenStartDialog. Browser is a quiet stand-in, not real Chrome. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "capture"
+    },
+    "n_StartInvalid": {
+      "x": 3940,
+      "y": 0,
+      "w": 300,
+      "text": "Inline error on the URL box: coral ring, shake, message lane that never moves the layout. Try stage notHttp/malformed/fixed, type a URL, press Add URL. Tweaks: accent, motion, theme, density. Stands for AddUrl_Click, which today only writes the message to the footer. Check the repository for the inline field error. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "capture"
+    },
+    "t_capture": {
+      "x": 0,
+      "y": -300,
+      "text": "Capture and start — How a download enters: the Start download dialog, a Chrome capture flying in, and the URL error state. Real fields from StartDownloadWindow.xaml.",
+      "kind": "title1",
+      "maxW": 4240,
+      "page": "capture"
+    },
+    "n_ProgressActive": {
+      "x": 700,
+      "y": 0,
+      "w": 300,
+      "text": "Progress window downloading: bar with moving sheen, bytes, speed, remaining, then CHUNKS: 4 range chunks filling at different speeds. Try Pause, Cancel transfer, stage, chunkCount (1 hides chunks). Tweaks: accent, motion, theme, density. Stands for DownloadProgressWindow: StateText, BytesText, RateText, RemainingText, plus the new per-chunk progress. Window drawn 600 tall to fit chunks. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "transfer"
+    },
+    "n_ProgressPaused": {
+      "x": 1780,
+      "y": 0,
+      "w": 300,
+      "text": "Paused: amber bar, pulsing state dot, real \"Waiting for data\" and \"Time remaining unknown\"; chunk bars hold still. Try Resume, stage, chunkCount. Tweaks: accent, motion, theme, density. Stands for the Paused state and ResumeButton. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "transfer"
+    },
+    "n_ProgressFailed": {
+      "x": 2860,
+      "y": 0,
+      "w": 300,
+      "text": "Failed: card shake, coral pulse on \"The transfer needs attention\" panel, Retry; chunks show where each range stopped. Try Retry, stage, chunkCount. Tweaks: accent, motion, theme, density. Stands for ErrorPanel and RetryStatus. The error copy is sample text; check the repository for Retry. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "transfer"
+    },
+    "n_ProgressDone": {
+      "x": 3940,
+      "y": 0,
+      "w": 300,
+      "text": "Completed: ring and check draw on with a burst; Open file and Show in folder; all 4 chunks finished. Try stage, chunkCount. Tweaks: accent, motion, theme, density. Stands for \"Download complete\". Open file and Show in folder were not found in the source on 10 Dec 2026. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "transfer"
+    },
+    "t_transfer": {
+      "x": 0,
+      "y": -300,
+      "text": "Transfer windows — The per-transfer progress window in its four states: downloading, paused, error, completed, with per-chunk progress for range downloads. Real fields from DownloadProgressWindow.xaml.",
+      "kind": "title1",
+      "maxW": 4240,
+      "page": "transfer"
+    },
+    "n_BrotherSettings": {
+      "x": 800,
+      "y": 0,
+      "w": 300,
+      "text": "Settings with a search bar that filters sections and schedules; speed schedules and size rules always apply, even with Brother Mode off, and the slowest limit wins. Also: the room timeline (any unit, seconds to years) with a live caption, speed limits, download a bit now, a Speed schedules list (2 shown here), and Speed by file size with a size-range ruler and 3 compact rules. Try search and .*, stage (Now marker), editing values, schedule switches and day chips, Add schedule, Save settings for validation. Tweaks: accent, motion, theme, density. Stands for BrotherModeDialog.xaml; the single scheduled window became a list. Example values, not defaults. Drawn 1360 tall; the real dialog would scroll. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "brother"
+    },
+    "n_BrotherSchedules": {
+      "x": 2000,
+      "y": 0,
+      "w": 300,
+      "text": "Speed schedules always apply, even with Brother Mode off; when limits overlap the slowest wins. Each row has a switch, name, start, length (seconds to hours, max 24 h), speed, Mon-Sun chips (none means every day) and remove. Movie night and Night window overlap; the slower one shows Slowest wins. The last row slides in; Add schedule adds another. Try scheduleCount (1-6), search and .*, editing, day chips, Add. Tweaks: accent, motion, theme, density. Source: Dialogs/ScheduleRow.cs and BrotherModeSettings. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "brother"
+    },
+    "n_BrotherSizeRules": {
+      "x": 3200,
+      "y": 0,
+      "w": 300,
+      "text": "Speed by file size, always applied even with Brother Mode off (slowest limit wins): search bar, hint, a log-scale ruler (0 to 100 GB) whose coloured bands animate in and show overlaps, then rules with switch, name, From size, To size or and up, speed and remove. Huge videos overlaps Big games; Big games shows Slowest wins. Try ruleCount (1-6), search and .*, units, and up, Add size rule, Save. Tweaks: accent, motion, theme, density. Source: Dialogs/SizeRuleRow.cs and BrotherModeSettings. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "brother"
+    },
+    "n_BrotherActive": {
+      "x": 4880,
+      "y": 0,
+      "w": 300,
+      "text": "Brother Mode banner with timeline, throttled rows in amber with their chunk bars, a single-connection small file marked exempt, queue search in the header. Try stage grace/limited/window, Turn off, searching. Tweaks: accent, motion, theme, density. Stands for GetSpeedLimit and the \"Brother is mad · On\" button. Check the repository for the banner and per-row limit labels. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "brother"
+    },
+    "t_brother": {
+      "x": 0,
+      "y": -300,
+      "text": "Brother Mode — Brother Mode settings with the room timeline, and the queue while the limit is active. Durations take any unit from seconds to years; speed schedules and file-size rules always apply, even with Brother Mode off, and where they overlap the slowest speed wins. Search bars keep each surface uncluttered.",
+      "kind": "title1",
+      "maxW": 5180,
+      "page": "brother"
+    },
+    "n_CommandPalette": {
+      "x": 1300,
+      "y": 0,
+      "w": 300,
+      "text": "Ctrl+Shift+F palette over the queue: actions, settings and downloads, scope chips, regex toggle with an inline error for a bad pattern. Try typing, the .* toggle, scopes, stage typing/regex/noResults. Tweaks: accent, motion, theme, density. Not in the app; needs a real command registry. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "palette"
+    },
+    "n_SettingsPanel": {
+      "x": 2680,
+      "y": 0,
+      "w": 300,
+      "text": "Settings window with a search bar that filters rows across sections, and a Startup and tray section (Start with Windows, Start minimized to the tray, Closing the window minimizes to the tray; all on). Try stage appearance/startup or the nav. Appearance settings: theme, accent, motion switch, density, language mode (English, Cantonese-style, bilingual) with live preview. Every control restyles this board. Tweaks: accent, motion, theme, density. UserSettings.cs carries motion, accent and startup values. Cantonese copy needs a native reviewer. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "palette"
+    },
+    "n_Notifications": {
+      "x": 4360,
+      "y": 0,
+      "w": 300,
+      "text": "Non-blocking notification centre and a toast stack with a countdown. Try stage centre/toasts, itemCount, dismiss and Clear all. Tweaks: accent, motion, theme, density. Stands for FooterText messages promoted to notifications; the main window source now has toasts. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "palette"
+    },
+    "t_palette": {
+      "x": 0,
+      "y": -300,
+      "text": "Palette, settings and notifications — Surfaces beyond the original window: Ctrl+Shift+F command palette with regex, a Settings window and a notification centre.",
+      "kind": "title1",
+      "maxW": 4660,
+      "page": "palette"
+    },
+    "n_SystemTray": {
+      "x": 1300,
+      "y": 0,
+      "w": 300,
+      "text": "Taskbar corner with the app icon (badge 3) in the notification area, its right-click menu (Open Download Manager, Add link…, Pause all, Resume all, Brother Mode switch, Exit), and a toast: Still running in the notification area, downloads keep going. Try stage menu/toast, clicking the tray icon and menu items. Tweaks: accent, motion, theme, density. Source: Shell/TrayIcon.cs and Shell/StartupRegistration.cs; the taskbar is a plain stand-in, not drawn Windows chrome. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "system"
+    },
+    "n_SystemCloseGuard": {
+      "x": 2400,
+      "y": 0,
+      "w": 300,
+      "text": "Close Download Manager? with 3 downloads still running, Minimize to tray (primary), Exit and stop downloads (danger), and Always minimize to tray when I close the window (checked). Try the checkbox and both buttons. Tweaks: accent, motion, theme, density. Source: Dialogs/CloseGuardDialog. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "system"
+    },
+    "t_system": {
+      "x": 0,
+      "y": -300,
+      "text": "Tray and startup — The app keeps running in the Windows notification area: tray icon with a right-click menu, a running-in-the-tray toast, a close guard while transfers run, and startup switches in Settings.",
+      "kind": "title1",
+      "maxW": 2700,
+      "page": "system"
+    },
+    "n_MachinesList": {
+      "x": 1300,
+      "y": 0,
+      "w": 300,
+      "text": "Settings list of download machines with search: This PC first and always available, then cards with type, address, status (Online, Offline, Busy, last seen), NordVPN chip on Linux and Docker machines, free disk, and Test, Edit, Remove. Try itemCount (1-7), search and .*, Test (an offline machine fails), Remove. Tweaks: accent, motion, theme, density. Types and labels follow MachineKind; source: Machines/MachinesWindow. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "machines"
+    },
+    "n_MachineEdit": {
+      "x": 2480,
+      "y": 0,
+      "w": 300,
+      "text": "Add or edit form: name, type, address (https://host:port), masked access token with a show toggle, NordVPN section only for Ubuntu, Debian and the Docker image (switch, country, uses the NordVPN token stored on that machine), Test connection with a result line. Try stage edit/add/testFailed, changing type, Test. Tweaks: accent, motion, theme, density. Fields follow DownloadMachine and MachineStatus; source: Machines/MachineEditDialog. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "machines"
+    },
+    "n_MachineTransfer": {
+      "x": 3560,
+      "y": 0,
+      "w": 300,
+      "text": "Progress window for a transfer on a download machine: chip Downloading on Media server · NordVPN Canada, stage 1 the machine downloads from the source, stage 2 copying back to D:\\Downloads; motion carries progress from stage 1 into stage 2. Try stage machine/copying/done. Tweaks: accent, motion, theme, density. Stands for RemoteTransfer (Downloading on, Copying back from). Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "machines"
+    },
+    "t_machines": {
+      "x": 0,
+      "y": -300,
+      "text": "Download machines — Other computers download for the app and copy files back: machine list, add and edit with NordVPN on Linux machines and the Docker image, and a two-stage transfer window. Source: Machines/DownloadMachine.cs and RemoteTransfer.cs.",
+      "kind": "title1",
+      "maxW": 3860,
+      "page": "machines"
+    },
+    "n_GrabberAdd": {
+      "x": 1300,
+      "y": 0,
+      "w": 300,
+      "text": "Add links panel: paste box with prose and 7 URLs, Watch clipboard, Paste from clipboard, Find links. Found links fill a list box: \"7 links found · 6 new\", search with .*, rows with checkbox, host and path, suggested file name, and an already in list tag; Select all, Select none, Add checked links. Try editing the text, ticking, search. Tweaks: accent, motion, theme, density. Source (LinkCrawler.cs, SiteRules.cs): link extraction, package names, online check, six site rules. Not supported yet per LinkCrawler.cs: container files, folder links and per-host decrypter plugins. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "grabber"
+    },
+    "n_GrabberList": {
+      "x": 2980,
+      "y": 0,
+      "w": 300,
+      "text": "LinkGrabber list: search with .*, packages (checkbox, editable name, count, size, destination with Browse, chevron) and file rows (checkbox, name, host, size, status pill, category). Bottom bar: 12 selected · 4.3 GB, Remove offline, Clear list, Download with (machine select) and Start selected now; prestart is always on; a dim line says 2 links hidden by filters · Show (LinkFilter.cs). photos-2026-12 is Prestarted and its late part 3 flies to the queue. Try stage, itemCount (packages 1-7), the machine select, ticking, collapsing, search. Tweaks: accent, motion, theme, density. Source (LinkCrawler.cs, SiteRules.cs): link extraction, package names, online check, six site rules. Not supported yet per LinkCrawler.cs: container files, folder links and per-host decrypter plugins. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "grabber"
+    },
+    "n_GrabberChecking": {
+      "x": 4660,
+      "y": 0,
+      "w": 300,
+      "text": "Online check: rows flip from Checking… to Online one after another under a \"Checking 5 of 12\" progress line; Start selected now works mid-check, and the Prestarted photos package takes its late part 3. Motion off shows the checked result. Tweaks: accent, motion, theme, density. Stands for LinkCrawler.CheckAsync (size and status per link, status detail as a tooltip). Source (LinkCrawler.cs, SiteRules.cs): link extraction, package names, online check, six site rules. Not supported yet per LinkCrawler.cs: container files, folder links and per-host decrypter plugins. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "grabber"
+    },
+    "n_GrabberPrestart": {
+      "x": 6340,
+      "y": 0,
+      "w": 300,
+      "text": "Prestart story: package lecture is Prestarted with part1 to part3 started; part4 arrives as Checking…, turns to Joined the queue, slides out of the list and a Joined the queue toast appears. Motion off holds the joined state. Prestart is always on; there is no switch. Tweaks: accent, motion, theme, density. Source: prestart in Grabber/GrabbedPackage.cs and LinkGrabberWindow. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "grabber"
+    },
+    "n_GrabberEmpty": {
+      "x": 8020,
+      "y": 0,
+      "w": 300,
+      "text": "Empty LinkGrabber: dashed drop area \"Paste or drop links here\", the hint \"Ctrl+V anywhere in the window adds links\", Watch clipboard switch and Paste from clipboard. Tweaks: accent, motion, theme, density. Drag-and-drop source is in LinkGrabberWindow; check the repository for window-wide Ctrl+V. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "grabber"
+    },
+    "t_grabber": {
+      "x": 0,
+      "y": -300,
+      "text": "LinkGrabber — JDownloader-style LinkGrabber in the app: add links from pasted text, packages grouped by host or file stem, online checks, then add or start. Source: LinkCrawler.cs (link extraction, package names, online check). Prestart is always on: selected links start while checking continues, and later parts join their started package. A new rail entry with a count badge sits between the queue filters and Brother Mode on every main-window board.",
+      "kind": "title1",
+      "maxW": 8320,
+      "page": "grabber"
+    },
+    "n_CrawlerDeep": {
+      "x": 1300,
+      "y": 0,
+      "w": 300,
+      "text": "Deep crawl: the Add links card holds a page URL with the Deep crawl pages switch (pages that are not files are searched for links to files). A crawler job row reads Looking for files on example.org/downloads · 14 found with progress; found files rise into a package, and Site rules chips mark Dropbox, Google Drive, OneDrive, Pixeldrain, GitHub release and MediaFire links. Try stage crawling/done, itemCount (1-9), Stop, the switch, search. Tweaks: accent, motion, theme, density. Source: deep crawl in LinkCrawler.cs and six rules in SiteRules.cs. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "parity"
+    },
+    "n_ExtractionSettings": {
+      "x": 2480,
+      "y": 0,
+      "w": 300,
+      "text": "Extract archives settings with search: Extract archives when a package finishes (on), Delete archives after successful extraction (off), Extract to same folder or a subfolder named after the archive, a password list with search, add, remove and masked values with a show toggle, and supported formats ZIP, 7z, RAR, TAR, GZip. Try itemCount (passwords 0-6), the switches, adding a password. Tweaks: accent, motion, theme, density. Source: Extraction/ArchiveExtractor.cs. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "parity"
+    },
+    "n_ExtractionProgress": {
+      "x": 3560,
+      "y": 0,
+      "w": 300,
+      "text": "Package window for movie (3 RAR parts downloaded): Extracting movie.part1.rar · 62% with the password from the list, then Extracted 3 files to D:\\Downloads\\Video\\movie with Open folder, or a error panel when no saved password works. Try stage extracting/done/password. Tweaks: accent, motion, theme, density. Source: Extraction/ArchiveExtractor.cs. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "parity"
+    },
+    "n_DownloadSettings": {
+      "x": 4740,
+      "y": 0,
+      "w": 300,
+      "text": "Downloads settings with search: steppers for Downloads at the same time (1-20, default 4), Chunks per file (1-20, default 4) and Per host downloads at the same time (0 = no limit), plus a Global speed limit switch with MiB/s. A live summary shows the most connections at once as a dot grid. Try the steppers, the switch, search. Tweaks: accent, motion, theme, density. Source: Downloads/DownloadLimits.cs (defaults 4 and 4). Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "parity"
+    },
+    "n_FolderWatch": {
+      "x": 800,
+      "y": 900,
+      "w": 300,
+      "text": "Folder watch settings with search: Watch a folder for .crawljob files (on), the folder with Browse, Processed jobs move to the added subfolder, an example holiday.crawljob (text, packageName, downloadFolder with a doubled backslash, autoStart, extractPasswords), and Recent jobs with their own search and Started or Added to LinkGrabber pills. Try itemCount (jobs 0-5), searches, the switch. Tweaks: accent, motion, theme, density. Source: CrawlJob.cs and Grabber/FolderWatcher.cs; format and 10-second check follow JDownloader folderwatchV2. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "parity"
+    },
+    "n_GrabberLoadFile": {
+      "x": 2480,
+      "y": 900,
+      "w": 300,
+      "text": "LinkGrabber with Load link file next to Paste from clipboard; an open-file stand-in lists .crawljob, .txt, .html and .url files; after Open, a toast says holiday.crawljob · 12 links into package Holiday photos and the new package is outlined. Try stage picker/loaded, picking files, Open. Tweaks: accent, motion, theme, density. Source: Load link file in LinkGrabberWindow; the picker is a stand-in, not the Windows dialog. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "parity"
+    },
+    "n_FilterRules": {
+      "x": 3660,
+      "y": 900,
+      "w": 300,
+      "text": "LinkGrabber filters with search: rules with switch, name, If file name or address matches (regex with .* chip) or a size condition (under or over, number, unit), action Do not add or Add unchecked, matches today, remove; presets Skip .sfv/.nfo files, Skip sample videos, Skip under 1 MB; Add rule. A broken pattern turns the rule off with a error line (itemCount 5). GrabberList shows 2 links hidden by filters · Show. Tweaks: accent, motion, theme, density. Source: LinkGrabber/LinkFilter.cs. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "parity"
+    },
+    "t_parity": {
+      "x": 0,
+      "y": -300,
+      "text": "JDownloader parity — JDownloader parity slice for the app: deep crawl of web pages with site rules, archive extraction with a password list, and download concurrency settings. As of 10 Dec 2026 the repository has source for most of them (SiteRules.cs and deep crawl in LinkCrawler.cs, ArchiveExtractor.cs, DownloadLimits.cs, CrawlJob.cs with FolderWatcher.cs, LinkFilter.cs, Load link file in LinkGrabberWindow); none is runtime verified. The .crawljob format follows JDownloader folder watch.",
+      "kind": "title1",
+      "maxW": 5040,
+      "page": "parity"
+    },
+    "n_QueueControl": {
+      "x": 1300,
+      "y": 0,
+      "w": 300,
+      "text": "Main window with a queue toolbar: Start all, Pause all, Stop all, a Stop after current downloads chip and When all finish (Do nothing, Close the app, Sleep, Hibernate, Shut down). Rows carry priority pills; a context menu is open on lecture-07 with Move to top/up/down/bottom, Priority submenu, Open folder, Copy address, Remove. Try stage normal/countdown (Shut down in 0:42 · Cancel), clicking rows, the menu, the chip. Tweaks: accent, motion, theme, density. Source: DownloadPriority, StopAfterCurrent and the when-finished action in MainWindow. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "queue"
+    },
+    "n_FileExists": {
+      "x": 2400,
+      "y": 0,
+      "w": 300,
+      "text": "File-exists dialog for D:\\Downloads\\Video\\lecture-07.mp4 (existing 412 MB vs new 412 MB) with Overwrite, Keep both (lecture-07 (2).mp4), Skip and Do this for every file; below it the settings row If a file exists: Ask, Overwrite, Keep both, Skip. Board is 680x560 to fit the strip under the 680x420 dialog. Try each choice and the settings row. Tweaks: accent, motion, theme, density. Source: Dialogs/FileExistsDialog and the FileExistsPolicy setting. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "queue"
+    },
+    "n_Checksums": {
+      "x": 3480,
+      "y": 0,
+      "w": 300,
+      "text": "Finished transfer with a Checking the file stage: SHA-256 matches lecture-07.sha256 (pill appears after the check bar fills), or a error panel CRC32 does not match release.sfv with expected and actual values and Download again, or no checksum file. Try stage verified/mismatch/none. Tweaks: accent, motion, theme, density. Source: Downloads/Checksums.cs. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "queue"
+    },
+    "n_Scheduler": {
+      "x": 4660,
+      "y": 0,
+      "w": 300,
+      "text": "Scheduler settings with search: entries with switch, time, repeat (Once, Daily, Weekdays, Weekly with a day), action (Start all, Pause all, Stop all, Set global speed limit with MiB/s, Remove speed limit, Set downloads at the same time with a number) and a live next-run line; Add entry. Try itemCount (1-6), editing times (a bad time shows a error line), search. Tweaks: accent, motion, theme, density. Source: scheduler rows in MainWindow. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "queue"
+    },
+    "t_queue": {
+      "x": 0,
+      "y": -300,
+      "text": "Queue control — Queue control for the app: start, pause and stop everything, priorities and ordering, what happens when all downloads finish, file-exists choices, checksum verification and a scheduler. As of 10 Dec 2026 the repository has source for priorities, stop after current, the when-finished action, the file-exists dialog and policy, Checksums.cs and scheduler rows; none is runtime verified.",
+      "kind": "title1",
+      "maxW": 4960,
+      "page": "queue"
+    },
+    "n_QueuePackages": {
+      "x": 1300,
+      "y": 0,
+      "w": 300,
+      "text": "Queue grouped by package: collapsible package headers (chevron, name, files done of total, total size, combined progress, combined speed, priority pill) with indented file rows; a Group by package chip in the toolbar switches to a flat file list. Try the chip, collapsing packages, itemCount (1-5). Tweaks: accent, motion, theme, density. Built in MainWindow.xaml (Group by package toggle, package headers with done count, bytes, speed, failures and a combined progress bar); headers do not collapse and show no priority pill yet. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "packages"
+    },
+    "n_Packagizer": {
+      "x": 2480,
+      "y": 0,
+      "w": 300,
+      "text": "Packagizer rules with search: each rule has a switch, name, If file name or address matches (regex with .* chip) and any of Save to folder ({package} and {host} tokens), Package name, Rename to ({name}{ext} tokens), Priority and Start automatically; presets Videos to D:\\Videos and Linux ISOs to D:\\ISO; Add rule. Try itemCount (1-3), presets, editing. Tweaks: accent, motion, theme, density. Built in Packaging/PackagizerWindow.xaml with a Try a link tester and a match-against choice; its presets are Videos, Disk images, One package per host and Episodes by season. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "packages"
+    },
+    "n_SpeedGraph": {
+      "x": 4160,
+      "y": 0,
+      "w": 300,
+      "text": "Live speed strip above the queue: last 60 s as an accent area line, 18.4 MiB/s now, a peak marker at 24.1 and a dashed global-limit line; running rows carry the same sparkline. The line streams in; motion off shows it drawn. Try stage limit/noLimit, itemCount (1-6). Tweaks: accent, motion, theme, density. Built as Theme/SpeedGraph.cs under the queue title with now and peak; rows do not carry their own sparkline yet. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "packages"
+    },
+    "n_SiteRules": {
+      "x": 5340,
+      "y": 0,
+      "w": 300,
+      "text": "Reference card for the 12 site rules with search: Dropbox, Google Drive, OneDrive, Pixeldrain, MediaFire, GitHub release, GitHub file (blob to raw.githubusercontent), GitLab file (/-/blob/ to /-/raw/), Internet Archive (details page to metadata API to the original files), Pastebin (/raw/<id>), SourceForge (downloads.sourceforge.net mirror), WeTransfer (we.tl to the transfer download API). Generic glyphs, no brand marks; each row has a Partial port pill. Tweaks: accent, motion, theme, density. Source: LinkGrabber/SiteRules.cs; runtime unverified. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "packages"
+    },
+    "t_packages": {
+      "x": 0,
+      "y": -300,
+      "text": "Packages and Packagizer — Packages in the queue, Packagizer rules, a live speed graph and the site-rule reference for the app. Site rules are in source (LinkGrabber/SiteRules.cs, 12 rules, runtime unverified). Package grouping, the Packagizer and the speed graph are in source too (runtime unverified); the boards show a few extras still to build.",
+      "kind": "title1",
+      "maxW": 5640,
+      "page": "packages"
+    },
+    "n_StudioMain": {
+      "x": 1300,
+      "y": 0,
+      "w": 300,
+      "text": "Link file studio: jobs column (search with .*, add, duplicate, up, down, remove) with Holiday photos (3 links, auto start) and Linux ISOs (2 links); editor with Links, Package name, File name, Download folder with Browse, Comment, Archive passwords and four switches; preview with Copy, a 5-format select, a note and the JSON crawljob. Footer: status, Send to LinkGrabber, Save to watch folder, Save as. Try format, jobCount (1-4), editing, the job buttons. Tweaks: accent, motion, theme, density. Source: Studio/LinkFileStudioWindow and LinkFileWriter.cs; runtime unverified. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "studio"
+    },
+    "n_StudioProperties": {
+      "x": 2980,
+      "y": 0,
+      "w": 300,
+      "text": "Same studio with Crawljob key=value selected: each job is a block starting with text=, links share one line, and backslashes in downloadFolder are doubled (D:\\\\Photos\\\\Holiday 2026). Tweaks: accent, motion, theme, density, format, jobCount. Source: Studio/LinkFileStudioWindow and LinkFileWriter.cs; runtime unverified. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "studio"
+    },
+    "n_StudioShortcut": {
+      "x": 4660,
+      "y": 0,
+      "w": 300,
+      "text": "Internet shortcut (.url) selected with one job of 3 links: the preview holds only the first address and the note says 2 other links are left out. Tweaks: accent, motion, theme, density, format, jobCount. Source: Studio/LinkFileStudioWindow and LinkFileWriter.cs; runtime unverified. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "studio"
+    },
+    "n_StudioProblem": {
+      "x": 6340,
+      "y": 0,
+      "w": 300,
+      "text": "A job whose text holds no link: warm dot in the jobs list, a warm No link found line under Links, and saving shakes the status Add at least one link first. Try stage normal/problem/saved and pasting a link to clear it. Tweaks: accent, motion, theme, density, format, jobCount. Source: Studio/LinkFileStudioWindow and LinkFileWriter.cs; runtime unverified. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "studio"
+    },
+    "n_StudioSaved": {
+      "x": 8020,
+      "y": 0,
+      "w": 300,
+      "text": "After Save to watch folder: the status reads Saved to the watch folder as Holiday-photos-20261210-110412.crawljob. The LinkGrabber picks it up within a few seconds. Tweaks: accent, motion, theme, density, format, jobCount, stage. Source: Studio/LinkFileStudioWindow and LinkFileWriter.cs; runtime unverified. Design board; Windows runtime unverified.",
+      "fill": "teal",
+      "page": "studio"
+    },
+    "t_studio": {
+      "x": 0,
+      "y": -300,
+      "text": "Link file studio — Link file studio builds .crawljob and link files from jobs. It is in source (Studio/LinkFileStudioWindow, StudioJob.cs, LinkGrabber/LinkFileWriter.cs, docs/features/downloads/link-file-studio.md) and builds in CI; runtime and JDownloader round trips are unverified. The boards follow the real three-column layout.",
+      "kind": "title1",
+      "maxW": 8320,
+      "page": "studio"
+    },
+    "n_SiteHome": {
+      "x": 1480,
+      "y": 0,
+      "w": 300,
+      "text": "Guides home filling the page: hero, delivery callout, status strip, task cards, walkthrough rail. Try ticking steps, Reset, the .* toggle, theme button. Tweaks: accent, motion, theme, density. Stands for pageHome() in site/app.js. Design only; the website is not deployed or checked.",
+      "fill": "teal",
+      "page": "site"
+    },
+    "n_SiteGuide": {
+      "x": 3340,
+      "y": 0,
+      "w": 300,
+      "text": "Capture from Chrome article: numbered capture path with a drawing line, recovery, On this page, checklist with two steps done. Try the checklist. Tweaks: accent, motion, theme, density. Stands for the capture route in app.js. Build and install remain pending; design only.",
+      "fill": "teal",
+      "page": "site"
+    },
+    "n_SiteFeatures": {
+      "x": 5200,
+      "y": 0,
+      "w": 300,
+      "text": "Feature status table with state pills (unverified, partial, unbuilt) and a counted legend; search filters rows, .* switches to pattern. Try itemCount (3-13) and searching. Tweaks: accent, motion, theme, density. Rows copied from featureRows in app.js; no row is marked complete. Design only.",
+      "fill": "teal",
+      "page": "site"
+    },
+    "n_SiteSettings": {
+      "x": 7060,
+      "y": 0,
+      "w": 300,
+      "text": "Guide settings: theme, accent, shell language, text size, six attention switches including Motion, reset. Controls restyle the board. Tweaks: accent, motion, theme, density. Stands for pageSettings() in app.js; accent is new. These settings do not configure the app. Design only.",
+      "fill": "teal",
+      "page": "site"
+    },
+    "n_SitePhone": {
+      "x": 430,
+      "y": 1020,
+      "w": 300,
+      "text": "Mobile home at 390 wide: collapsed nav behind the menu button, hero, callout, task cards, walkthrough pill. Try the menu (or stage navOpen) and the pill. Tweaks: accent, motion, theme, density. The current styles.css has no designed phone layout; this is proposed. Design only.",
+      "fill": "teal",
+      "page": "site"
+    },
+    "t_site": {
+      "x": 0,
+      "y": -300,
+      "text": "Documentation website — Redesign of the guides website (site/index.html, styles.css, app.js): left rail with regex search, top bar with tabs, right walkthrough rail. Desktop and mobile layouts.",
+      "kind": "title1",
+      "maxW": 7360,
+      "page": "site"
+    }
+  },
+  "designSystems": []
 }
