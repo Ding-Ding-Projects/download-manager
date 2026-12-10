@@ -5,5 +5,6 @@
 | [Captured downloads and separate dialogs](capture-and-dialogs.md) | Review a captured browser download, choose its destination, and follow the transfer in its own window. |
 | [Brother Mode and scheduled limits](brother-mode.md) | Limit a transfer for a period, defer remaining bytes, and exempt small files. |
 | [Restore the download queue](queue-persistence.md) | Recover saved queue state and continue an interrupted transfer from its partial file. |
+| [Multi-connection downloads](multi-connection.md) | Use validated HTTP byte ranges, resumable segment files, aggregate progress, and a single-connection fallback. |
 
 These articles document the requested behavior and current delivery gaps. They are not built-surface verification.

@@ -13,6 +13,11 @@ public sealed class DownloadCoordinator : IDisposable
         AutomaticDecompression = DecompressionMethods.All,
         PooledConnectionLifetime = TimeSpan.FromMinutes(10)
     });
+    private static readonly HttpClient RangeClient = new(new SocketsHttpHandler
+    {
+        AutomaticDecompression = DecompressionMethods.None,
+        PooledConnectionLifetime = TimeSpan.FromMinutes(10)
+    });
 
     private readonly Dictionary<Guid, TransferControl> _controls = [];
     private readonly SemaphoreSlim _slotGate = new(4, 4);
@@ -115,6 +120,23 @@ public sealed class DownloadCoordinator : IDisposable
             item.State = DownloadState.Downloading;
             _ = PersistAsync();
             Directory.CreateDirectory(Path.GetDirectoryName(item.Destination)!);
+            var segmented = new SegmentedDownloadTransfer(RangeClient, item, BrotherMode,
+                BrotherModeStartedAt, control.Token, control.WaitIfPausedAsync,
+                value => item.TotalBytes = value,
+                value => item.ReceivedBytes = value,
+                value => item.BytesPerSecond = value,
+                () => _ = PersistAsync());
+            if (await segmented.TryRunAsync().ConfigureAwait(false))
+            {
+                item.TotalBytes = segmented.TotalBytes;
+                item.ReceivedBytes = segmented.ReceivedBytes;
+                item.BytesPerSecond = 0;
+                item.State = DownloadState.Completed;
+                _ = PersistAsync();
+                return;
+            }
+            item.TotalBytes = null;
+
             var existing = File.Exists(temporaryPath) ? new FileInfo(temporaryPath).Length : 0;
             using var response = await SendResumeAwareAsync(item, existing, control.Token, value => existing = value).ConfigureAwait(false);
             response.EnsureSuccessStatusCode();
