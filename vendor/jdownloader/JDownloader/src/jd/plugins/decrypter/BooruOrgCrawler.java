@@ -1,0 +1,154 @@
+//jDownloader - Downloadmanager
+//Copyright (C) 2009  JD-Team support@jdownloader.org
+//
+//This program is free software: you can redistribute it and/or modify
+//it under the terms of the GNU General Public License as published by
+//the Free Software Foundation, either version 3 of the License, or
+//(at your option) any later version.
+//
+//This program is distributed in the hope that it will be useful,
+//but WITHOUT ANY WARRANTY; without even the implied warranty of
+//MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+//GNU General Public License for more details.
+//
+//You should have received a copy of the GNU General Public License
+//along with this program.  If not, see <http://www.gnu.org/licenses/>.
+package jd.plugins.decrypter;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import org.appwork.utils.parser.UrlQuery;
+import org.jdownloader.plugins.components.config.BooruOrgConfig;
+
+import jd.PluginWrapper;
+import jd.controlling.ProgressController;
+import jd.nutils.encoding.Encoding;
+import jd.plugins.CryptedLink;
+import jd.plugins.DecrypterPlugin;
+import jd.plugins.DownloadLink;
+import jd.plugins.FilePackage;
+import jd.plugins.LinkStatus;
+import jd.plugins.PluginException;
+import jd.plugins.PluginForDecrypt;
+import jd.plugins.components.SiteType.SiteTemplate;
+
+@DecrypterPlugin(revision = "$Revision: 53284 $", interfaceVersion = 3, names = {}, urls = {})
+public class BooruOrgCrawler extends PluginForDecrypt {
+    public BooruOrgCrawler(PluginWrapper wrapper) {
+        super(wrapper);
+    }
+
+    public static List<String[]> getPluginDomains() {
+        final List<String[]> ret = new ArrayList<String[]>();
+        // each entry in List<String[]> will result in one PluginForHost, Plugin.getHost() will return String[0]->main domain
+        ret.add(new String[] { "tbib.org" });
+        ret.add(new String[] { "booru.org" });
+        ret.add(new String[] { "safebooru.org" });
+        return ret;
+    }
+
+    public static String[] getAnnotationNames() {
+        return buildAnnotationNames(getPluginDomains());
+    }
+
+    @Override
+    public String[] siteSupportedNames() {
+        return buildSupportedNames(getPluginDomains());
+    }
+
+    public static String[] getAnnotationUrls() {
+        final List<String> ret = new ArrayList<String>();
+        for (final String[] domains : getPluginDomains()) {
+            ret.add("https?://(?:\\w+\\.)?" + buildHostsPatternPart(domains) + "/.*?index\\.php\\?page=post\\&s=list\\&tags=[A-Za-z0-9_\\-]+");
+        }
+        return ret.toArray(new String[0]);
+    }
+
+    public ArrayList<DownloadLink> decryptIt(CryptedLink param, ProgressController progress) throws Exception {
+        final ArrayList<DownloadLink> ret = new ArrayList<DownloadLink>();
+        final String contenturl = param.getCryptedUrl();
+        br.getPage(contenturl);
+        if (br.getHttpConnection().getResponseCode() == 404) {
+            throw new PluginException(LinkStatus.ERROR_PLUGIN_DEFECT);
+        } else if (br.containsHTML(">\\s*Nobody here but us chickens|Check your blacklist")) {
+            /* E.g. https://safebooru.org/index.php?page=post&s=list&tags=tag_that_doesnt_exist */
+            throw new PluginException(LinkStatus.ERROR_FILE_NOT_FOUND);
+        }
+        final UrlQuery query = UrlQuery.parse(contenturl);
+        final String fpName = query.get("tags");
+        final FilePackage fp = FilePackage.getInstance();
+        fp.setName(Encoding.htmlDecode(fpName).trim());
+        final String url_part = contenturl;
+        int page_counter = 1;
+        int offset = 0;
+        final int max_entries_per_page = 20;
+        int entries_per_page_current = 0;
+        final Set<String> dupes = new HashSet<String>();
+        pagination: do {
+            logger.info("Decrypting: " + this.br.getURL());
+            final String[] linkids = br.getRegex("id=\"p(\\d+)\"").getColumn(0);
+            if (linkids == null || linkids.length == 0) {
+                logger.warning("Decrypter might be broken for link: " + contenturl);
+                break;
+            }
+            entries_per_page_current = linkids.length;
+            int numberofNewItemsThisPage = 0;
+            for (final String linkid : linkids) {
+                if (!dupes.add(linkid)) {
+                    continue;
+                }
+                final String url = br.getURL("index.php?page=post&s=view&id=" + linkid).toExternalForm();
+                final DownloadLink link = createDownloadlink(url);
+                link.setLinkID(linkid);
+                link.setAvailable(true);
+                link.setName(linkid + ".jpeg");
+                link._setFilePackage(fp);
+                ret.add(link);
+                distribute(link);
+                offset++;
+                numberofNewItemsThisPage++;
+            }
+            if (this.isAbort()) {
+                logger.info("Decryption aborted by user");
+                break pagination;
+            } else if (numberofNewItemsThisPage == 0) {
+                logger.info("Stopping because: Failed to find any new items on current page");
+                break pagination;
+            }
+            /* Continue to next page */
+            page_counter++;
+            /* Wait some time between pagination requests to avoid running into the rate limit. */
+            final int waitSeconds = get(this.getConfigInterface()).getPaginationWaitSeconds();
+            if (waitSeconds > 0) {
+                this.sleep(waitSeconds * 1000l, param);
+            }
+            this.br.getPage(url_part + "&pid=" + offset);
+            if (this.br.containsHTML("You are viewing an advertisement")) {
+                this.br.getPage(url_part + "&pid=" + offset);
+            }
+        } while (entries_per_page_current >= max_entries_per_page);
+        if (ret.isEmpty()) {
+            throw new PluginException(LinkStatus.ERROR_PLUGIN_DEFECT);
+        }
+        return ret;
+    }
+
+    @Override
+    public Class<? extends BooruOrgConfig> getConfigInterface() {
+        return BooruOrgConfig.class;
+    }
+
+    @Override
+    public SiteTemplate siteTemplateType() {
+        return SiteTemplate.Danbooru;
+    }
+
+    @Override
+    public int getMaxConcurrentProcessingInstances() {
+        /* 2026-09-01: Try to avoid rate limit */
+        return 1;
+    }
+}

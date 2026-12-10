@@ -1,0 +1,219 @@
+//jDownloader - Downloadmanager
+//Copyright (C) 2013  JD-Team support@jdownloader.org
+//
+//This program is free software: you can redistribute it and/or modify
+//it under the terms of the GNU General Public License as published by
+//the Free Software Foundation, either version 3 of the License, or
+//(at your option) any later version.
+//
+//This program is distributed in the hope that it will be useful,
+//but WITHOUT ANY WARRANTY; without even the implied warranty of
+//MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+//GNU General Public License for more details.
+//
+//You should have received a copy of the GNU General Public License
+//along with this program.  If not, see <http://www.gnu.org/licenses/>.
+package jd.plugins.hoster;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.regex.Pattern;
+
+import org.jdownloader.plugins.components.XFileSharingProBasic;
+
+import jd.PluginWrapper;
+import jd.controlling.AccountController;
+import jd.http.Browser;
+import jd.parser.Regex;
+import jd.plugins.Account;
+import jd.plugins.Account.AccountType;
+import jd.plugins.DownloadLink;
+import jd.plugins.DownloadLink.AvailableStatus;
+import jd.plugins.HostPlugin;
+import jd.plugins.PluginException;
+
+@HostPlugin(revision = "$Revision: 53873 $", interfaceVersion = 3, names = {}, urls = {})
+public class TerabytezOrg extends XFileSharingProBasic {
+    public TerabytezOrg(final PluginWrapper wrapper) {
+        super(wrapper);
+        this.enablePremium(super.getPurchasePremiumURL());
+    }
+
+    /**
+     * DEV NOTES XfileSharingProBasic Version SEE SUPER-CLASS<br />
+     * mods: See overridden functions<br />
+     * limit-info:<br />
+     * captchatype-info: 2023-12-04: null <br />
+     * other:<br />
+     */
+    public static List<String[]> getPluginDomains() {
+        final List<String[]> ret = new ArrayList<String[]>();
+        // each entry in List<String[]> will result in one PluginForHost, Plugin.getHost() will return String[0]->main domain
+        ret.add(new String[] { "terabytez.org" });
+        return ret;
+    }
+
+    public static String[] getAnnotationNames() {
+        return buildAnnotationNames(getPluginDomains());
+    }
+
+    @Override
+    public String[] siteSupportedNames() {
+        return buildSupportedNames(getPluginDomains());
+    }
+
+    public static String[] getAnnotationUrls() {
+        return XFileSharingProBasic.buildAnnotationUrls(getPluginDomains());
+    }
+
+    /** Pattern of their old YetiShare links. */
+    final Pattern PATTERN_OLD = Pattern.compile("https?://[^/]+/([a-f0-9]{16})(/([^/]+))?", Pattern.CASE_INSENSITIVE);
+
+    @Override
+    public boolean isResumeable(final DownloadLink link, final Account account) {
+        final AccountType type = account != null ? account.getType() : null;
+        if (AccountType.FREE.equals(type)) {
+            /* Free Account */
+            return true;
+        } else if (AccountType.PREMIUM.equals(type) || AccountType.LIFETIME.equals(type)) {
+            /* Premium account */
+            return true;
+        } else {
+            /* Free(anonymous) and unknown account type */
+            return true;
+        }
+    }
+
+    @Override
+    public int getMaxChunks(final Account account) {
+        final AccountType type = account != null ? account.getType() : null;
+        if (AccountType.FREE.equals(type)) {
+            /* Free Account */
+            return 1;
+        } else if (AccountType.PREMIUM.equals(type) || AccountType.LIFETIME.equals(type)) {
+            /* Premium account */
+            return 1;
+        } else {
+            /* Free(anonymous) and unknown account type */
+            return 1;
+        }
+    }
+
+    @Override
+    public int getMaxSimultaneousFreeAnonymousDownloads() {
+        return 1;
+    }
+
+    @Override
+    public int getMaxSimultaneousFreeAccountDownloads() {
+        return 1;
+    }
+
+    @Override
+    public int getMaxSimultanPremiumDownloadNum() {
+        return -1;
+    }
+
+    @Override
+    public String[] scanInfo(final String html, final String[] fileInfo) {
+        /* 2023-12-04 */
+        super.scanInfo(html, fileInfo);
+        /* 2026-11-03 */
+        final String betterFilesize = br.getRegex("<span>Size\\s*<b>(\\d+[^<]+)</b>").getMatch(0);
+        if (betterFilesize != null) {
+            fileInfo[1] = betterFilesize;
+        }
+        String betterFilename = new Regex(html, "class=\"name\"[^>]*>\\s*<h4>([^<]+)</h4>").getMatch(0);
+        if (betterFilename != null) {
+            fileInfo[0] = betterFilename;
+            return fileInfo;
+        }
+        /* 2026-11-03: New and for premium users: special source with non-truncated filename. */
+        betterFilename = new Regex(html, "class=\"name\">\\s*<\\!--<h4>([^<]+)</h4>").getMatch(0);
+        if (betterFilename != null) {
+            fileInfo[0] = betterFilename;
+        }
+        return fileInfo;
+    }
+
+    private final String PROPERTY_XFS_FUID = "xfs_fuid";
+
+    @Override
+    public AvailableStatus requestFileInformationWebsite(final DownloadLink link, final Account account) throws Exception {
+        final AvailableStatus status = super.requestFileInformationWebsite(link, account);
+        specialLegacyHandlingYetiToXFS(br, link);
+        return status;
+    }
+
+    private void specialLegacyHandlingYetiToXFS(final Browser br, final DownloadLink link) {
+        if (link.hasProperty(PROPERTY_XFS_FUID)) {
+            return;
+        }
+        if (!new Regex(link.getPluginPatternMatcher(), PATTERN_OLD).patternFind()) {
+            return;
+        }
+        final String xfs_fuid = new Regex(br.getURL(), "(?:/|=)([a-z0-9]{12})$").getMatch(0);
+        if (xfs_fuid != null) {
+            link.setProperty(PROPERTY_XFS_FUID, xfs_fuid);
+        }
+    }
+
+    @Override
+    public AvailableStatus requestFileInformationWebsiteMassLinkcheckerSingle(final Browser br, final Account account, final DownloadLink link) throws IOException, PluginException {
+        final String xfs_fuid = link.getStringProperty(PROPERTY_XFS_FUID);
+        if (new Regex(link.getPluginPatternMatcher(), PATTERN_OLD).patternFind() && xfs_fuid == null) {
+            /* Mass-linkchecker can't be used for older links && when new XFS unique fileID is not known. */
+            return AvailableStatus.UNCHECKED;
+        } else {
+            return super.requestFileInformationWebsiteMassLinkcheckerSingle(br, account, link);
+        }
+    }
+
+    @Override
+    protected boolean supports_availablecheck_filename_abuse() {
+        // now requires being logged in
+        return AccountController.getInstance().getValidAccount(this) != null;
+    }
+
+    @Override
+    protected boolean supports_availablecheck_alt() {
+        // now requires being logged in
+        return AccountController.getInstance().getValidAccount(this) != null;
+    }
+
+    @Override
+    protected String getFUID(final String url, URL_TYPE type) {
+        final Regex type_old = new Regex(url, PATTERN_OLD);
+        if (type_old.patternFind()) {
+            return type_old.getMatch(0);
+        } else {
+            return super.getFUID(url, type);
+        }
+    }
+
+    @Override
+    public String getFUIDFromURL(final DownloadLink link) {
+        final String xfs_fuid = link.getStringProperty(PROPERTY_XFS_FUID);
+        if (xfs_fuid != null) {
+            return xfs_fuid;
+        } else {
+            final URL_TYPE type = getURLType(link);
+            return getFUID(link, type);
+        }
+    }
+
+    @Override
+    protected String getContentURL(final DownloadLink link) {
+        final String url = super.getContentURL(link);
+        final String url_without_filename = new Regex(url, "^(https?://[^/]+/[a-z0-9]{12})").getMatch(0);
+        if (url_without_filename != null) {
+            /**
+             * 2025-08-12: Small workaround to allow "massLinkcheckerWebsite" to work, else it may fail with error "Filename don't match!".
+             * More details: https://board.jdownloader.org/showthread.php?p=550013#post550013
+             */
+            return url_without_filename;
+        }
+        return url;
+    }
+}

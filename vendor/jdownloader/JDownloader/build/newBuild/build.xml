@@ -1,0 +1,576 @@
+<project default="all" basedir=".">
+	<!-- Dependencies -->
+	<property name="dep.awu" value="../AppWorkUtils" />
+	<property name="dep.jdc" value="../JDClosed" />
+	<property name="dep.serveroptions" value="../JDownloaderServerOptions" />
+	<property name="dep.browser" value="../JDBrowser" />
+	<property name="dep.updateclient" value="../UpdateClientV2" />
+	<property name="dep.jdupdateclient" value="../JDownloaderUpdater" />
+	<property name="dep.myjd" value="../MyJDownloaderClient" />
+	<property name="debug" value="true" />
+
+
+
+	<property name="working" value="update" />
+
+	<property name="cls" value="${working}/bin" />
+	<property name="dist" value="${working}/dist" />
+	<property name="res" value="ressourcen" />
+	<property name="pluginres" value="${dist}/pluginressourcen" />
+
+
+
+	<path id="classpath">
+		<fileset dir="${cls}" />
+
+		<fileset dir="${res}/libs" includes="**/*.jar" />
+		<fileset dir="${res}/libs_ext" includes="**/*.jar" />
+		<!-- Dependencies -->
+		<fileset dir="${dep.awu}/libs" includes="**/*.jar" />
+		<fileset dir="${dep.jdc}/libs" includes="**/*.jar" />
+		<fileset dir="${dep.browser}/libs" includes="**/*.jar" />
+		<fileset dir="${dep.updateclient}/libs" includes="**/*.jar" />
+
+
+	</path>
+
+	<!-- Deletes the old build -->
+	<target name="clean">
+
+		<delete dir="${working}/bin" />
+		<delete dir="${dist}" />
+		<mkdir dir="${dist}" />
+		<mkdir dir="${working}" />
+	</target>
+
+	<!-- Compiles the code -->
+	<target name="compile" depends="clean">
+		<property name="jvm_target" value="1.8" />
+		<property name="jvm_source" value="1.8" />
+		<mkdir dir="${cls}" />
+
+		<!-- Build dependencies -->
+
+		<javac srcdir="${dep.awu}/src" excludes="**/test/**,**/tests/**,**/testframework/**,**/ide/**" verbose="false" debug="${debug}" destdir="${cls}" encoding="UTF-8" source="${jvm_source}" target="${jvm_target}" includeantruntime="false">
+			<classpath refid="classpath" />
+
+		</javac>
+
+		<javac srcdir="${dep.myjd}/src" excludes="**/test/**,**/tests/**,**/ide/**" verbose="false" debug="${debug}" destdir="${cls}" encoding="UTF-8" source="${jvm_source}" target="${jvm_target}" includeantruntime="false">
+			<classpath refid="classpath" />
+
+		</javac>
+
+		<javac srcdir="${dep.browser}/src" excludes="**/test/**,**/tests/**,**/ide/**" debug="${debug}" verbose="false" destdir="${cls}" encoding="UTF-8" source="${jvm_source}" target="${jvm_target}" includeantruntime="false">
+			<classpath refid="classpath" />
+
+		</javac>
+
+
+
+		<javac srcdir="${dep.updateclient}/src" excludes="**/test/**,**/tests/**,**/ide/**" verbose="false" debug="${debug}" destdir="${cls}" encoding="UTF-8" source="${jvm_source}" target="${jvm_target}" includeantruntime="false">
+			<classpath refid="classpath" />
+
+
+		</javac>
+
+		<javac srcdir="src" debug="${debug}" verbose="false" excludes="jd/utils/dev/*,org/jdownloader/extensions/langfileeditor/**/*,org/jdownloader/extensions/remoteserv/**/*,**/test/**,**/tests/**,**/ide/**" destdir="${cls}" encoding="UTF-8" source="${jvm_source}" target="${jvm_target}" includeantruntime="false">
+			<classpath refid="classpath" />
+			<compilerarg line="-proc:none" />
+
+		</javac>
+		<javac srcdir="${dep.jdupdateclient}/src" excludes="**/test/**,**/tests/**,**/ide/**" debug="${debug}" destdir="${cls}" encoding="UTF-8" source="${jvm_source}" target="${jvm_target}" includeantruntime="false">
+			<classpath refid="classpath" />
+
+		</javac>
+
+		<javac srcdir="${dep.jdc}/src" debug="${debug}" verbose="false" excludes="**/test/**,**/tests/**,**/ide/**" destdir="${cls}" encoding="UTF-8" source="${jvm_source}" target="${jvm_target}" includeantruntime="false">
+			<classpath refid="classpath" />
+		</javac>
+		<echo message="Finished." />
+
+
+
+
+
+	</target>
+
+
+
+	<!-- Copies all the additional ressources  -->
+	<target name="copy_res" depends="clean">
+		<copy todir="${dist}/jd">
+			<fileset dir="${res}/jd" includes="**/*" />
+		</copy>
+
+		<copy todir="${dist}/libs">
+			<fileset dir="${dep.jdc}/libs" includes="**/*">
+				<exclude name="**/*.info" />
+			</fileset>
+		</copy>
+		<copy todir="${dist}/libs">
+			<fileset dir="${res}/libs" includes="**/*">
+				<!-- embedded into JDownloader.jar -->
+				<exclude name="proxyVole.jar" />
+				<exclude name="jna.jar" />
+				<exclude name="jna_platform.jar" />
+				<exclude name="**/*.info" />
+			</fileset>
+		</copy>
+		<copy todir="${dist}/libs">
+			<fileset dir="${dep.awu}/libs" includes="**/*.jar">
+				<exclude name="miglayout.jar" />
+				<exclude name="miglayout-core.jar" />
+				<exclude name="**/*.info" />
+			</fileset>
+		</copy>
+		<copy todir="${dist}/libs">
+			<fileset dir="${dep.browser}/libs" includes="**/*.jar">
+				<exclude name="**/*.info" />
+			</fileset>
+		</copy>
+
+		<copy todir="${dist}/themes/standard/org/jdownloader/">
+			<fileset dir="${dep.awu}/themes/themes/standard/org/appwork/" includes="**/*">
+				<exclude name="**/*.psd" />
+				<exclude name="**/*.pnd" />
+			</fileset>
+		</copy>
+
+		<copy todir="${dist}" overwrite="true">
+			<fileset dir="themes" includes="**/*">
+				<exclude name="**/*.psd" />
+				<exclude name="**/*.pnd" />
+			</fileset>
+		</copy>
+
+		<copy todir="${dist}/licenses">
+			<fileset dir="${dep.awu}/libs/" includes="**/*.info" />
+			<fileset dir="${dep.awu}/libs/" includes="**/*.license" />
+			<fileset dir="${dep.jdc}/libs/" includes="**/*.info" />
+			<fileset dir="${dep.browser}/libs/" includes="**/*.info" />
+			<fileset dir="${res}/licenses" includes="**/*" />
+			<fileset dir="${res}/libs/" includes="**/*.info" />
+		</copy>
+		<!-- JNA ships its license only in META-INF, which is dropped when it is embedded into JDownloader.jar -->
+		<copy todir="${dist}/licenses/jna">
+			<zipfileset src="${res}/libs/jna.jar" includes="META-INF/LICENSE,META-INF/AL2.0,META-INF/LGPL2.1" />
+			<mapper type="flatten" />
+		</copy>
+
+		<copy todir="${dist}/tools">
+			<fileset dir="${res}/tools" includes="**/*" />
+		</copy>
+		<copy todir="${dist}" overwrite="true">
+			<fileset dir="${dep.serveroptions}">
+				<include name="**/*.serverOptions" />
+				<include name="**/*.clientOptions" />
+			</fileset>
+		</copy>
+		<copy todir="${dist}">
+			<fileset dir="${res}" includes="*.html, *.txt, *.exe, *.bat, *.properties" />
+		</copy>
+
+		<mkdir dir="${dist}/java" />
+		<mkdir dir="${dist}/tmp" />
+
+
+
+		<mkdir dir="${dist}/translations" />
+
+		<copy todir="${dist}/translations">
+			<fileset dir="${dep.awu}/src" includes="**/*.lng" />
+			<fileset dir="${dep.updateclient}/src" includes="**/*.lng" />
+			<fileset dir="${dep.browser}/src" includes="**/*.lng" />
+			<fileset dir="src" includes="**/*.lng" />
+		</copy>
+		<copy todir="${dist}">
+
+			<fileset dir="translations" includes="**/*.lng" />
+
+		</copy>
+
+	</target>
+
+	<!-- Make the default jar -->
+	<target name="jarMain">
+		<mkdir dir="${dist}/libs" />
+		<manifest file="${dist}/Manifest.MF">
+			<attribute name="Created-By" value="Appwork GmbH and JDownloader Community" />
+		</manifest>		
+		<jar duplicate="fail" file="${dist}/libs/JDGUI.jar" manifest="${dist}/Manifest.MF">
+			<fileset dir="${cls}">
+				<include name="jd/gui/**" />
+			</fileset>
+		</jar>
+		<jar duplicate="fail" file="${dist}/libs/JAntiCaptcha.jar" manifest="${dist}/Manifest.MF">
+			<fileset dir="${cls}">
+				<include name="jd/captcha/**" />
+				<exclude name="jd/captcha/methods/**" />
+			</fileset>
+		</jar>
+		<jar duplicate="fail" file="${dist}/libs/cons.jar" manifest="${dist}/Manifest.MF">
+			<fileset dir="${cls}">
+				<include name="org/jdownloader/container/**/*" />
+			</fileset>
+		</jar>
+
+		<!--laf-->
+
+		<jar duplicate="fail" file="${dist}/libs/laf/syntheticaJDCustom.jar" manifest="${dist}/Manifest.MF">
+
+			<fileset dir="${cls}">
+				<include name="org/jdownloader/gui/laf/**/*" />
+				<exclude name="org/jdownloader/gui/laf/plain/**/*" />
+			</fileset>
+
+			<fileset dir="src">
+				<include name="org/jdownloader/gui/laf/**/*" />
+				<exclude name="org/jdownloader/gui/laf/plain/**/*" />
+				<exclude name="**/*.java" />
+			</fileset>
+
+		</jar>
+
+		<jar duplicate="fail" file="${dist}/libs/laf/syntheticaJDPlain.jar" manifest="${dist}/Manifest.MF">
+
+			<fileset dir="${cls}">
+
+
+				<include name="org/jdownloader/gui/laf/plain/**/*" />
+			</fileset>
+
+			<fileset dir="src">
+
+				<include name="org/jdownloader/gui/laf/plain/**/*" />
+				<exclude name="**/*.java" />
+			</fileset>
+
+		</jar>
+
+
+
+		<delete file="${dist}/Manifest.MF" failonerror="true" />
+		<pathconvert pathsep=" " dirsep="/" property="class-path">
+			<path>
+				<fileset dir="${dist}/libs" includes="**/*.jar" />
+			</path>
+			<mapper type="regexp" from="[\\/]dist[\\/](libs[\\/].*)" to="\1" />
+
+		</pathconvert>
+		<pathconvert pathsep=" " dirsep="/" property="class-path-extensions">
+			<path>
+				<fileset dir="${dist}/extensions" includes="**/*.jar" />
+			</path>
+			<mapper type="regexp" from="[\\/]dist[\\/](extensions[\\/].*)" to="\1" />
+		</pathconvert>
+		<echo message="ClassPath ${class-path}  ${class-path-extensions}" />
+		<!-- Core.jar manifest. Core.jar is never started directly, so no Main-Class. -->
+		<manifest file="${dist}/Manifest.MF">
+			<attribute name="Created-By" value="Appwork GmbH and JDownloader Community" />
+			<!-- plugins that serialize own classes have to be put in the classpath -->
+			<!-- <attribute name="Class-Path" value="JDownloader.jar ${class-path} ${class-path-extensions}" /> -->
+
+		</manifest>
+		<!--CORE-->
+
+		<jar duplicate="fail" file="${dist}/Core.jar" manifest="${dist}/Manifest.MF">
+
+			<fileset dir="${cls}">
+				<include name="**/*.class" />
+				<include name="**/*.txt" />
+				<include name="**/*.dat" />
+
+				<exclude name="jd/controlling/reconnect/plugins/*/**/*" />
+				<exclude name="jd/captcha/**" />
+				<exclude name="org/appwork/**/*" />
+				<exclude name="org/jdownloader/gui/laf/**/*" />
+				<exclude name="org/jdownloader/update/**/*" />
+				<exclude name="org/jdownloader/launcher/**/*" />
+				<exclude name="org/jdownloader/uninstaller/**/*" />
+				<exclude name="org/jdownloader/installer/**/*" />
+				<exclude name="jd/gui/**" />
+				<exclude name="com/fastcgi/**" />
+				<exclude name="org/jdownloader/container/**/*" />
+				<exclude name="org/jdownloader/updatev2/**/*" />
+
+				<exclude name="jd/http/**" />
+				<exclude name="jd/plugins/hoster/**" />			
+				<exclude name="jd/plugins/decrypter/**" />
+				<exclude name="org/jdownloader/extensions/*/**/*" />
+				<exclude name="jd/utils/dev/**" />
+				<exclude name="tests/**" />
+				<exclude name="**/test/**" />
+			</fileset>
+			<fileset dir="src">
+				<include name="**/*.js" />
+				<include name="**/*.html" />
+				<include name="**/*.css" />
+				<include name="org/jdownloader/captcha/v2/challenge/recaptcha/v2/example/*.jpg" />
+				<include name="org/jdownloader/captcha/v2/solver/browser/html/**/*" />
+
+			</fileset>
+
+			<fileset dir="${dep.jdc}/src">
+				<include name="**/*.js" />
+				<include name="**/*.html" />
+				<include name="**/*.css" />
+				<include name="org/jdownloader/captcha/v2/solver/browser/html/**/*" />
+
+			</fileset>			
+			<!--
+			<fileset dir="${dep.updateclient}/src">
+				<include name="**/*.lng" />
+				<include name="**/*.png" />
+			</fileset>
+-->
+
+
+			<fileset dir="${res}">
+				<include name="*.properties" />
+				<exclude name="jd/captcha/methods" />
+			</fileset>
+		</jar>
+		<delete file="${dist}/Manifest.MF" failonerror="true" />
+		<delete file="${working}/version.nfo" failonerror="true" />
+		<echo file="${working}/version.nfo">${updateclient.revision}</echo>
+
+		<pathconvert pathsep="${line.separator}" dirsep="/" property="cp">
+			<path>
+				<fileset dir="${dist}/libs" includes="**/*.jar" />
+			</path>
+			<mapper type="regexp" from="[\\/]dist[\\/](libs[\\/].*)" to="\1" />
+
+		</pathconvert>
+		<pathconvert pathsep="${line.separator}" dirsep="/" property="cpe">
+			<path>
+				<fileset dir="${dist}/extensions" includes="**/*.jar" />
+			</path>
+			<mapper type="regexp" from="[\\/]dist[\\/](extensions[\\/].*)" to="\1" />
+		</pathconvert>
+
+		<delete file="${working}/classpath" failonerror="true" />
+		<echo file="${working}/classpath">Core.jar${line.separator}${cp}${line.separator}${cpe}</echo>
+		<!--launcher-->
+		<manifest file="${dist}/Manifest.MF">
+			<attribute name="Created-By" value="Appwork GmbH and JDownloader Community" />
+			<attribute name="Main-Class" value="org.jdownloader.update.launcher.JDLauncher" />
+			<!-- Synthetica JPMS, http://www.javasoft.de/synthetica/faq/#general-23-->
+			<!-- https://openjdk.java.net/jeps/238-->
+			<attribute name="Add-Exports" value="java.desktop/sun.swing java.desktop/sun.swing.table java.desktop/sun.swing.plaf.synth java.desktop/com.sun.java.swing.plaf.windows java.desktop/sun.awt.shell java.desktop/com.sun.awt java.base/sun.security.action" />
+			<attribute name="Add-Opens" value="java.desktop/javax.swing.plaf.synth java.desktop/javax.swing.plaf.basic java.desktop/javax.swing java.desktop/javax.swing.tree java.desktop/java.awt.event" />
+			<!-- xz.jar is a Multi-Release jar; without this attribute Java 9+ ignores its META-INF/versions classes. Java 8 ignores the attribute. -->
+			<attribute name="Multi-Release" value="true" />
+
+			<!-- plugins that serialize own classes have to be put in the classpath -->
+			<!--<attribute name="Class-Path" value="" />-->
+
+		</manifest>
+		<jar duplicate="fail" file="${dist}/JDownloader.jar" manifest="${dist}/Manifest.MF">
+			<!-- Embedded libs: drop MANIFEST.MF, META-INF/** (licenses, maven data, signatures) and module-info.class. -->
+			<!-- JDownloader.jar must start without libs/, and the org/appwork classes in it need JNA. -->
+			<zipfileset src="${dep.awu}/libs/miglayout.jar">
+				<exclude name="**/MANIFEST.MF" />
+				<exclude name="META-INF/**" />
+				<exclude name="module-info.class" />
+			</zipfileset>
+			<zipfileset src="${dep.awu}/libs/miglayout-core.jar">
+				<exclude name="**/MANIFEST.MF" />
+				<exclude name="META-INF/**" />
+				<exclude name="module-info.class" />
+			</zipfileset>
+			<zipfileset src="${res}/libs/proxyVole.jar">
+				<exclude name="**/MANIFEST.MF" />
+				<exclude name="META-INF/**" />
+				<exclude name="module-info.class" />
+			</zipfileset>
+			<zipfileset src="${res}/libs/jna.jar">
+				<exclude name="**/MANIFEST.MF" />
+				<exclude name="META-INF/**" />
+				<exclude name="module-info.class" />
+			</zipfileset>
+			<zipfileset src="${res}/libs/jna_platform.jar">
+				<exclude name="**/MANIFEST.MF" />
+				<exclude name="META-INF/**" />
+				<exclude name="module-info.class" />
+			</zipfileset>
+			<!-- xz.jar is Multi-Release: keep META-INF/versions/** (Java 9+ classes), drop only its manifest and module-info. -->
+			<zipfileset src="${dep.updateclient}/libs/xz.jar">
+				<exclude name="META-INF/MANIFEST.MF" />
+				<exclude name="**/module-info.class" />
+			</zipfileset>
+			<fileset dir="${working}">
+				<include name="version.nfo" />
+				<include name="classpath" />
+			</fileset>
+			<fileset dir="${cls}">
+				<include name="jd/Main.class" />
+				<include name="org/jdownloader/launcher/**/*" />
+				<include name="org/jdownloader/logging/**/*" />
+				<include name="org/jdownloader/updatev2/**/*" />
+				<include name="org/jdownloader/update/**/*.class" />
+				<include name="org/jdownloader/uninstaller/**/*.class" />
+				<include name="org/jdownloader/installer/**/*.class" />
+				<include name="jd/http/**/*" />
+
+				<include name="org/appwork/**/*" />
+				<exclude name="org/appwork/update/server/**/*" />
+				<exclude name="org/appwork/utils/sms/**/*" />
+				<exclude name="org/appwork/utils/ide/**/*" />
+			</fileset>
+
+			<fileset dir="${dep.awu}/src">
+				<include name="org/appwork/utils/net/effective_tld_names.dat" />
+				<include name="org/appwork/remoteapi/html/*.css" />
+				<include name="org/appwork/remoteapi/html/*.js" />
+				<include name="org/appwork/remoteapi/html/*.html" />
+
+			</fileset>
+			<fileset dir="${dep.jdupdateclient}/src">
+				<include name="cfg/**/*" />
+
+			</fileset>
+
+			<fileset dir="${dep.jdupdateclient}/src">
+				<include name="resources/**/*" />
+				<exclude name="**/*.java" />
+			</fileset>
+			<fileset dir="themes">
+				<include name="themes/standard/**/images/dialog/**/*" />
+				<include name="themes/standard/**/images/update*" />
+				<exclude name="**/*.psd" />
+				<exclude name="**/*.pnd" />
+			</fileset>
+		</jar>
+		<delete file="${dist}/Manifest.MF" failonerror="true" />
+
+		<!-- JDownloader.jar must start standalone: fail the build if an embedded lib is missing -->
+		<requireInLauncherJar resource="com/sun/jna/Native.class" />
+		<requireInLauncherJar resource="com/sun/jna/platform/win32/Kernel32.class" />
+		<requireInLauncherJar resource="net/miginfocom/swing/MigLayout.class" />
+		<requireInLauncherJar resource="com/btr/proxy/search/ProxySearch.class" />
+		<requireInLauncherJar resource="org/tukaani/xz/XZInputStream.class" />
+		<requireInLauncherJar resource="META-INF/versions/9/org/tukaani/xz/check/CRC64.class" />
+		<fail message="JDownloader.jar must not contain module-info.class">
+			<condition>
+				<resourcecount when="greater" count="0">
+					<zipfileset src="${dist}/JDownloader.jar" includes="**/module-info.class" />
+				</resourcecount>
+			</condition>
+		</fail>
+	</target>
+
+	<macrodef name="requireInLauncherJar" description="Fails the build if JDownloader.jar does not contain the given resource">
+		<attribute name="resource" />
+		<sequential>
+			<fail message="JDownloader.jar must contain @{resource}">
+				<condition>
+					<not>
+						<available resource="@{resource}" classpath="${dist}/JDownloader.jar" ignoresystemclasses="true" />
+					</not>
+				</condition>
+			</fail>
+		</sequential>
+	</macrodef>
+
+	<!-- Copies compiled classes(hoster, decrypter) -->
+	<target name="copy_compiled">
+		<mkdir dir="${dist}/jd/plugins/hoster/" />
+		<copy todir="${dist}/jd/plugins/hoster/">
+			<fileset dir="${cls}/jd/plugins/hoster/">
+				<include name="**/*" />				
+			</fileset>
+		</copy>
+		<mkdir dir="${dist}/jd/plugins/decrypter/" />
+		<copy todir="${dist}/jd/plugins/decrypter/">
+			<fileset dir="${cls}/jd/plugins/decrypter/">
+				<include name="**/*" />
+			</fileset>
+		</copy>
+
+	</target>
+
+	<!-- Use this to build an addon -->
+	<macrodef name="buildAddon" description="Function for creating an optional addon">
+
+		<attribute name="package" />
+		<attribute name="include" />
+		<sequential>
+			<echo message="Creating @{package}" />
+			<mkdir dir="${dist}/extensions" />
+
+			<jar duplicate="fail" jarfile="${dist}/extensions/@{package}.jar" manifest="${dist}/Manifest.MF">
+				<fileset dir="${cls}">
+					<include name="org/jdownloader/extensions/@{include}/**/*" />
+				</fileset>
+				<fileset dir="src">
+					<include name="org/jdownloader/extensions/@{include}/**/*" />
+					<exclude name="**/*.java" />
+				</fileset>
+			</jar>
+		</sequential>
+	</macrodef>
+
+	<!-- Build optional addon plugins -->
+	<target name="jarOptionals" description="Creates the Optional Plugins">
+		<manifest file="${dist}/Manifest.MF">
+			<attribute name="Created-By" value="Appwork GmbH and JDownloader Community" />
+		</manifest>
+
+		<buildAddon package="EventScripter" include="eventscripter" />
+		<buildAddon package="JDChat" include="chat" />
+		<buildAddon package="infobar" include="infobar" />
+		<buildAddon package="FolderWatch" include="folderwatchV2" />
+
+		<buildAddon package="JDShutdown" include="shutdown" />
+
+
+
+		<buildAddon package="JDGrowl" include="growl" />
+		<buildAddon package="AntiShutdown" include="antistandby" />
+		<buildAddon package="Extraction" include="extraction" />
+		<buildAddon package="Scheduler" include="schedulerV2" />
+
+
+
+		<buildAddon package="translator" include="translator" />
+		<delete file="${dist}/Manifest.MF" failonerror="true" />
+	</target>
+
+
+
+	<target name="update">
+		<delete dir="${update_1}" />
+		<mkdir dir="${update_1}" />
+		<delete dir="${update_2}" />
+		<mkdir dir="${update_2}" />
+		<copy todir="${update_1}" overwrite="true">
+			<fileset dir="${dist}" includes="JDownloader.jar" />
+		</copy>
+		<copy todir="${update_2}" overwrite="true">
+			<fileset dir="${dist}">
+				<exclude name="JDownloader.jar" />
+			</fileset>
+		</copy>
+
+		<copy todir="${update_2}" overwrite="true">
+			<fileset dir="${dep.serveroptions}">
+				<include name="**/*.serverOptions" />
+				<include name="**/*.clientOptions" />
+			</fileset>
+		</copy>
+	</target>
+
+
+
+
+	<target name="all" depends="clean,compile,copy_res,jarMain,copy_compiled,jarOptionals">
+		<echo message="Finished." />
+	</target>
+	<target name="withoutsign" depends="clean,compile,copy_res,jarOptionals,jarMain,copy_compiled">
+		<echo message="Finished." />
+	</target>
+	<target name="updater" depends="clean,compile,copy_compiled">
+		<echo message="Finished." />
+	</target>
+</project>
