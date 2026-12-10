@@ -1,0 +1,46 @@
+package org.jdownloader.settings.staticreferences;
+
+import jd.controlling.captcha.CaptchaSettings;
+
+import org.appwork.storage.config.JsonConfig;
+import org.appwork.storage.config.handler.BooleanKeyHandler;
+import org.appwork.storage.config.handler.EnumKeyHandler;
+import org.appwork.storage.config.handler.IntegerKeyHandler;
+import org.appwork.storage.config.handler.StorageHandler;
+
+public class CFG_CAPTCHA {
+    // public static void main(String[] args) {
+    // ConfigUtils.printStaticMappings(CaptchaSettings.class);
+    // }
+    // Static Mappings for interface jd.controlling.captcha.CaptchaSettings
+    public static final CaptchaSettings                 CFG                                            = JsonConfig.create(CaptchaSettings.class);
+    public static final StorageHandler<CaptchaSettings> SH                                             = (StorageHandler<CaptchaSettings>) CFG._getStorageHandler();
+    // let's do this mapping here. If we map all methods to static handlers, access is faster, and we get an error on init if mappings are
+    // wrong.
+    /**
+     * Do not Change me unless you know 100000% what this value is used for!
+     **/
+    public static final IntegerKeyHandler               AUTO_CAPTCHA_PRIORITY_THRESHOLD                = SH.getKeyHandler("AutoCaptchaPriorityThreshold", IntegerKeyHandler.class);
+    /**
+     * Timeout after which a challenge (captcha) invalidates (e.g sessions run out...) this timeout should be set by the plugins
+     **/
+    public static final IntegerKeyHandler               DEFAULT_CHALLENGE_TIMEOUT                      = SH.getKeyHandler("DefaultChallengeTimeout", IntegerKeyHandler.class);
+    /**
+     * If the notifications for external captcha solvers are enabled, the notification gives the user a chance to cancel the usage of the external captcha solver. This is the timeout for this skip
+     * option
+     **/
+    public static final IntegerKeyHandler               EXTERNAL_CAPTCHA_SOLVER_CHANCE_TO_ABORT_EXTERNAL_CAPTCHA_SOLVER = SH.getKeyHandler("ExternalCaptchaSolverChanceToAbortExternalCaptchaSolver", IntegerKeyHandler.class);
+    /**
+     * Enable the CES & Remote Captcha Bubbles
+     **/
+    public static final BooleanKeyHandler               REMOTE_CAPTCHA_BUBBLE_ENABLED                  = SH.getKeyHandler("RemoteCaptchaBubbleEnabled", BooleanKeyHandler.class);
+    /**
+     * Captcha Mode
+     **/
+    public static final EnumKeyHandler                  CAPTCHA_MODE                                   = SH.getKeyHandler("CaptchaMode", EnumKeyHandler.class);
+    /**
+     * Affects login captchas only: If a login captcha is required and at least one manual captcha solver is available, only manual
+     * captcha solvers will be allowed to solve this login captcha.
+     **/
+    public static final BooleanKeyHandler                AVOID_AUTO_SOLVER_FOR_LOGIN_CAPTCHAS           = SH.getKeyHandler("AvoidAutoSolverForLoginCaptchas", BooleanKeyHandler.class);
+}

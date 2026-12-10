@@ -1,0 +1,164 @@
+//jDownloader - Downloadmanager
+//Copyright (C) 2016  JD-Team support@jdownloader.org
+//
+//This program is free software: you can redistribute it and/or modify
+//it under the terms of the GNU General Public License as published by
+//the Free Software Foundation, either version 3 of the License, or
+//(at your option) any later version.
+//
+//This program is distributed in the hope that it will be useful,
+//but WITHOUT ANY WARRANTY; without even the implied warranty of
+//MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+//GNU General Public License for more details.
+//
+//You should have received a copy of the GNU General Public License
+//along with this program.  If not, see <http://www.gnu.org/licenses/>.
+package jd.plugins.hoster;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.appwork.utils.StringUtils;
+import org.jdownloader.plugins.components.YetiShareCore;
+
+import jd.PluginWrapper;
+import jd.http.Browser;
+import jd.plugins.Account;
+import jd.plugins.Account.AccountType;
+import jd.plugins.DownloadLink;
+import jd.plugins.HostPlugin;
+
+@HostPlugin(revision = "$Revision: 53368 $", interfaceVersion = 2, names = {}, urls = {})
+public class OneCloudfileCom extends YetiShareCore {
+    public OneCloudfileCom(PluginWrapper wrapper) {
+        super(wrapper);
+        this.enablePremium(getPurchasePremiumURL());
+    }
+
+    /**
+     * DEV NOTES YetiShare<br />
+     ****************************
+     * mods: See overridden functions<br />
+     * limit-info:<br />
+     * captchatype-info: null reCaptchaV2, hcaptcha<br />
+     * other: <br />
+     */
+    public static List<String[]> getPluginDomains() {
+        final List<String[]> ret = new ArrayList<String[]>();
+        // each entry in List<String[]> will result in one PluginForHost, Plugin.getHost() will return String[0]->main domain
+        ret.add(new String[] { "1cloudfile.com" });
+        return ret;
+    }
+
+    public static String[] getAnnotationNames() {
+        return buildAnnotationNames(getPluginDomains());
+    }
+
+    @Override
+    public String[] siteSupportedNames() {
+        return buildSupportedNames(getPluginDomains());
+    }
+
+    public static String[] getAnnotationUrls() {
+        return YetiShareCore.buildAnnotationUrls(getPluginDomains());
+    }
+
+    @Override
+    public boolean isResumeable(final DownloadLink link, final Account account) {
+        if (account != null && account.getType() == AccountType.FREE) {
+            /* Free Account */
+            return true;
+        } else if (account != null && account.getType() == AccountType.PREMIUM) {
+            /* Premium account */
+            return true;
+        } else {
+            /* Free(anonymous) and unknown account type */
+            return true;
+        }
+    }
+
+    public int getMaxChunks(final Account account) {
+        if (account != null && account.getType() == AccountType.FREE) {
+            /* Free Account */
+            return 0;
+        } else if (account != null && account.getType() == AccountType.PREMIUM) {
+            /* Premium account */
+            return 0;
+        } else {
+            /* Free(anonymous) and unknown account type */
+            return 0;
+        }
+    }
+
+    @Override
+    protected String getContinueLink(final Browser br) throws Exception {
+        /*
+         * 2026-09-09: The final download URL is embedded in the page as a single hex string that is XOR-encrypted with a single salt byte.
+         * Depending on the site version the browser decodes it either via an obfuscated JavaScript function (getNextDownloadPageLink ->
+         * W(salt, crl)) or via a WebAssembly module (release.wasm 'check' function), but in both cases the cipher is the same: every
+         * plaintext byte is XOR-ed with one salt byte that is the XOR-fold of the salt string's char codes. Since the plaintext always
+         * starts with "https://", the salt byte can be recovered from the first ciphertext byte, which lets us decode the URL ourselves
+         * without running any JavaScript/WASM. Similar for: 1cloudfile.com, bowfile.com, koramaup.com
+         */
+        final String[] hexCandidates = br.getRegex("\"([a-f0-9]{40,})\"").getColumn(0);
+        if (hexCandidates != null) {
+            for (final String hex : hexCandidates) {
+                final String decoded = decodeSingleByteXORHex(hex);
+                if (decoded != null && StringUtils.startsWithCaseInsensitive(decoded, "http")) {
+                    return decoded;
+                }
+            }
+        }
+        return super.getContinueLink(br);
+    }
+
+    /**
+     * Decodes a hex string that is XOR-encrypted with a single salt byte. The salt byte is recovered from the fact that the plaintext
+     * always starts with the character 'h' (as in "https://..."). Returns null if the input is not valid even-length hex.
+     */
+    private String decodeSingleByteXORHex(final String hex) {
+        if (hex == null || hex.length() < 2 || hex.length() % 2 != 0) {
+            return null;
+        }
+        final int length = hex.length() / 2;
+        final byte[] bytes = new byte[length];
+        for (int i = 0; i < length; i++) {
+            final int hi = Character.digit(hex.charAt(i * 2), 16);
+            final int lo = Character.digit(hex.charAt(i * 2 + 1), 16);
+            if (hi == -1 || lo == -1) {
+                return null;
+            }
+            bytes[i] = (byte) ((hi << 4) | lo);
+        }
+        /* Recover the salt byte: firstPlaintextChar ('h') XOR firstCipherByte. */
+        final int salt = (bytes[0] & 0xff) ^ 'h';
+        final StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < length; i++) {
+            sb.append((char) ((bytes[i] & 0xff) ^ salt));
+        }
+        return sb.toString();
+    }
+
+    @Override
+    protected boolean isOfflineWebsite(final Browser br, final DownloadLink link) throws Exception {
+        if (br.containsHTML("triggerFreeDownload|>\\s*Direct URL")) {
+            /* 2026-09-09: Special */
+            return false;
+        }
+        return super.isOfflineWebsite(br, link);
+    }
+
+    @Override
+    public int getMaxSimultanFreeDownloadNum() {
+        return -1;
+    }
+
+    public int getMaxSimultaneousFreeAccountDownloads() {
+        return -1;
+    }
+
+    @Override
+    public int getMaxSimultanPremiumDownloadNum() {
+        return -1;
+    }
+}
