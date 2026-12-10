@@ -9,6 +9,7 @@ using System.Windows.Data;
 using System.Windows.Input;
 using DownloadManager.App.Bridge;
 using DownloadManager.App.Dialogs;
+using DownloadManager.App.Grabber;
 using DownloadManager.App.Settings;
 using DownloadManager.App.Theme;
 using DownloadManager.Core.Downloads;
@@ -27,6 +28,7 @@ public partial class MainWindow : Window
     private readonly HashSet<Guid> _freshItems = [];
     private bool _applyingSettings;
     private SearchMatcher _queueSearch = SearchMatcher.Everything;
+    private LinkGrabberWindow? _grabber;
 
     public ObservableCollection<DownloadItem> Items => _downloads.Items;
     public DownloadItem? SelectedItem { get; set; }
@@ -299,6 +301,11 @@ public partial class MainWindow : Window
 
     private void Window_Closing(object? sender, CancelEventArgs e)
     {
+        if (_grabber is not null)
+        {
+            _grabber.AllowClose = true;
+            _grabber.Close();
+        }
         _captureServer.Dispose();
         _downloads.Dispose();
     }
@@ -458,6 +465,7 @@ public partial class MainWindow : Window
         yield return new("\uE711", "Cancel the selected download", "Transfer", "", () => CancelSelected_Click(this, new RoutedEventArgs()));
         yield return new("\uE7E8", _settings.Current.BrotherMode.Enabled ? "Turn Brother Mode off" : "Turn Brother Mode on", "Brother Mode", "", () => BrotherMode_Click(this, new RoutedEventArgs()));
         yield return new("\uE9E9", "Tune Brother Mode limits", "Brother Mode", "", () => BrotherModeSettings_Click(this, new RoutedEventArgs()));
+        yield return new("\uE71B", "Open the LinkGrabber", "Collect links from text or the clipboard", "", () => OpenLinkGrabber());
         yield return new("\uE721", "Search downloads", "Queue search", "", () => QueueSearchBox.Focus());
         yield return new("\uE713", "Open settings", "Settings", "", () => ShowOverlay(SettingsOverlay, SettingsCard, MotionSwitch));
         yield return new("\uE916", Motion.UserEnabled ? "Turn animations off" : "Turn animations on", "Settings · Motion", "", () => MotionSwitch.IsChecked = !Motion.UserEnabled);
@@ -567,6 +575,31 @@ public partial class MainWindow : Window
             return;
         }
         ShowProgressWindow(item);
+    }
+
+    private void OpenLinkGrabber_Click(object sender, RoutedEventArgs e) => OpenLinkGrabber();
+
+    private LinkGrabberWindow OpenLinkGrabber()
+    {
+        if (_grabber is null)
+        {
+            _grabber = new LinkGrabberWindow(_settings, AddFromGrabber) { Owner = this };
+            _grabber.LinkCountChanged += count =>
+            {
+                GrabberCount.Text = count.ToString();
+                GrabberBadge.Visibility = count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            };
+        }
+        _grabber.Show();
+        _grabber.Activate();
+        return _grabber;
+    }
+
+    private void AddFromGrabber(IReadOnlyList<DownloadRequest> requests)
+    {
+        foreach (var request in requests) _downloads.Enqueue(request);
+        Motion.Ripple(MarkPulse, 1.9, 900);
+        Notify(requests.Count == 1 ? "1 download added from the LinkGrabber." : $"{requests.Count} downloads added from the LinkGrabber.");
     }
 
     private sealed record PaletteEntry(string Glyph, string Title, string Hint, string Shortcut, Action Run);

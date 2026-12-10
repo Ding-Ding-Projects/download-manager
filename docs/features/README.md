@@ -6,6 +6,7 @@ This directory organizes the product around user tasks. The current documents de
 
 - [Captured downloads and separate dialogs](downloads/capture-and-dialogs.md)
 - [Brother Mode and scheduled limits](downloads/brother-mode.md)
+- [LinkGrabber](downloads/link-grabber.md)
 
 ## Interface
 

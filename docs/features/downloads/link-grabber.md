@@ -1,0 +1,29 @@
+# LinkGrabber
+
+The LinkGrabber collects links before they become downloads, in the style of the JDownloader LinkGrabber. Open it from **LinkGrabber** in the main window's rail or from the Ctrl+Shift+F palette. Closing the window hides it; the collected list stays until the app exits.
+
+## Adding links
+
+- Paste any text into the **Add links** box. Every distinct HTTP and HTTPS link in it is found, and the line under the box says how many. **Find links** adds them.
+- **Paste from clipboard** copies the clipboard into the box.
+- **Ctrl+V** anywhere else in the window adds links from the clipboard directly.
+- Dropping text onto the window adds its links.
+- **Watch clipboard** checks the clipboard about once a second and adds links from any new text you copy. It keeps running while the window is hidden, and the rail shows how many links are waiting.
+
+Links already in the list are not added twice.
+
+## Checking
+
+Each new link is checked, four at a time. The check sends a `HEAD` request, or a one-byte range request when the server refuses `HEAD`, and reads the size, content type and any file name the server suggests. Each link then shows **Online**, **Offline** (with the server's answer in its tooltip) or **Unknown** when the server is reachable but does not report a size. Links handled by a site plugin (public Anotepad notes and Paste2Org pastes) are marked Unknown and resolved when the download starts.
+
+## Packages
+
+Links are grouped into packages. Multi-part sets such as `name.part1.rar` and `name.part2.rar` share a package; other links group by host. Each package has an editable name, a selection box for all its files, a summary of file count and known size, and its own destination folder, which starts at the category folder of its first file and can be changed with **Browse**. Packages collapse and expand.
+
+## Search and actions
+
+The search field filters links by file name, host, package, status or category, with a `.*` toggle for regular expressions. **Remove offline** drops every offline link, **Clear list** empties the grabber, and **Add selected to queue** adds every selected link that is not offline to the download queue in its package folder. Added links leave the grabber.
+
+## Not built yet
+
+This is a first slice of JDownloader LinkGrabber parity. Deep decryption of container files (DLC, RSDF, CCF), folder and playlist links, per-host decrypter and hoster plugins beyond DirectHTTP, Anotepad and Paste2Org, link filters, priorities, archive password lists, and automatic extraction are not built. Runtime behavior has not been verified in a built application.

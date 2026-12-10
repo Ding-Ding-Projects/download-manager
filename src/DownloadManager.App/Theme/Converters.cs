@@ -60,3 +60,21 @@ public sealed class CategoryGlyphConverter : IValueConverter
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
 }
+
+/// <summary>Maps a LinkGrabber check result to the brush used for its status pill.</summary>
+public sealed class LinkStatusBrushConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        var key = value switch
+        {
+            DownloadManager.Core.LinkGrabber.LinkStatus.Online => "SuccessBrush",
+            DownloadManager.Core.LinkGrabber.LinkStatus.Offline => "DangerBrush",
+            DownloadManager.Core.LinkGrabber.LinkStatus.Checking => "SkyBrush",
+            _ => "WarmBrush"
+        };
+        return Application.Current.TryFindResource(key) as Brush ?? Brushes.Gray;
+    }
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
+}

@@ -1,0 +1,205 @@
+<Window x:Class="DownloadManager.App.Grabber.LinkGrabberWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:theme="clr-namespace:DownloadManager.App.Theme"
+        Title="LinkGrabber" Width="1120" Height="760" MinWidth="820" MinHeight="560"
+        ResizeMode="CanResizeWithGrip" Background="{DynamicResource CanvasBrush}" Foreground="{DynamicResource InkBrush}"
+        FontFamily="{StaticResource TextFont}" WindowStartupLocation="CenterOwner"
+        PreviewKeyDown="Window_PreviewKeyDown" Closing="Window_Closing" Closed="Window_Closed" AllowDrop="True" Drop="Window_Drop">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="44" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="Visible"/>
+        <theme:LinkStatusBrushConverter x:Key="StatusBrush"/>
+        <theme:CategoryGlyphConverter x:Key="CategoryGlyph"/>
+    </Window.Resources>
+    <Grid>
+        <theme:AuroraBackground/>
+        <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"/>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="44"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <StackPanel Orientation="Horizontal" Margin="24,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="&#xE71B;" Style="{StaticResource Icon}" FontSize="13" Foreground="{DynamicResource AccentBrush}" Margin="0,0,10,0"/>
+                    <TextBlock Text="LinkGrabber" FontFamily="{StaticResource DisplayFont}" FontSize="15" FontWeight="SemiBold"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                    <Button Style="{StaticResource CaptionButton}" Height="44" Content="&#xE921;" Command="{x:Static SystemCommands.MinimizeWindowCommand}" AutomationProperties.Name="Minimize"/>
+                    <Button Style="{StaticResource CaptionButton}" Height="44" Content="&#xE922;" Command="{x:Static SystemCommands.MaximizeWindowCommand}" AutomationProperties.Name="Maximize or restore"/>
+                    <Button Style="{StaticResource CloseCaptionButton}" Height="44" Content="&#xE8BB;" Command="{x:Static SystemCommands.CloseWindowCommand}" AutomationProperties.Name="Close"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Add links -->
+            <Border x:Name="AddCard" Grid.Row="1" Margin="24,4,24,14" Style="{StaticResource GlassPanel}" Padding="18">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="18"/>
+                        <ColumnDefinition Width="230"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Add links" Style="{StaticResource SectionTitle}" FontSize="18"/>
+                        <TextBox x:Name="PasteBox" AcceptsReturn="True" TextWrapping="Wrap" Height="96" VerticalContentAlignment="Top"
+                                 VerticalScrollBarVisibility="Auto" FontSize="13" TextChanged="PasteBox_TextChanged"
+                                 AutomationProperties.Name="Text with links" ToolTip="Paste any text. Every HTTP and HTTPS link in it is collected."/>
+                        <TextBlock x:Name="FoundText" Style="{StaticResource BodyCopy}" FontSize="12" Margin="2,6,0,0"
+                                   Text="Paste text that contains links, or press Ctrl+V anywhere in this window."/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" VerticalAlignment="Bottom">
+                        <CheckBox x:Name="WatchClipboardSwitch" Content="Watch clipboard" Checked="WatchClipboard_Changed" Unchecked="WatchClipboard_Changed"
+                                  Margin="0,0,0,12" ToolTip="Collect links whenever you copy text that contains them"/>
+                        <Button Click="PasteClipboard_Click" Margin="0,0,0,8" HorizontalAlignment="Stretch">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE77F;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0"/>
+                                <TextBlock Text="Paste from clipboard"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource PrimaryButton}" Click="FindLinks_Click" HorizontalAlignment="Stretch" AutomationProperties.Name="Find links">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0"/>
+                                <TextBlock Text="Find links"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Search -->
+            <Grid Grid.Row="2" Margin="24,0,24,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Border CornerRadius="14" Background="{DynamicResource FieldBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" Padding="4">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" Foreground="{DynamicResource MutedBrush}" Margin="10,0,2,0"/>
+                        <TextBox x:Name="SearchBox" Grid.Column="1" Style="{StaticResource BareTextBox}" FontSize="14" TextChanged="Search_Changed"
+                                 AutomationProperties.Name="Search grabbed links" ToolTip="Search by file, host, package or status"/>
+                        <ToggleButton x:Name="SearchRegexToggle" Grid.Column="2" Style="{StaticResource ChipToggle}" Content=".*" Margin="0,0,4,0"
+                                      Checked="Search_Changed" Unchecked="Search_Changed" AutomationProperties.Name="Regular expression search"/>
+                    </Grid>
+                </Border>
+                <TextBlock x:Name="CheckProgressText" Grid.Column="1" Style="{StaticResource BodyCopy}" VerticalAlignment="Center" Margin="16,0,4,0"
+                           AutomationProperties.LiveSetting="Polite"/>
+            </Grid>
+
+            <!-- Packages -->
+            <Border Grid.Row="3" Margin="24,0" Style="{StaticResource GlassPanel}" Padding="8">
+                <Grid>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <ItemsControl x:Name="PackageList" IsTabStop="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Margin="6" Padding="12" CornerRadius="14" Background="{DynamicResource FieldBrush}"
+                                            Visibility="{Binding Visible, Converter={StaticResource Visible}}">
+                                        <StackPanel>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="300"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <ToggleButton Style="{StaticResource ChipToggle}" FontFamily="{StaticResource IconFont}" Content="&#xE70D;" Padding="6,4"
+                                                              IsChecked="{Binding Expanded}" AutomationProperties.Name="Show files in this package"/>
+                                                <CheckBox Grid.Column="1" Margin="10,0,0,0" IsThreeState="True" IsChecked="{Binding AllSelected}"
+                                                          VerticalAlignment="Center" AutomationProperties.Name="Select every file in this package"/>
+                                                <StackPanel Grid.Column="2" Margin="4,0,12,0" VerticalAlignment="Center">
+                                                    <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource BareTextBox}" FontSize="15"
+                                                             FontWeight="SemiBold" MinHeight="30" Padding="4,2" AutomationProperties.Name="Package name"/>
+                                                    <TextBlock Text="{Binding Summary}" Style="{StaticResource BodyCopy}" FontSize="12" Margin="6,0,0,0"/>
+                                                </StackPanel>
+                                                <TextBlock Grid.Column="3" Text="&#xE8B7;" Style="{StaticResource Icon}" FontSize="13" Foreground="{DynamicResource MutedBrush}" Margin="0,0,8,0"/>
+                                                <TextBox Grid.Column="4" Text="{Binding Folder, UpdateSourceTrigger=PropertyChanged}" FontSize="12" MinHeight="34"
+                                                         AutomationProperties.Name="Package folder"/>
+                                                <Button Grid.Column="5" Content="Browse" Margin="8,0,0,0" MinHeight="34" Padding="12,4" Click="BrowsePackage_Click" Tag="{Binding}"/>
+                                            </Grid>
+                                            <ItemsControl ItemsSource="{Binding Links}" Margin="0,8,0,0" IsTabStop="False"
+                                                          Visibility="{Binding Expanded, Converter={StaticResource Visible}}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Grid Margin="0,2" Visibility="{Binding Visible, Converter={StaticResource Visible}}">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="44"/>
+                                                                <ColumnDefinition Width="32"/>
+                                                                <ColumnDefinition Width="*"/>
+                                                                <ColumnDefinition Width="110"/>
+                                                                <ColumnDefinition Width="90"/>
+                                                                <ColumnDefinition Width="120"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            <CheckBox Grid.Column="0" Margin="40,0,0,0" IsChecked="{Binding Selected}" VerticalAlignment="Center"
+                                                                      AutomationProperties.Name="{Binding FileName}"/>
+                                                            <TextBlock Grid.Column="1" Text="{Binding Category, Converter={StaticResource CategoryGlyph}}" Style="{StaticResource Icon}"
+                                                                       FontSize="14" Foreground="{DynamicResource MutedBrush}"/>
+                                                            <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="6,0,8,0">
+                                                                <TextBlock Text="{Binding FileName}" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                                                <TextBlock Text="{Binding Host}" Style="{StaticResource CellText}" FontSize="11"/>
+                                                            </StackPanel>
+                                                            <TextBlock Grid.Column="3" Text="{Binding SizeText}" Style="{StaticResource CellText}"/>
+                                                            <TextBlock Grid.Column="4" Text="{Binding Category}" Style="{StaticResource CellText}"/>
+                                                            <Border Grid.Column="5" HorizontalAlignment="Left" VerticalAlignment="Center" CornerRadius="8" Padding="9,2"
+                                                                    Background="{DynamicResource ButtonBrush}" ToolTip="{Binding StatusDetail}">
+                                                                <TextBlock Text="{Binding StatusText}" FontSize="11" FontWeight="SemiBold"
+                                                                           Foreground="{Binding Status, Converter={StaticResource StatusBrush}}"/>
+                                                            </Border>
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <StackPanel x:Name="EmptyState" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="460" IsHitTestVisible="False">
+                        <Border Width="200" Height="110" CornerRadius="20" BorderBrush="{DynamicResource LineStrongBrush}" BorderThickness="2"
+                                HorizontalAlignment="Center">
+                            <TextBlock Text="&#xE71B;" Style="{StaticResource Icon}" FontSize="30" Foreground="{DynamicResource AccentBrush}"/>
+                        </Border>
+                        <TextBlock Text="Paste or drop links here" FontFamily="{StaticResource DisplayFont}" FontSize="20" FontWeight="SemiBold"
+                                   HorizontalAlignment="Center" Margin="0,16,0,0"/>
+                        <TextBlock Text="Ctrl+V anywhere in this window adds links. Turn on Watch clipboard to collect links as you copy them."
+                                   Style="{StaticResource BodyCopy}" TextAlignment="Center" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Actions -->
+            <Grid Grid.Row="4" Margin="24,14,24,22">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="SelectionText" Style="{StaticResource BodyCopy}" VerticalAlignment="Center" Text="Nothing collected yet"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="Remove offline" Click="RemoveOffline_Click" Margin="0,0,8,0"/>
+                    <Button Content="Clear list" Style="{StaticResource DangerButton}" Click="Clear_Click" Margin="0,0,8,0"/>
+                    <Button x:Name="AddSelectedButton" Style="{StaticResource PrimaryButton}" Click="AddSelected_Click" AutomationProperties.Name="Add selected to queue">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE896;" Style="{StaticResource Icon}" FontSize="13" Margin="0,0,8,0"/>
+                            <TextBlock Text="Add selected to queue"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
