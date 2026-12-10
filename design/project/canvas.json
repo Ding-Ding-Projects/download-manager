@@ -2,7 +2,7 @@
  "v": 3,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-10T23:11:37Z"
+  "at": "2026-12-10T23:16:36Z"
  },
  "title": "Download Manager redesign",
  "launch": {
@@ -930,11 +930,29 @@
    "is_interactive": true
   },
   "SettingsAboutHelp.dc.html": {
-   "x": 6080,
-   "y": 0,
+   "x": 0,
+   "y": 900,
    "w": 1020,
    "h": 680,
    "title": "Settings — About and help",
+   "page": "help",
+   "is_interactive": true
+  },
+  "SettingsHistory.dc.html": {
+   "x": 1440,
+   "y": 900,
+   "w": 1000,
+   "h": 720,
+   "title": "Settings history",
+   "page": "help",
+   "is_interactive": true
+  },
+  "SettingsImport.dc.html": {
+   "x": 2860,
+   "y": 900,
+   "w": 1020,
+   "h": 680,
+   "title": "Settings — import",
    "page": "help",
    "is_interactive": true
   },
@@ -1178,6 +1196,8 @@
   "ChangelogWindow.dc.html",
   "TitleProvenance.dc.html",
   "SettingsAboutHelp.dc.html",
+  "SettingsHistory.dc.html",
+  "SettingsImport.dc.html",
   "RegexBuild.dc.html",
   "RegexExplain.dc.html",
   "RegexTest.dc.html",
@@ -1240,7 +1260,7 @@
    "x": 2940,
    "y": 1600,
    "w": 300,
-   "text": "Records, history, and messages: 9 features — 0 done, 2 partial, 7 not started, 0 not applicable. Each card shows the id, surface chips (a bordered chip has a scope note on hover), the state pill, the exact state text (three lines, More shows all) and links to other pages for changelog (help), notifications (help). Try the count chips, surface chips, search, More. Tweaks: accent, motion, theme, density, state, surface. Generated from the inventory; states are the inventory text, not runtime verification.",
+   "text": "Records, history, and messages: 9 features — 0 done, 4 partial, 5 not started, 0 not applicable. Each card shows the id, surface chips (a bordered chip has a scope note on hover), the state pill, the exact state text (three lines, More shows all) and links to other pages for local-history (help), exports (help), changelog (help), notifications (help). Try the count chips, surface chips, search, More. Tweaks: accent, motion, theme, density, state, surface. Generated from the inventory; states are the inventory text, not runtime verification.",
    "fill": "teal",
    "page": "features"
   },
@@ -2077,10 +2097,26 @@
    "page": "help"
   },
   "n_SettingsAboutHelp": {
-   "x": 7140,
-   "y": 0,
+   "x": 1060,
+   "y": 900,
    "w": 300,
-   "text": "Settings at a new About and help section: ABOUT AND HELP, the same version line, and View changelog…, Run setup again…, Take a tour and Notifications…, each with its tooltip; a hint that all four are in the Ctrl+Shift+F palette. Try the buttons (the status line says what each opens), search (tour keeps the section, anything else shows the no-match text), stage release/search/localBuild. Tweaks: accent, motion, theme, density, stage. Built: the ABOUT AND HELP block in MainWindow.xaml with AboutVersionText; runtime unverified. Design board; Windows runtime unverified.",
+   "text": "Settings at the About and help section: ABOUT AND HELP, the version line, and seven buttons with their tooltips: View changelog…, Run setup again…, Take a tour, Notifications…, Settings history…, Export settings… (without accounts and proxies) and Import settings…; a hint that they are all in the Ctrl+Shift+F palette. Try the buttons (the status line says what each opens), search, stage release/search/localBuild. Tweaks: accent, motion, theme, density, stage. Built: the ABOUT AND HELP block in MainWindow.xaml with AboutVersionText; the three settings buttons since commit 790846b. Runtime unverified. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "help"
+  },
+  "n_SettingsHistory": {
+   "x": 2480,
+   "y": 900,
+   "w": 300,
+   "text": "Settings history window: search with .* and the regex builder button, a grid When / Setting / Before / After (values as saved JSON; Accounts (values not shown) and Proxy (values not shown) rows have no values and cannot be restored), footer status, Remove from history (behind the super confirmation; nothing selected gives Select the changes to remove from the history first.), Export… (CSV or JSON) and Restore the earlier value, enabled for one restorable row. Try selecting rows, Restore (adds the restore as a new row), Remove, Export, search, and stage list/search/restoreDone/empty. Tweaks: accent, motion, theme, density, stage. Built: Settings/SettingsHistoryWindow.xaml(.cs) and SettingsHistory.cs (settings-history.json on this PC); sample rows. Runtime unverified. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "help"
+  },
+  "n_SettingsImport": {
+   "x": 3920,
+   "y": 900,
+   "w": 300,
+   "text": "Import settings… after picking download-manager-settings.json: the super confirmation Replace 4 settings, From download-manager-settings.json: Accent hex, Motion enabled, File exists, Limits. Accounts and proxies stay as they are., with the undo line Each replaced value stays in the settings history, so it can be restored one by one. Try the keys and slide; confirmed shows Imported 4 settings from download-manager-settings.json.; Import settings… reopens it. A file with nothing new gives That file has the same settings you already have. Nothing changed. instead. Tweaks: accent, motion, theme, density, stage (untouched to confirmed). Built: ImportSettings in MainWindow.xaml.cs and UserSettings.PrepareImport; the panel position here is drawn. Runtime unverified. Design board; Windows runtime unverified.",
    "fill": "teal",
    "page": "help"
   },
@@ -2089,7 +2125,7 @@
    "y": -300,
    "text": "Notifications, changelog and version — Help surfaces of the app: toasts with a title-bar bell and unread badge, the searchable Notifications history, the Changelog window with date range and commit links, the version line under the title, and the Settings About and help section. Built in source at commit a32d6f7; none is runtime verified on Windows.",
    "kind": "title1",
-   "maxW": 7440,
+   "maxW": 6000,
    "page": "help"
   },
   "n_RegexBuild": {

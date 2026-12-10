@@ -87,7 +87,7 @@ class Component extends DCLogic {
   }
   scView(t, cfg, place) {
     const p = this.props || {}, s = this.state || {};
-    const stage = p.stage ?? cfg.stage0;
+    const stage = cfg.stage ?? p.stage ?? cfg.stage0;
     const seedK = {untouched:[false, false], oneKey:[true, false]}[stage] || [true, true];
     const k1 = s.k1 ?? seedK[0], k2 = s.k2 ?? seedK[1], both = k1 && k2;
     const done = s.done ?? stage === 'confirmed';

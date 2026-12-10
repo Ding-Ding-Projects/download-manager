@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings history</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1018}
+.dm{position:relative;overflow:hidden;font-family:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;font-size:13px;line-height:1.4;box-sizing:border-box}
+.dm *{box-sizing:border-box}
+.dm button,.dm input{font-family:inherit}
+.dm button{cursor:pointer}
+.dm button:focus-visible,.dm [tabindex]:focus-visible{outline:2px solid #2DD4BF;outline-offset:2px}
+.dm .fld:focus-within{box-shadow:0 0 0 3px rgba(45,212,191,0.35)}
+.dm input::placeholder{color:currentColor;opacity:0.66}
+.dm .ttl{font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;letter-spacing:-0.01em}
+.dm .ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dm .i{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dm .b{padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap}
+.dm .lb{font-size:11px;font-weight:600;letter-spacing:0.06em}
+.dm .kb{font-size:11px;line-height:16px;padding:1px 6px;border-radius:6px;white-space:nowrap}
+.dm .in{flex:1;min-width:0;height:100%;border:0;background:transparent;font-size:13px;outline:none}
+.dm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dm .aur{position:absolute;border-radius:50%;filter:blur(56px);pointer-events:none}
+.dm .a1{animation:dmA 26s ease-in-out infinite alternate}
+.dm .a2{animation:dmB 30s ease-in-out infinite alternate}
+.dm .a3{animation:dmC 19s ease-in-out infinite alternate}
+@keyframes dmA{to{transform:translate(150px,90px) scale(1.12)}}
+@keyframes dmB{to{transform:translate(-170px,-70px) scale(0.9)}}
+@keyframes dmC{to{transform:translate(-90px,120px) scale(1.2)}}
+.dm .sheen{position:relative;overflow:hidden}
+.dm .sheen::after{content:"";position:absolute;inset:0;transform:translateX(-110%);background:linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent);animation:dmSheen 1.9s cubic-bezier(.45,0,.1,1) infinite}
+@keyframes dmSheen{to{transform:translateX(110%)}}
+.dm .pulse{animation:dmPulse 1.6s ease-in-out infinite}
+@keyframes dmPulse{50%{opacity:0.35;transform:scale(0.8)}}
+.dm .rise{animation:dmRise 0.8s cubic-bezier(.25,.8,.25,1) both}
+@keyframes dmRise{from{opacity:0;transform:translateY(10px)}}
+.dm .wc:hover{background:rgba(127,127,127,0.16)!important}
+.dm .wx:hover{background:#C42B1C!important;color:#FFFFFF!important}
+.dm .hv{transition:filter .15s,background-color .2s,color .2s}
+.dm .hv:hover{filter:brightness(1.1)}
+.mo-off *,.mo-off *::before,.mo-off *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.dm *,.dm *::before,.dm *::after{animation:none!important;transition:none!important}}
+.dm .jit{animation:dmJit .12s steps(2) infinite}
+@keyframes dmJit{50%{transform:translateX(1.5px)}}
+.dm .sc-in{animation:dmScIn .4s cubic-bezier(.25,.8,.25,1) both}
+@keyframes dmScIn{from{opacity:0;transform:translateY(14px)}}
+.dm .burst{animation:dmBurst .9s ease-out infinite}
+@keyframes dmBurst{0%{transform:scale(1);opacity:0.9}100%{transform:scale(3);opacity:0}}
+.dm .ripple{animation:dmRip 1.6s ease-out infinite}
+@keyframes dmRip{0%{transform:scale(1);opacity:0.7}100%{transform:scale(1.6);opacity:0}}
+.dm .mi:hover{background:rgba(127,127,127,0.14)!important}
+.dm .rise{animation:dmRise .5s cubic-bezier(.25,.8,.25,1) both}
+</style>
+</helmet>
+<div class="{{t.mo}}" style="width:1000px;height:720px;background:{{t.ground}};color:{{t.text}}">
+<div class="aur a1" style="width:500px;height:500px;left:-120px;top:-216px;background:{{t.b1g}}"></div><div class="aur a2" style="width:450px;height:450px;left:600px;top:251px;background:{{t.b2g}}"></div><div class="aur a3" style="width:350px;height:350px;left:300px;top:396px;background:{{t.b3g}}"></div>
+<div style="position:absolute;left:30px;top:30px;width:940px;height:660px;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:{{t.glass}};border:1px solid {{t.border}};backdrop-filter:blur(24px) saturate(140%);border-radius:16px;box-shadow:{{t.shadow}}"><div style="height:44px;flex:none;display:flex;align-items:center;gap:10px;padding-left:16px;border-bottom:1px solid {{t.line}}"><span aria-hidden="true" style="width:24px;height:24px;border-radius:8px;background:{{t.accentSoft}};color:{{t.accentInk}};display:inline-flex;align-items:center;justify-content:center"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span><span style="font-size:13px;font-weight:600">Settings history</span><div style="flex:1"></div><button class="wc" aria-label="Minimize" style="width:46px;height:100%;border:0;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button><button class="wc" aria-label="Maximize or restore" style="width:46px;height:100%;border:0;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1"></rect></svg></button><button class="wc wx" aria-label="Close" style="width:46px;height:100%;border:0;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div style="display:flex;align-items:center;gap:10px;padding:16px 24px 0"><div class="fld" style="flex:1;display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:12px;background:{{t.field}};border:1px solid {{t.border}};color:{{t.muted}};height:38px;padding:0 4px 0 12px"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><input type="search" aria-label="Search settings history" title="Search setting names and values (Ctrl+F)" value="{{bq}}" onInput="{{onBq}}" placeholder="Search setting names and values" class="in" style="color:{{t.text}}"></input><button aria-label="Regular expression search" aria-pressed="{{bqRx}}" title="Use a regular expression" onClick="{{toggleBqRx}}" style="{{bqRxStyle}}">.*</button><button aria-label="Open the regex builder for this search (Alt+R)" title="Open the regex builder for this search (Alt+R)" onClick="{{builder}}" style="width:30px;height:28px;flex:none;border:0;border-radius:8px;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center"><svg class="i" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path></svg></button></div></div><div role="alert" style="min-height:22px;padding:4px 24px 0;font-size:12px;font-weight:600;color:{{t.danger}}">{{err}}</div><div role="grid" aria-label="Settings changes" aria-multiselectable="true" style="flex:1;min-height:0;overflow:hidden;margin:0 16px;display:flex;flex-direction:column"><div role="row" class="lb" style="display:grid;grid-template-columns:160px 230px 1fr 1fr;gap:14px;align-items:center;height:32px;padding:0 12px;border-bottom:1px solid {{t.line}};color:{{t.muted}}"><span role="columnheader">WHEN</span><span role="columnheader">SETTING</span><span role="columnheader">BEFORE</span><span role="columnheader">AFTER</span></div><sc-for list="{{rows}}" as="r" hint-placeholder-count="8"><div role="row" tabindex="0" aria-selected="{{r.sel}}" onClick="{{r.toggle}}" class="{{r.cls}}" style="{{r.style}}"><span role="gridcell" style="font-size:12px;color:{{t.muted}}">{{r.when}}</span><span role="gridcell" class="ell" title="{{r.key}}" style="font-weight:600">{{r.t1}}<mark style="{{markStyle}}">{{r.t2}}</mark>{{r.t3}}</span><span role="gridcell" class="ell" title="{{r.before}}" style="font-family:Consolas,monospace;font-size:12px;color:{{r.beforeColor}}">{{r.before}}</span><span role="gridcell" class="ell" title="{{r.after}}" style="font-family:Consolas,monospace;font-size:12px">{{r.after}}</span></div></sc-for><sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}"><div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:{{t.muted}}"><span style="width:52px;height:52px;border-radius:16px;background:{{t.glass2}};display:inline-flex;align-items:center;justify-content:center"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span><span>{{emptyText}}</span></div></sc-if></div><div style="display:flex;align-items:center;gap:8px;padding:12px 24px 20px;border-top:1px solid {{t.line}}"><span role="status" style="flex:1;font-size:13px;color:{{statusColor}}">{{status}}</span><button id="rmBtn" class="hv" onClick="{{remove}}" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}}"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Remove from history</button><button class="hv" onClick="{{exp}}" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}}"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>Export…</button><button class="hv" onClick="{{restore}}" aria-disabled="{{restoreOff}}" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};padding:0 16px;border:1px solid transparent;background:{{t.accent}};color:#06121A;{{restoreStyle}}"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg>Restore the earlier value</button></div></div><sc-if value="{{scOpen}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position:absolute;inset:0;background:{{t.scrim}};opacity:0.5"></div></sc-if><sc-if value="{{scOpen}}" hint-placeholder-val="{{ true }}"><div role="dialog" aria-modal="true" aria-label="Confirm: {{action}}" class="{{panelCls}}" style="{{panelStyle}}"><div aria-hidden="true" style="{{glowStyle}}"></div><div style="position:relative"><div style="display:flex;align-items:center;gap:10px"><span style="display:inline-flex;color:{{t.warning}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg></span><span class="lb" style="color:{{t.muted}}">SUPER CONFIRMATION</span></div><div class="ttl" style="font-size:20px;font-weight:600;margin:10px 0 6px">{{action}}</div><sc-for list="{{affected}}" as="a" hint-placeholder-count="3"><div class="ell" style="{{a.style}}">{{a.text}}</div></sc-for><div style="font-size:12px;color:{{t.warning}};margin-top:8px">{{undo}}</div><div style="font-size:12px;color:{{t.muted}};margin:16px 0 8px">Turn both keys, then slide all the way to confirm.</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><button aria-pressed="{{k1}}" aria-label="First key" onClick="{{flip1}}" style="{{kStyle1}}"><sc-if value="{{k1Off}}" hint-placeholder-val="{{ true }}"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></sc-if><sc-if value="{{k1On}}" hint-placeholder-val="{{ false }}"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 7.75-1.4"></path></svg></sc-if><span>{{k1Text}}</span></button><button aria-pressed="{{k2}}" aria-label="Second key" onClick="{{flip2}}" style="{{kStyle2}}"><sc-if value="{{k2Off}}" hint-placeholder-val="{{ true }}"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></sc-if><sc-if value="{{k2On}}" hint-placeholder-val="{{ false }}"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 7.75-1.4"></path></svg></sc-if><span>{{k2Text}}</span></button></div><div style="position:relative;height:28px;margin-top:14px;{{trackWrap}}"><div style="position:absolute;left:0;right:0;top:10px;height:8px;border-radius:4px;background:{{t.glass3}};overflow:hidden"><div style="{{fillStyle}}"></div></div><div aria-hidden="true" style="{{thumbStyle}}"><svg class="i" width="14" height="14" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></div><input type="range" min="0" max="100" step="5" value="{{slide}}" onInput="{{onSlide}}" onPointerUp="{{release}}" aria-label="Slide to confirm" aria-disabled="{{locked}}" aria-valuetext="{{slideText}}" style="position:absolute;inset:0;width:100%;height:28px;margin:0;opacity:0;cursor:{{cursor}}"></input></div><div style="display:flex;align-items:center;gap:10px;margin-top:4px;min-height:28px"><span role="status" aria-live="polite" style="flex:1;font-size:12px;color:{{t.muted}}">{{status}}</span><span aria-hidden="true" class="{{ringCls}}" style="{{ringStyle}}"></span></div><div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="hv" onClick="{{exit}}" title="Cancel. Nothing is changed (Esc)" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};padding:0 16px;border:1px solid transparent;background:{{t.accent}};color:#06121A">Emergency exit</button></div></div></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#38BDF8","#F59E0B","#FB7185"]},"motion":{"editor":"boolean","default":true},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"density":{"editor":"enum","options":["comfortable","compact"],"default":"comfortable"},"stage":{"editor":"enum","options":["list","search","restoreDone","empty"],"default":"list"},"$preview":{"width":1000,"height":720}}'>
+class Component extends DCLogic {
+  base() {
+    const p = this.props || {}, s = this.state || {};
+    const accent = s.accent ?? p.accent ?? '#2DD4BF';
+    const theme = s.theme ?? p.theme ?? 'dark';
+    const motion = s.motion ?? p.motion ?? true;
+    const density = s.density ?? p.density ?? 'comfortable';
+    const dark = theme !== 'light', compact = density === 'compact';
+    const h = String(accent).replace('#', '');
+    const r = parseInt(h.slice(0, 2), 16) || 0, g = parseInt(h.slice(2, 4), 16) || 0, b = parseInt(h.slice(4, 6), 16) || 0;
+    const hx = (k) => '#' + [r, g, b].map(v => Math.round(v * k).toString(16).padStart(2, '0')).join('');
+    const rgba = (a) => 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+    const t = dark ? {ground:'#0B1018',glass:'rgba(255,255,255,0.06)',glass2:'rgba(255,255,255,0.09)',glass3:'rgba(255,255,255,0.14)',border:'rgba(255,255,255,0.12)',line:'rgba(255,255,255,0.08)',text:'#EEF3F8',muted:'#9AA8B8',field:'rgba(4,8,14,0.38)',scrim:'rgba(5,8,13,0.6)',solid:'#141C27',success:'#4ADE80',warning:'#F59E0B',danger:'#FB7185',warnSoft:'rgba(245,158,11,0.14)',dangerSoft:'rgba(251,113,133,0.14)',successSoft:'rgba(74,222,128,0.14)',b1:'rgba(20,184,166,0.42)',b2:'rgba(56,189,248,0.30)',b3:'rgba(245,158,11,0.20)',shadow:'0 30px 70px rgba(0,0,0,0.5)'}
+      : {ground:'#EEF2F6',glass:'rgba(255,255,255,0.7)',glass2:'rgba(255,255,255,0.88)',glass3:'rgba(15,23,42,0.08)',border:'rgba(15,23,42,0.08)',line:'rgba(15,23,42,0.08)',text:'#0F172A',muted:'#475569',field:'rgba(255,255,255,0.92)',scrim:'rgba(226,232,240,0.6)',solid:'#FFFFFF',success:'#15803D',warning:'#B45309',danger:'#BE123C',warnSoft:'rgba(245,158,11,0.16)',dangerSoft:'rgba(251,113,133,0.16)',successSoft:'rgba(74,222,128,0.2)',b1:'rgba(20,184,166,0.26)',b2:'rgba(56,189,248,0.22)',b3:'rgba(245,158,11,0.16)',shadow:'0 30px 70px rgba(15,23,42,0.18)'};
+    t.accent = accent; t.accentInk = dark ? accent : hx(0.5); t.accentSoft = rgba(dark ? 0.16 : 0.14); t.accentLine = rgba(0.5); t.accentGlow = rgba(0.35);
+    t.mo = motion ? 'dm' : 'dm mo-off'; t.dark = dark; t.compact = compact;
+    t.ctl = compact ? '32px' : '36px'; t.rowH = compact ? '48px' : '62px'; t.pad = compact ? '14px' : '20px'; t.gap = compact ? '10px' : '16px';
+    t.b1g = 'radial-gradient(circle,' + t.b1 + ' 0%,rgba(20,184,166,0) 68%)';
+    t.b2g = 'radial-gradient(circle,' + t.b2 + ' 0%,rgba(56,189,248,0) 68%)';
+    t.b3g = 'radial-gradient(circle,' + t.b3 + ' 0%,rgba(245,158,11,0) 68%)';
+    return t;
+  }
+  search(t, extra) {
+    const s = this.state || {};
+    const q = s.bq ?? '', rx = !!s.bqRx;
+    let re = null, bad = false;
+    if (rx && q) { try { re = new RegExp(q, 'i'); } catch (e) { bad = true; } }
+    const hit = (txt) => !q || bad || (re ? re.test(txt) : txt.toLowerCase().indexOf(q.toLowerCase()) >= 0);
+    return {hit, q, bad, bq:q, bqRx:rx ? 'true' : 'false', onBq:(e) => this.setState({bq:e.target.value}), toggleBqRx:() => this.setState({bqRx:!rx}),
+      bqRxStyle:'width:30px;height:28px;flex:none;border-radius:8px;padding:0;font-family:Consolas,monospace;font-size:12px;font-weight:700;border:1px solid ' + (rx ? t.accentLine : 'transparent') + ';background:' + (rx ? t.accentSoft : 'transparent') + ';color:' + (rx ? t.accentInk : t.muted),
+      bqFoundStyle:'color:' + (bad ? t.danger : t.muted)};
+  }
+  cut(txt, q, rx, bad) {
+    if (!q || bad) return [txt, '', ''];
+    let i = -1, n = 0;
+    if (rx) { try { const m = new RegExp(q, 'i').exec(txt); if (m && m[0]) { i = m.index; n = m[0].length; } } catch (e) {} }
+    else { i = txt.toLowerCase().indexOf(q.toLowerCase()); n = q.length; }
+    return i < 0 ? [txt, '', ''] : [txt.slice(0, i), txt.slice(i, i + n), txt.slice(i + n)];
+  }
+  scView(t, cfg, place) {
+    const p = this.props || {}, s = this.state || {};
+    const stage = cfg.stage ?? p.stage ?? cfg.stage0;
+    const seedK = {untouched:[false, false], oneKey:[true, false]}[stage] || [true, true];
+    const k1 = s.k1 ?? seedK[0], k2 = s.k2 ?? seedK[1], both = k1 && k2;
+    const done = s.done ?? stage === 'confirmed';
+    const slide = done ? 100 : (s.slide ?? (stage === 'partial' ? 65 : 0));
+    const snapped = s.snapped ?? stage === 'snappedBack';
+    const open = s.closed ? false : true;
+    const status = done ? 'Confirmed.' : !both ? 'The slider unlocks when both keys are turned.' : slide > 0 ? slide + '% \u2014 keep going to the end, or let go to cancel the slide.'
+      : snapped ? 'The slide stopped short, so nothing happened. Slide all the way to confirm.' : 'Slide all the way to the right to confirm.';
+    const glow = done ? 0.35 : t.mo === 'dm' ? slide / 100 * 0.22 : 0;
+    const key = (on) => 'display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border-radius:12px;font-size:13px;font-weight:600;border:1px solid ' + (on ? t.warning : t.border) + ';background:' + (on ? t.warnSoft : t.glass2) + ';color:' + (on ? t.warning : t.text) + (done ? ';opacity:0.6' : '');
+    const flip = (n) => () => { if (done) return; const o = n === 1 ? {k1:!k1} : {k2:!k2}; const nb = (n === 1 ? !k1 : k1) && (n === 2 ? !k2 : k2); if (!nb) o.slide = 0; o.snapped = false; this.setState(o); };
+    return {action:cfg.action, undo:cfg.undo, scOpen:open,
+      affected:cfg.affected.map((x, i) => ({text:x, style:i === 0 ? 'font-size:13px;line-height:1.5;white-space:normal' : 'font-size:12px;line-height:1.45;white-space:normal;word-break:break-all;color:' + t.muted + ';font-family:Consolas,monospace;padding-left:10px;margin-top:2px'})),
+      k1:String(k1), k2:String(k2), k1On:k1, k1Off:!k1, k2On:k2, k2Off:!k2, k1Text:'Key 1: ' + (k1 ? 'turned' : 'off'), k2Text:'Key 2: ' + (k2 ? 'turned' : 'off'),
+      kStyle1:key(k1), kStyle2:key(k2), flip1:flip(1), flip2:flip(2),
+      slide:String(slide), locked:String(!both || done), cursor:both && !done ? 'pointer' : 'not-allowed', slideText:status,
+      trackWrap:both ? '' : 'opacity:0.45',
+      fillStyle:'height:100%;width:' + slide + '%;border-radius:4px;background:' + t.warning + ';transition:width .25s',
+      thumbStyle:'position:absolute;top:2px;left:calc(' + slide + '% - ' + Math.round(slide / 100 * 24) + 'px);width:24px;height:24px;border-radius:12px;display:flex;align-items:center;justify-content:center;transition:left .25s;background:' + (both ? t.warning : t.glass3) + ';color:' + (both ? '#1A1205' : t.muted) + ';box-shadow:0 2px 8px rgba(0,0,0,0.3)',
+      onSlide:(e) => { if (!both || done) return; const v = Number(e.target.value) || 0; this.setState(v >= 100 ? {slide:100, done:true} : {slide:v, snapped:false}); },
+      release:() => { if (!done && slide > 0 && slide < 100) this.setState({slide:0, snapped:true}); },
+      status, ringCls:done ? 'burst' : both && slide === 0 && !snapped ? 'ripple' : '',
+      ringStyle:'width:28px;height:28px;flex:none;border-radius:50%;border:2px solid ' + t.warning + ';opacity:' + (done || (both && slide === 0) ? 1 : 0),
+      glowStyle:'position:absolute;inset:0;border-radius:18px;background:' + t.warning + ';opacity:' + glow + ';pointer-events:none;transition:opacity .25s',
+      panelCls:'sc-in' + (slide > 0 && !done && t.mo === 'dm' ? ' jit' : ''),
+      panelStyle:'position:absolute;left:' + place[0] + 'px;top:' + place[1] + 'px;width:460px;padding:20px;border-radius:20px;overflow:hidden;border:1.5px solid ' + t.warning + ';background:' + (t.dark ? 'rgba(20,28,39,0.97)' : 'rgba(255,255,255,0.98)') + ';box-shadow:' + t.shadow,
+      exit:() => this.setState({closed:true, footer:'Cancelled. Nothing was changed.'}), scDone:done};
+  }
+  renderVals() {
+    const t = this.base(); const p = this.props || {}, s = this.state || {};
+    const stage = p.stage ?? 'list';
+    const R0 = [["2026-12-10 15:42:08", "AccentHex", "Accent hex", "\"#2DD4BF\"", "\"#38BDF8\"", true], ["2026-12-10 15:40:31", "Accounts", "Accounts (values not shown)", "(not set)", "(not set)", false], ["2026-12-10 15:31:12", "MotionEnabled", "Motion enabled", "true", "false", true], ["2026-12-10 14:58:47", "FileExists", "File exists", "\"Ask\"", "\"KeepBoth\"", true], ["2026-12-10 14:20:05", "FinishedCleanup", "Finished cleanup", "\"Keep\"", "\"AtStartup\"", true], ["2026-12-10 13:02:55", "DownloadRoot", "Download root", "\"C:\\\\Users\\\\you\\\\Downloads\\\\Download Manager\"", "\"D:\\\\Downloads\"", true], ["2026-12-09 21:14:30", "StartMinimized", "Start minimized", "true", "false", true], ["2026-12-09 21:13:02", "Proxy", "Proxy (values not shown)", "(not set)", "(not set)", false]];
+    const S = Object.assign({bq:stage === 'search' ? 'accent|start' : '', bqRx:stage === 'search'}, s);
+    const sv = this.search.call({state:S, setState:(o) => this.setState(o)}, t);
+    const added = s.added ?? (stage === 'restoreDone' ? [['2026-12-10 15:44:19', 'AccentHex', 'Accent hex', '"#38BDF8"', '"#2DD4BF"', true]] : []);
+    const sel0 = s.sel ?? (stage === 'list' ? {['2026-12-10 15:42:08AccentHex']:true} : {});
+    const removed = !!(s.rmOpen && s.done);
+    const gone = Object.assign({}, s.gone || {}, removed ? sel0 : {});
+    const all = stage === 'empty' ? [] : added.concat(R0).map((r, i) => ({i, when:r[0], key:r[1], title:r[2], before:r[3], after:r[4], ok:r[5]})).filter(r => !gone[r.when + r.key]);
+    const shown = all.filter(r => sv.hit(r.title + ' ' + r.key + ' ' + r.before + ' ' + r.after));
+    const sel = removed ? {} : sel0;
+    const selRows = shown.filter(r => sel[r.when + r.key]);
+    const one = selRows.length === 1 ? selRows[0] : null;
+    const canRestore = !!(one && one.ok);
+    const rows = shown.map(r => { const k = r.when + r.key, on = !!sel[k]; const c = this.cut(r.title, sv.q, S.bqRx, sv.bad);
+      return {sel:String(on), toggle:() => this.setState({sel:Object.assign({}, sel, {[k]:!on}), status:null}), cls:'rise', when:r.when, key:r.key, t1:c[0], t2:c[1], t3:c[2], before:r.before, after:r.after,
+        beforeColor:r.ok ? t.text : t.muted,
+        style:'display:grid;grid-template-columns:160px 230px 1fr 1fr;gap:14px;align-items:center;height:44px;padding:0 12px;border-radius:10px;cursor:pointer;border:1px solid ' + (on ? t.accentLine : 'transparent') + ';background:' + (on ? t.accentSoft : 'transparent')}; });
+    const baseStatus = all.length === 0 ? 'No changes yet. Every settings change is kept here, on this PC only.' : shown.length + ' of ' + all.length + ' change' + (all.length === 1 ? '' : 's');
+    const st = (removed ? 'Removed ' + n + ' change' + (n === 1 ? '' : 's') + ' from the history.' : null) ?? s.status ?? (stage === 'restoreDone' ? 'Accent hex is back to "#2DD4BF". The restore is in the history too, so it can be undone the same way.' : null);
+    const n = removed ? Object.keys(sel0).filter(k => sel0[k]).length : selRows.length;
+    const sc = this.scView(t, {stage:'untouched', stage0:'untouched', action:'Remove ' + n + ' change' + (n === 1 ? '' : 's') + ' from the history',
+      affected:['The history entries are deleted. Your current settings do not change.'], undo:'There is no undo: removed entries cannot be restored.'}, [490, 190]);
+    sc.scOpen = !!s.rmOpen && !s.closed;
+    if (removed) sc.exit = () => this.setState({rmOpen:false, done:false, gone:gone, sel:{}, status:'Removed ' + n + ' change' + (n === 1 ? '' : 's') + ' from the history.'});
+    return Object.assign(sv, sc, {t, accent:t.accent, rows, isEmpty:rows.length === 0,
+      emptyText:all.length === 0 ? 'No changes yet. Every settings change is kept here, on this PC only.' : 'No change matches the search.',
+      err:sv.bad ? 'That pattern is not valid: ' + "Invalid pattern '" + sv.q + "' at offset " + sv.q.length + '.' : '',
+      markStyle:'background:' + t.accentSoft + ';color:' + t.accentInk + ';border-radius:3px;padding:0',
+      status:st || baseStatus, statusColor:st ? t.accentInk : t.muted,
+      builder:() => this.setState({status:'The regex builder opens under the search field (see the safety and search page).'}),
+      restoreOff:String(!canRestore), restoreStyle:canRestore ? '' : 'opacity:0.45;cursor:default',
+      restore:() => { if (!canRestore) return; this.setState({added:[['2026-12-10 15:44:19', one.key, one.title, one.after, one.before, true]].concat(added), sel:{},
+        status:one.title + ' is back to ' + one.before + '. The restore is in the history too, so it can be undone the same way.'}); },
+      remove:() => { if (!n) return this.setState({status:'Select the changes to remove from the history first.'});
+        this.setState({rmOpen:true, closed:false, k1:false, k2:false, slide:0, done:false, snapped:false}); },
+      exp:() => this.setState({status:'Exported ' + shown.length + ' change' + (shown.length === 1 ? '' : 's') + ' to settings-history.csv.'})});
+  }
+}
+</script>
+</body>
+</html>
