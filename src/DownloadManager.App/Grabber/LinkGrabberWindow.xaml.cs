@@ -686,6 +686,10 @@ public partial class LinkGrabberWindow : Window
 
     private void Clear_Click(object sender, RoutedEventArgs e)
     {
+        if (LinkCount > 0 && !Safety.SuperConfirmWindow.Ask(sender as FrameworkElement, "Clear the LinkGrabber",
+                $"{LinkCount} link{(LinkCount == 1 ? "" : "s")} in {_packages.Count} package{(_packages.Count == 1 ? "" : "s")} leave the list. Nothing is downloaded or deleted from disk.",
+                "There is no undo; paste or crawl the links again to get them back."))
+            return;
         _packages.Clear();
         _filtered.Clear();
         UpdateFilteredLine();

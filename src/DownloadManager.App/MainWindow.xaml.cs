@@ -894,6 +894,7 @@ public partial class MainWindow : Window
         yield return new("\uE895", "Reconnect now", "Ask the router for a new internet address", "", ReconnectNow);
         yield return new("\uE7B8", "Edit Packagizer rules", "Set the folder, package, name and priority of links as they arrive", "", () => OpenLinkGrabber().OpenPackagizer());
         yield return new("\uE8A5", "Open the link file studio", "Build .crawljob files, link lists, web pages and shortcuts", "", () => OpenStudio());
+        yield return new("\uE74D", "Delete the selected download from disk", "Transfer · Behind the super confirmation; files go to the Recycle Bin", "", () => DeleteFromDisk(QueueGrid));
         yield return new("\uE721", "Search downloads", "Queue search", "", () => QueueSearchBox.Focus());
         yield return new("\uE713", "Open settings", "Settings", "", () => ShowOverlay(SettingsOverlay, SettingsCard, MotionSwitch));
         yield return new("\uE916", Motion.UserEnabled ? "Turn animations off" : "Turn animations on", "Settings · Motion", "", () => MotionSwitch.IsChecked = !Motion.UserEnabled);
@@ -1359,6 +1360,7 @@ public partial class MainWindow : Window
             case Key.Up when alt: _downloads.Move(item, -1); break;
             case Key.Down when alt: _downloads.Move(item, 1); break;
             case Key.End when alt: _downloads.Move(item, 2); break;
+            case Key.Delete when Keyboard.Modifiers == ModifierKeys.Shift: DeleteFromDisk(QueueGrid); break;
             case Key.Delete: _downloads.Remove(item); break;
             case Key.F2: RenameItem_Click(sender, e); break;
             case Key.C when Keyboard.Modifiers == ModifierKeys.Control: CopyAddress_Click(sender, e); break;
@@ -1396,6 +1398,56 @@ public partial class MainWindow : Window
     }
 
     private void RemoveItem_Click(object sender, RoutedEventArgs e) { if (SelectedItem is { } item) _downloads.Remove(item); }
+
+    private void DeleteFromDisk_Click(object sender, RoutedEventArgs e) => DeleteFromDisk(sender as FrameworkElement);
+
+    /// <summary>Removes the selected download and moves its file and leftover parts to the Recycle Bin, behind the super confirmation.</summary>
+    private async void DeleteFromDisk(FrameworkElement? origin)
+    {
+        if (SelectedItem is not { } item) return;
+        var files = DownloadFiles(item);
+        var affected = files.Count == 0
+            ? $"{item.FileName} leaves the list. No file for it exists on disk yet."
+            : $"{item.FileName} leaves the list and {files.Count} file{(files.Count == 1 ? "" : "s")} in {Path.GetDirectoryName(item.Destination)} go to the Recycle Bin:\n" +
+              string.Join("\n", files.Take(6).Select(Path.GetFileName)) + (files.Count > 6 ? $"\n…and {files.Count - 6} more" : string.Empty);
+        if (!Safety.SuperConfirmWindow.Ask(origin ?? QueueGrid, $"Delete {item.FileName} from disk", affected,
+                "Restore it from the Recycle Bin if you change your mind. The download itself cannot be resumed afterwards."))
+            return;
+        _downloads.Remove(item);
+        // Give a cancelled transfer a moment to close its files.
+        await Task.Delay(600);
+        var problems = new List<string>();
+        foreach (var file in DownloadFiles(item))
+        {
+            try
+            {
+                Microsoft.VisualBasic.FileIO.FileSystem.DeleteFile(file, Microsoft.VisualBasic.FileIO.UIOption.OnlyErrorDialogs, Microsoft.VisualBasic.FileIO.RecycleOption.SendToRecycleBin);
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or OperationCanceledException or System.Security.SecurityException)
+            {
+                problems.Add($"{Path.GetFileName(file)}: {exception.Message}");
+            }
+        }
+        if (problems.Count == 0) Notify($"{item.FileName} was removed and its files went to the Recycle Bin.", Notifications.NoticeKind.Success);
+        else Notify("Some files could not be moved to the Recycle Bin: " + string.Join("; ", problems), Notifications.NoticeKind.Error);
+    }
+
+    /// <summary>The finished file and every partial file the app writes beside it for this download.</summary>
+    private static List<string> DownloadFiles(DownloadItem item)
+    {
+        var files = new List<string>();
+        var folder = Path.GetDirectoryName(item.Destination);
+        if (string.IsNullOrEmpty(folder) || !Directory.Exists(folder)) return files;
+        if (File.Exists(item.Destination)) files.Add(item.Destination);
+        var name = Path.GetFileName(item.Destination);
+        try
+        {
+            files.AddRange(Directory.EnumerateFiles(folder, name + ".*")
+                .Where(path => Path.GetFileName(path).Contains("download-manager", StringComparison.Ordinal)));
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException) { }
+        return files;
+    }
 
     // When all downloads finish
 

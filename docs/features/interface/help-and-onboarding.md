@@ -31,3 +31,13 @@ Every message the app shows is kept, newest first, up to 500 messages, in `%LOCA
 The title bar shows the running version and when its source was last changed, with the time zone and UTC offset, for example *Version 1.0.60 · updated 2026-12-10 14:02:11 GMT Standard Time (UTC+00:00)*. Release builds stamp this from the commit they were built from; a local build says the information is unavailable.
 
 **Settings › About and help › View changelog** lists every released version with its changes. Each change has a category and a short commit ID that opens the commit on GitHub. Search by text or regular expression, limit the dates by typing them or picking them, and copy or export (Markdown, JSON or CSV) exactly what is shown. The release workflow builds the changelog from tagged history with `scripts/generate-changelog.py`.
+
+## Super confirmation
+
+Actions that throw work away ask for more than a click. A panel opens beside the button you pressed and names exactly what will be lost:
+
+1. Turn **Key 1** and **Key 2**. They are separate buttons; either can be turned back.
+2. The slider unlocks. Slide it all the way to the right. Letting go early springs it back and nothing happens.
+3. A short animation confirms, and the action runs.
+
+**Emergency exit** or Esc cancels at any point, and focus returns to the button you started from. The gate guards **Delete file from disk…** in the queue menu (Shift+Delete; files go to the Recycle Bin), **Clear list** in the LinkGrabber, and dismissing more than one notification at once.

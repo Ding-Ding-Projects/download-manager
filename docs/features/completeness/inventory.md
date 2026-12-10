@@ -47,7 +47,7 @@ The product surfaces are the Windows desktop app, the Chrome extension, the publ
 | onboarding-wizard | Windows app | Partial. The Windows app has a six-step first-run setup in source (download folder created and write-checked, browser extension registered, startup and tray, parallel downloads and speed cap, summary) with Step N of 6, a progress bar, Back, Next, Skip this step on optional steps, resume at the saved step after closing, and access keys. English only; Windows build and runtime proof are unverified. |
 | extension-support | Windows app | Not implemented or not verified at this documentation snapshot. |
 | tabs | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
-| regex-search | Windows app · documentation website · Chrome extension · repository (a runnable builder for an repository with no UI) | Not implemented or not verified at this documentation snapshot. |
+| regex-search | Windows app · documentation website · Chrome extension · repository (a runnable builder for an repository with no UI) | Partial. In source, every Windows app search field with a .* switch (12 fields) has its own regex builder button and Alt+R, opening an anchored builder under that field: building blocks with search, inline options, token-by-token explanation, backtracking warnings, a bounded live test with match and group table, replace preview, timing, per-field saved and recent patterns, and copy as C# or JavaScript. Menu filters, settings search and the website and extension have no builder yet. Full RegexBuddy parity is not reached; see docs/features/interface/regex-builder.md for the ledger of what is missing. Runtime proof is unverified. |
 | command-palette | Windows app · documentation website · Chrome extension | Partial. The Windows app opens a Ctrl+Shift+F palette that searches actions, settings and downloads with an optional regular expression. The documentation website and extension do not have it yet. Runtime unverified. |
 | context-menus | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
 | menu-shortcuts | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
@@ -64,7 +64,7 @@ The product surfaces are the Windows desktop app, the Chrome extension, the publ
 
 | Feature | Applies to | Current state |
 | --- | --- | --- |
-| super-confirmation | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
+| super-confirmation | Windows app · documentation website · Chrome extension | Partial. In source, the Windows app gates deleting a download from disk, clearing the LinkGrabber and dismissing several notifications behind two independent keys and a full-range slide, with Emergency exit, Esc, focus return and a completion animation that follows the motion setting. The website and extension have no destructive actions gated yet. Runtime proof is unverified. |
 | element-locks | Windows app · documentation website (local browser storage with a clear-storage recovery line) · Chrome extension | Not implemented or not verified at this documentation snapshot. |
 | support-tickets | Windows app · documentation website | Not implemented or not verified at this documentation snapshot. |
 | unlock-ladder | Windows app · documentation website | Not implemented or not verified at this documentation snapshot. |

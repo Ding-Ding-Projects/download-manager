@@ -61,6 +61,9 @@ public partial class NotificationsWindow : Window
             StatusText.Text = "Select the messages to dismiss first.";
             return;
         }
+        if (selected.Count > 1 && !Safety.SuperConfirmWindow.Ask(DismissButton, $"Dismiss {selected.Count} messages",
+                $"{selected.Count} messages leave the notification history for good.", "There is no undo."))
+            return;
         _center.Remove(selected);
         StatusText.Text = $"Dismissed {selected.Count} message{(selected.Count == 1 ? "" : "s")}.";
     }

@@ -1,5 +1,6 @@
 <Window x:Class="DownloadManager.App.Machines.MachinesWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:rx="clr-namespace:DownloadManager.App.RegexTools"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:theme="clr-namespace:DownloadManager.App.Theme"
         Title="Download machines" Width="980" Height="720" MinWidth="760" MinHeight="520"
@@ -50,7 +51,7 @@
                     </Grid.ColumnDefinitions>
                     <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" Foreground="{DynamicResource MutedBrush}" Margin="10,0,2,0"/>
                     <TextBox x:Name="SearchBox" Grid.Column="1" Style="{StaticResource BareTextBox}" FontSize="14" TextChanged="Search_Changed" AutomationProperties.Name="Search machines"/>
-                    <ToggleButton x:Name="SearchRegexToggle" Grid.Column="2" Style="{StaticResource ChipToggle}" Content=".*" Margin="0,0,4,0"
+                    <ToggleButton x:Name="SearchRegexToggle" rx:RegexBuilder.Field="{Binding ElementName=SearchBox}" Grid.Column="2" Style="{StaticResource ChipToggle}" Content=".*" Margin="0,0,4,0"
                                   Checked="Search_Changed" Unchecked="Search_Changed" AutomationProperties.Name="Regular expression search"/>
                 </Grid>
             </Border>

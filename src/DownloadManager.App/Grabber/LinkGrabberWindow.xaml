@@ -1,5 +1,6 @@
 <Window x:Class="DownloadManager.App.Grabber.LinkGrabberWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:rx="clr-namespace:DownloadManager.App.RegexTools"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:theme="clr-namespace:DownloadManager.App.Theme"
         Title="LinkGrabber" Width="1120" Height="760" MinWidth="820" MinHeight="560"
@@ -70,7 +71,7 @@
                                         <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="10,0,0,0"/>
                                         <TextBox x:Name="FoundSearchBox" Grid.Column="1" Style="{StaticResource BareTextBox}" FontSize="13" MinHeight="32" Padding="8,3"
                                                  TextChanged="FoundSearch_Changed" AutomationProperties.Name="Search found links"/>
-                                        <ToggleButton x:Name="FoundRegexToggle" Grid.Column="2" Style="{StaticResource ChipToggle}" Content=".*" Margin="0,0,3,0"
+                                        <ToggleButton x:Name="FoundRegexToggle" rx:RegexBuilder.Field="{Binding ElementName=FoundSearchBox}" Grid.Column="2" Style="{StaticResource ChipToggle}" Content=".*" Margin="0,0,3,0"
                                                       Checked="FoundSearch_Changed" Unchecked="FoundSearch_Changed" AutomationProperties.Name="Regular expression search"/>
                                     </Grid>
                                 </Border>
@@ -164,7 +165,7 @@
                         <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" Foreground="{DynamicResource MutedBrush}" Margin="10,0,2,0"/>
                         <TextBox x:Name="SearchBox" Grid.Column="1" Style="{StaticResource BareTextBox}" FontSize="14" TextChanged="Search_Changed"
                                  AutomationProperties.Name="Search grabbed links" ToolTip="Search by file, host, package or status"/>
-                        <ToggleButton x:Name="SearchRegexToggle" Grid.Column="2" Style="{StaticResource ChipToggle}" Content=".*" Margin="0,0,4,0"
+                        <ToggleButton x:Name="SearchRegexToggle" rx:RegexBuilder.Field="{Binding ElementName=SearchBox}" Grid.Column="2" Style="{StaticResource ChipToggle}" Content=".*" Margin="0,0,4,0"
                                       Checked="Search_Changed" Unchecked="Search_Changed" AutomationProperties.Name="Regular expression search"/>
                     </Grid>
                 </Border>
