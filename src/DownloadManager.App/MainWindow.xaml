@@ -565,10 +565,13 @@
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="10,0,0,0"/>
                             <TextBox x:Name="SettingsSearchBox" Grid.Column="1" Style="{StaticResource BareTextBox}" FontSize="13" MinHeight="34" Padding="8,4"
-                                     TextChanged="SettingsSearch_Changed" AutomationProperties.Name="Search settings"/>
+                                     TextChanged="SettingsSearch_Changed" AutomationProperties.Name="Search settings" ToolTip="Search setting names and their explanations"/>
+                            <ToggleButton x:Name="SettingsRegexToggle" rx:RegexBuilder.Field="{Binding ElementName=SettingsSearchBox}" Grid.Column="2" Style="{StaticResource ChipToggle}" Content=".*" Margin="0,0,3,0"
+                                          Checked="SettingsSearch_Changed" Unchecked="SettingsSearch_Changed" AutomationProperties.Name="Regular expression search"/>
                         </Grid>
                     </Border>
                     <TextBlock x:Name="SettingsSearchEmpty" Text="Nothing matches. Try fewer words." Style="{StaticResource BodyCopy}" Visibility="Collapsed"/>

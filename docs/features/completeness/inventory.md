@@ -54,7 +54,7 @@ The product surfaces are the Windows desktop app, the Chrome extension, the publ
 | rich-controls | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
 | guided-forms | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
 | info-icon-guidance | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
-| settings-explanations | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
+| settings-explanations | Windows app · documentation website · Chrome extension | Partial. In source, every Windows app settings section heading has an info button opening an anchored explanation (what it does, default, example and a caution where one applies), screen-reader help text, and the settings search covers the explanations, with plain text or the regex builder. Per-control explanations, the settings pages of the website and the extension are not done. Runtime proof is unverified. |
 | settings-quick-add | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
 | data-folder-choice | Windows app (every form; hosted web applications and bootable appliance images with fixed volumes show the location and offer the choice at deployment setup) | Not implemented or not verified at this documentation snapshot. |
 | path-drop-helper | Windows app (every editable folder or file path box) | Not implemented or not verified at this documentation snapshot. |

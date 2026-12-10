@@ -52,3 +52,9 @@ Every settings change is kept on this PC in `%LOCALAPPDATA%\DownloadManager\sett
 - Accounts and proxies hold encrypted secrets, so their changes are recorded without values and cannot be restored from here.
 
 **Export settings…** saves every setting except accounts and proxies to a JSON file. **Import settings…** reads such a file, lists which settings would change, and replaces them only after the super confirmation. Accounts, proxies and this PC's first-run markers are never imported.
+
+## Setting explanations
+
+Every heading in Settings has a small ⓘ button. Click it, or focus it and press Enter or Space, for a short card that says what the settings do, the default, an example, and anything to watch out for. Esc closes the card. Screen readers read the same explanation as the button's help text.
+
+The settings search looks through these explanations too, so typing *overnight* finds the scheduler and *password* finds archive extraction. The search has the `.*` switch and its own regex builder.

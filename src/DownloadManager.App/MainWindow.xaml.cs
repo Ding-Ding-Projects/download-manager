@@ -130,6 +130,7 @@ public partial class MainWindow : Window
             wait.Start();
         }
         ProvenanceText.Text = Provenance.FrontLine;
+        AddSettingExplanations();
         Notifications.NotificationCenter.Instance.PropertyChanged += (_, _) => Dispatcher.BeginInvoke(UpdateNotificationBadge);
         UpdateNotificationBadge();
         AboutVersionText.Text = Provenance.FrontLine;
@@ -491,30 +492,69 @@ public partial class MainWindow : Window
 
     private void SettingsSearch_Changed(object sender, RoutedEventArgs e)
     {
-        var search = SearchMatcher.Create(SettingsSearchBox.Text, false);
-        var accent = search.Matches("accent colour color teal sky amber coral theme");
-        var motion = search.Matches("motion animations transitions reduce movement");
-        var startup = search.Matches("startup start with windows minimized tray notification area close protection exit");
+        var search = SearchMatcher.Create(SettingsSearchBox.Text, SettingsRegexToggle.IsChecked == true);
+        SettingsSearchEmpty.Text = search.Error ?? "Nothing matches. Try fewer words.";
+        bool Explained(string section, bool matched) =>
+            matched || (SettingExplanations.BySection.TryGetValue(section, out var explanation) && search.Matches(explanation.AllText));
+        var accent = Explained("AccentSection", search.Matches("accent colour color teal sky amber coral theme"));
+        var motion = Explained("MotionSection", search.Matches("motion animations transitions reduce movement"));
+        var startup = Explained("StartupSection", search.Matches("startup start with windows minimized tray notification area close protection exit"));
         StartupSection.Visibility = startup ? Visibility.Visible : Visibility.Collapsed;
-        var downloads = search.Matches("downloads at the same time parallel chunks connections per host global speed limit");
+        var downloads = Explained("DownloadsSection", search.Matches("downloads at the same time parallel chunks connections per host global speed limit"));
         DownloadsSection.Visibility = downloads ? Visibility.Visible : Visibility.Collapsed;
-        var extract = search.Matches("extract archives unpack zip 7z rar tar gzip password delete subfolder");
+        var extract = Explained("ExtractionSection", search.Matches("extract archives unpack zip 7z rar tar gzip password delete subfolder"));
         ExtractionSection.Visibility = extract ? Visibility.Visible : Visibility.Collapsed;
-        var exists = search.Matches("file exists already overwrite keep both skip rename ask");
+        var exists = Explained("FileExistsSection", search.Matches("file exists already overwrite keep both skip rename ask"));
         FileExistsSection.Visibility = exists ? Visibility.Visible : Visibility.Collapsed;
-        var scheduler = search.Matches("scheduler schedule time daily weekly start pause speed limit");
+        var scheduler = Explained("SchedulerSection", search.Matches("scheduler schedule time daily weekly start pause speed limit"));
         SchedulerSection.Visibility = scheduler ? Visibility.Visible : Visibility.Collapsed;
-        var eventActions = search.Matches("event actions scripter run program notify notification open folder finished failed package extracted cleanup remove finished");
+        var eventActions = Explained("EventActionsSection", search.Matches("event actions scripter run program notify notification open folder finished failed package extracted cleanup remove finished"));
         EventActionsSection.Visibility = eventActions ? Visibility.Visible : Visibility.Collapsed;
-        var clickNLoad = search.Matches("click'n'load click and load cnl 9666 websites links jdownloader");
+        var clickNLoad = Explained("ClickNLoadSection", search.Matches("click'n'load click and load cnl 9666 websites links jdownloader"));
         ClickNLoadSection.Visibility = clickNLoad ? Visibility.Visible : Visibility.Collapsed;
-        var watch = search.Matches("folder watch crawljob jobs folderwatch added");
+        var watch = Explained("FolderWatchSection", search.Matches("folder watch crawljob jobs folderwatch added"));
         FolderWatchSection.Visibility = watch ? Visibility.Visible : Visibility.Collapsed;
-        var filters = search.Matches("linkgrabber filters rules skip sample sfv nfo regex size unchecked");
+        var filters = Explained("FiltersSection", search.Matches("linkgrabber filters rules skip sample sfv nfo regex size unchecked"));
         FiltersSection.Visibility = filters ? Visibility.Visible : Visibility.Collapsed;
         AccentSection.Visibility = accent ? Visibility.Visible : Visibility.Collapsed;
         MotionSection.Visibility = motion ? Visibility.Visible : Visibility.Collapsed;
         SettingsSearchEmpty.Visibility = accent || motion || startup || downloads || extract || watch || clickNLoad || eventActions || filters || exists || scheduler ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    /// <summary>Puts an info button with the plain-language explanation beside every settings heading.</summary>
+    private void AddSettingExplanations()
+    {
+        var eyebrow = (Style)FindResource("Eyebrow");
+        foreach (var (section, explanation) in SettingExplanations.BySection)
+        {
+            if (FindName(section) is not Panel panel) continue;
+            var heading = Descendants(panel).OfType<TextBlock>().FirstOrDefault(text => ReferenceEquals(text.Style, eyebrow));
+            if (heading is null) continue;
+            var lines = new List<(string, string)> { ("What it does", explanation.What), ("Default", explanation.Default), ("Example", explanation.Example) };
+            if (explanation.Caution is { } caution) lines.Add(("Watch out", caution));
+            InfoTip.AddBeside(heading, explanation.Title, lines);
+        }
+    }
+
+    private static IEnumerable<DependencyObject> Descendants(DependencyObject root)
+    {
+        var count = System.Windows.Media.VisualTreeHelper.GetChildrenCount(root);
+        if (count == 0 && root is FrameworkElement element)
+        {
+            // Not rendered yet (the settings overlay starts hidden): walk the logical tree instead.
+            foreach (var child in LogicalTreeHelper.GetChildren(element).OfType<DependencyObject>())
+            {
+                yield return child;
+                foreach (var nested in Descendants(child)) yield return nested;
+            }
+            yield break;
+        }
+        for (var index = 0; index < count; index++)
+        {
+            var child = System.Windows.Media.VisualTreeHelper.GetChild(root, index);
+            yield return child;
+            foreach (var nested in Descendants(child)) yield return nested;
+        }
     }
 
     private void QueueGrid_LoadingRow(object? sender, DataGridRowEventArgs e)
