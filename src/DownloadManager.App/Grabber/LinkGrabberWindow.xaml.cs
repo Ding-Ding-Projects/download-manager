@@ -468,14 +468,18 @@ public partial class LinkGrabberWindow : Window
     private void UpdateSummary()
     {
         var links = _packages.SelectMany(package => package.Links).ToArray();
-        var selected = links.Where(link => link.Selected && link.Status != LinkStatus.Offline).ToArray();
+        var selected = links.Where(link => link.Selected && link.Status is not (LinkStatus.Offline or LinkStatus.NeedsBrowser)).ToArray();
         var bytes = selected.Where(link => link.Size is not null).Sum(link => link.Size!.Value);
         var offline = links.Count(link => link.Status == LinkStatus.Offline);
+        var needsBrowser = links.Count(link => link.Status == LinkStatus.NeedsBrowser);
+        BrowserButton.Visibility = needsBrowser > 0 ? Visibility.Visible : Visibility.Collapsed;
+        BrowserButton.Content = needsBrowser == 1 ? "Open 1 in browser" : $"Open {needsBrowser} in browser";
         EmptyState.Visibility = links.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         SelectionText.Text = links.Length == 0
             ? "Nothing collected yet"
             : $"{selected.Length} of {links.Length} selected · {GrabbedLink.FormatBytes(bytes)}" +
-              (offline > 0 ? $" · {offline} offline" : string.Empty);
+              (offline > 0 ? $" · {offline} offline" : string.Empty) +
+              (needsBrowser > 0 ? $" · {needsBrowser} need{(needsBrowser == 1 ? "s" : "")} your browser" : string.Empty);
         AddSelectedButton.IsEnabled = selected.Length > 0;
         foreach (var package in _packages)
             package.Prestarted = _prestarted.ContainsKey(package.Key);
@@ -637,6 +641,28 @@ public partial class LinkGrabberWindow : Window
         if (dialog.ShowDialog(this) == true) package.Folder = dialog.FolderName;
     }
 
+    /// <summary>
+    /// Opens links that need a captcha or browser check in the default browser, at most ten at a time.
+    /// The browser extension captures the download once the user gets past the check.
+    /// </summary>
+    private void OpenInBrowser_Click(object sender, RoutedEventArgs e)
+    {
+        var waiting = _packages.SelectMany(package => package.Links).Where(link => link.Status == LinkStatus.NeedsBrowser).Take(10).ToArray();
+        foreach (var link in waiting)
+        {
+            try
+            {
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(link.Source.AbsoluteUri) { UseShellExecute = true });
+                link.StatusDetail = "Opened in your browser. Finish the check there; the download arrives through the browser extension.";
+            }
+            catch (Exception exception) when (exception is System.ComponentModel.Win32Exception or InvalidOperationException)
+            {
+                link.StatusDetail = "Could not open the browser: " + exception.Message;
+            }
+        }
+        FoundText.Text = waiting.Length == 1 ? "Opened 1 link in your browser." : $"Opened {waiting.Length} links in your browser.";
+    }
+
     private void RemoveOffline_Click(object sender, RoutedEventArgs e)
     {
         foreach (var package in _packages.ToArray())
@@ -670,7 +696,7 @@ public partial class LinkGrabberWindow : Window
             var startedAny = false;
             var partSet = false;
             // Links still being checked are included: they start now instead of waiting for the check.
-            foreach (var link in package.Links.Where(link => link.Selected && link.Status != LinkStatus.Offline).ToArray())
+            foreach (var link in package.Links.Where(link => link.Selected && link.Status is not (LinkStatus.Offline or LinkStatus.NeedsBrowser)).ToArray())
             {
                 requests.Add(ToRequest(link, folder, machineId, package.Name));
                 package.Links.Remove(link);

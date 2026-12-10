@@ -13,7 +13,9 @@ public enum LinkStatus
     Checking,
     Online,
     Offline,
-    Unknown
+    Unknown,
+    /// <summary>The site asks for a captcha or a browser check, which the user completes in their browser.</summary>
+    NeedsBrowser
 }
 
 /// <summary>One link collected by the LinkGrabber, before it is added to the download queue.</summary>
@@ -70,6 +72,7 @@ public sealed class GrabbedLink : INotifyPropertyChanged
         LinkStatus.Checking => "Checking…",
         LinkStatus.Online => "Online",
         LinkStatus.Offline => "Offline",
+        LinkStatus.NeedsBrowser => "Needs your browser",
         _ => "Unknown"
     };
 
@@ -217,7 +220,12 @@ public static class LinkCrawler
             using var head = new HttpRequestMessage(HttpMethod.Head, link.DownloadUri);
             Accounts.HostAccounts.Apply(head);
             using var response = await Client.SendAsync(head, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
-            if (response.StatusCode is HttpStatusCode.MethodNotAllowed or HttpStatusCode.NotImplemented or HttpStatusCode.Forbidden)
+            if (IsChallengeHeader(response))
+            {
+                MarkNeedsBrowser(link);
+                return;
+            }
+            if (response.StatusCode is HttpStatusCode.MethodNotAllowed or HttpStatusCode.NotImplemented or HttpStatusCode.Forbidden or HttpStatusCode.ServiceUnavailable or (HttpStatusCode)429)
             {
                 await CheckWithRangeAsync(link, token).ConfigureAwait(false);
                 return;
@@ -241,7 +249,43 @@ public static class LinkCrawler
         request.Headers.Range = new RangeHeaderValue(0, 0);
         Accounts.HostAccounts.Apply(request);
         using var response = await Client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
+        if (await IsChallengeAsync(response, token).ConfigureAwait(false))
+        {
+            MarkNeedsBrowser(link);
+            return;
+        }
         Apply(link, response, response.Content.Headers.ContentRange?.Length ?? response.Content.Headers.ContentLength);
+    }
+
+    /// <summary>Markers that only appear on captcha and browser-check pages, not on ordinary pages that mention captchas.</summary>
+    private static readonly string[] ChallengeMarkers =
+        ["g-recaptcha", "h-captcha", "cf-turnstile", "/cdn-cgi/challenge-platform/", "data-sitekey=", "captcha-delivery.com"];
+
+    private static bool IsChallengeHeader(HttpResponseMessage response) =>
+        response.Headers.TryGetValues("cf-mitigated", out var values) && values.Any(value => value.Contains("challenge", StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>
+    /// True when the answer is a captcha or a browser check. Like JDownloader's browser solver, the app does not
+    /// solve these itself: the user completes them in their own browser, whose extension sends the file back.
+    /// </summary>
+    public static async Task<bool> IsChallengeAsync(HttpResponseMessage response, CancellationToken token)
+    {
+        if (IsChallengeHeader(response)) return true;
+        if (response.Content.Headers.ContentType?.MediaType is not ("text/html" or "application/xhtml+xml")) return false;
+        if (response.IsSuccessStatusCode && response.StatusCode != HttpStatusCode.OK) return false;
+        await using var stream = await response.Content.ReadAsStreamAsync(token).ConfigureAwait(false);
+        var buffer = new char[256 * 1024];
+        using var reader = new StreamReader(stream);
+        var read = await reader.ReadBlockAsync(buffer.AsMemory(), token).ConfigureAwait(false);
+        var page = new string(buffer, 0, read);
+        return ChallengeMarkers.Any(marker => page.Contains(marker, StringComparison.OrdinalIgnoreCase));
+    }
+
+    private static void MarkNeedsBrowser(GrabbedLink link)
+    {
+        link.Status = LinkStatus.NeedsBrowser;
+        link.Selected = false;
+        link.StatusDetail = "The site asks for a captcha or a browser check. Open it in your browser; the browser extension sends the file back here.";
     }
 
     private static void Apply(GrabbedLink link, HttpResponseMessage response, long? size)

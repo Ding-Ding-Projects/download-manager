@@ -98,3 +98,7 @@ LinkGrabber filters (Settings) are rules like JDownloader's link filters. Each r
 | Start at once | The link goes straight to the queue without review |
 
 Text settings can use `{host}`, `{name}`, `{ext}`, `{package}`, `{date}` and `{1}` to `{9}` for the pattern's capture groups. Token values never add folders or characters Windows rejects in names. Presets cover videos, disk images, one package per host, and TV episodes by season. A search field with a `.*` toggle filters the rules, and **Try a link** shows what the current rules would do with any pasted link. Matching links show "Packagizer: <rule>" as their detail. Rules are saved as `PackagizerRules` in the settings file. Runtime behavior is unverified.
+
+## Captchas and browser checks
+
+The app does not solve captchas. When a link check meets a captcha or a browser check (Cloudflare's `cf-mitigated: challenge` header, or a page with reCAPTCHA, hCaptcha, Turnstile, Cloudflare challenge or DataDome markers), the link shows **Needs your browser** in amber and is unchecked, so it is never queued to fail. **Open in browser** in the bottom bar opens up to ten such links in the default browser, like JDownloader's browser solver. Once you pass the check there, the browser extension captures the download and sends it to the app. A check that answers HEAD with 403, 429 or 503 is retried with a small GET so the page can be inspected. Runtime behavior is unverified.

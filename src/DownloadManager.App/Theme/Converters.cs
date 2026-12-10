@@ -70,6 +70,7 @@ public sealed class LinkStatusBrushConverter : IValueConverter
         {
             DownloadManager.Core.LinkGrabber.LinkStatus.Online => "SuccessBrush",
             DownloadManager.Core.LinkGrabber.LinkStatus.Offline => "DangerBrush",
+            DownloadManager.Core.LinkGrabber.LinkStatus.NeedsBrowser => "WarmBrush",
             DownloadManager.Core.LinkGrabber.LinkStatus.Checking => "SkyBrush",
             _ => "WarmBrush"
         };

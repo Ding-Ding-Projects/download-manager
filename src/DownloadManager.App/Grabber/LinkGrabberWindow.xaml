@@ -288,6 +288,8 @@
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
                     <ComboBox x:Name="MachineBox" Width="190" Margin="0,0,12,0" AutomationProperties.Name="Download with"
                               ToolTip="All links from one start use the same machine. The files are copied back to each package folder."/>
+                    <Button x:Name="BrowserButton" Content="Open in browser" Style="{StaticResource WarmButton}" Click="OpenInBrowser_Click" Margin="0,0,8,0"
+                            Visibility="Collapsed" ToolTip="Links that need a captcha or browser check open in your browser; the browser extension sends the files back"/>
                     <Button Content="Remove offline" Click="RemoveOffline_Click" Margin="0,0,8,0"/>
                     <Button Content="Clear list" Style="{StaticResource DangerButton}" Click="Clear_Click" Margin="0,0,8,0"/>
                     <Button x:Name="AddSelectedButton" Style="{StaticResource PrimaryButton}" Click="AddSelected_Click" AutomationProperties.Name="Start selected now">
