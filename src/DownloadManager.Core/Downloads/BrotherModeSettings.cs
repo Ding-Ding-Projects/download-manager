@@ -32,6 +32,9 @@ public sealed record BrotherModeSettings
     /// </summary>
     public IReadOnlyList<SpeedSchedule> Schedules { get; init; } = [];
 
+    /// <summary>Speed limits for files whose size falls in a range. They apply whenever Brother Mode is on.</summary>
+    public IReadOnlyList<SizeSpeedRule> SizeRules { get; init; } = [];
+
     /// <summary>The schedules that apply: the saved list, or one schedule built from the legacy window.</summary>
     [JsonIgnore]
     public IReadOnlyList<SpeedSchedule> EffectiveSchedules => Schedules.Count > 0
@@ -57,7 +60,20 @@ public sealed record BrotherModeSettings
 
     public long? GetSpeedLimit(DateTimeOffset now, DateTimeOffset modeStartedAt, long? totalBytes, long receivedBytes)
     {
-        if (!Enabled || totalBytes is null || totalBytes <= SmallDownloadExemptionBytes) return null;
+        if (!Enabled || totalBytes is null) return null;
+        long? sizeLimit = null;
+        foreach (var rule in SizeRules)
+            if (rule.Covers(totalBytes.Value) && (sizeLimit is null || rule.SpeedLimitBytesPerSecond < sizeLimit))
+                sizeLimit = rule.SpeedLimitBytesPerSecond;
+        var timedLimit = GetTimedSpeedLimit(now, modeStartedAt, totalBytes.Value);
+        // When a file fits several limits, the slowest speed wins.
+        if (sizeLimit is { } bySize) return Math.Max(1, timedLimit is { } byTime ? Math.Min(byTime, bySize) : bySize);
+        return timedLimit;
+    }
+
+    private long? GetTimedSpeedLimit(DateTimeOffset now, DateTimeOffset modeStartedAt, long totalBytes)
+    {
+        if (totalBytes <= SmallDownloadExemptionBytes) return null;
 
         var elapsed = now - modeStartedAt;
         var grace = Approach + Shouting + ReturnToRoom;
@@ -102,4 +118,20 @@ public sealed record SpeedSchedule(
         if (now < windowStart || now >= windowStart.Add(length)) return false;
         return Days is not { Count: > 0 } || Days.Contains(windowStart.DayOfWeek);
     }
+}
+
+/// <summary>
+/// A speed limit for files from <see cref="MinimumBytes"/> up to <see cref="MaximumBytes"/> inclusive.
+/// A missing maximum means there is no upper bound.
+/// </summary>
+public sealed record SizeSpeedRule(
+    string Name,
+    bool Enabled,
+    long MinimumBytes,
+    long? MaximumBytes,
+    long SpeedLimitBytesPerSecond)
+{
+    public bool Covers(long totalBytes) =>
+        Enabled && SpeedLimitBytesPerSecond > 0 && totalBytes >= MinimumBytes &&
+        (MaximumBytes is null || totalBytes <= MaximumBytes.Value);
 }

@@ -14,6 +14,8 @@ public partial class BrotherModeDialog : Window
     private readonly System.Collections.ObjectModel.ObservableCollection<ScheduleRow> _schedules = [];
     private readonly System.ComponentModel.ICollectionView _scheduleView;
     private SearchMatcher _search = SearchMatcher.Everything;
+    private readonly System.Collections.ObjectModel.ObservableCollection<SizeRuleRow> _sizeRules = [];
+    private readonly System.ComponentModel.ICollectionView _sizeRuleView;
 
     public BrotherModeDialog(BrotherModeSettings settings)
     {
@@ -26,6 +28,11 @@ public partial class BrotherModeDialog : Window
         ScheduleList.ItemsSource = _scheduleView;
         _schedules.CollectionChanged += (_, _) => UpdateScheduleEmptyState();
         UpdateScheduleEmptyState();
+        foreach (var rule in settings.SizeRules) _sizeRules.Add(SizeRuleRow.From(rule));
+        _sizeRuleView = System.Windows.Data.CollectionViewSource.GetDefaultView(_sizeRules);
+        _sizeRuleView.Filter = item => item is SizeRuleRow row && _search.Matches(row.Name, "size file speed rule");
+        SizeRuleList.ItemsSource = _sizeRuleView;
+        _sizeRules.CollectionChanged += (_, _) => UpdateScheduleEmptyState();
         EnabledCheckBox.IsChecked = settings.Enabled;
         ShowDuration(ApproachMinutesBox, ApproachUnitBox, settings.Approach, Units.Length);
         ShowDuration(ShoutingMinutesBox, ShoutingUnitBox, settings.Shouting, Units.Length);
@@ -93,6 +100,16 @@ public partial class BrotherModeDialog : Window
             }
             schedules.Add(schedule);
         }
+        var sizeRules = new List<SizeSpeedRule>();
+        foreach (var row in _sizeRules)
+        {
+            if (row.TryBuild(out var problem) is not { } rule)
+            {
+                ValidationMessage.Text = problem ?? "Check the size rules.";
+                return;
+            }
+            sizeRules.Add(rule);
+        }
 
         if (!TryMib(SpeedLimitBox.Text, out var speed) ||
             !TryMib(SmallFileBox.Text, out var smallLimit, allowZero: true) ||
@@ -115,6 +132,7 @@ public partial class BrotherModeDialog : Window
             ImmediateBytes = initialBytes,
             ResumeAt = resumeAt,
             Schedules = schedules,
+            SizeRules = sizeRules,
             SmallDownloadExemptionBytes = smallLimit
         };
         DialogResult = true;
@@ -146,12 +164,35 @@ public partial class BrotherModeDialog : Window
         if (sender is FrameworkElement { Tag: ScheduleRow row }) _schedules.Remove(row);
     }
 
-    private void UpdateScheduleEmptyState() =>
+    private void UpdateScheduleEmptyState()
+    {
         ScheduleEmptyText.Visibility = _schedules.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        SizeRuleEmptyText.Visibility = _sizeRules.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void AddSizeRule_Click(object sender, RoutedEventArgs e)
+    {
+        SearchBox.Text = string.Empty;
+        var row = new SizeRuleRow { Name = $"Size rule {_sizeRules.Count + 1}" };
+        _sizeRules.Add(row);
+        Dispatcher.BeginInvoke(() =>
+        {
+            if (SizeRuleList.ItemContainerGenerator.ContainerFromItem(row) is FrameworkElement container)
+            {
+                container.BringIntoView();
+                Motion.Entrance(container, 0, 16);
+            }
+        }, System.Windows.Threading.DispatcherPriority.Loaded);
+    }
+
+    private void RemoveSizeRule_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: SizeRuleRow row }) _sizeRules.Remove(row);
+    }
 
     private void Search_Changed(object sender, RoutedEventArgs e)
     {
-        if (SearchBox is null || SearchRegexToggle is null || _scheduleView is null) return;
+        if (SearchBox is null || SearchRegexToggle is null || _scheduleView is null || _sizeRuleView is null) return;
         _search = SearchMatcher.Create(SearchBox.Text, SearchRegexToggle.IsChecked == true);
         var sections = new (FrameworkElement Panel, string Words)[]
         {
@@ -173,10 +214,16 @@ public partial class BrotherModeDialog : Window
         SchedulesPanel.Visibility = schedulesShown ? Visibility.Visible : Visibility.Collapsed;
         if (schedulesShown) shown++;
 
+        _sizeRuleView.Refresh();
+        var ruleMatches = _sizeRules.Count(row => _search.Matches(row.Name, "size file speed rule"));
+        var rulesShown = _search.IsEmpty || ruleMatches > 0 || _search.Matches("speed by file size add size rule");
+        SizeRulesPanel.Visibility = rulesShown ? Visibility.Visible : Visibility.Collapsed;
+        if (rulesShown) shown++;
+
         SearchStatusText.Visibility = _search.IsEmpty ? Visibility.Collapsed : Visibility.Visible;
         SearchStatusText.Text = _search.Error ?? (shown == 0
             ? "Nothing matches. Try fewer words."
-            : $"{shown} of 5 sections shown · {scheduleMatches} of {_schedules.Count} schedules match");
+            : $"{shown} of 6 sections shown · {scheduleMatches} of {_schedules.Count} schedules and {ruleMatches} of {_sizeRules.Count} size rules match");
     }
 
     private static void ShowDuration(TextBox box, ComboBox unit, TimeSpan value, int unitCount)

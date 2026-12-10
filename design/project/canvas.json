@@ -2,7 +2,7 @@
  "v": 3,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-10T10:56:58Z"
+  "at": "2026-12-10T11:01:25Z"
  },
  "title": "Download Manager redesign",
  "launch": {
@@ -139,7 +139,7 @@
    "x": 0,
    "y": 0,
    "w": 760,
-   "h": 1020,
+   "h": 1360,
    "title": "Brother Mode settings",
    "page": "brother",
    "is_interactive": true
@@ -153,8 +153,17 @@
    "page": "brother",
    "is_interactive": true
   },
-  "BrotherActive.dc.html": {
+  "BrotherSizeRules.dc.html": {
    "x": 2380,
+   "y": 0,
+   "w": 780,
+   "h": 760,
+   "title": "Brother Mode speed by file size",
+   "page": "brother",
+   "is_interactive": true
+  },
+  "BrotherActive.dc.html": {
+   "x": 3580,
    "y": 0,
    "w": 1260,
    "h": 780,
@@ -249,6 +258,7 @@
   "ProgressDone.dc.html",
   "BrotherSettings.dc.html",
   "BrotherSchedules.dc.html",
+  "BrotherSizeRules.dc.html",
   "BrotherActive.dc.html",
   "CommandPalette.dc.html",
   "SettingsPanel.dc.html",
@@ -376,7 +386,7 @@
    "x": 800,
    "y": 0,
    "w": 300,
-   "text": "Settings with a search bar that filters sections and schedules, the room timeline (any unit, seconds to years) with a live caption, speed limits, download a bit now, and a Speed schedules list (2 shown here). Try search and .*, stage (Now marker), editing values, schedule switches and day chips, Add schedule, Save settings for validation. Tweaks: accent, motion, theme, density. Stands for BrotherModeDialog.xaml; the single scheduled window became a list. Example values, not defaults. Drawn 1020 tall. Design only; Windows runtime unverified.",
+   "text": "Settings with a search bar that filters sections and schedules, the room timeline (any unit, seconds to years) with a live caption, speed limits, download a bit now, a Speed schedules list (2 shown here), and Speed by file size with a size-range ruler and 3 compact rules. Try search and .*, stage (Now marker), editing values, schedule switches and day chips, Add schedule, Save settings for validation. Tweaks: accent, motion, theme, density. Stands for BrotherModeDialog.xaml; the single scheduled window became a list. Example values, not defaults. Drawn 1360 tall; the real dialog would scroll. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "brother"
   },
@@ -388,8 +398,16 @@
    "fill": "teal",
    "page": "brother"
   },
+  "n_BrotherSizeRules": {
+   "x": 3200,
+   "y": 0,
+   "w": 300,
+   "text": "Speed by file size: search bar, hint, a log-scale ruler (0 to 100 GB) whose coloured bands animate in and show overlaps, then rules with switch, name, From size, To size or and up, speed and remove. Huge videos overlaps Big games; Big games shows Slowest wins. Try ruleCount (1-6), search and .*, units, and up, Add size rule, Save. Tweaks: accent, motion, theme, density. Proposed: the app has only the small-download exemption today. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "brother"
+  },
   "n_BrotherActive": {
-   "x": 3680,
+   "x": 4880,
    "y": 0,
    "w": 300,
    "text": "Brother Mode banner with timeline, throttled rows in amber with their chunk bars, a single-connection small file marked exempt, queue search in the header. Try stage grace/limited/window, Turn off, searching. Tweaks: accent, motion, theme, density. Stands for GetSpeedLimit and the \"Brother is mad · On\" button. Banner and per-row limit labels are proposed. Design only; Windows runtime unverified.",
@@ -399,9 +417,9 @@
   "t_brother": {
    "x": 0,
    "y": -300,
-   "text": "Brother Mode — Brother Mode settings with the room timeline, and the queue while the limit is active. Durations take any unit from seconds to years; several speed schedules can run, and where they overlap the slowest speed wins. Search bars keep each surface uncluttered.",
+   "text": "Brother Mode — Brother Mode settings with the room timeline, and the queue while the limit is active. Durations take any unit from seconds to years; several speed schedules and file-size rules can run, and where they overlap the slowest speed wins. Search bars keep each surface uncluttered.",
    "kind": "title1",
-   "maxW": 3980,
+   "maxW": 5180,
    "page": "brother"
   },
   "n_CommandPalette": {

@@ -195,6 +195,55 @@
                             </ItemsControl>
                         </StackPanel>
                     </Border>
+                    <Border x:Name="SizeRulesPanel" Style="{StaticResource GlassPanel}" Margin="0,14,0,0">
+                        <StackPanel>
+                            <Grid>
+                                <TextBlock Text="Speed by file size" Style="{StaticResource SectionTitle}" FontSize="17"/>
+                                <Button HorizontalAlignment="Right" Style="{StaticResource PrimaryButton}" Click="AddSizeRule_Click" AutomationProperties.Name="Add size rule">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE710;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0"/>
+                                        <TextBlock Text="Add size rule"/>
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+                            <TextBlock Text="Rules apply whenever Brother Mode is on. When a file fits several limits, the slowest speed wins. Size rules also apply to files under the small-download exemption." Style="{StaticResource BodyCopy}" Margin="0,4,0,6"/>
+                            <TextBlock x:Name="SizeRuleEmptyText" Text="No size rules yet. Add one to give big or small files their own speed." Style="{StaticResource BodyCopy}" Margin="0,8,0,0" Visibility="Collapsed"/>
+                            <ItemsControl x:Name="SizeRuleList" IsTabStop="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource GlassCard}" Margin="0,8,0,0">
+                                            <StackPanel>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <CheckBox IsChecked="{Binding Enabled}" VerticalAlignment="Center" AutomationProperties.Name="Size rule on"/>
+                                                    <TextBox Grid.Column="1" Margin="12,0,8,0" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Size rule name"/>
+                                                    <Button Grid.Column="2" Style="{StaticResource DangerButton}" Click="RemoveSizeRule_Click" Tag="{Binding}" ToolTip="Remove this size rule" AutomationProperties.Name="Remove size rule">
+                                                        <TextBlock Text="&#xE74D;" Style="{StaticResource Icon}" FontSize="13"/>
+                                                    </Button>
+                                                </Grid>
+                                                <WrapPanel Margin="0,10,0,0">
+                                                    <TextBlock Text="Files from" Style="{StaticResource UnitLabel}" Margin="0,0,8,0"/>
+                                                    <TextBox Width="70" Margin="0,4,6,4" Text="{Binding MinimumText, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right" AutomationProperties.Name="Smallest size"/>
+                                                    <ComboBox Width="80" Margin="0,4,10,4" ItemsSource="{Binding Units}" SelectedIndex="{Binding MinimumUnitIndex}" AutomationProperties.Name="Smallest size unit"/>
+                                                    <TextBlock Text="to" Style="{StaticResource UnitLabel}" Margin="0,0,8,0"/>
+                                                    <TextBox Width="70" Margin="0,4,6,4" Text="{Binding MaximumText, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right" IsEnabled="{Binding HasUpperBound}" AutomationProperties.Name="Largest size"/>
+                                                    <ComboBox Width="80" Margin="0,4,10,4" ItemsSource="{Binding Units}" SelectedIndex="{Binding MaximumUnitIndex}" IsEnabled="{Binding HasUpperBound}" AutomationProperties.Name="Largest size unit"/>
+                                                    <ToggleButton Style="{StaticResource ChipToggle}" FontFamily="{StaticResource TextFont}" Content="and up" Margin="0,4,10,4" IsChecked="{Binding NoUpperBound}" AutomationProperties.Name="No upper size limit"/>
+                                                    <TextBlock Text="at" Style="{StaticResource UnitLabel}" Margin="0,0,8,0"/>
+                                                    <TextBox Width="76" Margin="0,4,6,4" Text="{Binding SpeedText, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right" AutomationProperties.Name="Speed in MiB per second"/>
+                                                    <TextBlock Text="MiB/s" Style="{StaticResource UnitLabel}" Margin="0"/>
+                                                </WrapPanel>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
                 </StackPanel>
             </ScrollViewer>
 

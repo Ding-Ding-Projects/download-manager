@@ -19,3 +19,7 @@ Brother Mode keeps a list of named daily schedules. Each has an on/off switch, a
 ## Search
 
 A search field at the top of the Brother Mode dialog filters its sections and schedules by name. The `.*` toggle switches the field to a regular expression.
+
+## Speed by file size
+
+Size rules give files in a size range their own speed. Each rule has an on/off switch, a name, a starting size and an ending size in KB, MB, GB or TB (or "and up" for no upper bound), and a speed. Rules apply whenever Brother Mode is on, including during the grace period and for files under the small-download exemption. When a file fits several limits (size rules, a schedule, or the Brother Mode speed), the slowest speed applies. A transfer whose size is not yet known gets no size rule. Rules are saved as `SizeRules` in the settings file. Runtime behavior is unverified.
