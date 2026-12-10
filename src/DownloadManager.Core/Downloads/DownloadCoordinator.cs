@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Net;
 using System.Net.Http.Headers;
+using System.Text.Json;
 
 namespace DownloadManager.Core.Downloads;
 
@@ -15,19 +16,47 @@ public sealed class DownloadCoordinator : IDisposable
 
     private readonly Dictionary<Guid, TransferControl> _controls = [];
     private readonly SemaphoreSlim _slotGate = new(4, 4);
+    private readonly SemaphoreSlim _persistenceGate = new(1, 1);
+    private readonly DownloadQueueStore _store;
+    private readonly List<Task> _transfers = [];
+    private readonly object _itemsSync = new();
+    private bool _restoredTransfersStarted;
+    private readonly object _transferSync = new();
+
+    public DownloadCoordinator(string? queuePath = null)
+    {
+        _store = new DownloadQueueStore(queuePath);
+        foreach (var item in _store.Load())
+        {
+            Items.Add(item);
+            _controls[item.Id] = new TransferControl();
+        }
+        PersistenceError = _store.LoadError;
+    }
 
     public ObservableCollection<DownloadItem> Items { get; } = [];
     public BrotherModeSettings BrotherMode { get; set; } = new();
     public DateTimeOffset BrotherModeStartedAt { get; set; } = DateTimeOffset.Now;
+    public string? PersistenceError { get; private set; }
     public event EventHandler<DownloadItem>? ItemAdded;
+    public event Action<string>? PersistenceFailed;
+
+    public void StartRestoredTransfers()
+    {
+        if (_restoredTransfersStarted) return;
+        _restoredTransfersStarted = true;
+        foreach (var item in Items.Where(item => item.State is DownloadState.Queued or DownloadState.Deferred).ToArray())
+            StartTransfer(item);
+    }
 
     public DownloadItem Enqueue(DownloadRequest request)
     {
         var item = new DownloadItem(request);
         lock (_controls) _controls[item.Id] = new TransferControl();
-        Items.Insert(0, item);
+        lock (_itemsSync) Items.Insert(0, item);
         ItemAdded?.Invoke(this, item);
-        _ = TransferAsync(item);
+        _ = PersistAsync();
+        StartTransfer(item);
         return item;
     }
 
@@ -41,6 +70,7 @@ public sealed class DownloadCoordinator : IDisposable
                 item.State = DownloadState.Paused;
             }
         }
+        _ = PersistAsync();
     }
 
     public void Resume(DownloadItem item)
@@ -53,12 +83,18 @@ public sealed class DownloadCoordinator : IDisposable
                 control.Resume();
             }
         }
+        _ = PersistAsync();
     }
 
     public void Cancel(DownloadItem item)
     {
         lock (_controls)
-            if (_controls.TryGetValue(item.Id, out var control)) control.Cancel();
+            if (_controls.TryGetValue(item.Id, out var control))
+            {
+                control.CancelByUser();
+                item.State = DownloadState.Canceled;
+            }
+        _ = PersistAsync();
     }
 
     private async Task TransferAsync(DownloadItem item)
@@ -71,50 +107,46 @@ public sealed class DownloadCoordinator : IDisposable
             if (item.Request.NotBefore is { } notBefore && notBefore > DateTimeOffset.Now)
             {
                 item.State = DownloadState.Deferred;
-                await Task.Delay(notBefore - DateTimeOffset.Now, control.Token);
+                _ = PersistAsync();
+                await Task.Delay(notBefore - DateTimeOffset.Now, control.Token).ConfigureAwait(false);
             }
-            await _slotGate.WaitAsync(control.Token);
+            await _slotGate.WaitAsync(control.Token).ConfigureAwait(false);
             slotAcquired = true;
             item.State = DownloadState.Downloading;
+            _ = PersistAsync();
             Directory.CreateDirectory(Path.GetDirectoryName(item.Destination)!);
             var existing = File.Exists(temporaryPath) ? new FileInfo(temporaryPath).Length : 0;
-            using var message = new HttpRequestMessage(HttpMethod.Get, item.Source);
-            if (existing > 0) message.Headers.Range = new RangeHeaderValue(existing, null);
-            if (!string.IsNullOrWhiteSpace(item.Request.Referrer) && Uri.TryCreate(item.Request.Referrer, UriKind.Absolute, out var referrer))
-                message.Headers.Referrer = referrer;
-
-            using var response = await Client.SendAsync(message, HttpCompletionOption.ResponseHeadersRead, control.Token);
-            if (existing > 0 && response.StatusCode != HttpStatusCode.PartialContent)
-            {
-                existing = 0;
-                File.Delete(temporaryPath);
-            }
+            using var response = await SendResumeAwareAsync(item, existing, control.Token, value => existing = value).ConfigureAwait(false);
             response.EnsureSuccessStatusCode();
             item.TotalBytes = response.Content.Headers.ContentRange?.Length ??
                               (response.Content.Headers.ContentLength is long length ? existing + length : item.TotalBytes);
 
-            await using var input = await response.Content.ReadAsStreamAsync(control.Token);
+            await using var input = await response.Content.ReadAsStreamAsync(control.Token).ConfigureAwait(false);
             await using var output = new FileStream(temporaryPath, existing > 0 ? FileMode.Append : FileMode.Create,
                 FileAccess.Write, FileShare.Read, 128 * 1024, FileOptions.Asynchronous | FileOptions.SequentialScan);
             var buffer = new byte[128 * 1024];
             var clock = Stopwatch.StartNew();
+            var persistenceClock = Stopwatch.StartNew();
             var windowBytes = 0L;
+            var lastPersisted = TimeSpan.Zero;
             item.ReceivedBytes = existing;
+            _ = PersistAsync();
 
             while (true)
             {
-                await control.WaitIfPausedAsync(control.Token);
+                await control.WaitIfPausedAsync(control.Token).ConfigureAwait(false);
                 var now = DateTimeOffset.Now;
                 if (!control.InitialBurstDeferred && BrotherMode.GetDeferredResume(now, item.ReceivedBytes) is { } resumeAt)
                 {
                     control.InitialBurstDeferred = true;
                     item.State = DownloadState.Deferred;
-                    await Task.Delay(resumeAt - now, control.Token);
+                    _ = PersistAsync();
+                    await Task.Delay(resumeAt - now, control.Token).ConfigureAwait(false);
                     item.State = DownloadState.Downloading;
                 }
-                var read = await input.ReadAsync(buffer, control.Token);
+                var read = await input.ReadAsync(buffer, control.Token).ConfigureAwait(false);
                 if (read == 0) break;
-                await output.WriteAsync(buffer.AsMemory(0, read), control.Token);
+                await output.WriteAsync(buffer.AsMemory(0, read), control.Token).ConfigureAwait(false);
                 item.ReceivedBytes += read;
                 windowBytes += read;
 
@@ -125,30 +157,42 @@ public sealed class DownloadCoordinator : IDisposable
                     clock.Restart();
                 }
 
+                if (persistenceClock.Elapsed - lastPersisted >= TimeSpan.FromSeconds(2))
+                {
+                    await output.FlushAsync(control.Token).ConfigureAwait(false);
+                    lastPersisted = persistenceClock.Elapsed;
+                    _ = PersistAsync();
+                }
+
                 var speedLimit = BrotherMode.GetSpeedLimit(DateTimeOffset.Now, BrotherModeStartedAt, item.TotalBytes, item.ReceivedBytes);
                 if (speedLimit is > 0)
                 {
                     var expected = TimeSpan.FromSeconds(item.ReceivedBytes / (double)speedLimit.Value);
                     var actual = TimeSpan.FromSeconds((DateTimeOffset.UtcNow - item.CreatedAt).TotalSeconds);
                     var delay = expected - actual;
-                    if (delay > TimeSpan.FromMilliseconds(15)) await Task.Delay(delay, control.Token);
+                    if (delay > TimeSpan.FromMilliseconds(15)) await Task.Delay(delay, control.Token).ConfigureAwait(false);
                 }
             }
 
-            await output.FlushAsync(control.Token);
+            await output.FlushAsync(control.Token).ConfigureAwait(false);
             output.Close();
             File.Move(temporaryPath, item.Destination, overwrite: true);
             item.BytesPerSecond = 0;
             item.State = DownloadState.Completed;
+            _ = PersistAsync();
         }
         catch (OperationCanceledException)
         {
-            item.State = DownloadState.Canceled;
+            item.BytesPerSecond = 0;
+            item.State = control.CanceledByUser ? DownloadState.Canceled : DownloadState.Queued;
+            _ = PersistAsync();
         }
         catch (Exception ex)
         {
             item.Error = ex.Message;
+            item.BytesPerSecond = 0;
             item.State = DownloadState.Failed;
+            _ = PersistAsync();
         }
         finally
         {
@@ -156,8 +200,91 @@ public sealed class DownloadCoordinator : IDisposable
         }
     }
 
+    private static async Task<HttpResponseMessage> SendResumeAwareAsync(DownloadItem item, long existing,
+        CancellationToken cancellationToken, Action<long> actualOffset)
+    {
+        var response = await SendAsync(item, existing, cancellationToken).ConfigureAwait(false);
+        if (existing == 0) return RequireCompleteResponse(response);
+
+        var range = response.Content.Headers.ContentRange;
+        var expectedContentLength = range is { From: not null, To: not null }
+            ? range.To.Value - range.From.Value + 1
+            : -1;
+        var matches = response.StatusCode == HttpStatusCode.PartialContent && range is { From: not null, To: not null } &&
+                      string.Equals(range.Unit, "bytes", StringComparison.OrdinalIgnoreCase) &&
+                      range.From.Value == existing && range.To.Value >= range.From.Value &&
+                      (range.Length is null || range.To.Value < range.Length.Value) &&
+                      (response.Content.Headers.ContentLength is null || response.Content.Headers.ContentLength == expectedContentLength);
+        if (matches) return response;
+
+        response.Dispose();
+        var partialPath = item.Destination + ".download-manager-part";
+        if (File.Exists(partialPath)) File.Delete(partialPath);
+        actualOffset(0);
+        return RequireCompleteResponse(await SendAsync(item, 0, cancellationToken).ConfigureAwait(false));
+    }
+
+    private static HttpResponseMessage RequireCompleteResponse(HttpResponseMessage response)
+    {
+        if (response.StatusCode != HttpStatusCode.PartialContent) return response;
+        var range = response.Content.Headers.ContentRange;
+        var complete = range is { From: 0, To: not null, Length: not null } &&
+                       string.Equals(range.Unit, "bytes", StringComparison.OrdinalIgnoreCase) &&
+                       range.To.Value == range.Length.Value - 1 &&
+                       (response.Content.Headers.ContentLength is null || response.Content.Headers.ContentLength == range.Length.Value);
+        if (complete) return response;
+        response.Dispose();
+        throw new InvalidDataException("The server returned an incomplete response after the transfer restarted.");
+    }
+
+    private static async Task<HttpResponseMessage> SendAsync(DownloadItem item, long offset, CancellationToken cancellationToken)
+    {
+        using var message = new HttpRequestMessage(HttpMethod.Get, item.Source);
+        if (offset > 0) message.Headers.Range = new RangeHeaderValue(offset, null);
+        if (!string.IsNullOrWhiteSpace(item.Request.Referrer) && Uri.TryCreate(item.Request.Referrer, UriKind.Absolute, out var referrer))
+            message.Headers.Referrer = referrer;
+        return await Client.SendAsync(message, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+    }
+
+    private async Task PersistAsync()
+    {
+        try
+        {
+            await _persistenceGate.WaitAsync().ConfigureAwait(false);
+            try
+            {
+                DownloadItem[] snapshot;
+                lock (_itemsSync) snapshot = Items.ToArray();
+                await _store.SaveAsync(snapshot).ConfigureAwait(false);
+            }
+            finally { _persistenceGate.Release(); }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
+        {
+            // Persistence failures are surfaced through the queue state, never through URL-bearing logs.
+            var message = PersistenceError ??= $"The download queue could not be saved: {ex.Message}";
+            PersistenceFailed?.Invoke(message);
+        }
+    }
+
+    private void StartTransfer(DownloadItem item)
+    {
+        var task = TransferAsync(item);
+        lock (_transferSync) _transfers.Add(task);
+    }
+
     public void Dispose()
     {
+        lock (_controls)
+        {
+            foreach (var control in _controls.Values) control.StopForShutdown();
+        }
+        Task[] activeTransfers;
+        lock (_transferSync) activeTransfers = _transfers.ToArray();
+        try { Task.WaitAll(activeTransfers); }
+        catch (AggregateException) { /* Individual transfer state is recorded by its own completion path. */ }
+        try { PersistAsync().GetAwaiter().GetResult(); }
+        catch { /* The saved file remains intact if this best-effort shutdown save cannot run. */ }
         lock (_controls)
         {
             foreach (var control in _controls.Values) control.Dispose();
@@ -172,6 +299,7 @@ public sealed class DownloadCoordinator : IDisposable
         private readonly object _sync = new();
         private TaskCompletionSource _resumeGate = CompletedGate();
         public bool InitialBurstDeferred { get; set; }
+        public bool CanceledByUser { get; private set; }
         public CancellationToken Token => _source.Token;
         public void Pause()
         {
@@ -189,7 +317,8 @@ public sealed class DownloadCoordinator : IDisposable
             lock (_sync) resumeTask = _resumeGate.Task;
             return resumeTask.WaitAsync(token);
         }
-        public void Cancel() { _source.Cancel(); Resume(); }
+        public void CancelByUser() { CanceledByUser = true; _source.Cancel(); Resume(); }
+        public void StopForShutdown() { _source.Cancel(); Resume(); }
         public void Dispose() => _source.Dispose();
 
         private static TaskCompletionSource CompletedGate()

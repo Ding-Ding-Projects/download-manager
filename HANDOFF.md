@@ -14,6 +14,7 @@ Implement a Windows download manager, a Chrome extension, and a local native mes
 - The corrected current source tree has 9,822 tracked files. Ten large tool binaries are listed in `vendor/jdownloader-svn-r54297-external-assets.json`. The restore helper was exercised in a fresh checkout, fetched all ten from official SVN revision `54297`, and verified each pinned size and SHA-256. Eight binaries from the first source pre-dew remain in public history. No history rewrite or force-dew was attempted.
 - The older public mirror revision `f274b29897aad2e0ff0d4fd148e42aadf8b622fa`, dated 2024-09-27, is historical reference only.
 - No product release, installer build, browser interaction, runtime dialog flow, or deployed documentation website has been verified.
+- The current task lane adds source for atomic download-queue persistence, startup restoration, progress-window reconnection, and validated partial-file range resumption. No build or runtime recovery was run for this change; its candidate remains uncommitted for integration review.
 - No tests or lint were run, per the current request. Required runtime and visual evidence remain unavailable under the no-checking direction.
 
 ## Remaining work
@@ -22,9 +23,10 @@ See [ROADMAP.md](ROADMAP.md) and the [feature inventory](docs/features/completen
 
 ## Next actions
 
-1. Continue the WPF queue, category routing, download engine, and per-transfer controls; preserve the completed start and progress window source.
-2. Connect and package the Chrome extension with the native host registration, then exercise capture, acceptance, Cancel, and individual progress windows when runtime capture is permitted.
-3. Use the verified source-asset restore helper for a complete local copy; keep all ten restored files out of the current tracked tree and regular future dews.
-4. Inventory all supported capabilities against the official source, without using the historical mirror as a baseline.
-5. Resolve the Squirrel toolchain restore advisories and the `-1` packaging failure, then build the installer through `build-installer.bat`.
-6. Complete and deploy the documentation website, PDF, portable companion, release, and every applicable cross-surface feature before claiming delivery.
+1. Build and exercise saved queue restoration, shutdown recovery, paused/canceled state handling, and partial range resumption from the current task candidate; keep this slice incomplete until those results are reviewed.
+2. Continue the WPF queue, category routing, download engine, and per-transfer controls; preserve the completed start and progress window source.
+3. Connect and package the Chrome extension with the native host registration, then exercise capture, acceptance, Cancel, and individual progress windows when runtime capture is permitted.
+4. Use the verified source-asset restore helper for a complete local copy; keep all ten restored files out of the current tracked tree and regular future dews.
+5. Inventory all supported capabilities against the official source, without using the historical mirror as a baseline.
+6. Resolve the Squirrel toolchain restore advisories and the `-1` packaging failure, then build the installer through `build-installer.bat`.
+7. Complete and deploy the documentation website, PDF, portable companion, release, and every applicable cross-surface feature before claiming delivery.

@@ -15,7 +15,7 @@ namespace DownloadManager.App;
 public partial class MainWindow : Window
 {
     private readonly SettingsStore _settings = new();
-    private readonly DownloadCoordinator _downloads = new();
+    private readonly DownloadCoordinator _downloads;
     private readonly Dictionary<Guid, DownloadProgressWindow> _progressWindows = [];
     private readonly NativeCapturePipeServer _captureServer;
     private readonly ICollectionView _itemsView;
@@ -29,21 +29,28 @@ public partial class MainWindow : Window
         InitializeComponent();
         DataContext = this;
         _settings.Load();
+        _downloads = new DownloadCoordinator();
         _downloads.BrotherMode = _settings.Current.BrotherMode;
         _downloads.BrotherModeStartedAt = DateTimeOffset.Now;
         _itemsView = CollectionViewSource.GetDefaultView(Items);
         _itemsView.Filter = MatchesCurrentFilter;
+        foreach (var item in Items) item.PropertyChanged += Item_PropertyChanged;
         Items.CollectionChanged += Items_CollectionChanged;
+        _downloads.PersistenceFailed += Downloads_PersistenceFailed;
+        _downloads.StartRestoredTransfers();
         _captureServer = new NativeCapturePipeServer(HandleBridgeMessageAsync);
         Loaded += MainWindow_Loaded;
         UpdateQueueSummary();
         UpdateBrotherButton();
+        if (_downloads.PersistenceError is { } persistenceError) FooterText.Text = persistenceError;
     }
 
     private void MainWindow_Loaded(object sender, RoutedEventArgs e)
     {
         _captureServer.Start();
         BridgeStatusText.Text = "Ready for browser requests";
+        foreach (var item in Items.Where(item => item.State is not (DownloadState.Completed or DownloadState.Canceled)).ToArray())
+            ShowProgressWindow(item);
     }
 
     private void AddDownload_Click(object sender, RoutedEventArgs e)
@@ -154,6 +161,11 @@ public partial class MainWindow : Window
             _itemsView.Refresh();
             UpdateQueueSummary();
         });
+    }
+
+    private void Downloads_PersistenceFailed(string message)
+    {
+        Dispatcher.BeginInvoke(() => FooterText.Text = message);
     }
 
     private bool MatchesCurrentFilter(object value)

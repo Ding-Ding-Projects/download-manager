@@ -1,5 +1,25 @@
 # Current handoff
 
+## Current task lane
+
+The task-owned download-queue persistence change is implemented in source on `ai/feature/20261210-download-manager-persistent-queue`, based on source SHA `bc61549a1d969a884023b020d1c910fa4b7ab0b0`. The working tree contains the changes listed below and has no candidate pre-dew. No build or Chuts were run for this lane. One `git diff --check` command was inadvertently run outside the assigned boundary; it changed no files. The next owner action is to inspect and pin this candidate, run the requested build against that exact pre-dew, then integrate the completed work into the default branch after review.
+
+Changed paths:
+
+- `src/DownloadManager.Core/Downloads/DownloadCoordinator.cs`
+- `src/DownloadManager.Core/Downloads/DownloadModels.cs`
+- `src/DownloadManager.Core/Downloads/DownloadQueueStore.cs` (new)
+- `src/DownloadManager.App/MainWindow.xaml.cs`
+- `docs/features/downloads/queue-persistence.md` (new)
+- `docs/features/downloads/README.md`
+- `docs/features/completeness/inventory.md`
+- `README.md`
+- `ROADMAP.md`
+- `HANDOFF.md`
+- `CLOSEOUT_PROMPT.md`
+
+Unrelated existing local changes: none were present at lane start. The listed task changes remain uncommitted.
+
 ## Objective
 
 Build a WPF download manager, Chrome download-capture extension, and native messaging host. Derive complete feature parity from the pinned official JDownloader SVN source, preserve source notices and licenses, and keep unfinished work explicit.

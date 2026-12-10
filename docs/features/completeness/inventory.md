@@ -106,7 +106,7 @@ The product surfaces are the Windows desktop app, the Chrome extension, the publ
 | external-editor | Windows app | Not implemented or not verified at this documentation snapshot. |
 | download-handoff | Chrome extension · Windows app | Not implemented or not verified at this documentation snapshot. |
 | forge-publishing | Windows app | Not implemented or not verified at this documentation snapshot. |
-| progress-recovery | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
+| progress-recovery | Windows app · documentation website · Chrome extension | Local download-queue recovery now has a source implementation; built behavior and the broader feature remain not implemented or not verified at this documentation snapshot. |
 | drawesome-drawing | Windows app | Not implemented or not verified at this documentation snapshot. |
 
 ## Completeness and evidence

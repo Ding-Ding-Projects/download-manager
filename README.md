@@ -17,6 +17,7 @@ Use the root `build.bat` entrypoint on Windows. `build.bat /s` completed with ex
 - [Feature categories](docs/features/README.md)
 - [JDownloader source and parity status](docs/features/parity/jdownloader-source.md)
 - [Download capture and dialog behavior](docs/features/downloads/capture-and-dialogs.md)
+- [Persistent queue and interrupted-transfer recovery](docs/features/downloads/queue-persistence.md)
 - [Brother Mode behavior](docs/features/downloads/brother-mode.md)
 - [Prepared wiki pages](docs/wiki/pending/README.md)
 

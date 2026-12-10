@@ -14,6 +14,7 @@ This checklist reports work state, not product promises. A visible feature stays
 - [ ] Deliver the always-on-top Start Download dialog with source, filename, category, category-derived default destination, editable path, Download, Download later, and Cancel.
 - [ ] Keep Cancel side-effect free for the manager queue.
 - [ ] Deliver one separate always-on-top progress window for each accepted transfer, with truthful transfer details and pause, resume, cancel, error, and completion actions.
+- [ ] Verify persistent queue restoration, truthful saved states, atomic queue updates, and validated partial-file resumption in the built application. Source implementation is present; build and runtime recovery evidence are pending.
 - [ ] Deliver Brother Mode timing, speed schedules, initial transfer budget, deferred remainder, and small-file exemption.
 - [ ] Deliver every applicable feature in the [cross-surface feature inventory](docs/features/completeness/inventory.md).
 

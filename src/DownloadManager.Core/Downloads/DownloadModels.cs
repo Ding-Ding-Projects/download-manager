@@ -50,22 +50,28 @@ public sealed class DownloadItem : INotifyPropertyChanged
     private double _bytesPerSecond;
     private string? _error;
 
-    public DownloadItem(DownloadRequest request)
+    public DownloadItem(DownloadRequest request, Guid? id = null, DateTimeOffset? createdAt = null,
+        DownloadState state = DownloadState.Queued, long receivedBytes = 0, long? totalBytes = null, string? error = null)
     {
         _request = request;
-        _totalBytes = request.ExpectedBytes;
+        Id = id ?? Guid.NewGuid();
+        CreatedAt = createdAt ?? DateTimeOffset.Now;
+        _state = state;
+        _receivedBytes = Math.Max(0, receivedBytes);
+        _totalBytes = totalBytes ?? request.ExpectedBytes;
+        _error = error;
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    public Guid Id { get; } = Guid.NewGuid();
+    public Guid Id { get; }
     public DownloadRequest Request => _request;
     public string FileName => _request.FileName;
     public Uri Source => _request.Source;
     public string SourceHost => _request.Source.Host;
     public string Destination => _request.Destination;
     public DownloadCategory Category => _request.Category;
-    public DateTimeOffset CreatedAt { get; } = DateTimeOffset.Now;
+    public DateTimeOffset CreatedAt { get; }
     public DownloadState State { get => _state; internal set => Set(ref _state, value); }
     public long ReceivedBytes { get => _receivedBytes; internal set => Set(ref _receivedBytes, value); }
     public long? TotalBytes { get => _totalBytes; internal set => Set(ref _totalBytes, value); }
