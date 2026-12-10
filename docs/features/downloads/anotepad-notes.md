@@ -27,4 +27,4 @@ The plugin only issues an HTTP or HTTPS request to the user-supplied Anotepad no
 
 ## Source and verification
 
-The behavior is derived from `AnotepadCom` and `AnotepadComCrawler` in the pinned JDownloader SVN revision `54297`; their upstream Java files and license notices remain under `vendor/jdownloader/`. Source implementation is present. The next local build will establish compilation; tests and runtime flows are not run under the current user direction.
+The behavior is derived from `AnotepadCom` and `AnotepadComCrawler` in the pinned JDownloader SVN revision `54297`; their upstream Java files and license notices remain under `vendor/jdownloader/`. The WPF app, native host, and local Squirrel package compiled on `712230cda61a30d1f9bc5e84e6cd5254a98113e6`. Runtime flows and tests were not run under the current user direction.

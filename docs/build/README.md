@@ -30,9 +30,13 @@ Runs `48495232868` and `48496101925` completed Squirrel packaging successfully b
 
 Run `48496642204` succeeded on source `3e2bed96b36dd91e82936b67b66aa8f82be4f9a8`, and run `48498574174` succeeded on source `4fd98982765d68644e081ca4a7e3e3ccfe9124a3`. Both runs read `run_started_at`, completed Squirrel packaging, and published normal releases. The latest release `v1.0.21.1` is neither draft nor prerelease and has `Setup.exe`, `RELEASES`, and `DownloadManager-1.0.21-full.nupkg` assets.
 
+On `712230cda61a30d1f9bc5e84e6cd5254a98113e6`, `build-installer.bat /s /no-publish` compiled the Anotepad note handler and completed local Squirrel packaging with exit code `0`. It created package version `1.0.219053096`, `Setup.exe`, and `RELEASES`. This local command does not publish a normal release; the GitHub Actions workflow publishes on a `main` update. Runtime flows and tests were not run.
+
+The Anotepad plugin change also compiled and packaged locally with `build-installer.bat /s /no-publish` on source `712230cda61a30d1f9bc5e84e6cd5254a98113e6`, exit code `0`. The local command did not publish a release; the remote build and release run on that source remain pending.
+
 ## Current delivery gaps
 
 - The dedicated visual build companion is not included in this delivery slice.
 - Installed update behavior, per-user command registration, fresh-machine acquisition, and the complete installer lifecycle still require implementation before those capabilities can be claimed.
 - The browser extension and native host are packaged when their source payload is present, but native-host registration and extension installation are separate product tasks.
-- Restore reported three NU1902 advisories for SharpCompress 0.17.1 and an NU1701 target mismatch for DeltaCompressionDotNet 1.1.0 in the pinned Squirrel tooling. The installer has not been built, and the advisories remain unresolved.
+- Restore reported three NU1902 advisories for SharpCompress 0.17.1 and an NU1701 target mismatch for DeltaCompressionDotNet 1.1.0 in the pinned Squirrel tooling. The installer has been built and published; the advisories and installed lifecycle remain unresolved.

@@ -7,7 +7,7 @@ This checklist reports work state, not product promises. A visible feature stays
 - [x] Import the official SVN source snapshot pinned at JDownloader, JDBrowser, and MyJDownloaderClient revision `54297`, plus AppWorkUtils revision `4857`. The source prefix contains 9,822 tracked files and the adjacent manifest records all 9,832. The restore helper fetched all ten external tool binaries from official SVN in a fresh checkout and verified their pinned sizes and SHA-256 values. Eight binary blobs from the initial source commit remain in public history; no history rewrite was performed.
 - [ ] Inventory every official source capability, hoster plugin, decrypter plugin, extension, API, and supported workflow against the pinned snapshot.
 - [ ] Build the source-derived parity map and preserve applicable upstream license and notice files for every copied or modified file.
-- [ ] Port the source-derived plugin inventory. DirectHTTP and the Anotepad public-note hoster have partial C# support; 1,790 classes remain unported. The Anotepad build and runtime flow remain unverified.
+- [ ] Port the source-derived plugin inventory. DirectHTTP and the Anotepad public-note hoster have partial C# support; 1,790 classes remain unported. The Anotepad slice compiled and packaged locally on `712230cda61a30d1f9bc5e84e6cd5254a98113e6`; runtime behavior remains unverified.
 
 ## WPF application
 
