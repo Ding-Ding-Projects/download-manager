@@ -27,11 +27,49 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Build Squirrel.Windows package
+        id: squirrel-package
         shell: cmd
         env:
           CI: "true"
           DOWNLOAD_MANAGER_VERSION: 1.0.${{ github.run_number }}.${{ github.run_attempt }}
         run: build-installer.bat /s /no-publish
+
+      - name: Collect Squirrel.Windows failure diagnostics
+        if: ${{ always() && steps.squirrel-package.outcome == 'failure' }}
+        continue-on-error: true
+        shell: pwsh
+        env:
+          JOB_OUTCOME: ${{ job.status }}
+          RUNNER_NAME: ${{ runner.name }}
+          RUNNER_OS: ${{ runner.os }}
+          RUNNER_ARCH: ${{ runner.arch }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $metadata = [ordered]@{
+            runId = $env:GITHUB_RUN_ID
+            sourceSha = $env:GITHUB_SHA
+            jobOutcome = $env:JOB_OUTCOME
+            runner = [ordered]@{
+              name = $env:RUNNER_NAME
+              os = $env:RUNNER_OS
+              architecture = $env:RUNNER_ARCH
+            }
+            timestampUtc = [DateTimeOffset]::UtcNow.ToString('o')
+          }
+          $metadataPath = Join-Path $env:RUNNER_TEMP 'squirrel-failure-metadata.json'
+          $metadata | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $metadataPath -Encoding utf8
+
+      - name: Upload Squirrel.Windows failure diagnostics
+        if: ${{ always() && steps.squirrel-package.outcome == 'failure' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: squirrel-failure-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            packaging/artifacts/releasify.log
+            ${{ runner.temp }}/squirrel-failure-metadata.json
+          if-no-files-found: warn
+          retention-days: 7
 
       - name: Publish normal release
         shell: pwsh

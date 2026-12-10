@@ -27,6 +27,9 @@ This checklist reports work state, not product promises. A visible feature stays
 
 ## Delivery and documentation
 
+- [ ] Capture and retain exact Squirrel.Windows failure diagnostics from the release workflow. Failure-only collection and a seven-day upload are implemented in source; GitHub Actions execution is not verified, and the cause of run `48482653601` remains unknown. That run failed with exit code `-1`, so release publication was skipped.
+- [ ] Complete the active queue-persistence lane (`ai/feature/20261210-download-manager-persistent-queue`) and segmented-transfer lane (`ai/feature/20261210-download-manager-segmented-transfers`); both remain unverified from the confirmed baseline `9875b7825e9d30ddf6b286d62d2f95e2c26b1bd2`.
+
 - [ ] Run the WPF application through the root `build.bat` entrypoint. `build.bat /s` completed with exit code `0` and published the WPF application and native messaging host; the runtime was not launched.
 - [ ] Deliver the Squirrel installer and supported installation/update path through `build-installer.bat`.
 - [ ] Publish the GitHub Pages documentation website and set the exact repository homepage URL.

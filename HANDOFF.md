@@ -6,6 +6,13 @@ Implement a Windows download manager, a Chrome extension, and a local native mes
 
 ## Current evidence
 
+- Confirmed default-jer baseline: `main` at `9875b7825e9d30ddf6b286d62d2f95e2c26b1bd2`. `build.bat /s` completed locally with exit code `0` for the WPF application and native host; this does not prove installer or runtime behavior.
+- GitHub Actions run `48482653601` on that source failed at `Build Squirrel.Windows package` with `Squirrel.Windows exited with code -1`. The normal release step was skipped and no release was produced. The run log view did not contain `packaging/artifacts/releasify.log`; the underlying Squirrel.Windows reason remains unknown.
+- Two implementation lanes are active from this baseline: `ai/feature/20261210-download-manager-persistent-queue` and `ai/feature/20261210-download-manager-segmented-transfers`. Their changes are not part of this diagnostic lane's edits.
+- Status Hub update remains pending: SSH reached the inventoried host, and the `agent-status-hub` container reported healthy, but read-only host inspection found no supported authenticated status writer or relay. No session update or readback was made.
+- The release workflow now has failure-only diagnostic collection and upload steps for the Squirrel.Windows package step. The allowlisted outputs are `packaging/artifacts/releasify.log` and a metadata file containing only the run ID, exact `GITHUB_SHA`, job outcome, runner name/OS/architecture, and UTC collection timestamp. Upload retention is seven days, missing files warn, and both steps continue on error so release validation remains unchanged.
+- The latest failed run remains `48482653601` on source `9875b7825e9d30ddf6b286d62d2f95e2c26b1bd2`, step `Build Squirrel.Windows package`, output `Squirrel.Windows exited with code -1`. The run log view did not contain `packaging/artifacts/releasify.log`; the root cause is unknown. No new build or tests were run for this workflow change.
+
 - The project uses the default `main` branch.
 - The WPF queue, category paths, separate always-on-top start and progress windows, Brother Mode controls, Chrome extension, native messaging host, and task-oriented documentation source are present.
 - `build.bat /s` completed with exit code `0`, publishing the WPF application and native messaging host. This is source-build evidence only.

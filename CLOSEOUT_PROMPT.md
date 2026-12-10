@@ -1,5 +1,11 @@
 # Current handoff
 
+## Squirrel.Windows failure diagnostics lane
+
+Confirmed main SHA: `9875b7825e9d30ddf6b286d62d2f95e2c26b1bd2`. The existing local `build.bat /s` result is exit `0` for the WPF app and native host only. GitHub Actions run `48482653601` failed at `Build Squirrel.Windows package` with `Squirrel.Windows exited with code -1`; release publication was skipped and no release exists. The log view lacked `packaging/artifacts/releasify.log`, leaving Squirrel's cause unknown. Tests and product flows remain unrun. Two active lanes from this baseline are `ai/feature/20261210-download-manager-persistent-queue` and `ai/feature/20261210-download-manager-segmented-transfers`.
+
+This lane changes only `.github/workflows/release.yml`, `docs/build/README.md`, `HANDOFF.md`, `ROADMAP.md`, and `CLOSEOUT_PROMPT.md`. It adds failure-only collection of `packaging/artifacts/releasify.log` plus metadata limited to run ID, exact source SHA, job outcome, runner name/OS/architecture, and UTC collection time. Upload retention is seven days; missing files warn and collection/upload errors continue without masking packaging failure. No tests, checks, builds, captures, review, audit, or new package run was performed. This lane is not staged, committed, or pushed; the orchestrator owns integration. The task branch has no matching ref on `origin`; `origin/main` remains at the source SHA. The Status Hub host is reachable and its container is healthy, but read-only host inspection found no supported authenticated status writer or relay; no session update or readback was made.
+
 ## Current task lane
 
 The task-owned download-queue persistence change is implemented in source on `ai/feature/20261210-download-manager-persistent-queue`, based on source SHA `bc61549a1d969a884023b020d1c910fa4b7ab0b0`. The working tree contains the changes listed below and has no candidate pre-dew. No build or Chuts were run for this lane. One `git diff --check` command was inadvertently run outside the assigned boundary; it changed no files. The next owner action is to inspect and pin this candidate, run the requested build against that exact pre-dew, then integrate the completed work into the default branch after review.
