@@ -7,7 +7,7 @@ Continue the public WPF download manager and Chrome extension on `main`. Use the
 ## Current baseline
 
 - Public `main`: `4280b491a979ca44ab85d78c25cf3abfb2616702`.
-- Local packaging and handoff edits are being prepared on `main`; they are not yet committed.
+- The package-version change is committed locally on `main` at `fecbbdae352213b40f38ea4ff37ea4c4efe4614d`; it is not yet pushed to public `main`.
 - The current main source includes the queue, category paths, separate always-on-top dialogs, Chrome capture, native messaging, queue persistence, segmented transfers, retry handling, and the source-derived plugin inventory.
 - The plugin inventory contains 1,792 hoster and decrypter classes, all marked not ported. Full JDownloader parity remains incomplete.
 
@@ -15,7 +15,7 @@ Continue the public WPF download manager and Chrome extension on `main`. Use the
 
 - `build.bat /s` completed with exit code `0` on `dc2f8ec1b488dbba6e3100173bbcb62096ca9a01`, publishing the WPF app and native host. This is not runtime evidence.
 - Run `48493415709` on `4280b491a979ca44ab85d78c25cf3abfb2616702` failed at Squirrel packaging with exit code `-1`. Diagnostic collection and upload succeeded; normal release publication was skipped.
-- The current source separates a three-part Squirrel package version from the public release tag. Installer build and follow-up workflow evidence remain pending.
+- `build-installer.bat /s /no-publish` completed with exit code `0` on the current local commit. Squirrel created package version `1.0.219050381`, `Setup.exe`, and `RELEASES`; the public tag was `1.0.20261210.26381087`. Publication was skipped. Remote workflow evidence and a normal release remain pending.
 - The documentation homepage is `https://ding-ding-projects.github.io/download-manager/`. The latest source correction is not yet deployed.
 - The current tracked-file scan found no public-language findings. One earlier public commit message remains in history, and no history rewrite has been performed. No additional findings were present in issues, comments, Discussions, or releases. The wiki feature is enabled but the wiki repository is not initialized.
 

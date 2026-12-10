@@ -27,7 +27,7 @@ This checklist reports work state, not product promises. A visible feature stays
 
 ## Delivery and documentation
 
-- [ ] Resolve Squirrel.Windows packaging. Run `48493415709` on `4280b491a979ca44ab85d78c25cf3abfb2616702` reached the packaging step, then failed with exit code `-1`; diagnostic collection and upload succeeded, and release publication was skipped. The current source separates the three-part Squirrel package version from the four-part public release tag; a completed installer build and follow-up run are still pending.
+- [ ] Resolve Squirrel.Windows packaging and publication. Local `build-installer.bat /s /no-publish` completed with exit code `0` on `fecbbdae352213b40f38ea4ff37ea4c4efe4614d` and produced `Setup.exe` plus `RELEASES`. The package version is three-part; public release tags remain four-part. The GitHub Actions run and normal release are still pending.
 - [ ] Build and exercise queue restoration and segmented transfers. Their source implementations are integrated on `main`, but built-application recovery and transfer flows remain unverified.
 
 - [ ] Run the WPF application through the root `build.bat` entrypoint. `build.bat /s` completed with exit code `0` and published the WPF application and native messaging host; the runtime was not launched.
