@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download Manager</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="surface">
+    <header class="header">
+      <div class="mark" aria-hidden="true">↓</div>
+      <div>
+        <h1>Download Manager</h1>
+        <p class="subtitle">Browser capture</p>
+      </div>
+    </header>
+
+    <section class="connection" aria-live="polite">
+      <span id="status-dot" class="status-dot" aria-hidden="true"></span>
+      <div>
+        <p id="status-title" class="status-title">Checking desktop connection</p>
+        <p id="status-detail" class="status-detail">The manager will ask before starting a transfer.</p>
+      </div>
+    </section>
+
+    <section class="active-tab">
+      <h2>Current page</h2>
+      <p id="page-title" class="page-title">Loading current tab</p>
+      <p id="page-address" class="page-address"></p>
+    </section>
+
+    <button id="capture-button" class="primary" type="button" disabled>Send page to manager</button>
+    <p id="result" class="result" aria-live="polite"></p>
+    <footer>Captured files wait for confirmation in the desktop manager.</footer>
+  </main>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

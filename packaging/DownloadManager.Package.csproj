@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <PackageId>DownloadManager</PackageId>
+    <PackageVersion Condition="'$(PackageVersion)' == ''">1.0.0</PackageVersion>
+    <Authors>Ding-Ding-Projects</Authors>
+    <Description>Download Manager for Windows</Description>
+    <PackagePayload Condition="'$(PackagePayload)' == ''">$(MSBuildThisFileDirectory)artifacts/installer-stage</PackagePayload>
+    <PackageOutputPath Condition="'$(PackageOutputPath)' == ''">$(MSBuildThisFileDirectory)artifacts/nuget</PackageOutputPath>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <NoBuild>true</NoBuild>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(PackagePayload)/**/*" Pack="true" PackagePath="lib/net45/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

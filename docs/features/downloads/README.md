@@ -1,0 +1,8 @@
+# Download workflows
+
+| Article | User task |
+| --- | --- |
+| [Captured downloads and separate dialogs](capture-and-dialogs.md) | Review a captured browser download, choose its destination, and follow the transfer in its own window. |
+| [Brother Mode and scheduled limits](brother-mode.md) | Limit a transfer for a period, defer remaining bytes, and exempt small files. |
+
+These articles document the requested behavior and current delivery gaps. They are not built-surface verification.

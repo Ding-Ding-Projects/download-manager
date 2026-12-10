@@ -1,0 +1,88 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI Variable", "Segoe UI", sans-serif;
+  background: #f1f4f2;
+  color: #17252c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: 360px;
+  min-width: 320px;
+  margin: 0;
+  background: #f1f4f2;
+}
+
+.surface { padding: 22px; }
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 4px 0 20px;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px 14px 14px 4px;
+  background: #db6c32;
+  color: #fffaf5;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+h1, h2, p { margin: 0; }
+h1 { font-size: 18px; font-weight: 680; letter-spacing: -0.3px; }
+h2 { margin-bottom: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.2px; }
+.subtitle { margin-top: 3px; color: #65757d; font-size: 12px; }
+
+.connection {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 14px;
+  border: 1px solid #dce3df;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.status-dot { flex: 0 0 auto; width: 9px; height: 9px; margin-top: 5px; border-radius: 50%; background: #bd6b29; }
+.status-dot.connected { background: #21845d; }
+.status-title { font-size: 13px; font-weight: 650; }
+.status-detail { margin-top: 3px; color: #64747a; font-size: 11px; line-height: 1.4; }
+
+.active-tab { min-height: 82px; padding: 19px 1px 13px; }
+.active-tab h2 { color: #63747b; }
+.page-title { overflow: hidden; color: #263841; font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.page-address { overflow: hidden; margin-top: 3px; color: #6d7c82; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+
+button {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-radius: 11px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:focus-visible { outline: 3px solid #246a91; outline-offset: 2px; }
+button.primary { background: #17252c; color: #f8fbf8; }
+button.primary:hover:not(:disabled) { background: #29404a; }
+button:disabled { background: #d9dfdc; color: #78847f; cursor: not-allowed; }
+.result { min-height: 20px; padding-top: 8px; color: #a54a2c; font-size: 11px; line-height: 1.4; }
+footer { margin-top: 5px; padding-top: 12px; border-top: 1px solid #dce3df; color: #6d7c82; font-size: 10px; line-height: 1.45; }
+
+@media (max-width: 340px) {
+  body { width: 320px; }
+  .surface { padding: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,77 @@
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: download-manager-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build Squirrel.Windows package
+        shell: cmd
+        env:
+          CI: "true"
+          DOWNLOAD_MANAGER_VERSION: 1.0.${{ github.run_number }}.${{ github.run_attempt }}
+        run: build-installer.bat /s /no-publish
+
+      - name: Publish normal release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $run = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
+          $started = [DateTimeOffset]::Parse($run.started_at).ToUniversalTime()
+          $completed = [DateTimeOffset]::UtcNow
+          $duration = $completed - $started
+          $version = "1.0.$env:GITHUB_RUN_NUMBER.$env:GITHUB_RUN_ATTEMPT"
+          $tag = "v$version"
+          $setup = 'packaging/artifacts/squirrel/Setup.exe'
+          $assets = @($setup, 'packaging/artifacts/squirrel/RELEASES') + @(Get-ChildItem 'packaging/artifacts/squirrel/*.nupkg' | ForEach-Object FullName)
+          if (-not (Test-Path -LiteralPath $setup)) { throw 'Squirrel.Windows Setup.exe is missing.' }
+          $hash = (Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash.ToLowerInvariant()
+          $source = (git rev-parse HEAD).Trim()
+          $lines = (git ls-files | Measure-Object -Line).Lines
+          $durationText = '{0:00}:{1:00}:{2:00}' -f [math]::Floor($duration.TotalHours), $duration.Minutes, $duration.Seconds
+          $notes = @(
+            "# Download Manager $version",
+            '',
+            "Source: ``$source``",
+            "Installer SHA-256: ``$hash``",
+            "Tracked source paths: $lines",
+            'The Squirrel.Windows installer is unsigned and may trigger an unknown-publisher warning.',
+            '',
+            "Workflow started: $($started.ToString('o'))",
+            "Workflow completed: $($completed.ToString('o'))",
+            "Workflow duration: $durationText"
+          ) -join "`n"
+          $notesPath = Join-Path $env:RUNNER_TEMP 'release-notes.md'
+          Set-Content -LiteralPath $notesPath -Value $notes -Encoding utf8
+          gh release create $tag @assets --title "Download Manager $version" --notes-file $notesPath --target $source
+          if ($LASTEXITCODE -ne 0) { throw 'Release publication failed.' }
+          $release = gh release view $tag --json isDraft,isPrerelease,tagName,targetCommitish,assets | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or $release.isDraft -or $release.isPrerelease -or $release.tagName -ne $tag -or $release.targetCommitish -ne $source) {
+            throw 'Release readback did not match the intended normal release and source.'
+          }
+          $expectedNames = @('Setup.exe', 'RELEASES') + @($assets | Where-Object { $_ -match '\.nupkg$' } | ForEach-Object { Split-Path $_ -Leaf })
+          $actualNames = @($release.assets | ForEach-Object name)
+          foreach ($name in $expectedNames) { if ($name -notin $actualNames) { throw "Release asset is missing: $name" } }

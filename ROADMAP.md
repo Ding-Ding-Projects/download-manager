@@ -1,0 +1,37 @@
+# Roadmap
+
+This checklist reports work state, not product promises. A visible feature stays unchecked until its implementation is complete and its required built-surface evidence exists. The owner currently requested direct implementation and builds without test or broad-check runs; skipped evidence remains unverified.
+
+## Source baseline
+
+- [ ] Complete the official SVN transfer pinned at JDownloader, JDBrowser, and MyJDownloaderClient revision `54297`, plus AppWorkUtils revision `4857`. JDBrowser and MyJDownloaderClient are present; the JDownloader and AppWorkUtils transfers are partial.
+- [ ] Inventory every official source capability, hoster plugin, decrypter plugin, extension, API, and supported workflow.
+- [ ] Build the source-derived parity map and preserve applicable upstream license and notice files.
+
+## WPF application
+
+- [ ] Deliver the productive download queue and category workspace.
+- [ ] Deliver the always-on-top Start Download dialog with source, filename, category, category-derived default destination, editable path, Download, Download later, and Cancel.
+- [ ] Keep Cancel side-effect free for the manager queue.
+- [ ] Deliver one separate always-on-top progress window for each accepted transfer, with truthful transfer details and pause, resume, cancel, error, and completion actions.
+- [ ] Deliver Brother Mode timing, speed schedules, initial transfer budget, deferred remainder, and small-file exemption.
+- [ ] Deliver every applicable feature in the [cross-surface feature inventory](docs/features/completeness/inventory.md).
+
+## Chrome and local bridge
+
+- [ ] Deliver early Chrome download capture and a native messaging handoff.
+- [ ] Confirm the manager dialog appears before the manager starts a transfer.
+- [ ] Confirm acceptance enqueues the same source and destination and Cancel leaves the manager queue unchanged.
+- [ ] Deliver a useful extension popup, active-tab handoff, permissions explanation, and reconnect behavior.
+
+## Delivery and documentation
+
+- [ ] Run the WPF application through the root `build.bat` entrypoint. `build.bat /s` completed with exit code `0` and published the WPF application and native messaging host; the runtime was not launched.
+- [ ] Deliver the Squirrel installer and supported installation/update path through `build-installer.bat`.
+- [ ] Publish the GitHub Pages documentation website and set the exact repository homepage URL.
+- [ ] Deliver the portable offline documentation companion and complete PDF edition.
+- [ ] Publish complete documentation articles and wiki content with working internal routes.
+- [ ] Build the required browser-based hosted-app builder and document each supported deployment form.
+- [ ] Publish a normal release with source-bound, downloadable application artifacts.
+- [ ] Capture and inspect real built-surface evidence after the current no-test/no-check restriction changes.
+- [ ] Complete all remaining applicable feature rows and their required evidence.

@@ -1,0 +1,68 @@
+<Window x:Class="DownloadManager.App.Dialogs.DownloadProgressWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Download progress" Width="660" Height="500" MinWidth="520" MinHeight="430"
+        ResizeMode="CanResizeWithGrip" Background="{StaticResource CanvasBrush}" Foreground="{StaticResource InkBrush}"
+        FontFamily="Segoe UI Variable Text, Segoe UI" Topmost="True" ShowInTaskbar="True"
+        WindowStartupLocation="CenterOwner" Loaded="Window_Loaded" Closed="Window_Closed">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="18"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="18"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="Transfer details" FontSize="22" FontWeight="SemiBold"/>
+                <TextBlock x:Name="StateText" Text="Queued" Style="{StaticResource BodyCopy}" Margin="0,5,0,0"/>
+            </StackPanel>
+            <Border Grid.Column="1" Background="{StaticResource AccentSoftBrush}" CornerRadius="14" Padding="12,8" VerticalAlignment="Center">
+                <TextBlock x:Name="CategoryText" Text="Other" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold"/>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="18" Padding="20">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="FILE" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}"/>
+                    <TextBlock x:Name="FileNameText" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                    <TextBlock Text="SOURCE" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}" Margin="0,18,0,0"/>
+                    <TextBlock x:Name="SourceText" Style="{StaticResource BodyCopy}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                    <TextBlock Text="DESTINATION" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}" Margin="0,18,0,0"/>
+                    <TextBlock x:Name="DestinationText" Style="{StaticResource BodyCopy}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                    <ProgressBar x:Name="TransferProgress" Minimum="0" Maximum="1" Height="10" Margin="0,22,0,0"/>
+                    <Grid Margin="0,9,0,0">
+                        <TextBlock x:Name="BytesText" Text="Waiting for transfer" Style="{StaticResource BodyCopy}"/>
+                        <TextBlock x:Name="PercentText" Text="Size unknown" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                    </Grid>
+                    <Grid Margin="0,12,0,0">
+                        <TextBlock x:Name="RateText" Text="Waiting for data" Style="{StaticResource BodyCopy}"/>
+                        <TextBlock x:Name="RemainingText" Text="Time remaining unknown" Style="{StaticResource BodyCopy}" HorizontalAlignment="Right"/>
+                    </Grid>
+                    <Border x:Name="ErrorPanel" Background="#FFF0EE" BorderBrush="#EBC5BE" BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,16,0,0" Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBlock Text="The transfer needs attention" Foreground="{StaticResource DangerBrush}" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="ErrorText" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <Grid Grid.Row="4">
+            <TextBlock Text="Closing this window does not stop the transfer." Style="{StaticResource BodyCopy}" VerticalAlignment="Center"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="PauseButton" Content="Pause" Click="Pause_Click" Margin="0,0,8,0"/>
+                <Button x:Name="ResumeButton" Content="Resume" Click="Resume_Click" Margin="0,0,8,0" Visibility="Collapsed"/>
+                <Button x:Name="CancelButton" Content="Cancel transfer" Click="Cancel_Click" Margin="0,0,8,0"/>
+                <Button Content="Close" IsCancel="True" Click="Close_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

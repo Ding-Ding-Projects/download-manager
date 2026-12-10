@@ -1,0 +1,18 @@
+# Feature documentation
+
+This directory organizes the product around user tasks. The current documents describe acceptance requirements and status; they do not imply that a feature is already shipped.
+
+## Download workflows
+
+- [Captured downloads and separate dialogs](downloads/capture-and-dialogs.md)
+- [Brother Mode and scheduled limits](downloads/brother-mode.md)
+
+## JDownloader parity
+
+- [Official source baseline and parity inventory](parity/jdownloader-source.md)
+
+## Product completeness
+
+- [Product completeness index](completeness/README.md)
+
+Documentation articles for the remaining feature rows and complete interactive navigation are not yet available.

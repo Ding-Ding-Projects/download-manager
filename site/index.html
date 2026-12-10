@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Task-led documentation and delivery status for Download Manager.">
+  <meta name="theme-color" content="#101d27">
+  <title>Download Manager | Guides</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to guide</a>
+  <div class="shell">
+    <aside class="rail" aria-label="Documentation navigation">
+      <a class="brand" href="#home" aria-label="Download Manager guides home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span><strong>Download Manager</strong><small>Guides and status</small></span>
+      </a>
+      <div class="rail-search search-unit">
+        <label for="nav-search">Find a guide</label>
+        <div class="search-row"><input id="nav-search" type="search" placeholder="Search tasks"><button class="regex-trigger" data-builder="nav-search" aria-expanded="false" aria-label="Open search workbench">.*</button></div>
+        <div class="regex-anchor" data-anchor="nav-search" hidden></div>
+      </div>
+      <nav class="nav-list" id="primary-nav">
+        <p class="nav-heading">Use the manager</p>
+        <a href="#home" data-route="home"><span class="nav-glyph">◫</span>Home</a>
+        <a href="#downloads" data-route="downloads"><span class="nav-glyph">⇩</span>Manage downloads</a>
+        <a href="#capture" data-route="capture"><span class="nav-glyph">⌁</span>Capture from Chrome</a>
+        <a href="#brother-mode" data-route="brother-mode"><span class="nav-glyph">◷</span>Set Brother Mode</a>
+        <a href="#security" data-route="security"><span class="nav-glyph">◇</span>Privacy and safety</a>
+        <a href="#features" data-route="features"><span class="nav-glyph">▤</span>Feature status</a>
+        <a href="#canvas" data-route="canvas"><span class="nav-glyph">▦</span>Canvas</a>
+        <p class="nav-heading nav-heading-last">Personalize</p>
+        <a href="#settings" data-route="settings"><span class="nav-glyph">⚙</span>Settings</a>
+      </nav>
+      <div class="rail-footer"><span class="status-dot"></span><span>Documentation preview</span><small>Build status: not published</small></div>
+    </aside>
+
+    <main class="main-column">
+      <header class="topbar">
+        <div class="crumbs"><span>Guides</span><span aria-hidden="true">/</span><strong id="crumb-current">Home</strong></div>
+        <div class="top-actions">
+          <button class="quiet-button" id="open-every-page" title="Open every guide tab">Open every tab</button>
+          <button class="icon-button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle color theme">◐</button>
+          <button class="icon-button" id="settings-shortcut" aria-label="Open settings" title="Settings">⚙</button>
+        </div>
+      </header>
+      <div class="workspace-tabs" role="tablist" aria-label="Open guide tabs" id="workspace-tabs"></div>
+
+      <section class="page-content" id="content" tabindex="-1" aria-live="polite"></section>
+      <footer class="site-footer"><span>Download Manager</span><span id="footer-version">Source version: unpinned · Updated: unavailable</span><a href="#features">See what is implemented</a></footer>
+    </main>
+    <aside class="progress-rail" aria-label="Your guide progress">
+      <div class="progress-header"><span class="eyebrow">YOUR WALKTHROUGH</span><button id="reset-progress" class="text-button">Reset</button></div>
+      <h2 id="progress-title">Start with a task</h2>
+      <p id="progress-copy">Choose a guide. Your checklist stays on this device.</p>
+      <div class="progress-meter"><span id="progress-fill"></span></div>
+      <div class="progress-count"><strong id="progress-count">0 / 0</strong><span>steps done</span></div>
+      <ol class="step-list" id="step-list"></ol>
+      <div class="progress-note"><span class="note-icon">i</span><span>Example interactions change this guide and its local progress. They do not run the installed Download Manager.</span></div>
+    </aside>
+  </div>
+
+  <div class="overlay" id="overlay" hidden></div>
+  <div class="context-menu" id="context-menu" role="menu" hidden>
+    <div class="context-title">Actions for this element</div>
+    <label class="sr-only" for="context-search">Filter actions</label>
+    <div class="search-row compact"><input id="context-search" type="search" placeholder="Find an action"><button class="regex-trigger" data-builder="context-search" aria-expanded="false" aria-label="Open action search workbench">.*</button></div>
+    <div class="regex-anchor" data-anchor="context-search" hidden></div>
+    <button role="menuitem" data-action="appearance">Edit appearance…</button>
+    <button role="menuitem" data-action="lock">Lock this element…</button>
+    <button role="menuitem" data-action="copy-link">Copy link to this section</button>
+  </div>
+  <section class="appearance-popover" id="appearance-popover" aria-label="Edit element appearance" hidden>
+    <div class="popover-head"><strong>Appearance</strong><button class="icon-button close-popover" aria-label="Close appearance editor">×</button></div>
+    <label>Accent color <input type="color" id="element-accent" value="#e9944d"></label>
+    <label>Corner shape <input type="range" id="element-radius" min="0" max="28" value="12"></label>
+    <button class="quiet-button" id="reset-element-style">Reset this element</button>
+  </section>
+  <dialog id="lock-dialog" class="modal">
+    <form method="dialog"><button class="icon-button dialog-close" aria-label="Close">×</button><span class="eyebrow">ELEMENT LOCK</span><h2>Keep this element in place</h2><p>A local lock prevents appearance and layout edits from this browser profile.</p><label><input type="checkbox" id="lock-confirm"> Lock this element</label><div class="dialog-actions"><button class="quiet-button">Cancel</button><button class="primary-button" value="save">Save lock</button></div></form>
+  </dialog>
+  <script src="./app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+using System.IO;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using DownloadManager.Core.Downloads;
+
+namespace DownloadManager.App.Settings;
+
+public sealed record UserSettings
+{
+    public string DownloadRoot { get; init; } = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads", "Download Manager");
+    public Dictionary<DownloadCategory, string> CategoryFolders { get; init; } = [];
+    public BrotherModeSettings BrotherMode { get; init; } = new();
+
+    public string FolderFor(DownloadCategory category) => CategoryFolders.TryGetValue(category, out var folder)
+        ? folder
+        : DownloadClassifier.GetDefaultFolder(category, DownloadRoot);
+}
+
+public sealed class SettingsStore
+{
+    private static readonly JsonSerializerOptions Options = CreateOptions();
+    private readonly string _settingsPath = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "DownloadManager", "settings.json");
+
+    public UserSettings Current { get; private set; } = new();
+
+    public UserSettings Load()
+    {
+        try
+        {
+            if (File.Exists(_settingsPath))
+                Current = JsonSerializer.Deserialize<UserSettings>(File.ReadAllText(_settingsPath), Options) ?? new UserSettings();
+        }
+        catch
+        {
+            Current = new UserSettings();
+        }
+        return Current;
+    }
+
+    public void Save(UserSettings settings)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(_settingsPath)!);
+        var temporary = _settingsPath + ".new";
+        File.WriteAllText(temporary, JsonSerializer.Serialize(settings, Options));
+        File.Move(temporary, _settingsPath, overwrite: true);
+        Current = settings;
+    }
+
+    private static JsonSerializerOptions CreateOptions()
+    {
+        var options = new JsonSerializerOptions { WriteIndented = true };
+        options.Converters.Add(new JsonStringEnumConverter());
+        return options;
+    }
+}

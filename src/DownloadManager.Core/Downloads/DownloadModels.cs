@@ -1,0 +1,111 @@
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+
+namespace DownloadManager.Core.Downloads;
+
+public enum DownloadCategory
+{
+    Software,
+    Video,
+    Audio,
+    Documents,
+    Archives,
+    Images,
+    Other
+}
+
+public enum DownloadState
+{
+    Queued,
+    Downloading,
+    Paused,
+    Completed,
+    Failed,
+    Canceled,
+    Deferred
+}
+
+public sealed record DownloadCandidate(
+    Uri Source,
+    string FileName,
+    string? ContentType = null,
+    long? ExpectedBytes = null,
+    string? Referrer = null);
+
+public sealed record DownloadRequest(
+    Uri Source,
+    string FileName,
+    string Destination,
+    DownloadCategory Category,
+    string? Referrer = null,
+    long? ExpectedBytes = null,
+    DateTimeOffset? NotBefore = null);
+
+public sealed class DownloadItem : INotifyPropertyChanged
+{
+    private readonly DownloadRequest _request;
+    private DownloadState _state = DownloadState.Queued;
+    private long _receivedBytes;
+    private long? _totalBytes;
+    private double _bytesPerSecond;
+    private string? _error;
+
+    public DownloadItem(DownloadRequest request)
+    {
+        _request = request;
+        _totalBytes = request.ExpectedBytes;
+    }
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    public Guid Id { get; } = Guid.NewGuid();
+    public DownloadRequest Request => _request;
+    public string FileName => _request.FileName;
+    public Uri Source => _request.Source;
+    public string SourceHost => _request.Source.Host;
+    public string Destination => _request.Destination;
+    public DownloadCategory Category => _request.Category;
+    public DateTimeOffset CreatedAt { get; } = DateTimeOffset.Now;
+    public DownloadState State { get => _state; internal set => Set(ref _state, value); }
+    public long ReceivedBytes { get => _receivedBytes; internal set => Set(ref _receivedBytes, value); }
+    public long? TotalBytes { get => _totalBytes; internal set => Set(ref _totalBytes, value); }
+    public double BytesPerSecond { get => _bytesPerSecond; internal set => Set(ref _bytesPerSecond, value); }
+    public string? Error { get => _error; internal set => Set(ref _error, value); }
+    public double? Progress => TotalBytes is > 0 ? Math.Clamp((double)ReceivedBytes / TotalBytes.Value, 0, 1) : null;
+    public string ProgressText => Progress is { } value ? $"{value:P0}" : "Size unknown";
+    public string SizeText => TotalBytes is { } total
+        ? $"{FormatBytes(ReceivedBytes)} of {FormatBytes(total)}"
+        : $"{FormatBytes(ReceivedBytes)} received";
+    public string RateText => BytesPerSecond > 0 ? $"{FormatBytes((long)BytesPerSecond)}/s" : "Waiting for data";
+    public string RemainingText => Remaining is { } remaining
+        ? $"About {(int)remaining.TotalMinutes:00}:{remaining.Seconds:00} remaining"
+        : "Time remaining unknown";
+    public TimeSpan? Remaining => TotalBytes is { } total && total > ReceivedBytes && BytesPerSecond > 0
+        ? TimeSpan.FromSeconds((total - ReceivedBytes) / BytesPerSecond)
+        : null;
+
+    private void Set<T>(ref T field, T value, [CallerMemberName] string? propertyName = null)
+    {
+        if (EqualityComparer<T>.Default.Equals(field, value)) return;
+        field = value;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        if (propertyName is nameof(ReceivedBytes) or nameof(TotalBytes) or nameof(BytesPerSecond))
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Progress)));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Remaining)));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ProgressText)));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SizeText)));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(RateText)));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(RemainingText)));
+        }
+    }
+
+    private static string FormatBytes(long bytes)
+    {
+        string[] units = ["B", "KB", "MB", "GB", "TB"];
+        var value = (double)Math.Max(0, bytes);
+        var unit = 0;
+        while (value >= 1024 && unit < units.Length - 1) { value /= 1024; unit++; }
+        return $"{value:0.##} {units[unit]}";
+    }
+}
