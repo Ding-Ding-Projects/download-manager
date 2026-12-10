@@ -102,6 +102,10 @@ public partial class MainWindow : Window
         _scheduleTimer.Tick += (_, _) => RunDueSchedule();
         _scheduleTimer.Start();
         _folderWatcher.Configure(_settings.Current.FolderWatchEnabled, _settings.Current.EffectiveFolderWatchPath);
+        _clickNLoad = new DownloadManager.Core.ClickNLoad.ClickNLoadServer(
+            batch => Dispatcher.InvokeAsync(() => ReceiveClickNLoad(batch)).Task,
+            message => Dispatcher.BeginInvoke(() => Notify(message)));
+        ConfigureClickNLoad();
         UpdateQueueSummary();
         UpdateBrotherButton();
         if (_downloads.PersistenceError is { } persistenceError) Notify(persistenceError);
@@ -160,6 +164,7 @@ public partial class MainWindow : Window
 
     private void ExitApplication()
     {
+        _clickNLoad?.Stop();
         _exiting = true;
         Close();
     }
@@ -465,13 +470,15 @@ public partial class MainWindow : Window
         FileExistsSection.Visibility = exists ? Visibility.Visible : Visibility.Collapsed;
         var scheduler = search.Matches("scheduler schedule time daily weekly start pause speed limit");
         SchedulerSection.Visibility = scheduler ? Visibility.Visible : Visibility.Collapsed;
+        var clickNLoad = search.Matches("click'n'load click and load cnl 9666 websites links jdownloader");
+        ClickNLoadSection.Visibility = clickNLoad ? Visibility.Visible : Visibility.Collapsed;
         var watch = search.Matches("folder watch crawljob jobs folderwatch added");
         FolderWatchSection.Visibility = watch ? Visibility.Visible : Visibility.Collapsed;
         var filters = search.Matches("linkgrabber filters rules skip sample sfv nfo regex size unchecked");
         FiltersSection.Visibility = filters ? Visibility.Visible : Visibility.Collapsed;
         AccentSection.Visibility = accent ? Visibility.Visible : Visibility.Collapsed;
         MotionSection.Visibility = motion ? Visibility.Visible : Visibility.Collapsed;
-        SettingsSearchEmpty.Visibility = accent || motion || startup || downloads || extract || watch || filters || exists || scheduler ? Visibility.Collapsed : Visibility.Visible;
+        SettingsSearchEmpty.Visibility = accent || motion || startup || downloads || extract || watch || clickNLoad || filters || exists || scheduler ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private void QueueGrid_LoadingRow(object? sender, DataGridRowEventArgs e)
@@ -538,6 +545,7 @@ public partial class MainWindow : Window
         ExtractDeleteSwitch.IsChecked = extraction.DeleteArchivesAfterExtraction;
         PasswordsBox.Text = string.Join(Environment.NewLine, extraction.Passwords);
         FolderWatchSwitch.IsChecked = _settings.Current.FolderWatchEnabled;
+        ClickNLoadSwitch.IsChecked = _settings.Current.ClickNLoadEnabled;
         FolderWatchBox.Text = _settings.Current.EffectiveFolderWatchPath;
         _filterRows.Clear();
         foreach (var rule in _settings.Current.LinkFilters) _filterRows.Add(FilterRuleRow.From(rule));
@@ -626,6 +634,44 @@ public partial class MainWindow : Window
         _settings.Save(_settings.Current with { Extraction = extraction });
         _downloads.Extraction = extraction;
         UpdatePasswordSummary();
+    }
+
+    private DownloadManager.Core.ClickNLoad.ClickNLoadServer? _clickNLoad;
+
+    private void ConfigureClickNLoad()
+    {
+        if (_clickNLoad is null) return;
+        if (!_settings.Current.ClickNLoadEnabled)
+        {
+            _clickNLoad.Stop();
+            ClickNLoadStatus.Text = "Off. Click'n'Load buttons on websites will not reach this app.";
+            return;
+        }
+        ClickNLoadStatus.Text = _clickNLoad.Start(out var reason)
+            ? $"Listening on 127.0.0.1:{DownloadManager.Core.ClickNLoad.ClickNLoadServer.Port}."
+            : reason ?? "The listener could not start.";
+    }
+
+    /// <summary>Links a website sent with Click'n'Load join the LinkGrabber as one package for review.</summary>
+    private void ReceiveClickNLoad(DownloadManager.Core.ClickNLoad.ClickNLoadBatch batch)
+    {
+        var job = new DownloadManager.Core.LinkGrabber.CrawlJob
+        {
+            Text = string.Join("\n", batch.Links.Select(link => link.AbsoluteUri)),
+            PackageName = batch.PackageName,
+            ExtractPasswords = batch.Passwords
+        };
+        var source = batch.Source is { } page && Uri.TryCreate(page, UriKind.Absolute, out var uri) ? uri.Host : "a website";
+        var grabber = OpenLinkGrabber();
+        var count = grabber.AddCrawlJob(job, $"Click'n'Load from {source}");
+        Notify($"Click'n'Load: {source} sent {count} link{(count == 1 ? "" : "s")} to the LinkGrabber.");
+    }
+
+    private void ClickNLoad_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_applyingSettings || ClickNLoadSwitch is null) return;
+        _settings.Save(_settings.Current with { ClickNLoadEnabled = ClickNLoadSwitch.IsChecked == true });
+        ConfigureClickNLoad();
     }
 
     private void FolderWatch_Changed(object sender, RoutedEventArgs e)

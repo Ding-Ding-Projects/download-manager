@@ -33,6 +33,8 @@ public sealed record UserSettings
     public bool FolderWatchEnabled { get; init; } = true;
     /// <summary>Shows the queue grouped by the package each file was grabbed in.</summary>
     public bool GroupByPackage { get; init; } = true;
+    /// <summary>Listens on 127.0.0.1:9666 for Click'n'Load links from websites, like JDownloader.</summary>
+    public bool ClickNLoadEnabled { get; init; } = true;
     public FileExistsPolicy FileExists { get; init; } = FileExistsPolicy.Ask;
     public IReadOnlyList<ScheduleEntry> Schedule { get; init; } = [];
     public string? FolderWatchPath { get; init; }

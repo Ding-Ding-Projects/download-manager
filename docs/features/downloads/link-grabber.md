@@ -105,3 +105,9 @@ Text settings can use `{host}`, `{name}`, `{ext}`, `{package}`, `{date}` and `{1
 ## Captchas and browser checks
 
 The app does not solve captchas. When a link check meets a captcha or a browser check (Cloudflare's `cf-mitigated: challenge` header, or a page with reCAPTCHA, hCaptcha, Turnstile, Cloudflare challenge or DataDome markers), the link shows **Needs your browser** in amber and is unchecked, so it is never queued to fail. **Open in browser** in the bottom bar opens up to ten such links in the default browser, like JDownloader's browser solver. Once you pass the check there, the browser extension captures the download and sends it to the app. A check that answers HEAD with 403, 429 or 503 is retried with a small GET so the page can be inspected. Runtime behavior is unverified.
+
+## Click'n'Load
+
+Like JDownloader, the app listens on `127.0.0.1:9666` for Click'n'Load, the protocol behind the "Click'n'Load" buttons on download pages. It answers `/jdcheck.js` and `/crossdomain.xml` so pages see a running downloader, takes plain links from `/flash/add`, and decrypts `/flash/addcrypted2`: links encrypted with AES-128-CBC, whose key (also the IV) is the hex string returned by the page's small `jk` function. The function is never run; only a literal 32-character hex string is read from it.
+
+Each batch joins the LinkGrabber as one package, with the page's package name and archive passwords, and a notification names the sending site. Links are never started automatically. Only this PC can reach the listener, and requests are capped at 1 MB. If port 9666 is taken, for example by JDownloader, Settings → Click'n'Load says so. The switch is on by default. Runtime behavior is unverified.

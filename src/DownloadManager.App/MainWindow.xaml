@@ -662,6 +662,13 @@
                         <TextBlock Text="Jobs use JDownloader's crawljob format (text=, packageName=, downloadFolder=, autoStart=, extractPasswords=). Processed files move to the added subfolder."
                                    Style="{StaticResource BodyCopy}" FontSize="12" Margin="0,6,0,0"/>
                     </StackPanel>
+                    <StackPanel x:Name="ClickNLoadSection" Margin="0,22,0,0">
+                        <TextBlock Text="CLICK'N'LOAD" Style="{StaticResource Eyebrow}" Margin="0,0,0,10"/>
+                        <CheckBox x:Name="ClickNLoadSwitch" Content="Accept Click'n'Load links from websites" Checked="ClickNLoad_Changed" Unchecked="ClickNLoad_Changed" Margin="0,0,0,6"/>
+                        <TextBlock x:Name="ClickNLoadStatus" Style="{StaticResource BodyCopy}" FontSize="12" TextWrapping="Wrap"/>
+                        <TextBlock Text="Pages with a Click'n'Load button send their links to 127.0.0.1:9666, the address JDownloader uses. Links arrive in the LinkGrabber for review and never start on their own. Only this PC can reach the listener."
+                                   Style="{StaticResource BodyCopy}" FontSize="12" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                    </StackPanel>
                     <StackPanel x:Name="FiltersSection" Margin="0,22,0,0">
                         <Grid>
                             <TextBlock Text="LINKGRABBER FILTERS" Style="{StaticResource Eyebrow}" VerticalAlignment="Center"/>
