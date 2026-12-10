@@ -45,6 +45,18 @@ jobs:
           RUNNER_ARCH: ${{ runner.arch }}
         run: |
           $ErrorActionPreference = 'Stop'
+          $expectedLogs = @(
+            'packaging/artifacts/releasify.log',
+            'packaging/artifacts/nuget-cache/squirrel.windows/2.0.1/tools/SquirrelSetup.log'
+          )
+          foreach ($relativePath in $expectedLogs) {
+            $logPath = Join-Path $env:GITHUB_WORKSPACE $relativePath
+            if (Test-Path -LiteralPath $logPath -PathType Leaf) {
+              Write-Host "Found expected Squirrel.Windows diagnostic file: $relativePath"
+            } else {
+              Write-Warning "Squirrel.Windows diagnostic file is not present: $relativePath"
+            }
+          }
           $metadata = [ordered]@{
             runId = $env:GITHUB_RUN_ID
             sourceSha = $env:GITHUB_SHA
@@ -67,6 +79,7 @@ jobs:
           name: squirrel-failure-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             packaging/artifacts/releasify.log
+            packaging/artifacts/nuget-cache/squirrel.windows/2.0.1/tools/SquirrelSetup.log
             ${{ runner.temp }}/squirrel-failure-metadata.json
           if-no-files-found: warn
           retention-days: 7
