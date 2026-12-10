@@ -211,7 +211,7 @@ The product surfaces are the Windows desktop app, the Chrome extension, the publ
 
 ## Source-specific parity
 
-JDownloader parity is tracked separately in [the pinned-source article](../parity/jdownloader-source.md). The official SVN snapshot is imported under `vendor/jdownloader/`; ten large tool binaries are externalized with pinned manifest records and a restore helper. Eight binary blobs remain in the earlier public source pre-dew. Source import is not feature-parity evidence. The [multi-connection download slice](../downloads/multi-connection.md) has a source implementation, but built behavior is unverified and the remaining JDownloader capability inventory is incomplete. The older mirror inventory is historical context only.
+JDownloader parity is tracked separately in [the pinned-source article](../parity/jdownloader-source.md). The official SVN snapshot is imported under `vendor/jdownloader/`; ten large tool binaries are externalized with pinned manifest records and a restore helper. Eight binary blobs remain in the earlier public source pre-dew. Source import is not feature-parity evidence. The [multi-connection download slice](../downloads/multi-connection.md) has a source implementation, but built behavior is unverified. The source-derived [JDownloader plugin inventory](../parity/jdownloader-plugin-inventory.md) enumerates 1,132 hoster and 660 decrypter classes from SVN revision `54297`; every class remains `not ported` because generic direct-download and range-transfer behavior does not implement plugin-specific behavior. The older mirror inventory is historical context only.
 
 ## Product-boundary decisions
 
