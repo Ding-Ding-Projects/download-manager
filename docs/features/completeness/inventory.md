@@ -1,6 +1,6 @@
 # Cross-surface feature inventory
 
-This inventory records all 133 entries from the maintainer-provided feature catalogue. Scope terms are translated to the product surfaces used here. A row marked “not implemented or not verified” has no built-surface acceptance evidence; no source listing or design description counts as delivery. Update this inventory in the same change that implements a feature.
+This inventory records all 135 entries from the maintainer-provided feature catalogue. Scope terms are translated to the product surfaces used here. A row marked “not implemented or not verified” has no built-surface acceptance evidence; no source listing or design description counts as delivery. Update this inventory in the same change that implements a feature.
 
 The product surfaces are the Windows desktop app, the Chrome extension, the public documentation website, and this repository. A feature applies independently to every listed surface. The current product is not complete while any applicable row remains unfinished.
 

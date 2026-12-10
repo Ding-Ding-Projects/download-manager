@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Feature checklist — Status Hub</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1018}
+.dm{position:relative;overflow:hidden;font-family:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;font-size:13px;line-height:1.4;box-sizing:border-box}
+.dm *{box-sizing:border-box}
+.dm button,.dm input{font-family:inherit}
+.dm button{cursor:pointer}
+.dm button:focus-visible,.dm [tabindex]:focus-visible{outline:2px solid #2DD4BF;outline-offset:2px}
+.dm .fld:focus-within{box-shadow:0 0 0 3px rgba(45,212,191,0.35)}
+.dm input::placeholder{color:currentColor;opacity:0.66}
+.dm .ttl{font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;letter-spacing:-0.01em}
+.dm .ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dm .i{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dm .b{padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap}
+.dm .lb{font-size:11px;font-weight:600;letter-spacing:0.06em}
+.dm .kb{font-size:11px;line-height:16px;padding:1px 6px;border-radius:6px;white-space:nowrap}
+.dm .in{flex:1;min-width:0;height:100%;border:0;background:transparent;font-size:13px;outline:none}
+.dm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dm .aur{position:absolute;border-radius:50%;filter:blur(56px);pointer-events:none}
+.dm .a1{animation:dmA 26s ease-in-out infinite alternate}
+.dm .a2{animation:dmB 30s ease-in-out infinite alternate}
+.dm .a3{animation:dmC 19s ease-in-out infinite alternate}
+@keyframes dmA{to{transform:translate(150px,90px) scale(1.12)}}
+@keyframes dmB{to{transform:translate(-170px,-70px) scale(0.9)}}
+@keyframes dmC{to{transform:translate(-90px,120px) scale(1.2)}}
+.dm .sheen{position:relative;overflow:hidden}
+.dm .sheen::after{content:"";position:absolute;inset:0;transform:translateX(-110%);background:linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent);animation:dmSheen 1.9s cubic-bezier(.45,0,.1,1) infinite}
+@keyframes dmSheen{to{transform:translateX(110%)}}
+.dm .pulse{animation:dmPulse 1.6s ease-in-out infinite}
+@keyframes dmPulse{50%{opacity:0.35;transform:scale(0.8)}}
+.dm .rise{animation:dmRise 0.8s cubic-bezier(.25,.8,.25,1) both}
+@keyframes dmRise{from{opacity:0;transform:translateY(10px)}}
+.dm .wc:hover{background:rgba(127,127,127,0.16)!important}
+.dm .wx:hover{background:#C42B1C!important;color:#FFFFFF!important}
+.dm .hv{transition:filter .15s,background-color .2s,color .2s}
+.dm .hv:hover{filter:brightness(1.1)}
+.mo-off *,.mo-off *::before,.mo-off *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.dm *,.dm *::before,.dm *::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="{{t.mo}}" style="width:1240px;height:628px;background:{{t.ground}};color:{{t.text}}">
+<div class="aur a1" style="width:620px;height:620px;left:-148px;top:-188px;background:{{t.b1g}}"></div><div class="aur a2" style="width:558px;height:558px;left:744px;top:219px;background:{{t.b2g}}"></div><div class="aur a3" style="width:434px;height:434px;left:372px;top:345px;background:{{t.b3g}}"></div>
+<div style="position:absolute;inset:0;padding:28px 32px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:flex-end;gap:16px"><div style="flex:1;min-width:0"><div class="lb" style="color:{{t.accentInk}}">FEATURE CHECKLIST · SECTION</div><div class="ttl" style="font-size:26px;font-weight:700;margin-top:4px">Status Hub</div><div style="font-size:12px;color:{{t.muted}};margin-top:2px">{{sub}}</div></div><div class="fld" style="width:300px;display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:12px;background:{{t.field}};border:1px solid {{t.border}};color:{{t.muted}};height:36px;padding:0 4px 0 12px"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><input type="search" aria-label="Search features" value="{{bq}}" onInput="{{onBq}}" placeholder="Search feature ids and states" class="in" style="color:{{t.text}}"></input><button aria-label="Regular expression search" aria-pressed="{{bqRx}}" title="Regular expression" onClick="{{toggleBqRx}}" style="{{bqRxStyle}}">.*</button></div></div><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><div role="group" aria-label="Filter by state" style="display:flex;gap:8px;flex-wrap:wrap"><button class="hv" aria-pressed="{{on_all}}" onClick="{{pick_all}}" style="{{cs_all}}"><span style="font-size:18px;font-weight:700">{{n_all}}</span><span>All</span></button><button class="hv" aria-pressed="{{on_done}}" onClick="{{pick_done}}" style="{{cs_done}}"><span style="font-size:18px;font-weight:700">{{n_done}}</span><span>Done</span></button><button class="hv" aria-pressed="{{on_partial}}" onClick="{{pick_partial}}" style="{{cs_partial}}"><span style="font-size:18px;font-weight:700">{{n_partial}}</span><span>Partial</span></button><button class="hv" aria-pressed="{{on_notStarted}}" onClick="{{pick_notStarted}}" style="{{cs_notStarted}}"><span style="font-size:18px;font-weight:700">{{n_notStarted}}</span><span>Not started</span></button><button class="hv" aria-pressed="{{on_notApplicable}}" onClick="{{pick_notApplicable}}" style="{{cs_notApplicable}}"><span style="font-size:18px;font-weight:700">{{n_notApplicable}}</span><span>Not applicable</span></button></div><div role="group" aria-label="Filter by surface" style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{surfOpts}}" as="o" hint-placeholder-count="5"><button class="hv" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="{{o.style}}">{{o.label}}</button></sc-for></div></div><div style="flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:min-content;gap:12px;align-content:start"><sc-for list="{{cards}}" as="c" hint-placeholder-count="9"><article aria-label="{{c.id}}: {{c.pill}}" style="{{c.style}}"><div style="display:flex;align-items:flex-start;gap:8px"><span class="ell" title="{{c.id}}" style="flex:1;font-family:Consolas,monospace;font-size:14px;font-weight:700">{{c.id}}</span><span title="{{c.state}}" style="{{c.pillStyle}}">{{c.pill}}</span></div><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px"><sc-if value="{{c.has1}}" hint-placeholder-val="{{ true }}"><span title="{{c.q1}}" style="{{c.chip1}}">{{c.s1}}</span></sc-if><sc-if value="{{c.has2}}" hint-placeholder-val="{{ true }}"><span title="{{c.q2}}" style="{{c.chip2}}">{{c.s2}}</span></sc-if><sc-if value="{{c.has3}}" hint-placeholder-val="{{ true }}"><span title="{{c.q3}}" style="{{c.chip3}}">{{c.s3}}</span></sc-if><sc-if value="{{c.has4}}" hint-placeholder-val="{{ true }}"><span title="{{c.q4}}" style="{{c.chip4}}">{{c.s4}}</span></sc-if></div><div title="{{c.state}}" style="{{c.textStyle}}">{{c.state}}</div><div style="display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px"><sc-if value="{{c.hasLink}}" hint-placeholder-val="{{ false }}"><span class="ell" title="On the canvas: {{c.linkPage}} page, {{c.linkBoards}}" style="flex:1;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:{{t.accentInk}}"><svg class="i" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>{{c.linkPage}} page · {{c.linkBoards}}</span></sc-if><sc-if value="{{c.noLink}}" hint-placeholder-val="{{ true }}"><span style="flex:1"></span></sc-if><button class="hv" aria-expanded="{{c.open}}" onClick="{{c.toggle}}" style="height:24px;padding:0 8px;border-radius:8px;border:1px solid {{t.border}};background:transparent;color:{{t.muted}};font-size:11px;font-weight:600">{{c.more}}</button></div></article></sc-for><sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><div style="grid-column:1 / -1;padding:30px 0;text-align:center;color:{{t.muted}}">No feature in this section matches the filters.</div></sc-if></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#38BDF8","#F59E0B","#FB7185"]},"motion":{"editor":"boolean","default":true},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"density":{"editor":"enum","options":["comfortable","compact"],"default":"comfortable"},"state":{"editor":"enum","options":["all","done","partial","notStarted","notApplicable"],"default":"all"},"surface":{"editor":"enum","options":["all","windows","website","extension","repository"],"default":"all"},"$preview":{"width":1240,"height":628}}'>
+class Component extends DCLogic {
+  base() {
+    const p = this.props || {}, s = this.state || {};
+    const accent = s.accent ?? p.accent ?? '#2DD4BF';
+    const theme = s.theme ?? p.theme ?? 'dark';
+    const motion = s.motion ?? p.motion ?? true;
+    const density = s.density ?? p.density ?? 'comfortable';
+    const dark = theme !== 'light', compact = density === 'compact';
+    const h = String(accent).replace('#', '');
+    const r = parseInt(h.slice(0, 2), 16) || 0, g = parseInt(h.slice(2, 4), 16) || 0, b = parseInt(h.slice(4, 6), 16) || 0;
+    const hx = (k) => '#' + [r, g, b].map(v => Math.round(v * k).toString(16).padStart(2, '0')).join('');
+    const rgba = (a) => 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+    const t = dark ? {ground:'#0B1018',glass:'rgba(255,255,255,0.06)',glass2:'rgba(255,255,255,0.09)',glass3:'rgba(255,255,255,0.14)',border:'rgba(255,255,255,0.12)',line:'rgba(255,255,255,0.08)',text:'#EEF3F8',muted:'#9AA8B8',field:'rgba(4,8,14,0.38)',scrim:'rgba(5,8,13,0.6)',solid:'#141C27',success:'#4ADE80',warning:'#F59E0B',danger:'#FB7185',warnSoft:'rgba(245,158,11,0.14)',dangerSoft:'rgba(251,113,133,0.14)',successSoft:'rgba(74,222,128,0.14)',b1:'rgba(20,184,166,0.42)',b2:'rgba(56,189,248,0.30)',b3:'rgba(245,158,11,0.20)',shadow:'0 30px 70px rgba(0,0,0,0.5)'}
+      : {ground:'#EEF2F6',glass:'rgba(255,255,255,0.7)',glass2:'rgba(255,255,255,0.88)',glass3:'rgba(15,23,42,0.08)',border:'rgba(15,23,42,0.08)',line:'rgba(15,23,42,0.08)',text:'#0F172A',muted:'#475569',field:'rgba(255,255,255,0.92)',scrim:'rgba(226,232,240,0.6)',solid:'#FFFFFF',success:'#15803D',warning:'#B45309',danger:'#BE123C',warnSoft:'rgba(245,158,11,0.16)',dangerSoft:'rgba(251,113,133,0.16)',successSoft:'rgba(74,222,128,0.2)',b1:'rgba(20,184,166,0.26)',b2:'rgba(56,189,248,0.22)',b3:'rgba(245,158,11,0.16)',shadow:'0 30px 70px rgba(15,23,42,0.18)'};
+    t.accent = accent; t.accentInk = dark ? accent : hx(0.5); t.accentSoft = rgba(dark ? 0.16 : 0.14); t.accentLine = rgba(0.5); t.accentGlow = rgba(0.35);
+    t.mo = motion ? 'dm' : 'dm mo-off'; t.dark = dark; t.compact = compact;
+    t.ctl = compact ? '32px' : '36px'; t.rowH = compact ? '48px' : '62px'; t.pad = compact ? '14px' : '20px'; t.gap = compact ? '10px' : '16px';
+    t.b1g = 'radial-gradient(circle,' + t.b1 + ' 0%,rgba(20,184,166,0) 68%)';
+    t.b2g = 'radial-gradient(circle,' + t.b2 + ' 0%,rgba(56,189,248,0) 68%)';
+    t.b3g = 'radial-gradient(circle,' + t.b3 + ' 0%,rgba(245,158,11,0) 68%)';
+    return t;
+  }
+  fx(t) {
+    const C = {done:['Done', t.success, t.successSoft, 'solid'], partial:['Partial', t.warning, t.warnSoft, 'solid'],
+      none:['Not started', t.dark ? '#CBD5E1' : '#475569', t.dark ? 'rgba(148,163,184,0.18)' : 'rgba(100,116,139,0.14)', 'solid'], na:['Not applicable', t.muted, 'transparent', 'dashed']};
+    const pill = (cat) => 'display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:11px;font-size:11px;font-weight:700;white-space:nowrap;color:' + C[cat][1] + ';background:' + C[cat][2] + ';border:1px ' + C[cat][3] + ' ' + (cat === 'na' ? t.border : C[cat][1]);
+    const SK = {all:null, done:'done', partial:'partial', notStarted:'none', notApplicable:'na'};
+    return {C, pill, SK};
+  }
+  search(t, extra) {
+    const s = this.state || {};
+    const q = s.bq ?? '', rx = !!s.bqRx;
+    let re = null, bad = false;
+    if (rx && q) { try { re = new RegExp(q, 'i'); } catch (e) { bad = true; } }
+    const hit = (txt) => !q || bad || (re ? re.test(txt) : txt.toLowerCase().indexOf(q.toLowerCase()) >= 0);
+    return {hit, q, bad, bq:q, bqRx:rx ? 'true' : 'false', onBq:(e) => this.setState({bq:e.target.value}), toggleBqRx:() => this.setState({bqRx:!rx}),
+      bqRxStyle:'width:30px;height:28px;flex:none;border-radius:8px;padding:0;font-family:Consolas,monospace;font-size:12px;font-weight:700;border:1px solid ' + (rx ? t.accentLine : 'transparent') + ';background:' + (rx ? t.accentSoft : 'transparent') + ';color:' + (rx ? t.accentInk : t.muted),
+      bqFoundStyle:'color:' + (bad ? t.danger : t.muted)};
+  }
+  renderVals() {
+    const t = this.base(); const p = this.props || {}, s = this.state || {};
+    const F = this.fx(t); const sv = this.search(t);
+    const st = s.st ?? p.state ?? 'all', surf = s.surf ?? p.surface ?? 'all';
+    const want = F.SK[st];
+    const bySurf = (r) => surf === 'all' || r.surf.some(x => x[0] === surf);
+    const byText = (r) => sv.hit(r.id + ' ' + r.state + ' ' + r.raw);
+    const countIn = (rows) => { const o = {all:rows.length, done:0, partial:0, notStarted:0, notApplicable:0}; rows.forEach(r => { o[{done:'done', partial:'partial', none:'notStarted', na:'notApplicable'}[r.cat]]++; }); return o; };
+    const chipBar = (cnt) => { const o = {}; ['all', 'done', 'partial', 'notStarted', 'notApplicable'].forEach(k => { const on = st === k;
+      o['on_' + k] = String(on); o['n_' + k] = String(cnt[k]); o['pick_' + k] = () => this.setState({st:k});
+      const col = {all:t.accentInk, done:t.success, partial:t.warning, notStarted:t.muted, notApplicable:t.muted}[k];
+      o['cs_' + k] = 'display:inline-flex;align-items:baseline;gap:8px;height:40px;padding:0 14px;border-radius:14px;font-size:12px;font-weight:600;color:' + col + ';border:1px solid ' + (on ? col : t.border) + ';background:' + (on ? t.glass3 : t.glass); }); return o; };
+    const surfOpts = [['all', 'All surfaces'], ['windows', 'Windows app'], ['website', 'Website'], ['extension', 'Extension'], ['repository', 'Repository']].map(([k, l]) => ({label:l, pick:() => this.setState({surf:k}), on:String(surf === k),
+      style:'height:30px;padding:0 12px;border-radius:15px;font-size:12px;font-weight:600;border:1px solid ' + (surf === k ? t.accentLine : t.border) + ';background:' + (surf === k ? t.accentSoft : 'transparent') + ';color:' + (surf === k ? t.accentInk : t.muted)}));
+    const D = [{"id": "status-hub", "surf": [["windows", "Windows app", ""], ["website", "Website", ""], ["repository", "Repository", ""]], "raw": "Windows app · documentation website · repository", "state": "Not implemented or not verified at this documentation snapshot.", "cat": "none", "link": null, "linkPage": null}, {"id": "discord-status-bridge", "surf": [["windows", "Windows app", "the Status Hub"]], "raw": "Windows app (the Status Hub)", "state": "Not implemented or not verified at this documentation snapshot.", "cat": "none", "link": null, "linkPage": null}, {"id": "panic-webhooks", "surf": [["windows", "Windows app", "the Status Hub"]], "raw": "Windows app (the Status Hub)", "state": "Not implemented or not verified at this documentation snapshot.", "cat": "none", "link": null, "linkPage": null}, {"id": "tidbyt-displays", "surf": [["windows", "Windows app", "the Status Hub"]], "raw": "Windows app (the Status Hub)", "state": "Suspended by the source contract; not due while suspension remains active.", "cat": "na", "link": null, "linkPage": null}];
+    const base = D.filter(bySurf).filter(byText);
+    const list = base.filter(r => !want || r.cat === want);
+    const open = s.open || {};
+    const cards = list.map(r => { const o = !!open[r.id]; const c = F.C[r.cat];
+      const card = {id:r.id, state:r.state, pill:c[0], pillStyle:F.pill(r.cat), open:String(o), more:o ? 'Less' : 'More',
+        toggle:() => this.setState({open:Object.assign({}, open, {[r.id]:!o})}),
+        textStyle:'font-size:12px;line-height:1.45;margin-top:8px;color:' + (r.cat === 'na' ? t.muted : t.text) + (o ? '' : ';display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden'),
+        hasLink:!!r.link, noLink:!r.link, linkPage:r.link ? r.link[0] : '', linkBoards:r.link ? r.link[1] : '',
+        style:'display:flex;flex-direction:column;min-width:0;min-height:176px;padding:14px 14px 12px;border-radius:16px;background:' + t.glass + ';border:1px solid ' + (r.cat === 'partial' ? t.warning : t.border) + (r.cat === 'na' ? ';opacity:0.72' : '') + ';box-shadow:inset 3px 0 0 ' + c[1]};
+      for (let i = 1; i <= 4; i++) { const x = r.surf[i - 1]; card['has' + i] = !!x; card['s' + i] = x ? x[1] : ''; card['q' + i] = x ? (x[2] ? x[1] + ': ' + x[2] : x[1]) : '';
+        card['chip' + i] = 'display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:10px;font-size:11px;font-weight:600;background:' + t.glass2 + ';color:' + (x && x[2] ? t.text : t.muted) + ';border:1px solid ' + (x && x[2] ? t.border : 'transparent'); }
+      return card; });
+    const cnt = countIn(base);
+    return Object.assign(sv, chipBar(cnt), {t, accent:t.accent, cards, none:cards.length === 0, surfOpts,
+      sub:D.length + ' features from docs/features/completeness/inventory.md (last changed in 81beaf6, read at 81a8712). A chip with a border has a scope note; hover it. Exact state text on hover and with More.'});
+  }
+}
+</script>
+</body>
+</html>
