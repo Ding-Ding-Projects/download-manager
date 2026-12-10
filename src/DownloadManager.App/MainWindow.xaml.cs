@@ -812,6 +812,7 @@ public partial class MainWindow : Window
         yield return new("\uE9E9", "Tune Brother Mode limits", "Brother Mode", "", () => BrotherModeSettings_Click(this, new RoutedEventArgs()));
         yield return new("\uE968", "Manage download machines", "Docker, Ubuntu, Debian, Windows 11 and Windows Server machines", "", OpenMachines);
         yield return new("\uE71B", "Open the LinkGrabber", "Collect links from text or the clipboard", "", () => OpenLinkGrabber());
+        yield return new("\uE774", "Install the browser extension", "Quick setup for Chrome, Edge or Brave", "", InstallExtension);
         yield return new("\uE77B", "Manage accounts", "Sign in to hosts with a password, token, cookie or header", "", OpenAccounts);
         yield return new("\uE968", "Set up proxies", "HTTP and SOCKS proxies, with the hosts each one is used for", "", OpenAccounts);
         yield return new("\uE895", "Reconnect now", "Ask the router for a new internet address", "", ReconnectNow);
@@ -1016,6 +1017,16 @@ public partial class MainWindow : Window
             return;
         }
         await _reconnector.ReconnectAsync("asked from the command palette", CancellationToken.None);
+    }
+
+    private void InstallExtension_Click(object sender, RoutedEventArgs e) => InstallExtension();
+
+    /// <summary>The quick install: registers native messaging, copies the extension and opens the browser's extensions page.</summary>
+    private void InstallExtension()
+    {
+        CloseOverlays();
+        var result = Browser.ExtensionInstaller.Install();
+        new Browser.ExtensionInstallWindow(result) { Owner = this }.ShowDialog();
     }
 
     private void OpenStudio_Click(object sender, RoutedEventArgs e) => OpenStudio();

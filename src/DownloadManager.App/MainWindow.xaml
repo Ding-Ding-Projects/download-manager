@@ -194,6 +194,8 @@
                                     <TextBlock x:Name="BridgeStatusText" Text="Waiting for the browser bridge" Style="{StaticResource BodyCopy}" Margin="0,8,0,0"
                                                Foreground="{DynamicResource InkBrush}"/>
                                     <TextBlock Text="Captured files open a start dialog first." Style="{StaticResource BodyCopy}" FontSize="12" Margin="0,4,0,0"/>
+                                    <Button Content="Install browser extension" Style="{StaticResource GhostButton}" Margin="0,8,0,0" HorizontalAlignment="Stretch"
+                                            Click="InstallExtension_Click" ToolTip="Register the browser hand-off and get the extension ready to load in Chrome or Edge"/>
                                 </StackPanel>
                             </Border>
                         </StackPanel>

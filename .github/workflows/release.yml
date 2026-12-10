@@ -34,6 +34,32 @@ jobs:
           $ErrorActionPreference = 'Stop'
           New-Item -ItemType Directory -Path $env:SQUIRREL_TEMP -Force | Out-Null
 
+      - name: Pack browser extension
+        id: extension
+        shell: pwsh
+        env:
+          EXTENSION_CRX_KEY: ${{ secrets.EXTENSION_CRX_KEY }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python -m pip install --quiet cryptography
+          if ($LASTEXITCODE -ne 0) { throw 'Could not install the CRX signing library.' }
+          $crx = Join-Path $env:RUNNER_TEMP 'DownloadManagerCapture.crx'
+          $arguments = @('scripts/pack-crx.py', '--source', 'extension', '--out', $crx)
+          $stable = -not [string]::IsNullOrWhiteSpace($env:EXTENSION_CRX_KEY)
+          if ($stable) {
+            $key = Join-Path $env:RUNNER_TEMP 'extension-key.pem'
+            Set-Content -LiteralPath $key -Value $env:EXTENSION_CRX_KEY -NoNewline -Encoding ascii
+            $arguments += @('--key', $key)
+          }
+          $output = python @arguments
+          if ($LASTEXITCODE -ne 0) { throw 'Packing the extension failed.' }
+          if ($stable) { Remove-Item -LiteralPath $key -Force }
+          $id = ($output | Select-Object -Last 1).Trim()
+          if ($id -notmatch '^[a-p]{32}$') { throw "Unexpected extension ID: $id" }
+          "crx=$crx" >> $env:GITHUB_OUTPUT
+          "id=$id" >> $env:GITHUB_OUTPUT
+          "stable=$stable" >> $env:GITHUB_OUTPUT
+
       - name: Build Squirrel.Windows package
         id: squirrel-package
         shell: cmd
@@ -109,7 +135,15 @@ jobs:
           $version = "1.0.$env:GITHUB_RUN_NUMBER.$env:GITHUB_RUN_ATTEMPT"
           $tag = "v$version"
           $setup = 'packaging/artifacts/squirrel/Setup.exe'
-          $assets = @($setup, 'packaging/artifacts/squirrel/RELEASES') + @(Get-ChildItem 'packaging/artifacts/squirrel/*.nupkg' | ForEach-Object FullName)
+          $crx = '${{ steps.extension.outputs.crx }}'
+          if (-not (Test-Path -LiteralPath $crx)) { throw 'The packed browser extension is missing.' }
+          $assets = @($setup, 'packaging/artifacts/squirrel/RELEASES', $crx) + @(Get-ChildItem 'packaging/artifacts/squirrel/*.nupkg' | ForEach-Object FullName)
+          $extensionId = '${{ steps.extension.outputs.id }}'
+          $extensionNote = if ('${{ steps.extension.outputs.stable }}' -eq 'True') {
+            "Browser extension: ``DownloadManagerCapture.crx``, ID ``$extensionId`` (signed with the project's stable key)."
+          } else {
+            "Browser extension: ``DownloadManagerCapture.crx``, ID ``$extensionId``. No stable signing key is configured, so this ID changes with every release; run scripts/new-extension-key.ps1 once to fix it."
+          }
           if (-not (Test-Path -LiteralPath $setup)) { throw 'Squirrel.Windows Setup.exe is missing.' }
           $hash = (Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash.ToLowerInvariant()
           $source = (git rev-parse HEAD).Trim()
@@ -122,6 +156,7 @@ jobs:
             "Installer SHA-256: ``$hash``",
             "Tracked source paths: $lines",
             'The Squirrel.Windows installer is unsigned and may trigger an unknown-publisher warning.',
+            $extensionNote,
             '',
             "Workflow started: $($started.ToString('o'))",
             "Workflow completed: $($completed.ToString('o'))",
@@ -129,12 +164,19 @@ jobs:
           ) -join "`n"
           $notesPath = Join-Path $env:RUNNER_TEMP 'release-notes.md'
           Set-Content -LiteralPath $notesPath -Value $notes -Encoding utf8
-          gh release create $tag @assets --title "Download Manager $version" --notes-file $notesPath --target $source
-          if ($LASTEXITCODE -ne 0) { throw 'Release publication failed.' }
+          # GitHub occasionally answers HTTP 500 while creating a release; retry, cleaning up a half-created one.
+          for ($attempt = 1; $attempt -le 4; $attempt++) {
+            gh release create $tag @assets --title "Download Manager $version" --notes-file $notesPath --target $source
+            if ($LASTEXITCODE -eq 0) { break }
+            if ($attempt -eq 4) { throw 'Release publication failed.' }
+            Write-Warning "Release publication failed (attempt $attempt); retrying."
+            gh release delete $tag --yes --cleanup-tag 2>$null
+            Start-Sleep -Seconds (15 * $attempt)
+          }
           $release = gh release view $tag --json isDraft,isPrerelease,tagName,targetCommitish,assets | ConvertFrom-Json
           if ($LASTEXITCODE -ne 0 -or $release.isDraft -or $release.isPrerelease -or $release.tagName -ne $tag -or $release.targetCommitish -ne $source) {
             throw 'Release readback did not match the intended normal release and source.'
           }
-          $expectedNames = @('Setup.exe', 'RELEASES') + @($assets | Where-Object { $_ -match '\.nupkg$' } | ForEach-Object { Split-Path $_ -Leaf })
+          $expectedNames = @('Setup.exe', 'RELEASES', 'DownloadManagerCapture.crx') + @($assets | Where-Object { $_ -match '\.nupkg$' } | ForEach-Object { Split-Path $_ -Leaf })
           $actualNames = @($release.assets | ForEach-Object name)
           foreach ($name in $expectedNames) { if ($name -notin $actualNames) { throw "Release asset is missing: $name" } }
