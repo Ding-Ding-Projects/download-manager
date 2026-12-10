@@ -2,7 +2,7 @@
  "v": 3,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-10T16:25:43Z"
+  "at": "2026-12-10T16:33:01Z"
  },
  "title": "Download Manager redesign",
  "launch": {
@@ -312,11 +312,20 @@
    "is_interactive": true
   },
   "GrabberEmpty.dc.html": {
-   "x": 6720,
-   "y": 0,
+   "x": 0,
+   "y": 900,
    "w": 1260,
    "h": 780,
    "title": "LinkGrabber — empty",
+   "page": "grabber",
+   "is_interactive": true
+  },
+  "GrabberMetalink.dc.html": {
+   "x": 1680,
+   "y": 900,
+   "w": 1120,
+   "h": 760,
+   "title": "LinkGrabber — Metalink",
    "page": "grabber",
    "is_interactive": true
   },
@@ -620,6 +629,7 @@
   "GrabberChecking.dc.html",
   "GrabberPrestart.dc.html",
   "GrabberEmpty.dc.html",
+  "GrabberMetalink.dc.html",
   "CrawlerDeep.dc.html",
   "ExtractionSettings.dc.html",
   "ExtractionProgress.dc.html",
@@ -925,10 +935,18 @@
    "page": "grabber"
   },
   "n_GrabberEmpty": {
-   "x": 8020,
-   "y": 0,
+   "x": 1300,
+   "y": 900,
    "w": 300,
    "text": "Empty LinkGrabber: dashed drop area \"Paste or drop links here\", the hint \"Ctrl+V anywhere in the window adds links\", Watch clipboard switch and Paste from clipboard. Tweaks: accent, motion, theme, density. Drag-and-drop source is in LinkGrabberWindow; check the repository for window-wide Ctrl+V. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "grabber"
+  },
+  "n_GrabberMetalink": {
+   "x": 2840,
+   "y": 900,
+   "w": 300,
+   "text": "The LinkGrabber window after loading ubuntu-24.04.meta4: status ubuntu-24.04.meta4 · 3 files into package ubuntu-24.04 · 3 with checksums; package ubuntu-24.04 with the 5.8 GB desktop ISO, SHA256SUMS (1 KB) and a server ISO whose first mirror was offline (Using mirror mirror.example.net). Load link file shows its tooltip: Load .crawljob, Metalink, text, HTML or Internet shortcut files. Try stage loaded/mirror/badFile (x.meta4 is not a valid Metalink: …). Tweaks: accent, motion, theme, density. Built: Core/LinkGrabber/Metalink.cs and LinkGrabberWindow (AddMetalink, mirror loop); the hash is checked after download by Checksums.cs; runtime unverified. Design board; Windows runtime unverified.",
    "fill": "teal",
    "page": "grabber"
   },
@@ -937,7 +955,7 @@
    "y": -300,
    "text": "LinkGrabber — JDownloader-style LinkGrabber in the app: add links from pasted text, packages grouped by host or file stem, online checks, then add or start. Source: LinkCrawler.cs (link extraction, package names, online check). Prestart is always on: selected links start while checking continues, and later parts join their started package. A new rail entry with a count badge sits between the queue filters and Brother Mode on every main-window board.",
    "kind": "title1",
-   "maxW": 8320,
+   "maxW": 6640,
    "page": "grabber"
   },
   "n_CrawlerDeep": {
