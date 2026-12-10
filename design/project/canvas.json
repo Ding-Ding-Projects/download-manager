@@ -2,7 +2,7 @@
  "v": 3,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-10T22:40:50Z"
+  "at": "2026-12-10T22:53:49Z"
  },
  "title": "Download Manager redesign",
  "launch": {
@@ -77,6 +77,10 @@
   {
    "id": "help",
    "name": "Notifications, changelog and version"
+  },
+  {
+   "id": "safety-search",
+   "name": "Regex builder and super confirmation"
   },
   {
    "id": "site",
@@ -795,6 +799,105 @@
    "page": "help",
    "is_interactive": true
   },
+  "RegexBuild.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1260,
+   "h": 780,
+   "title": "Regex builder — Build",
+   "page": "safety-search",
+   "is_interactive": true
+  },
+  "RegexExplain.dc.html": {
+   "x": 1680,
+   "y": 0,
+   "w": 1260,
+   "h": 780,
+   "title": "Regex builder — Explain",
+   "page": "safety-search",
+   "is_interactive": true
+  },
+  "RegexTest.dc.html": {
+   "x": 3360,
+   "y": 0,
+   "w": 1260,
+   "h": 780,
+   "title": "Regex builder — Test",
+   "page": "safety-search",
+   "is_interactive": true
+  },
+  "RegexTimeout.dc.html": {
+   "x": 5040,
+   "y": 0,
+   "w": 1260,
+   "h": 780,
+   "title": "Regex builder — timed out",
+   "page": "safety-search",
+   "is_interactive": true
+  },
+  "RegexInvalid.dc.html": {
+   "x": 0,
+   "y": 900,
+   "w": 1260,
+   "h": 780,
+   "title": "Regex builder — invalid pattern",
+   "page": "safety-search",
+   "is_interactive": true
+  },
+  "RegexSaved.dc.html": {
+   "x": 1680,
+   "y": 900,
+   "w": 1260,
+   "h": 780,
+   "title": "Regex builder — Saved",
+   "page": "safety-search",
+   "is_interactive": true
+  },
+  "SuperConfirmDelete.dc.html": {
+   "x": 3360,
+   "y": 900,
+   "w": 1260,
+   "h": 780,
+   "title": "Super confirmation — delete from disk",
+   "page": "safety-search",
+   "is_interactive": true
+  },
+  "SuperConfirmSlide.dc.html": {
+   "x": 5040,
+   "y": 900,
+   "w": 1260,
+   "h": 780,
+   "title": "Super confirmation — sliding",
+   "page": "safety-search",
+   "is_interactive": true
+  },
+  "SuperConfirmDone.dc.html": {
+   "x": 0,
+   "y": 1800,
+   "w": 1260,
+   "h": 780,
+   "title": "Super confirmation — confirmed",
+   "page": "safety-search",
+   "is_interactive": true
+  },
+  "SuperConfirmGrabber.dc.html": {
+   "x": 1680,
+   "y": 1800,
+   "w": 1100,
+   "h": 720,
+   "title": "Super confirmation — clear the LinkGrabber",
+   "page": "safety-search",
+   "is_interactive": true
+  },
+  "QueueDeleteMenu.dc.html": {
+   "x": 3200,
+   "y": 1800,
+   "w": 1260,
+   "h": 780,
+   "title": "Queue — delete file from disk",
+   "page": "safety-search",
+   "is_interactive": true
+  },
   "SiteHome.dc.html": {
    "x": 0,
    "y": 0,
@@ -921,6 +1024,17 @@
   "ChangelogWindow.dc.html",
   "TitleProvenance.dc.html",
   "SettingsAboutHelp.dc.html",
+  "RegexBuild.dc.html",
+  "RegexExplain.dc.html",
+  "RegexTest.dc.html",
+  "RegexTimeout.dc.html",
+  "RegexInvalid.dc.html",
+  "RegexSaved.dc.html",
+  "SuperConfirmDelete.dc.html",
+  "SuperConfirmSlide.dc.html",
+  "SuperConfirmDone.dc.html",
+  "SuperConfirmGrabber.dc.html",
+  "QueueDeleteMenu.dc.html",
   "SiteHome.dc.html",
   "SiteGuide.dc.html",
   "SiteFeatures.dc.html",
@@ -1300,7 +1414,7 @@
    "x": 1300,
    "y": 0,
    "w": 300,
-   "text": "Main window with a queue toolbar: Start all, Pause all, Stop all, a Stop after current downloads chip and When all finish (Do nothing, Close the app, Sleep, Hibernate, Shut down). Rows carry priority pills; the right-click menu is open on lecture-07 with its search box (Search, filters by name and shortcut), Move to top/up/down/bottom with shortcuts, Priority and Speed limit submenus, Rename… F2, Retry, Open folder, Copy address Ctrl+C and Remove from list Delete. Try stage normal/countdown (Shut down in 0:42 · Cancel), clicking rows, the menu, the chip. Tweaks: accent, motion, theme, density. Source: DownloadPriority, StopAfterCurrent and the when-finished action in MainWindow; the menu search from Theme/SignalGlass.xaml and Theme/MenuSearch.cs; runtime unverified. Design board; Windows runtime unverified.",
+   "text": "Main window with a queue toolbar: Start all, Pause all, Stop all, a Stop after current downloads chip and When all finish (Do nothing, Close the app, Sleep, Hibernate, Shut down). Rows carry priority pills; the right-click menu is open on lecture-07 with its search box (Search, filters by name and shortcut), Move to top/up/down/bottom with shortcuts, Priority and Speed limit submenus, Rename… F2, Retry, Open folder, Copy address Ctrl+C, Remove from list Delete and Delete file from disk… Shift+Delete (super confirmation, see the safety and search page). Try stage normal/deleteMenu/countdown (Shut down in 0:42 · Cancel), clicking rows, the menu, the chip. Tweaks: accent, motion, theme, density. Source: DownloadPriority, StopAfterCurrent and the when-finished action in MainWindow; the menu search from Theme/SignalGlass.xaml and Theme/MenuSearch.cs; runtime unverified. Design board; Windows runtime unverified.",
    "fill": "teal",
    "page": "queue"
   },
@@ -1660,7 +1774,7 @@
    "x": 2600,
    "y": 0,
    "w": 300,
-   "text": "Notifications window: search with .*, Info / Done / Warnings / Problems toggle chips, and a multi-select list with glyph, message and Kind · time; footer N of M messages, Select all shown, Dismiss selected, Copy. Try typing, .*, the chips, selecting rows then Dismiss selected (or with nothing selected), Copy, and stage all/search/badPattern (That pattern is not valid: …)/warnings/selected/empty. Tweaks: accent, motion, theme, density, stage. Built: Notifications/NotificationsWindow.xaml(.cs) and NotificationCenter.cs (saved to notifications.json); sample messages. Runtime unverified. Design board; Windows runtime unverified.",
+   "text": "Notifications window: search with .*, Info / Done / Warnings / Problems toggle chips, and a multi-select list with glyph, message and Kind · time; footer N of M messages, Select all shown, Dismiss selected, Copy. Try typing, .*, the chips, selecting rows then Dismiss selected (or with nothing selected), Copy, and stage all/search/badPattern (That pattern is not valid: …)/warnings/selected/empty. Tweaks: accent, motion, theme, density, stage. Since commit 81beaf6, Dismiss selected with more than one message selected first asks for the super confirmation (Dismiss N messages; There is no undo.); this board dismisses directly. Built: Notifications/NotificationsWindow.xaml(.cs) and NotificationCenter.cs (saved to notifications.json); sample messages. Runtime unverified. Design board; Windows runtime unverified.",
    "fill": "teal",
    "page": "help"
   },
@@ -1695,6 +1809,102 @@
    "kind": "title1",
    "maxW": 7440,
    "page": "help"
+  },
+  "n_RegexBuild": {
+   "x": 1300,
+   "y": 0,
+   "w": 300,
+   "text": "Regex builder (pencil button after .*, Alt+R) anchored under the queue search: engine line, PATTERN box kept in step with the field, error line, five option checkboxes written as a leading (?…) group, tabs Build / Explain / Test / Saved, Copy / Copy as C# / Copy as JavaScript, Plain text, Done. Build tab: block search and Insert text as a literal, then groups Characters, Sets, Where, Groups, Repeat, Look around and Download examples; a block click appends to the pattern. Pattern \\.(mp4|mkv|webm)$ filters the queue to the video. Try blocks, the block search, options, tabs, Plain text, Done and the pencil. Tweaks: accent, motion, theme, density, stage (build, explain, test, timedOut, invalid, saved). Built: RegexTools/ and Core/Text/RegexInspector.cs; runtime unverified. Previews use the browser regex engine (no .NET-only syntax; sample timings). Gaps: no builder on menu filters or settings search yet; RegexBuddy parity partial (docs/features/interface/regex-builder.md). Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "safety-search"
+  },
+  "n_RegexExplain": {
+   "x": 2980,
+   "y": 0,
+   "w": 300,
+   "text": "Regex builder (pencil button after .*, Alt+R) anchored under the queue search: engine line, PATTERN box kept in step with the field, error line, five option checkboxes written as a leading (?…) group, tabs Build / Explain / Test / Saved, Copy / Copy as C# / Copy as JavaScript, Plain text, Done. Explain tab for (a+)+: a warm warning (A repeated group contains its own repeat, such as (a+)+ …) above the At / Token / Meaning table. Try editing the pattern. Tweaks: accent, motion, theme, density, stage (build, explain, test, timedOut, invalid, saved). Built: RegexTools/ and Core/Text/RegexInspector.cs; runtime unverified. Previews use the browser regex engine (no .NET-only syntax; sample timings). Gaps: no builder on menu filters or settings search yet; RegexBuddy parity partial (docs/features/interface/regex-builder.md). Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "safety-search"
+  },
+  "n_RegexTest": {
+   "x": 4660,
+   "y": 0,
+   "w": 300,
+   "text": "Regex builder (pencil button after .*, Alt+R) anchored under the queue search: engine line, PATTERN box kept in step with the field, error line, five option checkboxes written as a leading (?…) group, tabs Build / Explain / Test / Saved, Copy / Copy as C# / Copy as JavaScript, Plain text, Done. Test tab for (?<res>\\d{3,4})p: three sample lines, Replace with ${res} lines, summary 3 matches · 0.041 ms, the After replace line and the # / At / Match / Groups table. Sample text is never saved. Try editing the sample and replacement. Tweaks: accent, motion, theme, density, stage (build, explain, test, timedOut, invalid, saved). Built: RegexTools/ and Core/Text/RegexInspector.cs; runtime unverified. Previews use the browser regex engine (no .NET-only syntax; sample timings). Gaps: no builder on menu filters or settings search yet; RegexBuddy parity partial (docs/features/interface/regex-builder.md). Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "safety-search"
+  },
+  "n_RegexTimeout": {
+   "x": 6340,
+   "y": 0,
+   "w": 300,
+   "text": "Regex builder (pencil button after .*, Alt+R) anchored under the queue search: engine line, PATTERN box kept in step with the field, error line, five option checkboxes written as a leading (?…) group, tabs Build / Explain / Test / Saved, Copy / Copy as C# / Copy as JavaScript, Plain text, Done. Test tab for (a+)+$ on a long run of a followed by !: the warm summary reads No match. · 250.118 ms · stopped after 250 ms: this pattern backtracks too much on this text. The board never runs such patterns; it shows the message the app would. Tweaks: accent, motion, theme, density, stage (build, explain, test, timedOut, invalid, saved). Built: RegexTools/ and Core/Text/RegexInspector.cs; runtime unverified. Previews use the browser regex engine (no .NET-only syntax; sample timings). Gaps: no builder on menu filters or settings search yet; RegexBuddy parity partial (docs/features/interface/regex-builder.md). Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "safety-search"
+  },
+  "n_RegexInvalid": {
+   "x": 1300,
+   "y": 900,
+   "w": 300,
+   "text": "Regex builder (pencil button after .*, Alt+R) anchored under the queue search: engine line, PATTERN box kept in step with the field, error line, five option checkboxes written as a leading (?…) group, tabs Build / Explain / Test / Saved, Copy / Copy as C# / Copy as JavaScript, Plain text, Done. Invalid pattern \\.(mp4|mkv: the PATTERN box is red, the error line reads Not a valid pattern: Invalid pattern … Not enough )’s., and the queue shows nothing until it is fixed. Close the bracket to recover. Tweaks: accent, motion, theme, density, stage (build, explain, test, timedOut, invalid, saved). Built: RegexTools/ and Core/Text/RegexInspector.cs; runtime unverified. Previews use the browser regex engine (no .NET-only syntax; sample timings). Gaps: no builder on menu filters or settings search yet; RegexBuddy parity partial (docs/features/interface/regex-builder.md). Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "safety-search"
+  },
+  "n_RegexSaved": {
+   "x": 2980,
+   "y": 900,
+   "w": 300,
+   "text": "Regex builder (pencil button after .*, Alt+R) anchored under the queue search: engine line, PATTERN box kept in step with the field, error line, five option checkboxes written as a leading (?…) group, tabs Build / Explain / Test / Saved, Copy / Copy as C# / Copy as JavaScript, Plain text, Done. Saved tab: search, Save this pattern, and Saved (Videos, RAR parts) and Recent entries for this search field only, from regex-builder.json; the current pattern is highlighted. Try clicking an entry, searching, Save this pattern. Tweaks: accent, motion, theme, density, stage (build, explain, test, timedOut, invalid, saved). Built: RegexTools/ and Core/Text/RegexInspector.cs; runtime unverified. Previews use the browser regex engine (no .NET-only syntax; sample timings). Gaps: no builder on menu filters or settings search yet; RegexBuddy parity partial (docs/features/interface/regex-builder.md). Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "safety-search"
+  },
+  "n_SuperConfirmDelete": {
+   "x": 4660,
+   "y": 900,
+   "w": 300,
+   "text": "Super confirmation: a warm-bordered 460 px panel opens beside its origin with SUPER CONFIRMATION, the action title, what is affected, a warm undo line, two key chips (Key 1: off / turned with a lock glyph), a slider that unlocks only when both keys are turned, a status line, a ring and Emergency exit (Cancel. Nothing is changed (Esc)). A slide that stops short springs back. Delete movie.mkv from disk, untouched: movie.mkv leaves the list and 3 files in D:\\Videos go to the Recycle Bin, with the partial segment files listed. Try turning the keys, then sliding to the end; Emergency exit. Tweaks: accent, motion, theme, density, stage (untouched, oneKey, bothKeys, partial, snappedBack, confirmed). Built: Safety/SuperConfirmWindow.xaml(.cs), called from DeleteFromDisk in MainWindow.xaml.cs, Clear_Click in LinkGrabberWindow and Dismiss selected in NotificationsWindow; runtime unverified. Placement here is drawn; the window opens below its origin, or centred on the owner when the origin is gone. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "safety-search"
+  },
+  "n_SuperConfirmSlide": {
+   "x": 6340,
+   "y": 900,
+   "w": 300,
+   "text": "Super confirmation: a warm-bordered 460 px panel opens beside its origin with SUPER CONFIRMATION, the action title, what is affected, a warm undo line, two key chips (Key 1: off / turned with a lock glyph), a slider that unlocks only when both keys are turned, a status line, a ring and Emergency exit (Cancel. Nothing is changed (Esc)). A slide that stops short springs back. Both keys turned and the slide at 65%: the warm glow rises with the slide, the panel shakes slightly (motion on), and the status reads 65% — keep going to the end, or let go to cancel the slide. Stage snappedBack shows The slide stopped short, so nothing happened. Tweaks: accent, motion, theme, density, stage (untouched, oneKey, bothKeys, partial, snappedBack, confirmed). Built: Safety/SuperConfirmWindow.xaml(.cs), called from DeleteFromDisk in MainWindow.xaml.cs, Clear_Click in LinkGrabberWindow and Dismiss selected in NotificationsWindow; runtime unverified. Placement here is drawn; the window opens below its origin, or centred on the owner when the origin is gone. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "safety-search"
+  },
+  "n_SuperConfirmDone": {
+   "x": 1300,
+   "y": 1800,
+   "w": 300,
+   "text": "Super confirmation: a warm-bordered 460 px panel opens beside its origin with SUPER CONFIRMATION, the action title, what is affected, a warm undo line, two key chips (Key 1: off / turned with a lock glyph), a slider that unlocks only when both keys are turned, a status line, a ring and Emergency exit (Cancel. Nothing is changed (Esc)). A slide that stops short springs back. Confirmed: the slide is full, the ring bursts, keys lock, status Confirmed., and movie.mkv leaves the queue with the footer movie.mkv was removed and its files went to the Recycle Bin. Tweaks: accent, motion, theme, density, stage (untouched, oneKey, bothKeys, partial, snappedBack, confirmed). Built: Safety/SuperConfirmWindow.xaml(.cs), called from DeleteFromDisk in MainWindow.xaml.cs, Clear_Click in LinkGrabberWindow and Dismiss selected in NotificationsWindow; runtime unverified. Placement here is drawn; the window opens below its origin, or centred on the owner when the origin is gone. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "safety-search"
+  },
+  "n_SuperConfirmGrabber": {
+   "x": 2820,
+   "y": 1800,
+   "w": 300,
+   "text": "Super confirmation: a warm-bordered 460 px panel opens beside its origin with SUPER CONFIRMATION, the action title, what is affected, a warm undo line, two key chips (Key 1: off / turned with a lock glyph), a slider that unlocks only when both keys are turned, a status line, a ring and Emergency exit (Cancel. Nothing is changed (Esc)). A slide that stops short springs back. LinkGrabber variant from Clear list: Clear the LinkGrabber, 13 links in 4 packages leave the list. Nothing is downloaded or deleted from disk., and There is no undo; paste or crawl the links again to get them back. Both keys turned, slider unlocked and the ring rippling. Clear list reopens it after Emergency exit. Tweaks: accent, motion, theme, density, stage (untouched, oneKey, bothKeys, partial, snappedBack, confirmed). Built: Safety/SuperConfirmWindow.xaml(.cs), called from DeleteFromDisk in MainWindow.xaml.cs, Clear_Click in LinkGrabberWindow and Dismiss selected in NotificationsWindow; runtime unverified. Placement here is drawn; the window opens below its origin, or centred on the owner when the origin is gone. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "safety-search"
+  },
+  "n_QueueDeleteMenu": {
+   "x": 4500,
+   "y": 1800,
+   "w": 300,
+   "text": "The queue right-click menu with the new last item Delete file from disk… Shift+Delete highlighted, under Remove from list Delete. Choosing it (or Shift+Delete in the queue) opens the super confirmation shown on this page; plain Delete still only removes the row. Try the menu, its search, stage. Tweaks: accent, motion, theme, density, stage. Built: the DataGrid.ContextMenu in MainWindow.xaml and DeleteFromDisk in MainWindow.xaml.cs, which moves the file and its .download-manager partial files to the Recycle Bin; runtime unverified. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "safety-search"
+  },
+  "t_safety-search": {
+   "x": 0,
+   "y": -300,
+   "text": "Regex builder and super confirmation — Searching and safety in the app: every search field with a .* switch gets a pencil builder button that opens a 620 px regex builder anchored under the field, and destructive actions (delete a file from disk, clear the LinkGrabber, dismiss several messages) go through a super confirmation with two keys and a full slide. Built in source at commit 81beaf6 (RegexTools/ and Safety/); runtime unverified on Windows. Known gaps: menu filters and the settings search have no builder yet, and RegexBuddy parity is incomplete per docs/features/interface/regex-builder.md.",
+   "kind": "title1",
+   "maxW": 6640,
+   "page": "safety-search"
   },
   "n_SiteHome": {
    "x": 1480,
