@@ -1,0 +1,19 @@
+{
+  "formatVersion": 1,
+  "svnRepository": "svn://svn.jdownloader.org/jdownloader/trunk",
+  "revision": 54297,
+  "files": [
+    {
+      "path": "vendor/jdownloader/JDownloader/ressourcen/tools/linux/ffmpeg/x64/ffmpeg",
+      "svnPath": "JDownloader/ressourcen/tools/linux/ffmpeg/x64/ffmpeg",
+      "sizeBytes": 145410576,
+      "sha256": "ad7a8c8e8fe4f50972f32f63705cfcc57f44cd3531f57aa8defe388372242f5e"
+    },
+    {
+      "path": "vendor/jdownloader/JDownloader/ressourcen/tools/linux/ffmpeg/x64/ffprobe",
+      "svnPath": "JDownloader/ressourcen/tools/linux/ffmpeg/x64/ffprobe",
+      "sizeBytes": 145197456,
+      "sha256": "150bfd75016992a8d495a5f5c16cd93387a21c059f4309ed1e6342659aef48b3"
+    }
+  ]
+}

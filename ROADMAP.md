@@ -4,9 +4,9 @@ This checklist reports work state, not product promises. A visible feature stays
 
 ## Source baseline
 
-- [ ] Complete the official SVN transfer pinned at JDownloader, JDBrowser, and MyJDownloaderClient revision `54297`, plus AppWorkUtils revision `4857`. JDBrowser and MyJDownloaderClient are present; the JDownloader and AppWorkUtils transfers are partial.
-- [ ] Inventory every official source capability, hoster plugin, decrypter plugin, extension, API, and supported workflow.
-- [ ] Build the source-derived parity map and preserve applicable upstream license and notice files.
+- [ ] Complete the official SVN source delivery pinned at JDownloader, JDBrowser, and MyJDownloaderClient revision `54297`, plus AppWorkUtils revision `4857`. The source subtree contains 9,830 of 9,832 manifest files; two oversized Linux binaries require the restore script and remain outside regular Git history.
+- [ ] Inventory every official source capability, hoster plugin, decrypter plugin, extension, API, and supported workflow against the pinned snapshot.
+- [ ] Build the source-derived parity map and preserve applicable upstream license and notice files for every copied or modified file.
 
 ## WPF application
 

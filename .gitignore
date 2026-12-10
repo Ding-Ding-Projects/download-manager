@@ -1,3 +1,5 @@
 **/bin/
 **/obj/
 packaging/artifacts/
+/vendor/jdownloader/JDownloader/ressourcen/tools/linux/ffmpeg/x64/ffmpeg
+/vendor/jdownloader/JDownloader/ressourcen/tools/linux/ffmpeg/x64/ffprobe

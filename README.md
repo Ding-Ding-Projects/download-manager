@@ -6,7 +6,7 @@ Download Manager is a Windows desktop download manager with a Chrome capture ext
 
 This project is under active implementation. The WPF queue shell, separate start and progress windows, Brother Mode settings, Chrome extension, and native messaging host are present in source. The root build completed successfully for the WPF application and native host, but no runtime flow or release has been verified. Consult [the roadmap](ROADMAP.md), [the handoff](HANDOFF.md), and the [feature inventory](docs/features/completeness/inventory.md) for current gaps.
 
-The requested JDownloader parity inventory is not complete. Official SVN currently reports revision `54297` for JDownloader, JDBrowser, and MyJDownloaderClient, plus AppWorkUtils revision `4857`. JDBrowser and MyJDownloaderClient were retrieved; the larger JDownloader and AppWorkUtils transfers remain partial, so no current plugin count or parity claim is available. The older public mirror snapshot at `f274b29897aad2e0ff0d4fd148e42aadf8b622fa` from 2024-09-27 is retained only as historical reference.
+The official source snapshot is integrated under `vendor/jdownloader/` with `git subtree`. Its pinned manifest records 9,832 files across JDownloader, JDBrowser, MyJDownloaderClient, and AppWorkUtils. The tracked source tree contains 9,830 files; two Linux tool binaries exceed GitHub's 100 MiB regular-file limit and are restored on demand from official SVN with `scripts/restore-jdownloader-source-assets.ps1`. Source-derived feature parity remains incomplete. The older public mirror snapshot at `f274b29897aad2e0ff0d4fd148e42aadf8b622fa` from 2024-09-27 is retained only as historical reference.
 
 ## Build
 
@@ -24,4 +24,4 @@ The interactive documentation website source exists, but it has not been built o
 
 ## Licensing
 
-JDownloader source, plugin, and notice material is not copied into this repository by the initial documentation change. Any later source-derived work must preserve the exact upstream license and notices for the files and behavior used, with a per-source provenance record. See [the source parity article](docs/features/parity/jdownloader-source.md).
+The imported source preserves its upstream license and notice files. The adjacent manifest records the official SVN revisions, file paths, sizes, and SHA-256 values, including the two externally restored binaries. Any source-derived changes must retain the applicable notices and identify copied or modified files. See [the source parity article](docs/features/parity/jdownloader-source.md).

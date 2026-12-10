@@ -22,12 +22,11 @@ The latest `build-installer.bat /s /no-publish` rebuilt and packed the applicati
 
 ## Source baseline
 
-The complete official SVN snapshot is available locally at JDownloader, JDBrowser, and MyJDownloaderClient revision `54297`, plus AppWorkUtils revision `4857`. Its manifest records 9,832 files totaling 1,651,089,478 bytes and has SHA-256 `30AF5DFE5941BFE87E902C91EE66C09AFD1644ACE0ED2709EDE3DFD3C69D0294`. The source is not yet integrated into this Oak Kay. Two Linux tool binaries exceed GitHub's 100 MiB regular-file limit and need the supported cloud-asset route. The older public mirror at `f274b29897aad2e0ff0d4fd148e42aadf8b622fa` remains historical reference only.
+The official SVN source is integrated under `vendor/jdownloader/` using `git subtree`. Source commit `5095e7be1ffd80473aa020f5f8977c589536de1f` records the imported snapshot; product integration commit `7e9339d` records the prefix and source split metadata. The adjacent manifest records 9,832 files totaling 1,651,089,478 bytes and has SHA-256 `30AF5DFE5941BFE87E902C91EE66C09AFD1644ACE0ED2709EDE3DFD3C69D0294`. The tracked tree contains 9,830 files. Two Linux tool binaries above GitHub's 100 MiB regular-file limit are listed in `vendor/jdownloader-svn-r54297-external-assets.json` and can be restored and SHA-256 verified with `scripts/restore-jdownloader-source-assets.ps1`; they are not in regular Git history. The older public mirror at `f274b29897aad2e0ff0d4fd148e42aadf8b622fa` remains historical reference only.
 
 ## Remaining work
 
-- Add the pinned SVN snapshot under `vendor/jdownloader/` with `git subtree`, preserve upstream licenses and notices, and provide a source-bound restoration path for the two oversized binaries.
-- Inventory every plugin, API, extension point, and user workflow from the pinned source.
+- Restore the two externally stored Linux binaries when a complete local snapshot is needed, then inventory every plugin, API, extension point, and user workflow from the pinned source.
 - Complete JDownloader feature parity and keep each unbuilt or unverified capability in the inventory.
 - Exercise the Chrome handoff and both separate dialogs only when runtime capture is allowed.
 - Resolve the Squirrel dependency advisories and `-1` packaging failure, then produce the required installer and complete releases and hosted documentation delivery.
