@@ -4,7 +4,11 @@ cd /d "%~dp0"
 if /I "%SILENT%"=="1" (set "SILENT=1") else set "SILENT=0"
 set "NO_PUBLISH=0"
 for /f "delims=" %%T in ('powershell.exe -NoProfile -Command "(Get-Date).ToUniversalTime().ToString('o')"') do set "BUILD_STARTED_UTC=%%T"
-for /f "delims=" %%T in ('powershell.exe -NoProfile -File "%~dp0packaging\get-version.ps1"') do set "UTC_STAMP=%%T"
+for /f "tokens=1-3 delims=." %%A in ('powershell.exe -NoProfile -File "%~dp0packaging\get-version.ps1"') do (
+  set "UTC_DATE=%%A"
+  set "UTC_MILLISECONDS=%%B"
+  set "PACKAGE_BUILD=%%C"
+)
 for %%A in (%*) do (
   if /I "%%~A"=="/s" set "SILENT=1"
   if /I "%%~A"=="--silent" set "SILENT=1"
@@ -20,9 +24,12 @@ set "ARTIFACTS=%~dp0packaging\artifacts"
 set "PUBLISH=%ARTIFACTS%\publish"
 set "RELEASES=%ARTIFACTS%\squirrel"
 set "VERSION=%DOWNLOAD_MANAGER_VERSION%"
-if not defined VERSION set "VERSION=1.0.%UTC_STAMP%"
-set "PACKAGE_VERSION=%VERSION%"
-echo [1/4] Preparing the self-contained Squirrel.Windows package %PACKAGE_VERSION%...
+if not defined VERSION set "VERSION=1.0.%UTC_DATE%.%UTC_MILLISECONDS%"
+set "PACKAGE_VERSION=%DOWNLOAD_MANAGER_PACKAGE_VERSION%"
+if not defined PACKAGE_VERSION set "PACKAGE_VERSION=1.0.%PACKAGE_BUILD%"
+echo [1/4] Preparing Squirrel.Windows package %PACKAGE_VERSION% for release %VERSION%...
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0packaging\validate-package-version.ps1" -Version "%PACKAGE_VERSION%"
+if errorlevel 1 exit /b 1
 powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0packaging\stage-installer.ps1" -Root "%~dp0." -Artifacts "%ARTIFACTS%"
 if errorlevel 1 exit /b 1
 
@@ -53,7 +60,7 @@ if /I "%NO_PUBLISH%"=="1" (
   exit /b 0
 )
 echo [3/4] Requiring a clean, already-published source revision before release...
-set "DOWNLOAD_MANAGER_VERSION=%PACKAGE_VERSION%"
+set "DOWNLOAD_MANAGER_VERSION=%VERSION%"
 set "RELEASE_ASSET_DIR=%RELEASES%"
 powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0packaging\publish-local-release.ps1"
 if errorlevel 1 exit /b 1

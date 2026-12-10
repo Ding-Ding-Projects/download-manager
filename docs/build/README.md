@@ -10,6 +10,8 @@ On 2026-12-10, `build.bat /s` completed with exit code `0` and published both ou
 
 The installer entrypoint is `build-installer.bat`. It packages the published application and extension payload with Squirrel.Windows. Local runs publish a normal GitHub release only after the source tree is clean and the current `main` source revision is present on `origin/main`. Use `/no-publish` only in an automated release job that will publish the same generated assets itself.
 
+The Squirrel NuGet package uses a three-part numeric version. `DOWNLOAD_MANAGER_PACKAGE_VERSION` may provide that value; otherwise the build derives `1.0.<build-seconds>`. The public release tag remains separate in `DOWNLOAD_MANAGER_VERSION` and may include the workflow run attempt. The installer entrypoint rejects a package version with a different shape before packaging.
+
 ```powershell
 .\build-installer.bat
 ```
@@ -22,7 +24,7 @@ The release workflow sets `SQUIRREL_TEMP` to a writable directory beneath the ru
 
 An earlier workflow revision placed `${{ runner.temp }}` in the job-level `env` block. GitHub does not make the `runner` context available at that key; the [context availability table](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#context-availability) permits it in step-level `env`. Runs [48486466360](https://github.com/Ding-Ding-Projects/download-manager/actions/runs/48486466360) and [48486535272](https://github.com/Ding-Ding-Projects/download-manager/actions/runs/48486535272), on source `afe2f3c3ffaa6bf6777c0ecf4466142618a99ce6`, both failed before job execution and returned an empty `jobs` array. The workflow is not verified as fixed until a later run reports jobs. The Squirrel.Windows `-1` root cause remains unknown.
 
-Run `48482653601` on source `9875b7825e9d30ddf6b286d62d2f95e2c26b1bd2` failed in `Build Squirrel.Windows package` with `Squirrel.Windows exited with code -1`, so the normal release step was skipped. The run log view did not contain `packaging/artifacts/releasify.log`, so the underlying Squirrel.Windows reason remains unknown. The local WPF/native-host build on that source completed with exit code `0`; no new package build or tests were run for this diagnostic change.
+Run `48493415709` on source `4280b491a979ca44ab85d78c25cf3abfb2616702` reached the package step and again failed with `Squirrel.Windows exited with code -1`. Diagnostics uploaded and normal release publication was skipped. This change separates the three-part package version from the public release tag to address a suspected Squirrel parser mismatch. The cause and the effect of this change remain unverified until the installer build completes.
 
 ## Current delivery gaps
 

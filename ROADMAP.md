@@ -27,8 +27,8 @@ This checklist reports work state, not product promises. A visible feature stays
 
 ## Delivery and documentation
 
-- [ ] Capture and retain exact Squirrel.Windows failure diagnostics from the release workflow. Failure-only collection allowlists both log paths and bounded metadata with seven-day retention. `SQUIRREL_TEMP` now uses the runner temporary path only in step-level `env`; runs `48486466360` and `48486535272` on `afe2f3c3ffaa6bf6777c0ecf4466142618a99ce6` had empty `jobs` arrays after the earlier job-level context error. A later run must report jobs before this workflow update is considered verified. The original Squirrel.Windows `-1` cause remains unknown.
-- [ ] Complete the queue-persistence lane (`ai/feature/20261210-download-manager-persistent-queue`) and segmented-transfer lane (`ai/feature/20261210-download-manager-segmented-transfers`); their state remains tracked separately from the diagnostics follow-up on main SHA `6b6c2710caab1cc2bff71b46564857b57b99666b`.
+- [ ] Resolve Squirrel.Windows packaging. Run `48493415709` on `4280b491a979ca44ab85d78c25cf3abfb2616702` reached the packaging step, then failed with exit code `-1`; diagnostic collection and upload succeeded, and release publication was skipped. The current source separates the three-part Squirrel package version from the four-part public release tag; a completed installer build and follow-up run are still pending.
+- [ ] Build and exercise queue restoration and segmented transfers. Their source implementations are integrated on `main`, but built-application recovery and transfer flows remain unverified.
 
 - [ ] Run the WPF application through the root `build.bat` entrypoint. `build.bat /s` completed with exit code `0` and published the WPF application and native messaging host; the runtime was not launched.
 - [ ] Deliver the Squirrel installer and supported installation/update path through `build-installer.bat`.

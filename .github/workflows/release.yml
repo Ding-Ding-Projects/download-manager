@@ -40,6 +40,7 @@ jobs:
         env:
           CI: "true"
           DOWNLOAD_MANAGER_VERSION: 1.0.${{ github.run_number }}.${{ github.run_attempt }}
+          DOWNLOAD_MANAGER_PACKAGE_VERSION: 1.0.${{ github.run_number }}
           SQUIRREL_TEMP: '${{ runner.temp }}\squirrel-temp'
         run: build-installer.bat /s /no-publish
 
