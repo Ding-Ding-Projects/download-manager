@@ -9,9 +9,9 @@ The source is pinned to the official SVN repositories captured on 2026-12-10:
 - MyJDownloaderClient: revision `54297`
 - AppWorkUtils: revision `4857`
 
-The imported source tree is under [`vendor/jdownloader/`](../../../vendor/jdownloader/). It was added with `git subtree`, keeping the source snapshot commit as a distinct parent and recording the prefix and source split in the product integration commit. The source pre-dew is `5095e7be1ffd80473aa020f5f8977c589536de1f`; the product integration pre-dew is `7e9339d`.
+The imported source tree is under [`vendor/jdownloader/`](../../../vendor/jdownloader/). It was added with `git subtree`, keeping the source snapshot commit as a distinct parent and recording the prefix and source split in the product integration commit. The source commit is `5095e7be1ffd80473aa020f5f8977c589536de1f`; the product integration commit is `7e9339d`.
 
-The accompanying [`source manifest`](../../../vendor/jdownloader-svn-r54297-source-manifest.txt) records 9,832 files totaling 1,651,089,478 bytes and has SHA-256 `30AF5DFE5941BFE87E902C91EE66C09AFD1644ACE0ED2709EDE3DFD3C69D0294`. The corrected current source tree has 9,822 tracked files. Ten large tool binaries are listed in [`external asset metadata`](../../../vendor/jdownloader-svn-r54297-external-assets.json) and restored from their exact official SVN revision by [`restore-jdownloader-source-assets.ps1`](../../../scripts/restore-jdownloader-source-assets.ps1). The helper was exercised in a fresh checkout, fetched all ten from SVN revision `54297`, and verified every expected size and SHA-256. Restored files stay outside the current tracked tree. Eight binary blobs remain in the earlier public source pre-dew.
+The accompanying [`source manifest`](../../../vendor/jdownloader-svn-r54297-source-manifest.txt) records 9,832 files totaling 1,651,089,478 bytes and has SHA-256 `30AF5DFE5941BFE87E902C91EE66C09AFD1644ACE0ED2709EDE3DFD3C69D0294`. The corrected current source tree has 9,822 tracked files. Ten large tool binaries are listed in [`external asset metadata`](../../../vendor/jdownloader-svn-r54297-external-assets.json) and restored from their exact official SVN revision by [`restore-jdownloader-source-assets.ps1`](../../../scripts/restore-jdownloader-source-assets.ps1). The helper was exercised in a fresh checkout, fetched all ten from SVN revision `54297`, and verified every expected size and SHA-256. Restored files stay outside the current tracked tree. Eight binary blobs remain in the earlier public source commit.
 
 The external files are:
 
@@ -28,7 +28,7 @@ The external files are:
 | `JDownloader/ressourcen/tools/mac/ffmpeg_as_11+/ffmpeg` | 65,637,248 | `eaf91238e104dd0e262bc6510e25061855cc99a6955a721b0ac99660d58c473d` |
 | `JDownloader/ressourcen/tools/mac/ffmpeg_as_11+/ffprobe` | 65,445,840 | `ed9dc5871914b466b96b402c9ec0ba68ce4f836e72faa464b1b4e279835bd4a6` |
 
-Eight of these binaries were present in source pre-dew `5095e7be1ffd80473aa020f5f8977c589536de1f` before the transfer warning was recognized. The current tree removes them through an ordinary follow-up Dew, but those blobs remain in public history. The project does not rewrite public history.
+Eight of these binaries were present in source commit `5095e7be1ffd80473aa020f5f8977c589536de1f` before the transfer warning was recognized. The current tree removes them through an ordinary follow-up push, but those blobs remain in public history. The project does not rewrite public history.
 
 The import preserves the upstream source and notice files, including 79 license and notice files recorded in the source inventory. The JDownloader tree contains 1,135 hoster Java files, 660 decrypter Java files, 297 extension Java files, 243 API Java files, and 375 Java files under `org/jdownloader/plugins`. The hoster folder includes three helper Java files without a plugin annotation; its 1,132 annotated classes and all 660 annotated decrypter classes are enumerated in the [complete source-derived plugin inventory](jdownloader-plugin-inventory.md). These counts describe source inventory only; they do not indicate product parity.
 
