@@ -77,8 +77,8 @@ The product surfaces are the Windows desktop app, the Chrome extension, the publ
 
 | Feature | Applies to | Current state |
 | --- | --- | --- |
-| local-history | Windows app · documentation website (visitor-owned state) | Not implemented or not verified at this documentation snapshot. |
-| exports | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
+| local-history | Windows app · documentation website (visitor-owned state) | Partial. In source, the Windows app records every settings change (time, setting, before, after; secrets recorded without values) in a local history window with search and the regex builder, restore of an earlier value, CSV or JSON export and removal behind the super confirmation. Queue, LinkGrabber and other non-settings state is not in this history yet; the documentation website has none. Runtime proof is unverified. |
+| exports | Windows app · documentation website · Chrome extension | Partial. In source, the Windows app exports and imports settings as JSON (accounts and proxies excluded, import behind the super confirmation), and exports the changelog, notification copies, settings history and regex patterns. Queue and LinkGrabber exports beyond link files, and the website and extension, are not done. Runtime proof is unverified. |
 | bulk-actions | Windows app · documentation website · Chrome extension | Not implemented or not verified at this documentation snapshot. |
 | changelog | Windows app · documentation website (its documentation changelog follows the same rule) | Partial. The Windows app has a changelog window in source, generated from tagged git history by the release workflow, with version, date, category, clickable short commit IDs, plain or regex search, typed or picked date range and Markdown, JSON or CSV export of the filtered view. The documentation website and Chrome extension have none. Runtime proof is unverified. |
 | offline-docs | Windows app | Not implemented or not verified at this documentation snapshot. |

@@ -699,6 +699,12 @@
                                     ToolTip="A short guided walk through the main window"/>
                             <Button Content="Notifications…" Style="{StaticResource GhostButton}" Margin="0,0,8,8" Click="Notifications_Click"
                                     ToolTip="Every message the app has shown, with search"/>
+                            <Button Content="Settings history…" Style="{StaticResource GhostButton}" Margin="0,0,8,8" Click="SettingsHistory_Click"
+                                    ToolTip="Every settings change, with search and restore"/>
+                            <Button Content="Export settings…" Style="{StaticResource GhostButton}" Margin="0,0,8,8" Click="ExportSettings_Click"
+                                    ToolTip="Save your settings to a file, without accounts and proxies"/>
+                            <Button x:Name="ImportSettingsButton" Content="Import settings…" Style="{StaticResource GhostButton}" Margin="0,0,8,8" Click="ImportSettings_Click"
+                                    ToolTip="Load settings from an exported file"/>
                         </WrapPanel>
                     </StackPanel>
                     <StackPanel x:Name="EventActionsSection" Margin="0,22,0,0">

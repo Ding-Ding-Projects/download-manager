@@ -886,6 +886,9 @@ public partial class MainWindow : Window
         yield return new("\uE81C", "View the changelog", "Help · Every version with its changes and commit IDs", "", OpenChangelog);
         yield return new("\uE7BE", "Take a tour", "Help · A guided walk through the main window", "", StartTour);
         yield return new("\uE8B7", "Run setup again", "Help · Download folder, browser extension, startup and speed", "", () => OpenSetupWizard());
+        yield return new("\uE81C", "Open the settings history", "Settings · Every change, with restore", "", OpenSettingsHistory);
+        yield return new("\uEDE1", "Export settings", "Settings · Save them to a file", "", () => ExportSettings());
+        yield return new("\uE8B5", "Import settings", "Settings · Load them from an exported file", "", () => ImportSettings(ImportSettingsButton));
         yield return new("\uEA8F", "Open notifications", "Help · Every message the app has shown", "", OpenNotifications);
         yield return new("\uE945", "Edit event actions", "Run a program, notify or open the folder when downloads finish", "", OpenEventActions);
         yield return new("\uE774", "Install the browser extension", "Quick setup for Chrome, Edge or Brave", "", InstallExtension);
@@ -1491,6 +1494,70 @@ public partial class MainWindow : Window
 
     private void Changelog_Click(object sender, RoutedEventArgs e) => OpenChangelog();
 
+    private void SettingsHistory_Click(object sender, RoutedEventArgs e) => OpenSettingsHistory();
+
+    private void OpenSettingsHistory()
+    {
+        CloseOverlays();
+        new SettingsHistoryWindow(_settings, ApplyStoredSettings) { Owner = this }.Show();
+    }
+
+    /// <summary>Applies settings that were changed outside the settings panel (restore, import, setup) to the running app.</summary>
+    private void ApplyStoredSettings()
+    {
+        _downloads.Limits = _settings.Current.Limits;
+        LoadAppearanceControls();
+        if (StartupRegistration.Apply(_settings.Current.StartWithWindows) is { } problem) Notify(problem, Notifications.NoticeKind.Warning);
+    }
+
+    private void ExportSettings_Click(object sender, RoutedEventArgs e) => ExportSettings();
+
+    private void ExportSettings()
+    {
+        var dialog = new Microsoft.Win32.SaveFileDialog { Title = "Export settings", FileName = "download-manager-settings", Filter = "Settings (*.json)|*.json" };
+        if (dialog.ShowDialog(this) != true) return;
+        try
+        {
+            File.WriteAllText(dialog.FileName, _settings.Export());
+            Notify($"Settings exported to {Path.GetFileName(dialog.FileName)}. Accounts and proxies were left out.", Notifications.NoticeKind.Success);
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            Notify("The settings could not be exported: " + exception.Message, Notifications.NoticeKind.Error);
+        }
+    }
+
+    private void ImportSettings_Click(object sender, RoutedEventArgs e) => ImportSettings(sender as FrameworkElement);
+
+    private void ImportSettings(FrameworkElement? origin)
+    {
+        var dialog = new Microsoft.Win32.OpenFileDialog { Title = "Import settings", Filter = "Settings (*.json)|*.json" };
+        if (dialog.ShowDialog(this) != true) return;
+        try
+        {
+            var info = new FileInfo(dialog.FileName);
+            if (info.Length > 5_000_000) throw new IOException("The file is larger than 5 MB, so it is not a settings export.");
+            var (settings, changed) = _settings.PrepareImport(File.ReadAllText(dialog.FileName));
+            if (changed.Count == 0)
+            {
+                Notify("That file has the same settings you already have. Nothing changed.");
+                return;
+            }
+            var names = string.Join(", ", changed.Take(12).Select(SettingsHistory.Describe)) + (changed.Count > 12 ? $" and {changed.Count - 12} more" : string.Empty);
+            if (!Safety.SuperConfirmWindow.Ask(origin, $"Replace {changed.Count} setting{(changed.Count == 1 ? "" : "s")}",
+                    $"From {info.Name}: {names}. Accounts and proxies stay as they are.",
+                    "Each replaced value stays in the settings history, so it can be restored one by one."))
+                return;
+            _settings.Save(settings);
+            ApplyStoredSettings();
+            Notify($"Imported {changed.Count} setting{(changed.Count == 1 ? "" : "s")} from {info.Name}.", Notifications.NoticeKind.Success);
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or JsonException or NotSupportedException or InvalidOperationException)
+        {
+            Notify("The settings could not be imported: " + exception.Message, Notifications.NoticeKind.Error);
+        }
+    }
+
     private void SetupWizard_Click(object sender, RoutedEventArgs e) => OpenSetupWizard();
 
     /// <summary>Runs the setup wizard, applies what it saved to the running app, then offers the tour.</summary>
@@ -1499,8 +1566,7 @@ public partial class MainWindow : Window
         CloseOverlays();
         var wizard = new Onboarding.SetupWizardWindow(_settings, startStep) { Owner = this };
         var finished = wizard.ShowDialog() == true;
-        _downloads.Limits = _settings.Current.Limits;
-        LoadAppearanceControls();
+        ApplyStoredSettings();
         if (!finished)
         {
             Notify("Setup is paused. It continues from the same step next time, or run it from Settings.");

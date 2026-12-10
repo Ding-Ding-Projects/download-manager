@@ -41,3 +41,14 @@ Actions that throw work away ask for more than a click. A panel opens beside the
 3. A short animation confirms, and the action runs.
 
 **Emergency exit** or Esc cancels at any point, and focus returns to the button you started from. The gate guards **Delete file from disk…** in the queue menu (Shift+Delete; files go to the Recycle Bin), **Clear list** in the LinkGrabber, and dismissing more than one notification at once.
+
+## Settings history, export and import
+
+Every settings change is kept on this PC in `%LOCALAPPDATA%\DownloadManager\settings-history.json` (newest first, up to 1,000 changes), with the time, the setting, and its value before and after. Open it from **Settings › About and help › Settings history…** or the command palette.
+
+- Search names and values, as plain text or with the regex builder.
+- Select one change and press **Restore the earlier value** to put that setting back. The restore is recorded too, so it can be undone the same way.
+- **Export…** saves the shown changes as CSV or JSON. **Remove from history** deletes entries behind the super confirmation; your settings do not change.
+- Accounts and proxies hold encrypted secrets, so their changes are recorded without values and cannot be restored from here.
+
+**Export settings…** saves every setting except accounts and proxies to a JSON file. **Import settings…** reads such a file, lists which settings would change, and replaces them only after the super confirmation. Accounts, proxies and this PC's first-run markers are never imported.

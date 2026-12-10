@@ -91,11 +91,51 @@ public sealed class SettingsStore
 
     public void Save(UserSettings settings)
     {
+        SettingsHistory.Instance.Record(Current, settings, Options);
         Directory.CreateDirectory(Path.GetDirectoryName(_settingsPath)!);
         var temporary = _settingsPath + ".new";
         File.WriteAllText(temporary, JsonSerializer.Serialize(settings, Options));
         File.Move(temporary, _settingsPath, overwrite: true);
         Current = settings;
+    }
+
+    /// <summary>A copy of the current settings with one top-level setting replaced by its saved JSON value.</summary>
+    public UserSettings WithSetting(string name, string json)
+    {
+        var node = System.Text.Json.Nodes.JsonNode.Parse(JsonSerializer.Serialize(Current, Options))!.AsObject();
+        node[name] = System.Text.Json.Nodes.JsonNode.Parse(json);
+        return node.Deserialize<UserSettings>(Options) ?? Current;
+    }
+
+    /// <summary>The settings as JSON for export, without accounts and proxies, which hold encrypted secrets.</summary>
+    public string Export()
+    {
+        var node = System.Text.Json.Nodes.JsonNode.Parse(JsonSerializer.Serialize(Current, Options))!.AsObject();
+        foreach (var name in SettingsHistory.Private) node.Remove(name);
+        node["exportedBy"] = "Download Manager";
+        node["exportedAt"] = DateTimeOffset.Now.ToString("o");
+        return node.ToJsonString(Options);
+    }
+
+    /// <summary>
+    /// Reads exported settings. Accounts, proxies and the first-run markers of this PC are kept; everything else is taken
+    /// from the file. Returns the new settings and the names of the settings that would change.
+    /// </summary>
+    public (UserSettings Settings, IReadOnlyList<string> Changed) PrepareImport(string json)
+    {
+        var incoming = System.Text.Json.Nodes.JsonNode.Parse(json) as System.Text.Json.Nodes.JsonObject
+            ?? throw new JsonException("The file is not a settings export.");
+        var current = System.Text.Json.Nodes.JsonNode.Parse(JsonSerializer.Serialize(Current, Options))!.AsObject();
+        var changed = new List<string>();
+        foreach (var (name, value) in incoming.ToList())
+        {
+            if (!current.ContainsKey(name) || SettingsHistory.Private.Contains(name) || SettingsHistory.Ignored.Contains(name)) continue;
+            if (System.Text.Json.Nodes.JsonNode.DeepEquals(current[name], value)) continue;
+            current[name] = value?.DeepClone();
+            changed.Add(name);
+        }
+        var settings = current.Deserialize<UserSettings>(Options) ?? throw new JsonException("The settings could not be read.");
+        return (settings, changed);
     }
 
     private static JsonSerializerOptions CreateOptions()

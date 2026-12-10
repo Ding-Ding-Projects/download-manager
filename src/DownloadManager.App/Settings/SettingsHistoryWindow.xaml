@@ -1,0 +1,71 @@
+<Window x:Class="DownloadManager.App.Settings.SettingsHistoryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:rx="clr-namespace:DownloadManager.App.RegexTools"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:theme="clr-namespace:DownloadManager.App.Theme"
+        Title="Settings history" Width="980" Height="700" MinWidth="720" MinHeight="460" ResizeMode="CanResizeWithGrip"
+        Background="{DynamicResource CanvasBrush}" Foreground="{DynamicResource InkBrush}" FontFamily="{StaticResource TextFont}"
+        WindowStartupLocation="CenterOwner" PreviewKeyDown="Window_PreviewKeyDown">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="44" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+    <Grid>
+        <theme:AuroraBackground/>
+        <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"/>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="44"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid>
+                <StackPanel Orientation="Horizontal" Margin="24,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="&#xE81C;" Style="{StaticResource Icon}" FontSize="13" Foreground="{DynamicResource AccentBrush}" Margin="0,0,10,0"/>
+                    <TextBlock Text="Settings history" FontFamily="{StaticResource DisplayFont}" FontSize="15" FontWeight="SemiBold"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                    <Button Style="{StaticResource CaptionButton}" Height="44" Content="&#xE921;" Command="{x:Static SystemCommands.MinimizeWindowCommand}" AutomationProperties.Name="Minimize"/>
+                    <Button Style="{StaticResource CaptionButton}" Height="44" Content="&#xE922;" Command="{x:Static SystemCommands.MaximizeWindowCommand}" AutomationProperties.Name="Maximize or restore"/>
+                    <Button Style="{StaticResource CloseCaptionButton}" Height="44" Content="&#xE8BB;" Command="{x:Static SystemCommands.CloseWindowCommand}" AutomationProperties.Name="Close"/>
+                </StackPanel>
+            </Grid>
+            <Border Grid.Row="1" Margin="24,4,24,12" Style="{StaticResource GlassPanel}" Padding="14">
+                <StackPanel>
+                    <Border CornerRadius="12" Background="{DynamicResource FieldBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" Padding="2">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="10,0,0,0"/>
+                            <TextBox x:Name="SearchBox" Grid.Column="1" Style="{StaticResource BareTextBox}" FontSize="13" MinHeight="32" Padding="8,3"
+                                     TextChanged="Filter_Changed" AutomationProperties.Name="Search settings history" ToolTip="Search setting names and values (Ctrl+F)"/>
+                            <ToggleButton x:Name="RegexToggle" rx:RegexBuilder.Field="{Binding ElementName=SearchBox}" Grid.Column="2" Style="{StaticResource ChipToggle}" Content=".*" Margin="0,0,3,0"
+                                          Checked="Filter_Changed" Unchecked="Filter_Changed" AutomationProperties.Name="Regular expression search"/>
+                        </Grid>
+                    </Border>
+                    <TextBlock x:Name="FilterError" Foreground="{DynamicResource WarmBrush}" FontSize="12" Margin="2,6,0,0" Visibility="Collapsed" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+            <DataGrid x:Name="ChangeGrid" Grid.Row="2" Margin="24,0" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Extended"
+                      HeadersVisibility="Column" AutomationProperties.Name="Settings changes" SelectionChanged="ChangeGrid_SelectionChanged">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="When" Binding="{Binding TimeText}" Width="150"/>
+                    <DataGridTextColumn Header="Setting" Binding="{Binding Title}" Width="200"/>
+                    <DataGridTextColumn Header="Before" Binding="{Binding BeforeText}" Width="*"/>
+                    <DataGridTextColumn Header="After" Binding="{Binding AfterText}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <Grid Grid.Row="3" Margin="24,12,24,20">
+                <TextBlock x:Name="StatusText" VerticalAlignment="Center" FontSize="13" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="0,0,420,0"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="RemoveButton" Content="Remove from history" Style="{StaticResource GhostButton}" Click="Remove_Click"/>
+                    <Button Content="Export…" Style="{StaticResource GhostButton}" Margin="8,0,0,0" Click="Export_Click"/>
+                    <Button x:Name="RestoreButton" Content="_Restore the earlier value" Style="{StaticResource PrimaryButton}" Margin="8,0,0,0" Click="Restore_Click" IsEnabled="False"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
