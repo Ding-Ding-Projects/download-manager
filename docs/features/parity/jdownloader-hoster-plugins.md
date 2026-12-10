@@ -1,6 +1,6 @@
 # JDownloader hoster plugin inventory
 
-Complete source-derived list: 1132 annotated classes from SVN revision `54297`. It contains 11 partial port and 1121 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
+Complete source-derived list: 1132 annotated classes from SVN revision `54297`. It contains 12 partial port and 1120 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
 
 | Class | Source path | Declared aliases | Port status |
 | --- | --- | --- | --- |
@@ -274,7 +274,7 @@ Complete source-derived list: 1132 annotated classes from SVN revision `54297`. 
 | `FileAl` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FileAl.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FileAl.java) | None declared | Not ported |
 | `FileaxaCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FileaxaCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FileaxaCom.java) | None declared | Not ported |
 | `FileBigNet` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FileBigNet.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FileBigNet.java) | `filebig.net` | Not ported |
-| `FilebinNet` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FilebinNet.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FilebinNet.java) | `filebin.net` | Not ported |
+| `FilebinNet` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FilebinNet.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FilebinNet.java) | `filebin.net` | Partially ported |
 | `FileBitPl` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FileBitPl.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FileBitPl.java) | `filebit.pl` | Not ported |
 | `FilebladeCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FilebladeCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FilebladeCom.java) | None declared | Not ported |
 | `FileBoomMe` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FileBoomMe.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FileBoomMe.java) | None declared | Not ported |

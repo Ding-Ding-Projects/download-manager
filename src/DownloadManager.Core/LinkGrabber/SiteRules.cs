@@ -33,6 +33,18 @@ public static class SiteRules
 
     private static readonly Regex GoogleFileId = new(@"(?:/file/d/|[?&]id=|/open\?id=)([A-Za-z0-9_-]{20,})", RegexOptions.Compiled);
     private static readonly Regex GitHubRepo = new(@"^/([^/]+)/([^/]+)/releases(?:/(latest|tag/([^/]+)))?/?$", RegexOptions.Compiled);
+    private static readonly Regex GoogleDoc = new(@"^/(document|spreadsheets|presentation)/d/([A-Za-z0-9_-]{20,})", RegexOptions.Compiled);
+    private static readonly Regex FilebinBin = new(@"^/(?:qr/)?([a-z0-9]{12,})/?$", RegexOptions.Compiled);
+    private static readonly Regex HuggingFaceBlob = new(@"^/(.+?)/(?:blob|resolve)/([^/]+)/(.+)$", RegexOptions.Compiled);
+    private static readonly Regex HuggingFaceRepo = new(@"^/(datasets/|spaces/)?([A-Za-z0-9][\w.-]*)/([\w.-]+)/?$", RegexOptions.Compiled);
+    private static readonly Regex CodebergSource = new(@"^/([^/]+)/([^/]+)/src/(branch|tag|commit)/(.+)$", RegexOptions.Compiled);
+    private static readonly Regex BitbucketSource = new(@"^/([^/]+)/([^/]+)/src/([^/]+)/(.+)$", RegexOptions.Compiled);
+    private static readonly Regex PyPiProject = new(@"^/project/([A-Za-z0-9._-]+)(?:/([A-Za-z0-9._+!-]+))?/?$", RegexOptions.Compiled);
+    private static readonly Regex NpmPackage = new(@"^/package/((?:@[a-z0-9._-]+/)?[a-z0-9._-]+)(?:/v/([0-9A-Za-z.+-]+))?/?$", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    private static readonly Regex CratePage = new(@"^/crates/([A-Za-z0-9_-]+)(?:/([0-9A-Za-z.+-]+))?/?$", RegexOptions.Compiled);
+    private static readonly Regex ZenodoRecord = new(@"^/(?:records|record)/(\d+)/?$", RegexOptions.Compiled);
+    private static readonly string[] HuggingFaceReserved = ["docs", "blog", "models", "datasets", "spaces", "pricing", "login", "join", "settings", "papers", "collections", "organizations", "tasks", "learn", "api", "posts", "enterprise", "chat"];
+
     private static readonly Regex GitHubBlob = new(@"^/([^/]+)/([^/]+)/(?:blob|raw)/(.+)$", RegexOptions.Compiled);
     private static readonly Regex GitLabBlob = new(@"^/(.+?)/-/(?:blob|raw)/(.+)$", RegexOptions.Compiled);
     private static readonly Regex ArchiveItem = new(@"^/details/([A-Za-z0-9._-]+)/?$", RegexOptions.Compiled);
@@ -48,6 +60,7 @@ public static class SiteRules
     {
         var host = link.Host.ToLowerInvariant();
         if (host is "www.dropbox.com" or "dropbox.com" && (link.AbsolutePath.StartsWith("/s/") || link.AbsolutePath.StartsWith("/scl/fi/"))) return "Dropbox";
+        if (host == "docs.google.com" && GoogleDoc.IsMatch(link.AbsolutePath)) return "Google Docs";
         if (host is "drive.google.com" or "docs.google.com" && GoogleFileId.IsMatch(link.PathAndQuery)) return "Google Drive";
         if (host is "1drv.ms" or "onedrive.live.com") return "OneDrive";
         if (host is "pixeldrain.com" or "www.pixeldrain.com" && Regex.IsMatch(link.AbsolutePath, @"^/(u|api/file)/[A-Za-z0-9]+")) return "Pixeldrain";
@@ -59,6 +72,15 @@ public static class SiteRules
         if (host is "pastebin.com" or "www.pastebin.com" && PastebinId.IsMatch(link.AbsolutePath)) return "Pastebin";
         if (host is "sourceforge.net" or "www.sourceforge.net" && SourceForgeFile.IsMatch(link.AbsolutePath)) return "SourceForge";
         if (host is "we.tl" || (host is "wetransfer.com" or "www.wetransfer.com" && link.AbsolutePath.StartsWith("/downloads/"))) return "WeTransfer";
+        if (host is "filebin.net" or "www.filebin.net" && FilebinBin.IsMatch(link.AbsolutePath)) return "Filebin";
+        if (host == "huggingface.co" && HuggingFaceBlob.IsMatch(link.AbsolutePath)) return "Hugging Face file";
+        if (host == "huggingface.co" && HuggingFaceRepo.IsMatch(link.AbsolutePath)) return "Hugging Face repository";
+        if (host == "codeberg.org" && CodebergSource.IsMatch(link.AbsolutePath)) return "Codeberg file";
+        if (host == "bitbucket.org" && BitbucketSource.IsMatch(link.AbsolutePath)) return "Bitbucket file";
+        if (host is "pypi.org" or "www.pypi.org" && PyPiProject.IsMatch(link.AbsolutePath)) return "PyPI";
+        if (host is "www.npmjs.com" or "npmjs.com" && NpmPackage.IsMatch(link.AbsolutePath)) return "npm";
+        if (host == "crates.io" && CratePage.IsMatch(link.AbsolutePath)) return "crates.io";
+        if (host is "zenodo.org" or "www.zenodo.org" && ZenodoRecord.IsMatch(link.AbsolutePath)) return "Zenodo";
         return null;
     }
 
@@ -79,9 +101,156 @@ public static class SiteRules
             "Pastebin" => Pastebin(link),
             "SourceForge" => SourceForge(link),
             "WeTransfer" => await WeTransferAsync(link, token).ConfigureAwait(false),
+            "Google Docs" => GoogleDocs(link),
+            "Filebin" => Filebin(link),
+            "Hugging Face file" => HuggingFaceFile(link),
+            "Hugging Face repository" => await HuggingFaceRepositoryAsync(link, token).ConfigureAwait(false),
+            "Codeberg file" => Codeberg(link),
+            "Bitbucket file" => Bitbucket(link),
+            "PyPI" => await PyPiAsync(link, token).ConfigureAwait(false),
+            "npm" => await NpmAsync(link, token).ConfigureAwait(false),
+            "crates.io" => await CratesAsync(link, token).ConfigureAwait(false),
+            "Zenodo" => await ZenodoAsync(link, token).ConfigureAwait(false),
             _ => null
         };
     }
+
+    private static ResolvedLink GoogleDocs(Uri link)
+    {
+        // Docs, Sheets and Slides export to their Office formats, as JDownloader's GoogleDrive plugin offers.
+        var match = GoogleDoc.Match(link.AbsolutePath);
+        var id = match.Groups[2].Value;
+        var (direct, extension) = match.Groups[1].Value switch
+        {
+            "spreadsheets" => ($"https://docs.google.com/spreadsheets/d/{id}/export?format=xlsx", ".xlsx"),
+            "presentation" => ($"https://docs.google.com/presentation/d/{id}/export/pptx", ".pptx"),
+            _ => ($"https://docs.google.com/document/d/{id}/export?format=docx", ".docx")
+        };
+        return new ResolvedLink("Google Docs", new Uri(direct), id + extension, []);
+    }
+
+    private static ResolvedLink Filebin(Uri link)
+    {
+        // A bin downloads as one ZIP archive of all its files.
+        var bin = FilebinBin.Match(link.AbsolutePath).Groups[1].Value;
+        return new ResolvedLink("Filebin", new Uri($"https://filebin.net/archive/{bin}/zip"), bin + ".zip", []);
+    }
+
+    private static ResolvedLink HuggingFaceFile(Uri link)
+    {
+        var match = HuggingFaceBlob.Match(link.AbsolutePath);
+        var direct = new Uri($"https://huggingface.co/{match.Groups[1].Value}/resolve/{match.Groups[2].Value}/{match.Groups[3].Value}");
+        return new ResolvedLink("Hugging Face file", direct, Uri.UnescapeDataString(Path.GetFileName(direct.AbsolutePath)), []);
+    }
+
+    private static async Task<ResolvedLink?> HuggingFaceRepositoryAsync(Uri link, CancellationToken token)
+    {
+        // A model, dataset or Space page expands into every file on its main branch, listed by the public API.
+        var match = HuggingFaceRepo.Match(link.AbsolutePath);
+        var kind = match.Groups[1].Value.TrimEnd('/');
+        var owner = match.Groups[2].Value;
+        if (kind.Length == 0 && HuggingFaceReserved.Contains(owner, StringComparer.OrdinalIgnoreCase)) return null;
+        var repo = $"{owner}/{match.Groups[3].Value}";
+        var api = kind switch { "datasets" => "datasets", "spaces" => "spaces", _ => "models" };
+        using var response = await Client.GetAsync($"https://huggingface.co/api/{api}/{repo}", token).ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode) return null;
+        using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync(token).ConfigureAwait(false));
+        if (!document.RootElement.TryGetProperty("siblings", out var siblings) || siblings.ValueKind != JsonValueKind.Array) return null;
+        var prefix = kind.Length == 0 ? repo : $"{kind}/{repo}";
+        var files = siblings.EnumerateArray()
+            .Select(item => item.TryGetProperty("rfilename", out var name) ? name.GetString() : null)
+            .OfType<string>()
+            .Select(name => new Uri($"https://huggingface.co/{prefix}/resolve/main/{EscapePath(name)}"))
+            .ToList();
+        return files.Count == 0 ? null : new ResolvedLink("Hugging Face repository", null, null, files);
+    }
+
+    private static ResolvedLink Codeberg(Uri link)
+    {
+        var match = CodebergSource.Match(link.AbsolutePath);
+        var direct = new Uri($"https://codeberg.org/{match.Groups[1].Value}/{match.Groups[2].Value}/raw/{match.Groups[3].Value}/{match.Groups[4].Value}");
+        return new ResolvedLink("Codeberg file", direct, Uri.UnescapeDataString(Path.GetFileName(direct.AbsolutePath)), []);
+    }
+
+    private static ResolvedLink Bitbucket(Uri link)
+    {
+        var match = BitbucketSource.Match(link.AbsolutePath);
+        var direct = new Uri($"https://bitbucket.org/{match.Groups[1].Value}/{match.Groups[2].Value}/raw/{match.Groups[3].Value}/{match.Groups[4].Value}");
+        return new ResolvedLink("Bitbucket file", direct, Uri.UnescapeDataString(Path.GetFileName(direct.AbsolutePath)), []);
+    }
+
+    private static async Task<ResolvedLink?> PyPiAsync(Uri link, CancellationToken token)
+    {
+        // A project page expands into the release's wheels and source archive, from the JSON API.
+        var match = PyPiProject.Match(link.AbsolutePath);
+        var name = match.Groups[1].Value;
+        var api = match.Groups[2].Success
+            ? $"https://pypi.org/pypi/{Uri.EscapeDataString(name)}/{Uri.EscapeDataString(match.Groups[2].Value)}/json"
+            : $"https://pypi.org/pypi/{Uri.EscapeDataString(name)}/json";
+        using var document = await GetJsonAsync(api, token).ConfigureAwait(false);
+        if (document is null || !document.RootElement.TryGetProperty("urls", out var urls)) return null;
+        var files = urls.EnumerateArray()
+            .Select(item => item.TryGetProperty("url", out var url) ? url.GetString() : null)
+            .Where(url => Uri.TryCreate(url, UriKind.Absolute, out _))
+            .Select(url => new Uri(url!))
+            .ToList();
+        return files.Count == 0 ? null : new ResolvedLink("PyPI", null, null, files);
+    }
+
+    private static async Task<ResolvedLink?> NpmAsync(Uri link, CancellationToken token)
+    {
+        // A package page downloads the tarball of its latest (or named) version from the registry.
+        var match = NpmPackage.Match(link.AbsolutePath);
+        var name = match.Groups[1].Value;
+        var version = match.Groups[2].Success ? match.Groups[2].Value : "latest";
+        using var document = await GetJsonAsync($"https://registry.npmjs.org/{name.Replace("/", "%2f")}/{Uri.EscapeDataString(version)}", token).ConfigureAwait(false);
+        if (document is null || !document.RootElement.TryGetProperty("dist", out var dist) || !dist.TryGetProperty("tarball", out var tarball)) return null;
+        if (!Uri.TryCreate(tarball.GetString(), UriKind.Absolute, out var direct)) return null;
+        return new ResolvedLink("npm", direct, Path.GetFileName(direct.AbsolutePath), []);
+    }
+
+    private static async Task<ResolvedLink?> CratesAsync(Uri link, CancellationToken token)
+    {
+        // A crate page downloads the .crate archive of its newest stable (or named) version.
+        var match = CratePage.Match(link.AbsolutePath);
+        var name = match.Groups[1].Value;
+        var version = match.Groups[2].Success ? match.Groups[2].Value : null;
+        if (version is null)
+        {
+            using var document = await GetJsonAsync($"https://crates.io/api/v1/crates/{name}", token).ConfigureAwait(false);
+            if (document is null || !document.RootElement.TryGetProperty("crate", out var crate)) return null;
+            version = (crate.TryGetProperty("max_stable_version", out var stable) ? stable.GetString() : null)
+                      ?? (crate.TryGetProperty("newest_version", out var newest) ? newest.GetString() : null);
+            if (string.IsNullOrEmpty(version)) return null;
+        }
+        var direct = new Uri($"https://static.crates.io/crates/{name}/{name}-{version}.crate");
+        return new ResolvedLink("crates.io", direct, $"{name}-{version}.crate", []);
+    }
+
+    private static async Task<ResolvedLink?> ZenodoAsync(Uri link, CancellationToken token)
+    {
+        // A record page expands into every file of the record, from the public records API.
+        var id = ZenodoRecord.Match(link.AbsolutePath).Groups[1].Value;
+        using var document = await GetJsonAsync($"https://zenodo.org/api/records/{id}", token).ConfigureAwait(false);
+        if (document is null || !document.RootElement.TryGetProperty("files", out var entries) || entries.ValueKind != JsonValueKind.Array) return null;
+        var files = entries.EnumerateArray()
+            .Select(item => item.TryGetProperty("key", out var key) ? key.GetString() : null)
+            .OfType<string>()
+            .Select(key => new Uri($"https://zenodo.org/records/{id}/files/{EscapePath(key)}?download=1"))
+            .ToList();
+        return files.Count == 0 ? null : new ResolvedLink("Zenodo", null, null, files);
+    }
+
+    private static async Task<JsonDocument?> GetJsonAsync(string address, CancellationToken token)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Get, address);
+        request.Headers.Accept.ParseAdd("application/json");
+        using var response = await Client.SendAsync(request, token).ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode) return null;
+        return JsonDocument.Parse(await response.Content.ReadAsStringAsync(token).ConfigureAwait(false));
+    }
+
+    private static string EscapePath(string path) => string.Join('/', path.Split('/').Select(Uri.EscapeDataString));
 
     private static ResolvedLink GitHubFile(Uri link)
     {

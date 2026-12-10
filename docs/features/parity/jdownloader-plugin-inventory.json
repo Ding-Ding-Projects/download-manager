@@ -18,8 +18,8 @@
     "total": 1792,
     "hoster": 1132,
     "decrypter": 660,
-    "not ported": 1779,
-    "partially ported": 13,
+    "not ported": 1778,
+    "partially ported": 14,
     "ported": 0
   },
   "excludedSourceFiles": [
@@ -12045,8 +12045,8 @@
       "urlPatterns": [
         "https?://(?:www\\\\.)?filebin\\\\.net/(?:qr/)?([a-z0-9]{12,})"
       ],
-      "productStatus": "not ported",
-      "statusBasis": "The C# product has no implementation of this upstream hoster or decrypter plugin."
+      "productStatus": "partially ported",
+      "statusBasis": "The LinkGrabber site rule downloads a public bin as its ZIP archive. Single files inside a bin and the second-step confirmation page remain incomplete."
     },
     {
       "class": "FileBitPl",
@@ -13440,7 +13440,7 @@
       "aliases": [],
       "urlPatterns": [],
       "productStatus": "partially ported",
-      "statusBasis": "The LinkGrabber site rule downloads public files by id through the usercontent endpoint with confirm=t. Folders, Docs exports, quota handling, and account downloads remain incomplete."
+      "statusBasis": "The LinkGrabber site rules download public files by id through the usercontent endpoint with confirm=t, and export public Docs, Sheets and Slides as DOCX, XLSX and PPTX. Folders, other export formats, quota handling, and account downloads remain incomplete."
     },
     {
       "class": "GoogleDriveDirectoryIndex",

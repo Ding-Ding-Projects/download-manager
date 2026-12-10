@@ -25,7 +25,7 @@ PORT_STATUS_OVERRIDES = {
     ),
     ('hoster', 'GoogleDrive'): (
         'partially ported',
-        'The LinkGrabber site rule downloads public files by id through the usercontent endpoint with confirm=t. Folders, Docs exports, quota handling, and account downloads remain incomplete.'
+        'The LinkGrabber site rules download public files by id through the usercontent endpoint with confirm=t, and export public Docs, Sheets and Slides as DOCX, XLSX and PPTX. Folders, other export formats, quota handling, and account downloads remain incomplete.'
     ),
     ('hoster', 'OneDriveLiveCom'): (
         'partially ported',
@@ -54,6 +54,10 @@ PORT_STATUS_OVERRIDES = {
     ('hoster', 'SourceForgeNet'): (
         'partially ported',
         'The LinkGrabber site rule turns project file links into the mirror-redirecting download address. Folder listings and mirror selection remain incomplete.'
+    ),
+    ('hoster', 'FilebinNet'): (
+        'partially ported',
+        'The LinkGrabber site rule downloads a public bin as its ZIP archive. Single files inside a bin and the second-step confirmation page remain incomplete.'
     ),
     ('decrypter', 'MtLnk'): (
         'partially ported',

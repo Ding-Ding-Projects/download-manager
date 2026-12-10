@@ -52,6 +52,15 @@ Site rules resolve share pages from these hosts to direct files before the check
 | Pastebin | a paste downloads as text through `/raw/<id>` |
 | SourceForge | a project file link downloads through `downloads.sourceforge.net`, which picks a mirror |
 | WeTransfer | `we.tl` and `/downloads/` links ask the transfer download API for a link to the whole transfer |
+| Google Docs | Docs, Sheets and Slides export as `.docx`, `.xlsx` and `.pptx` |
+| Filebin | a bin downloads as one ZIP archive |
+| Hugging Face | a `blob` page downloads through `resolve`; a model, dataset or Space page expands into every file on `main` |
+| Codeberg | a `src/branch`, `src/tag` or `src/commit` page downloads from the matching `raw` address |
+| Bitbucket | a `src/<ref>/<path>` page downloads from the matching `raw` address |
+| PyPI | a project page, or a version page, expands into that release's wheels and source archive |
+| npm | a package page downloads the latest (or `/v/<version>`) tarball from the registry |
+| crates.io | a crate page downloads the newest stable (or named) `.crate` archive |
+| Zenodo | a record page expands into every file of the record |
 
 Resolved rows carry a chip with the rule's name. The download uses the direct address and sends the share page as its referrer. Folders, password-protected items and account features of these hosts are not supported yet.
 
