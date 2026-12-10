@@ -6,25 +6,22 @@ Continue the public WPF download manager and Chrome extension on `main`. Use the
 
 ## Current baseline
 
-- Public `main`: `4280b491a979ca44ab85d78c25cf3abfb2616702`.
-- The package-version change is committed locally on `main` at `fecbbdae352213b40f38ea4ff37ea4c4efe4614d`; it is not yet pushed to public `main`.
+- Public `main`: `3e2bed96b36dd91e82936b67b66aa8f82be4f9a8`.
 - The current main source includes the queue, category paths, separate always-on-top dialogs, Chrome capture, native messaging, queue persistence, segmented transfers, retry handling, and the source-derived plugin inventory.
 - The plugin inventory contains 1,792 hoster and decrypter classes, all marked not ported. Full JDownloader parity remains incomplete.
 
 ## Current delivery state
 
 - `build.bat /s` completed with exit code `0` on `dc2f8ec1b488dbba6e3100173bbcb62096ca9a01`, publishing the WPF app and native host. This is not runtime evidence.
-- Runs `48495232868` and `48496101925` built the Squirrel package, then failed at `Publish normal release` because `started_at` is absent from the run response. A `gh api` readback confirmed the field is `run_started_at`; neither run created a release.
-- The local workflow correction retrieves `run_started_at` with `gh api --jq` and rejects an empty response before parsing. It is not yet committed or remotely verified.
-- `build-installer.bat /s /no-publish` completed with exit code `0` on `fecbbdae352213b40f38ea4ff37ea4c4efe4614d`. Squirrel created package version `1.0.219050381`, `Setup.exe`, and `RELEASES`; publication was skipped. A new remote run and normal release remain pending.
-- The documentation homepage is `https://ding-ding-projects.github.io/download-manager/`. The latest source correction is not yet deployed.
+- Runs `48495232868` and `48496101925` built the Squirrel package, then failed at `Publish normal release` because the workflow requested the absent `started_at` field. Run `48496642204` succeeded after the workflow switched to `run_started_at`.
+- Normal release `v1.0.20.1` targets `3e2bed96b36dd91e82936b67b66aa8f82be4f9a8`, is neither draft nor prerelease, and includes `Setup.exe`, `RELEASES`, and `DownloadManager-1.0.20-full.nupkg`.
+- No matching local installation was found, so no installation update was performed. The installation lifecycle remains unverified.
+- The documentation homepage is `https://ding-ding-projects.github.io/download-manager/`. The configured address was read back, but the latest content deployment is unverified; no active documentation workflow appears in the workflow list.
 - The current tracked-file scan found no public-language findings. One earlier public commit message remains in history, and no history rewrite has been performed. No additional findings were present in issues, comments, Discussions, or releases. The wiki feature is enabled but the wiki repository is not initialized.
 
 ## Next actions
 
-1. Commit the package-version correction and its documentation on `main`.
-2. Run `build-installer.bat /s /no-publish`; report its exact result without running tests.
-3. If Squirrel succeeds, preserve the source-bound build result, then publish only through the normal release path and verify it separately.
-4. Continue the required WPF, Chrome capture, native host, and per-download dialog implementation and runtime acceptance when permitted.
-5. Port the inventoried JDownloader capabilities and plugins, keeping each unfinished item visible.
-6. Complete the applicable feature inventory, documentation delivery formats, wiki, evidence, and normal release before claiming completion.
+1. Continue the required WPF, Chrome capture, native host, and per-download dialog implementation; runtime acceptance remains unavailable under the no-test/no-check direction.
+2. Port the inventoried JDownloader capabilities and plugins, keeping each unfinished item visible.
+3. Complete the applicable feature inventory, hosted documentation, portable companion, PDF, wiki, and current built-surface evidence.
+4. Verify installation and update behavior only when a matching local installation exists.

@@ -27,15 +27,15 @@ This checklist reports work state, not product promises. A visible feature stays
 
 ## Delivery and documentation
 
-- [ ] Resolve Squirrel.Windows publication. Local packaging completed with exit code `0` on `fecbbdae352213b40f38ea4ff37ea4c4efe4614d`. Runs `48495232868` and `48496101925` built the package but failed during release publication because the workflow queried an absent start-time field. GitHub's run response exposes `run_started_at`; the local correction now requests that field. A new run and normal release remain pending.
+- [x] Build the Squirrel package and publish a normal release. Run `48496642204` succeeded on source `3e2bed96b36dd91e82936b67b66aa8f82be4f9a8`. Release `v1.0.20.1` is not draft or prerelease and contains `Setup.exe`, `RELEASES`, and `DownloadManager-1.0.20-full.nupkg`.
 - [ ] Build and exercise queue restoration and segmented transfers. Their source implementations are integrated on `main`, but built-application recovery and transfer flows remain unverified.
 
 - [ ] Run the WPF application through the root `build.bat` entrypoint. `build.bat /s` completed with exit code `0` and published the WPF application and native messaging host; the runtime was not launched.
-- [ ] Deliver the Squirrel installer and supported installation/update path through `build-installer.bat`.
+- [ ] Verify installation and update behavior through `build-installer.bat`. Release `v1.0.20.1` is available with the expected Squirrel assets; no matching local installation was present to update.
 - [ ] Publish the GitHub Pages documentation website and set the exact repository homepage URL.
 - [ ] Deliver the portable offline documentation companion and complete PDF edition.
 - [ ] Publish complete documentation articles and wiki content with working internal routes.
 - [ ] Build the required browser-based hosted-app builder and document each supported deployment form.
-- [ ] Publish a normal release with source-bound, downloadable application artifacts.
+- [x] Publish a normal release with source-bound, downloadable application artifacts. Release `v1.0.20.1` targets `3e2bed96b36dd91e82936b67b66aa8f82be4f9a8`; the normal-release readback and asset inventory are verified.
 - [ ] Capture and inspect real built-surface evidence after the current no-test/no-check restriction changes.
 - [ ] Complete all remaining applicable feature rows and their required evidence.

@@ -6,7 +6,7 @@ Build a WPF download manager, Chrome extension, and native messaging host. Deriv
 
 ## Current source state
 
-- The public `main` baseline is `add4b3d7411861a430ba717c782386e099321d8b`. A workflow correction is being prepared locally on `main`.
+- The public `main` baseline is `3e2bed96b36dd91e82936b67b66aa8f82be4f9a8`.
 - Source implementations include the WPF queue and category paths, separate always-on-top start and progress windows, Brother Mode controls, Chrome MV3 capture, the native messaging host, queue persistence, segmented transfers, and bounded transient retries.
 - These source changes do not prove the required built user flows. The no-test/no-check direction remains in effect.
 
@@ -22,13 +22,14 @@ Build a WPF download manager, Chrome extension, and native messaging host. Deriv
 - `build.bat /s` completed locally with exit code `0` on source `dc2f8ec1b488dbba6e3100173bbcb62096ca9a01`. The WPF application and native host were published; no runtime flow was exercised.
 - Run `48493415709` on source `4280b491a979ca44ab85d78c25cf3abfb2616702` reached Squirrel packaging and failed with exit code `-1`. Diagnostic collection and upload succeeded. Normal release publication was skipped.
 - `build-installer.bat /s /no-publish` completed with exit code `0` on `fecbbdae352213b40f38ea4ff37ea4c4efe4614d`. It created package version `1.0.219050381`, `Setup.exe`, and `RELEASES`; the public release tag was `1.0.20261210.26381087`. Publication was skipped as requested by the command.
-- Runs `48495232868` and `48496101925` built the Squirrel package, then failed in `Publish normal release`. The workflow queried `started_at`, which is absent from the run response; the readback confirmed the correct field is `run_started_at`. Neither run created a release. The local correction now requests `gh api --jq .run_started_at` and checks that the value is present before parsing; a new remote run is pending.
+- Runs `48495232868` and `48496101925` built the Squirrel package, then failed in `Publish normal release` because the workflow queried the absent `started_at` field. Run `48496642204` succeeded after the workflow switched to `run_started_at`.
+- Normal release `v1.0.20.1` was published from source `3e2bed96b36dd91e82936b67b66aa8f82be4f9a8`. Readback confirmed the release is neither draft nor prerelease and contains `Setup.exe` (93,350,400 bytes), `RELEASES` (86 bytes), and `DownloadManager-1.0.20-full.nupkg` (92,939,613 bytes).
 - Restore reported three SharpCompress advisories and one DeltaCompressionDotNet framework compatibility warning. They remain unresolved.
-- No normal release or installed package is available.
+- No matching local installation was present, so no installation update was performed. The released package is available; installation lifecycle behavior remains unverified.
 
 ## Public content and remaining work
 
 - The current tracked files were sanitized through the approved public exporter; the current-file scan found no findings. GitHub issues, comments, Discussions, and releases had no additional findings.
 - One earlier public commit message remains in history. No history rewrite was performed. The public wiki feature is enabled, but its wiki repository has not been created.
-- Complete the Squirrel package build, then continue the required WPF and Chrome runtime flows, ported JDownloader capabilities, all applicable cross-surface features, hosted documentation, portable documentation companion, PDF, wiki, evidence, and normal release.
+- Continue the required WPF and Chrome runtime flows, ported JDownloader capabilities, all applicable cross-surface features, hosted documentation, portable documentation companion, PDF, wiki, evidence, and installation lifecycle.
 - No tests, browser flows, runtime dialogs, installation, or documentation deployment were verified for this handoff.
