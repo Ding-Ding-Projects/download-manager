@@ -50,6 +50,10 @@ public sealed class GrabbedLink : INotifyPropertyChanged
     public bool Visible { get => _visible; set => Set(ref _visible, value); }
     /// <summary>What the Packagizer decided for this link, or null when no rule matched.</summary>
     public PackagizerResult? Packagizer { get; set; }
+    /// <summary>A checksum that came with the link, such as from a Metalink, as "SHA-256:hex".</summary>
+    public string? ExpectedHash { get; set; }
+    /// <summary>Other addresses for the same file, tried when this one is offline.</summary>
+    public IReadOnlyList<Uri> Mirrors { get; set; } = [];
     public string? ContentType { get => _contentType; set => Set(ref _contentType, value); }
     /// <summary>The direct file address a site rule found; null when the link itself is the file.</summary>
     public Uri? DirectUri { get => _directUri; set => Set(ref _directUri, value); }

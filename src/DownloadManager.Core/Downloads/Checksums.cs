@@ -15,10 +15,14 @@ public static class ChecksumVerifier
     private static readonly Regex BsdLine = new(@"^(?<alg>MD5|SHA1|SHA256)\s*\((?<name>.+)\)\s*=\s*(?<hash>[0-9a-fA-F]+)$", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
     private static readonly Regex SfvLine = new(@"^(?<name>.+?)\s+(?<hash>[0-9a-fA-F]{8})$", RegexOptions.CultureInvariant);
 
-    /// <summary>Returns null when no checksum file mentions this file.</summary>
-    public static async Task<ChecksumResult?> VerifyAsync(string path, CancellationToken token)
+    /// <summary>
+    /// Returns null when nothing gives a checksum for this file. A hash that came with the link, such as from a
+    /// Metalink, as "SHA-256:hex", "SHA-1:hex" or "MD5:hex", is used before checksum files beside the file.
+    /// </summary>
+    public static async Task<ChecksumResult?> VerifyAsync(string path, CancellationToken token, string? linkHash = null)
     {
-        if (FindExpected(path) is not { } expected) return null;
+        var fromLink = ParseLinkHash(linkHash);
+        if ((fromLink ?? FindExpected(path)) is not { } expected) return null;
         string actual;
         await using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 1 << 20, FileOptions.Asynchronous | FileOptions.SequentialScan))
         {
@@ -34,6 +38,17 @@ public static class ChecksumVerifier
         return new ChecksumResult(matches, expected.Algorithm, expected.Source, matches
             ? $"{expected.Algorithm} matches {expected.Source}"
             : $"{expected.Algorithm} does not match {expected.Source}. The file may be damaged; download it again.");
+    }
+
+    private static (string Algorithm, string Hash, string Source)? ParseLinkHash(string? linkHash)
+    {
+        if (string.IsNullOrWhiteSpace(linkHash)) return null;
+        var colon = linkHash.IndexOf(':');
+        if (colon <= 0) return null;
+        var algorithm = linkHash[..colon].Trim().ToUpperInvariant();
+        var hash = linkHash[(colon + 1)..].Trim();
+        if (algorithm is not ("SHA-256" or "SHA-1" or "MD5") || hash.Length < 32 || !hash.All(Uri.IsHexDigit)) return null;
+        return (algorithm, hash, "the link's checksum");
     }
 
     private static (string Algorithm, string Hash, string Source)? FindExpected(string path)

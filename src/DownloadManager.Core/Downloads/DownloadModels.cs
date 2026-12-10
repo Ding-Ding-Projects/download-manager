@@ -51,7 +51,8 @@ public sealed record DownloadRequest(
     DateTimeOffset? NotBefore = null,
     string? MachineId = null,
     string? PackageName = null,
-    DownloadPriority? Priority = null);
+    DownloadPriority? Priority = null,
+    string? ExpectedHash = null);
 
 public sealed class DownloadItem : INotifyPropertyChanged
 {

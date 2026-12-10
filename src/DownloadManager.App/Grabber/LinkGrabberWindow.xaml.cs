@@ -219,6 +219,39 @@ public partial class LinkGrabberWindow : Window
         MakeLinkFileRequested?.Invoke(jobs);
     }
 
+    /// <summary>Adds every file in a Metalink as one link with its name, size, checksum and mirrors, in one package.</summary>
+    public int AddMetalink(string content, string source)
+    {
+        IReadOnlyList<MetalinkFile> files;
+        try
+        {
+            files = MetalinkReader.Read(content);
+        }
+        catch (System.Xml.XmlException exception)
+        {
+            FoundText.Text = $"{source} is not a valid Metalink: {exception.Message}";
+            return 0;
+        }
+        var package = Path.GetFileNameWithoutExtension(source);
+        var count = 0;
+        foreach (var file in files)
+        {
+            foreach (var link in AddLinks(file.Mirrors[0].AbsoluteUri, package, null, bypassFilters: false))
+            {
+                link.FileName = file.Name;
+                if (file.Size is { } size) link.Size = size;
+                link.ExpectedHash = file.ExpectedHash;
+                link.Mirrors = file.Mirrors.Skip(1).ToArray();
+                count++;
+            }
+        }
+        var hashed = files.Count(file => file.ExpectedHash is not null);
+        FoundText.Text = files.Count == 0
+            ? $"{source} lists no files with a usable address."
+            : $"{source} · {count} file{(count == 1 ? "" : "s")} into package {package}" + (hashed > 0 ? $" · {hashed} with checksums" : string.Empty);
+        return count;
+    }
+
     /// <summary>Raised when a crawljob brings archive passwords, so they join the extraction password list.</summary>
     public event Action<IReadOnlyList<string>>? PasswordsFound;
 
@@ -250,7 +283,7 @@ public partial class LinkGrabberWindow : Window
         var dialog = new Microsoft.Win32.OpenFileDialog
         {
             Title = "Load a link file",
-            Filter = "Link files (*.crawljob;*.txt;*.html;*.htm;*.url)|*.crawljob;*.txt;*.html;*.htm;*.url|All files (*.*)|*.*",
+            Filter = "Link files (*.crawljob;*.metalink;*.meta4;*.txt;*.html;*.htm;*.url)|*.crawljob;*.metalink;*.meta4;*.txt;*.html;*.htm;*.url|All files (*.*)|*.*",
             Multiselect = true
         };
         if (dialog.ShowDialog(this) != true) return;
@@ -269,6 +302,11 @@ public partial class LinkGrabberWindow : Window
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
             FoundText.Text = $"{Path.GetFileName(path)} could not be read: {exception.Message}";
+            return;
+        }
+        if (path.EndsWith(".metalink", StringComparison.OrdinalIgnoreCase) || path.EndsWith(".meta4", StringComparison.OrdinalIgnoreCase))
+        {
+            AddMetalink(content, Path.GetFileName(path));
             return;
         }
         if (path.EndsWith(".crawljob", StringComparison.OrdinalIgnoreCase))
@@ -300,7 +338,7 @@ public partial class LinkGrabberWindow : Window
         // A link resolved by a site rule downloads from its direct address and keeps the share page as referrer.
         return new DownloadRequest(link.DownloadUri, name, Path.Combine(folder, name), link.Category,
             link.DirectUri is null ? null : link.Source.AbsoluteUri, link.Size, null, machineId,
-            string.IsNullOrWhiteSpace(packageName) ? null : packageName, link.Packagizer?.Priority);
+            string.IsNullOrWhiteSpace(packageName) ? null : packageName, link.Packagizer?.Priority, link.ExpectedHash);
     }
 
     private void RefreshMachines()
@@ -329,7 +367,22 @@ public partial class LinkGrabberWindow : Window
         try
         {
             await _checkGate.WaitAsync(_closing.Token);
-            try { await ResolveAndCheckAsync(link, _closing.Token); }
+            try
+            {
+                var lockedName = link.ExpectedHash is not null || link.Mirrors.Count > 0 ? link.FileName : null;
+                await ResolveAndCheckAsync(link, _closing.Token);
+                // A Metalink mirror list: when one address is offline, check the next one.
+                foreach (var mirror in link.Mirrors)
+                {
+                    if (link.Status != LinkStatus.Offline || _closing.IsCancellationRequested) break;
+                    link.DirectUri = mirror;
+                    link.Status = LinkStatus.Checking;
+                    await LinkCrawler.CheckAsync(link, _closing.Token);
+                    if (link.Status != LinkStatus.Offline) link.StatusDetail = $"Using mirror {mirror.Host}";
+                }
+                // A name given by a Metalink wins over the one a server suggests.
+                if (lockedName is not null) link.FileName = lockedName;
+            }
             finally { _checkGate.Release(); }
         }
         catch (OperationCanceledException)

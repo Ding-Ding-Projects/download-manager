@@ -59,6 +59,8 @@ Resolved rows carry a chip with the rule's name. The download uses the direct ad
 
 **Make link file** opens the current packages in the [link file studio](link-file-studio.md), to save them as a crawljob, link list, web page or shortcut.
 
+**Metalink** files (`.metalink`, Metalink 3, and `.meta4`, Metalink 4 / RFC 5854) load one link per listed file into a package named after the Metalink. Each link keeps the Metalink's file name and size, and its mirrors in priority order: when the first address is offline, the next mirror is checked. The strongest listed hash (SHA-256, then SHA-1, then MD5) is checked when the download finishes, before any checksum file beside it; a mismatch marks the download failed. Piece hashes, signatures and BitTorrent or Metalink-over-HTTP mirrors are not used.
+
 **Load link file** opens `.crawljob`, text, HTML and Internet shortcut (`.url`) files, several at once. Text, HTML and shortcut files add every link they contain.
 
 `.crawljob` files follow JDownloader's Folder Watch format, in either form:

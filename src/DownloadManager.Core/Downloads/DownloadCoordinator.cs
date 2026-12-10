@@ -263,7 +263,7 @@ public sealed class DownloadCoordinator : IDisposable
                 {
                     await TransferAttemptAsync(item, control, temporaryPath).ConfigureAwait(false);
                     item.RetryStatus = "Checking the file";
-                    var checksum = await ChecksumVerifier.VerifyAsync(item.Destination, control.Token).ConfigureAwait(false);
+                    var checksum = await ChecksumVerifier.VerifyAsync(item.Destination, control.Token, item.Request.ExpectedHash).ConfigureAwait(false);
                     item.Verification = checksum?.Message;
                     if (checksum is { Matches: false })
                     {

@@ -114,7 +114,7 @@
                                   Margin="0,0,0,10" ToolTip="Collect links whenever you copy text that contains them"/>
                         <CheckBox x:Name="DeepCrawlSwitch" Content="Deep crawl pages" IsChecked="True" Margin="0,0,0,12"
                                   ToolTip="Pages that are not files are searched for links to files"/>
-                        <Button Click="LoadFile_Click" Margin="0,0,0,8" HorizontalAlignment="Stretch" ToolTip="Load .crawljob, text, HTML or Internet shortcut files">
+                        <Button Click="LoadFile_Click" Margin="0,0,0,8" HorizontalAlignment="Stretch" ToolTip="Load .crawljob, Metalink, text, HTML or Internet shortcut files">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE8E5;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0"/>
                                 <TextBlock Text="Load link file"/>
