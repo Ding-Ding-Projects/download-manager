@@ -17,7 +17,8 @@ public sealed record DownloadLimits
 internal sealed class ResizableGate
 {
     private readonly object _sync = new();
-    private readonly Queue<TaskCompletionSource> _waiting = new();
+    private readonly List<(int Priority, long Order, TaskCompletionSource Waiter)> _waiting = [];
+    private long _order;
     private int _limit;
     private int _running;
 
@@ -32,7 +33,8 @@ internal sealed class ResizableGate
         }
     }
 
-    public async Task WaitAsync(CancellationToken token)
+    /// <summary>Waits for a slot; a lower priority number is served first, then first come first served.</summary>
+    public async Task WaitAsync(CancellationToken token, int priority = 2)
     {
         TaskCompletionSource waiter;
         lock (_sync)
@@ -43,7 +45,7 @@ internal sealed class ResizableGate
                 return;
             }
             waiter = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-            _waiting.Enqueue(waiter);
+            _waiting.Add((priority, _order++, waiter));
         }
         using (token.Register(() => waiter.TrySetCanceled(token)))
         {
@@ -76,7 +78,13 @@ internal sealed class ResizableGate
     {
         while (_running < _limit && _waiting.Count > 0)
         {
-            var next = _waiting.Dequeue();
+            var best = 0;
+            for (var index = 1; index < _waiting.Count; index++)
+                if (_waiting[index].Priority < _waiting[best].Priority ||
+                    (_waiting[index].Priority == _waiting[best].Priority && _waiting[index].Order < _waiting[best].Order))
+                    best = index;
+            var next = _waiting[best].Waiter;
+            _waiting.RemoveAt(best);
             if (next.TrySetResult()) _running++;
         }
     }

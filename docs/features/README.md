@@ -9,6 +9,7 @@ This directory organizes the product around user tasks. The current documents de
 - [LinkGrabber](downloads/link-grabber.md)
 - [Download machines](downloads/download-machines.md)
 - [Download settings and extraction](downloads/download-settings.md)
+- [Queue control, checksums and scheduler](downloads/queue-control.md)
 
 ## Interface
 

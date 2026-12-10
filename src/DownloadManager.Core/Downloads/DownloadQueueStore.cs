@@ -70,7 +70,7 @@ internal sealed class DownloadQueueStore
         return new QueueRow(item.Id, item.Source.AbsoluteUri, item.FileName, item.Destination, item.Category,
             item.Request.Referrer, item.Request.ExpectedBytes, item.Request.NotBefore, item.CreatedAt, state,
             Math.Max(0, received), item.TotalBytes, state == DownloadState.Failed ? "The previous transfer failed. Review the destination and retry." : null,
-            item.Request.MachineId);
+            item.Request.MachineId, item.Priority);
     }
 
     private static DownloadItem ToItem(QueueRow row)
@@ -83,11 +83,13 @@ internal sealed class DownloadQueueStore
             throw new InvalidDataException("A saved queue item contains invalid values.");
         var request = new DownloadRequest(source, row.FileName, row.Destination, row.Category, row.Referrer,
             row.ExpectedBytes, row.NotBefore, row.MachineId);
-        return new DownloadItem(request, row.Id, row.CreatedAt, row.State, row.ReceivedBytes, row.TotalBytes, row.Error);
+        var item = new DownloadItem(request, row.Id, row.CreatedAt, row.State, row.ReceivedBytes, row.TotalBytes, row.Error);
+        if (row.Priority is { } priority && Enum.IsDefined(priority)) item.Priority = priority;
+        return item;
     }
 
     private sealed record QueueDocument(int Version, QueueRow[]? Items);
     private sealed record QueueRow(Guid Id, string Source, string FileName, string Destination, DownloadCategory Category,
         string? Referrer, long? ExpectedBytes, DateTimeOffset? NotBefore, DateTimeOffset CreatedAt,
-        DownloadState State, long ReceivedBytes, long? TotalBytes, string? Error, string? MachineId = null);
+        DownloadState State, long ReceivedBytes, long? TotalBytes, string? Error, string? MachineId = null, DownloadPriority? Priority = null);
 }

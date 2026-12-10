@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Download progress — checksum</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1018}
+.dm{position:relative;overflow:hidden;font-family:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;font-size:13px;line-height:1.4;box-sizing:border-box}
+.dm *{box-sizing:border-box}
+.dm button,.dm input{font-family:inherit}
+.dm button{cursor:pointer}
+.dm button:focus-visible,.dm [tabindex]:focus-visible{outline:2px solid #2DD4BF;outline-offset:2px}
+.dm .fld:focus-within{box-shadow:0 0 0 3px rgba(45,212,191,0.35)}
+.dm input::placeholder{color:currentColor;opacity:0.66}
+.dm .ttl{font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;letter-spacing:-0.01em}
+.dm .ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dm .i{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dm .b{padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap}
+.dm .lb{font-size:11px;font-weight:600;letter-spacing:0.06em}
+.dm .kb{font-size:11px;line-height:16px;padding:1px 6px;border-radius:6px;white-space:nowrap}
+.dm .in{flex:1;min-width:0;height:100%;border:0;background:transparent;font-size:13px;outline:none}
+.dm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dm .aur{position:absolute;border-radius:50%;filter:blur(56px);pointer-events:none}
+.dm .a1{animation:dmA 26s ease-in-out infinite alternate}
+.dm .a2{animation:dmB 30s ease-in-out infinite alternate}
+.dm .a3{animation:dmC 19s ease-in-out infinite alternate}
+@keyframes dmA{to{transform:translate(150px,90px) scale(1.12)}}
+@keyframes dmB{to{transform:translate(-170px,-70px) scale(0.9)}}
+@keyframes dmC{to{transform:translate(-90px,120px) scale(1.2)}}
+.dm .sheen{position:relative;overflow:hidden}
+.dm .sheen::after{content:"";position:absolute;inset:0;transform:translateX(-110%);background:linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent);animation:dmSheen 1.9s cubic-bezier(.45,0,.1,1) infinite}
+@keyframes dmSheen{to{transform:translateX(110%)}}
+.dm .pulse{animation:dmPulse 1.6s ease-in-out infinite}
+@keyframes dmPulse{50%{opacity:0.35;transform:scale(0.8)}}
+.dm .rise{animation:dmRise 0.8s cubic-bezier(.25,.8,.25,1) both}
+@keyframes dmRise{from{opacity:0;transform:translateY(10px)}}
+.dm .wc:hover{background:rgba(127,127,127,0.16)!important}
+.dm .wx:hover{background:#C42B1C!important;color:#FFFFFF!important}
+.dm .hv{transition:filter .15s,background-color .2s,color .2s}
+.dm .hv:hover{filter:brightness(1.1)}
+.mo-off *,.mo-off *::before,.mo-off *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.dm *,.dm *::before,.dm *::after{animation:none!important;transition:none!important}}
+.dm .shake{animation:dmShake 5s cubic-bezier(.36,.07,.19,.97) infinite}
+@keyframes dmShake{0%{transform:translateX(0)}2%{transform:translateX(-8px)}4%{transform:translateX(7px)}6%{transform:translateX(-5px)}8%{transform:translateX(3px)}10%,100%{transform:translateX(0)}}
+.dm .chg{transform-origin:left center;animation:dmChg 4s cubic-bezier(.45,0,.1,1) infinite}
+@keyframes dmChg{0%{transform:scaleX(0.55)}85%,100%{transform:scaleX(1)}}
+.dm .coral{animation:dmCoral 5s ease-out infinite}
+@keyframes dmCoral{0%,4%{box-shadow:0 0 0 0 rgba(251,113,133,0.6)}22%,100%{box-shadow:0 0 0 12px rgba(251,113,133,0)}}
+.dm .burst{animation:dmBurst 5s cubic-bezier(.25,.8,.25,1) infinite;opacity:0}
+@keyframes dmBurst{0%,14%{transform:scale(0.8);opacity:0.9}40%,100%{transform:scale(1.9);opacity:0}}
+.dm .draw{animation:dmDraw 5s cubic-bezier(.45,0,.1,1) infinite}
+@keyframes dmDraw{0%{stroke-dashoffset:126}18%,100%{stroke-dashoffset:0}}
+.dm .draw2{animation:dmDraw2 5s cubic-bezier(.45,0,.1,1) infinite}
+@keyframes dmDraw2{0%,14%{stroke-dashoffset:30}26%,100%{stroke-dashoffset:0}}
+.dm .chk{transform-origin:left center;animation:dmChk 6s cubic-bezier(.45,0,.1,1) infinite}
+@keyframes dmChk{0%{transform:scaleX(0)}40%,100%{transform:scaleX(1)}}
+.dm .okpop{animation:dmOk 6s cubic-bezier(.25,.8,.25,1) infinite}
+@keyframes dmOk{0%,40%{opacity:0;transform:scale(0.9)}48%,100%{opacity:1;transform:none}}
+</style>
+</helmet>
+<div class="{{t.mo}}" style="width:660px;height:600px;background:{{t.ground}};color:{{t.text}}">
+<div class="aur a1" style="width:330px;height:330px;left:-79px;top:-180px;background:{{t.b1g}}"></div><div class="aur a2" style="width:297px;height:297px;left:396px;top:210px;background:{{t.b2g}}"></div><div class="aur a3" style="width:230px;height:230px;left:198px;top:330px;background:{{t.b3g}}"></div>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column"><div style="height:40px;flex:none;display:flex;align-items:center;gap:10px;padding-left:16px;border-bottom:1px solid {{t.line}};background:{{t.glass}};position:relative"><span aria-hidden="true" style="width:24px;height:24px;border-radius:8px;background:{{t.accent}};color:#06121A;display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="14" height="14" viewBox="0 0 24 24" stroke-width="2.25" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></span><span style="font-size:13px;font-weight:600;white-space:nowrap">Download progress</span><div style="flex:1"></div><button class="wc wx" aria-label="Close" style="width:46px;height:100%;border:0;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div style="flex:1;min-height:0;padding:20px 24px 24px;display:flex;flex-direction:column;gap:16px"><div style="display:flex;align-items:center;gap:12px"><div style="flex:1"><div class="ttl" style="font-size:22px;font-weight:700">Transfer details</div><div role="status" style="display:flex;align-items:center;gap:8px;font-size:13px;color:{{t.muted}};margin-top:4px"><span style="{{dot}}"></span>{{stateText}}</div></div><span style="padding:6px 12px;border-radius:12px;background:{{t.accentSoft}};color:{{t.accentInk}};font-weight:600">{{cat}}</span></div><div style="flex:1;min-height:0;background:{{t.glass}};border:1px solid {{t.border}};backdrop-filter:blur(24px) saturate(140%);border-radius:20px;padding:{{t.pad}};display:flex;flex-direction:column;gap:14px"><div style="display:flex;gap:12px;align-items:center"><span aria-hidden="true" style="width:44px;height:44px;flex:none;border-radius:12px;background:{{t.glass2}};border:1px solid {{t.border}};color:{{t.muted}};font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">{{ext}}</span><div style="min-width:0"><div class="ell" style="font-size:17px;font-weight:600">{{file}}</div><div class="ell" style="font-size:12px;color:{{t.muted}}">{{dest}}</div></div></div><div><div style="height:10px;border-radius:5px;background:{{t.glass3}};overflow:hidden"><div style="height:100%;width:100%;border-radius:5px;background:{{t.success}}"></div></div><div style="display:flex;justify-content:space-between;margin-top:8px;font-size:13px"><span style="color:{{t.muted}}">{{bytes}}</span><span style="font-weight:600">100%</span></div></div><div style="padding:12px 14px;border-radius:14px;background:{{t.glass}};border:1px solid {{t.border}};display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center;gap:10px"><span class="lb" style="color:{{t.muted}};flex:1">CHECKING THE FILE</span><span style="font-size:12px;color:{{t.muted}}">{{algo}}</span></div><sc-if value="{{hasSum}}" hint-placeholder-val="{{ true }}"><div style="height:6px;border-radius:3px;background:{{t.glass3}};overflow:hidden"><div class="chk sheen" style="height:100%;width:100%;border-radius:3px;background:#38BDF8"></div></div></sc-if><sc-if value="{{isOk}}" hint-placeholder-val="{{ true }}"><div class="okpop" style="display:flex;align-items:center;gap:10px"><span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:10px;font-weight:600;background:{{t.successSoft}};color:{{t.success}}"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>SHA-256 matches lecture-07.sha256</span></div><div class="ell" style="font-family:Consolas,monospace;font-size:11px;color:{{t.muted}}">9f2c41e0b7a3…e81d4c07 · checked in 1.8 s</div></sc-if><sc-if value="{{isBad}}" hint-placeholder-val="{{ false }}"><div role="alert" class="shake coral" style="display:flex;gap:10px;padding:12px;border-radius:12px;background:{{t.dangerSoft}};border:1px solid rgba(251,113,133,0.4)"><span style="display:inline-flex;flex:none;color:{{t.danger}}"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></span><div style="flex:1;min-width:0"><div style="font-weight:600;color:{{t.danger}}">CRC32 does not match release.sfv</div><div style="font-family:Consolas,monospace;font-size:12px;margin-top:4px">Expected 7A3F09C2 · got 51D0E8B4</div><div style="font-size:12px;margin-top:2px">The file is damaged. It was kept so you can compare.</div></div></div></sc-if><sc-if value="{{isNone}}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:{{t.muted}}">No .sfv, .md5 or .sha256 file came with this download, so nothing to check against.</div></sc-if></div></div><div style="display:flex;align-items:center;gap:8px"><span style="flex:1;font-size:12px;color:{{t.muted}}">Checks run when a matching checksum file is in the package.</span><sc-if value="{{isBad}}" hint-placeholder-val="{{ false }}"><button class="hv b" style="height:{{t.ctl}};padding:0 16px;border:1px solid transparent;background:{{t.accent}};color:#06121A"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg>Download again</button></sc-if><sc-if value="{{isOk}}" hint-placeholder-val="{{ true }}"><button class="hv b" style="height:{{t.ctl}};padding:0 16px;border:1px solid transparent;background:{{t.accent}};color:#06121A"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>Open file</button></sc-if><button class="hv b" style="height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}}">Close</button></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#38BDF8","#F59E0B","#FB7185"]},"motion":{"editor":"boolean","default":true},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"density":{"editor":"enum","options":["comfortable","compact"],"default":"comfortable"},"stage":{"editor":"enum","options":["verified","mismatch","none"],"default":"verified"},"$preview":{"width":660,"height":600}}'>
+class Component extends DCLogic {
+  base() {
+    const p = this.props || {}, s = this.state || {};
+    const accent = s.accent ?? p.accent ?? '#2DD4BF';
+    const theme = s.theme ?? p.theme ?? 'dark';
+    const motion = s.motion ?? p.motion ?? true;
+    const density = s.density ?? p.density ?? 'comfortable';
+    const dark = theme !== 'light', compact = density === 'compact';
+    const h = String(accent).replace('#', '');
+    const r = parseInt(h.slice(0, 2), 16) || 0, g = parseInt(h.slice(2, 4), 16) || 0, b = parseInt(h.slice(4, 6), 16) || 0;
+    const hx = (k) => '#' + [r, g, b].map(v => Math.round(v * k).toString(16).padStart(2, '0')).join('');
+    const rgba = (a) => 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+    const t = dark ? {ground:'#0B1018',glass:'rgba(255,255,255,0.06)',glass2:'rgba(255,255,255,0.09)',glass3:'rgba(255,255,255,0.14)',border:'rgba(255,255,255,0.12)',line:'rgba(255,255,255,0.08)',text:'#EEF3F8',muted:'#9AA8B8',field:'rgba(4,8,14,0.38)',scrim:'rgba(5,8,13,0.6)',solid:'#141C27',success:'#4ADE80',warning:'#F59E0B',danger:'#FB7185',warnSoft:'rgba(245,158,11,0.14)',dangerSoft:'rgba(251,113,133,0.14)',successSoft:'rgba(74,222,128,0.14)',b1:'rgba(20,184,166,0.42)',b2:'rgba(56,189,248,0.30)',b3:'rgba(245,158,11,0.20)',shadow:'0 30px 70px rgba(0,0,0,0.5)'}
+      : {ground:'#EEF2F6',glass:'rgba(255,255,255,0.7)',glass2:'rgba(255,255,255,0.88)',glass3:'rgba(15,23,42,0.08)',border:'rgba(15,23,42,0.08)',line:'rgba(15,23,42,0.08)',text:'#0F172A',muted:'#475569',field:'rgba(255,255,255,0.92)',scrim:'rgba(226,232,240,0.6)',solid:'#FFFFFF',success:'#15803D',warning:'#B45309',danger:'#BE123C',warnSoft:'rgba(245,158,11,0.16)',dangerSoft:'rgba(251,113,133,0.16)',successSoft:'rgba(74,222,128,0.2)',b1:'rgba(20,184,166,0.26)',b2:'rgba(56,189,248,0.22)',b3:'rgba(245,158,11,0.16)',shadow:'0 30px 70px rgba(15,23,42,0.18)'};
+    t.accent = accent; t.accentInk = dark ? accent : hx(0.5); t.accentSoft = rgba(dark ? 0.16 : 0.14); t.accentLine = rgba(0.5); t.accentGlow = rgba(0.35);
+    t.mo = motion ? 'dm' : 'dm mo-off'; t.dark = dark; t.compact = compact;
+    t.ctl = compact ? '32px' : '36px'; t.rowH = compact ? '48px' : '62px'; t.pad = compact ? '14px' : '20px'; t.gap = compact ? '10px' : '16px';
+    t.b1g = 'radial-gradient(circle,' + t.b1 + ' 0%,rgba(20,184,166,0) 68%)';
+    t.b2g = 'radial-gradient(circle,' + t.b2 + ' 0%,rgba(56,189,248,0) 68%)';
+    t.b3g = 'radial-gradient(circle,' + t.b3 + ' 0%,rgba(245,158,11,0) 68%)';
+    return t;
+  }
+  renderVals() {
+    const t = this.base(); const p = this.props || {}, s = this.state || {};
+    const st = s.stage ?? p.stage ?? 'verified';
+    const bad = st === 'mismatch';
+    return {t, accent:t.accent, isOk:st === 'verified', isBad:bad, isNone:st === 'none', hasSum:st !== 'none',
+      file:bad ? 'release.zip' : 'lecture-07.mp4', ext:bad ? 'ZIP' : 'MP4', cat:bad ? 'Archives' : 'Video',
+      dest:bad ? 'D:\\Downloads\\Archives\\release.zip' : 'D:\\Downloads\\Video\\lecture-07.mp4', bytes:bad ? '1.2 GB of 1.2 GB' : '412 MB of 412 MB',
+      algo:{verified:'SHA-256', mismatch:'CRC32', none:'No checksum file'}[st],
+      stateText:{verified:'Download complete · verified', mismatch:'Download complete · checksum does not match', none:'Download complete · not checked'}[st],
+      dot:'width:8px;height:8px;border-radius:50%;background:' + (bad ? t.danger : (st === 'none' ? t.muted : t.success)), openPalette:() => {}};
+  }
+}
+</script>
+</body>
+</html>

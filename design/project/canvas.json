@@ -2,7 +2,7 @@
  "v": 3,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-10T11:45:45Z"
+  "at": "2026-12-10T11:53:01Z"
  },
  "title": "Download Manager redesign",
  "launch": {
@@ -45,6 +45,10 @@
   {
    "id": "parity",
    "name": "JDownloader parity"
+  },
+  {
+   "id": "queue",
+   "name": "Queue control"
   },
   {
    "id": "site",
@@ -367,6 +371,42 @@
    "page": "parity",
    "is_interactive": true
   },
+  "QueueControl.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1260,
+   "h": 780,
+   "title": "Queue — queue control",
+   "page": "queue",
+   "is_interactive": true
+  },
+  "FileExists.dc.html": {
+   "x": 1680,
+   "y": 0,
+   "w": 680,
+   "h": 560,
+   "title": "This file already exists",
+   "page": "queue",
+   "is_interactive": true
+  },
+  "Checksums.dc.html": {
+   "x": 2780,
+   "y": 0,
+   "w": 660,
+   "h": 600,
+   "title": "Transfer window — checksum",
+   "page": "queue",
+   "is_interactive": true
+  },
+  "Scheduler.dc.html": {
+   "x": 3860,
+   "y": 0,
+   "w": 760,
+   "h": 760,
+   "title": "Settings — Scheduler",
+   "page": "queue",
+   "is_interactive": true
+  },
   "SiteHome.dc.html": {
    "x": 0,
    "y": 0,
@@ -449,6 +489,10 @@
   "FolderWatch.dc.html",
   "GrabberLoadFile.dc.html",
   "FilterRules.dc.html",
+  "QueueControl.dc.html",
+  "FileExists.dc.html",
+  "Checksums.dc.html",
+  "Scheduler.dc.html",
   "SiteHome.dc.html",
   "SiteGuide.dc.html",
   "SiteFeatures.dc.html",
@@ -700,7 +744,7 @@
    "x": 1300,
    "y": 0,
    "w": 300,
-   "text": "Add links panel: paste box with prose and 7 URLs, Watch clipboard, Paste from clipboard, Find links. Found links fill a list box: \"7 links found · 6 new\", search with .*, rows with checkbox, host and path, suggested file name, and an already in list tag; Select all, Select none, Add checked links. Try editing the text, ticking, search. Tweaks: accent, motion, theme, density. Built (LinkCrawler.cs): link extraction, package names, online check via DirectHTTP, Anotepad and Paste2Org. Also in source: deep crawl and site rules for six hosts. Not built: container files and folder links. Design only; Windows runtime unverified.",
+   "text": "Add links panel: paste box with prose and 7 URLs, Watch clipboard, Paste from clipboard, Find links. Found links fill a list box: \"7 links found · 6 new\", search with .*, rows with checkbox, host and path, suggested file name, and an already in list tag; Select all, Select none, Add checked links. Try editing the text, ticking, search. Tweaks: accent, motion, theme, density. Built (LinkCrawler.cs): link extraction, package names, online check via DirectHTTP, Anotepad and Paste2Org. Not built: deep decrypt of container or folder links; host plugins beyond those three. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "grabber"
   },
@@ -708,7 +752,7 @@
    "x": 2980,
    "y": 0,
    "w": 300,
-   "text": "LinkGrabber list: search with .*, packages (checkbox, editable name, count, size, destination with Browse, chevron) and file rows (checkbox, name, host, size, status pill, category). Bottom bar: 12 selected · 4.3 GB, Remove offline, Clear list, Download with (machine select) and Start selected now; prestart is always on; a dim line says 2 links hidden by filters · Show (in source). photos-2026-12 is Prestarted and its late part 3 flies to the queue. Try stage, itemCount (packages 1-7), the machine select, ticking, collapsing, search. Tweaks: accent, motion, theme, density. Built (LinkCrawler.cs): link extraction, package names, online check via DirectHTTP, Anotepad and Paste2Org. Also in source: deep crawl and site rules for six hosts. Not built: container files and folder links. Design only; Windows runtime unverified.",
+   "text": "LinkGrabber list: search with .*, packages (checkbox, editable name, count, size, destination with Browse, chevron) and file rows (checkbox, name, host, size, status pill, category). Bottom bar: 12 selected · 4.3 GB, Remove offline, Clear list, Download with (machine select) and Start selected now; prestart is always on; a dim line says 2 links hidden by filters · Show (design only). photos-2026-12 is Prestarted and its late part 3 flies to the queue. Try stage, itemCount (packages 1-7), the machine select, ticking, collapsing, search. Tweaks: accent, motion, theme, density. Built (LinkCrawler.cs): link extraction, package names, online check via DirectHTTP, Anotepad and Paste2Org. Not built: deep decrypt of container or folder links; host plugins beyond those three. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "grabber"
   },
@@ -716,7 +760,7 @@
    "x": 4660,
    "y": 0,
    "w": 300,
-   "text": "Online check: rows flip from Checking… to Online one after another under a \"Checking 5 of 12\" progress line; Start selected now works mid-check, and the Prestarted photos package takes its late part 3. Motion off shows the checked result. Tweaks: accent, motion, theme, density. Stands for LinkCrawler.CheckAsync (size and status per link, status detail as a tooltip). Built (LinkCrawler.cs): link extraction, package names, online check via DirectHTTP, Anotepad and Paste2Org. Also in source: deep crawl and site rules for six hosts. Not built: container files and folder links. Design only; Windows runtime unverified.",
+   "text": "Online check: rows flip from Checking… to Online one after another under a \"Checking 5 of 12\" progress line; Start selected now works mid-check, and the Prestarted photos package takes its late part 3. Motion off shows the checked result. Tweaks: accent, motion, theme, density. Stands for LinkCrawler.CheckAsync (size and status per link, status detail as a tooltip). Built (LinkCrawler.cs): link extraction, package names, online check via DirectHTTP, Anotepad and Paste2Org. Not built: deep decrypt of container or folder links; host plugins beyond those three. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "grabber"
   },
@@ -748,7 +792,7 @@
    "x": 1300,
    "y": 0,
    "w": 300,
-   "text": "Deep crawl: the Add links card holds a page URL with the Deep crawl pages switch (pages that are not files are searched for links to files). A crawler job row reads Looking for files on example.org/downloads · 14 found with progress; found files rise into a package, and Site rules chips mark Dropbox, Google Drive, OneDrive, Pixeldrain, GitHub release and MediaFire links. Try stage crawling/done, itemCount (1-9), Stop, the switch, search. Tweaks: accent, motion, theme, density. In source: LinkCrawler.CrawlPageAsync and SiteRules; the crawler job row with Stop is design only. Design only; Windows runtime unverified.",
+   "text": "Deep crawl: the Add links card holds a page URL with the Deep crawl pages switch (pages that are not files are searched for links to files). A crawler job row reads Looking for files on example.org/downloads · 14 found with progress; found files rise into a package, and Site rules chips mark Dropbox, Google Drive, OneDrive, Pixeldrain, GitHub release and MediaFire links. Try stage crawling/done, itemCount (1-9), Stop, the switch, search. Tweaks: accent, motion, theme, density. Not built: deep crawl and site rules; LinkCrawler only extracts links from text. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "parity"
   },
@@ -764,7 +808,7 @@
    "x": 3560,
    "y": 0,
    "w": 300,
-   "text": "Package window for movie (3 RAR parts downloaded): Extracting movie.part1.rar · 62% with the password from the list, then Extracted 3 files to D:\\Downloads\\Video\\movie with Open folder, or a error panel when no saved password works. Try stage extracting/done/password. Tweaks: accent, motion, theme, density. Not built. Design only; Windows runtime unverified.",
+   "text": "Package window for movie (3 RAR parts downloaded): Extracting movie.part1.rar · 62% with the password from the list, then Extracted 3 files to D:\\Downloads\\Video\\movie with Open folder, or an error panel when no saved password works. Try stage extracting/done/password. Tweaks: accent, motion, theme, density. Not built. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "parity"
   },
@@ -772,7 +816,7 @@
    "x": 4740,
    "y": 0,
    "w": 300,
-   "text": "Downloads settings with search: steppers for Downloads at the same time (1-20, default 4), Chunks per file (1-20, default 4) and Per host downloads at the same time (0 = no limit), plus a Global speed limit switch with MiB/s. A live summary shows the most connections at once as a dot grid. Try the steppers, the switch, search. Tweaks: accent, motion, theme, density. In source: DownloadLimits; steppers are number boxes in the app. Design only; Windows runtime unverified.",
+   "text": "Downloads settings with search: steppers for Downloads at the same time (1-20, default 4), Chunks per file (1-20, default 4) and Per host downloads at the same time (0 = no limit), plus a Global speed limit switch with MiB/s. A live summary shows the most connections at once as a dot grid. Try the steppers, the switch, search. Tweaks: accent, motion, theme, density. Today chunks are fixed at 4 and none of these is a setting. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "parity"
   },
@@ -796,17 +840,57 @@
    "x": 3660,
    "y": 900,
    "w": 300,
-   "text": "LinkGrabber filters with search: rules with switch, name, If file name or address matches (regex with .* chip) or a size condition (under or over, number, unit), action Do not add or Add unchecked, matches today, remove; presets Skip .sfv/.nfo files, Skip sample videos, Skip under 1 MB; Add rule. A broken pattern turns the rule off with a error line (itemCount 5). GrabberList shows 2 links hidden by filters · Show. Tweaks: accent, motion, theme, density. Design only: no filters in the app. Design only; Windows runtime unverified.",
+   "text": "LinkGrabber filters with search: rules with switch, name, If file name or address matches (regex with .* chip) or a size condition (under or over, number, unit), action Do not add or Add unchecked, matches today, remove; presets Skip .sfv/.nfo files, Skip sample videos, Skip under 1 MB; Add rule. A broken pattern turns the rule off with an error line (itemCount 5). GrabberList shows 2 links hidden by filters · Show. Tweaks: accent, motion, theme, density. Design only: no filters in the app. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "parity"
   },
   "t_parity": {
    "x": 0,
    "y": -300,
-   "text": "JDownloader parity — JDownloader parity slice for the app: deep crawl of web pages with site rules, archive extraction with a password list, and download concurrency settings. All of these are in source now; each note names the parts that are design only.",
+   "text": "JDownloader parity — JDownloader parity slice for the app: deep crawl of web pages with site rules, archive extraction with a password list, and download concurrency settings. Today the source has none of these: chunks are fixed at 4 per file (SegmentedDownloadTransfer) and there is no crawler, extractor or concurrency setting. Folder watch, link files and LinkGrabber filters are not built either; the .crawljob format follows JDownloader folder watch. Every board here is a design proposal.",
    "kind": "title1",
    "maxW": 5040,
    "page": "parity"
+  },
+  "n_QueueControl": {
+   "x": 1300,
+   "y": 0,
+   "w": 300,
+   "text": "Main window with a queue toolbar: Start all, Pause all, Stop all, a Stop after current downloads chip and When all finish (Do nothing, Close the app, Sleep, Hibernate, Shut down). Rows carry priority pills; a context menu is open on lecture-07 with Move to top/up/down/bottom, Priority submenu, Open folder, Copy address, Remove. Try stage normal/countdown (Shut down in 0:42 · Cancel), clicking rows, the menu, the chip. Tweaks: accent, motion, theme, density. In source (docs/features/downloads/queue-control.md); Windows runtime unverified.",
+   "fill": "teal",
+   "page": "queue"
+  },
+  "n_FileExists": {
+   "x": 2400,
+   "y": 0,
+   "w": 300,
+   "text": "File-exists dialog for D:\\Downloads\\Video\\lecture-07.mp4 (existing 412 MB vs new 412 MB) with Overwrite, Keep both (lecture-07 (2).mp4), Skip and Do this for every file; below it the settings row If a file exists: Ask, Overwrite, Keep both, Skip. Board is 680x560 to fit the strip under the 680x420 dialog. Try each choice and the settings row. Tweaks: accent, motion, theme, density. In source (docs/features/downloads/queue-control.md); Windows runtime unverified.",
+   "fill": "teal",
+   "page": "queue"
+  },
+  "n_Checksums": {
+   "x": 3480,
+   "y": 0,
+   "w": 300,
+   "text": "Finished transfer with a Checking the file stage: SHA-256 matches lecture-07.sha256 (pill appears after the check bar fills), or an error panel CRC32 does not match release.sfv with expected and actual values and Download again, or no checksum file. Try stage verified/mismatch/none. Tweaks: accent, motion, theme, density. In source (docs/features/downloads/queue-control.md); Windows runtime unverified.",
+   "fill": "teal",
+   "page": "queue"
+  },
+  "n_Scheduler": {
+   "x": 4660,
+   "y": 0,
+   "w": 300,
+   "text": "Scheduler settings with search: entries with switch, time, repeat (Once, Daily, Weekdays, Weekly with a day), action (Start all, Pause all, Stop all, Set global speed limit with MiB/s, Remove speed limit, Set downloads at the same time with a number) and a live next-run line; Add entry. Try itemCount (1-6), editing times (a bad time shows an error line), search. Tweaks: accent, motion, theme, density. In source (docs/features/downloads/queue-control.md); Windows runtime unverified.",
+   "fill": "teal",
+   "page": "queue"
+  },
+  "t_queue": {
+   "x": 0,
+   "y": -300,
+   "text": "Queue control — Queue control for the app: start, pause and stop everything, priorities and ordering, what happens when all downloads finish, file-exists choices, checksum verification and a scheduler. All of these are in source now; each note names what is design only.",
+   "kind": "title1",
+   "maxW": 4960,
+   "page": "queue"
   },
   "n_SiteHome": {
    "x": 1480,

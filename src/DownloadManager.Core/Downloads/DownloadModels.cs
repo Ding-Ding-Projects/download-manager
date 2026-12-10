@@ -14,6 +14,15 @@ public enum DownloadCategory
     Other
 }
 
+/// <summary>Queue priority, like JDownloader's download priorities. Higher priorities take free slots first.</summary>
+public enum DownloadPriority
+{
+    Highest,
+    High,
+    Normal,
+    Low
+}
+
 public enum DownloadState
 {
     Queued,
@@ -53,6 +62,8 @@ public sealed class DownloadItem : INotifyPropertyChanged
     private string? _retryStatus;
     private IReadOnlyList<double> _chunkProgress = [];
     private string? _extractionStatus;
+    private DownloadPriority _priority = DownloadPriority.Normal;
+    private string? _verification;
 
     public DownloadItem(DownloadRequest request, Guid? id = null, DateTimeOffset? createdAt = null,
         DownloadState state = DownloadState.Queued, long receivedBytes = 0, long? totalBytes = null, string? error = null)
@@ -86,6 +97,9 @@ public sealed class DownloadItem : INotifyPropertyChanged
     public IReadOnlyList<double> ChunkProgress { get => _chunkProgress; internal set => Set(ref _chunkProgress, value); }
     /// <summary>What automatic extraction is doing with this file, or null when it is not an archive.</summary>
     public string? ExtractionStatus { get => _extractionStatus; internal set => Set(ref _extractionStatus, value); }
+    public DownloadPriority Priority { get => _priority; internal set => Set(ref _priority, value); }
+    /// <summary>The checksum check result, or null when no checksum file covers this download.</summary>
+    public string? Verification { get => _verification; internal set => Set(ref _verification, value); }
     public double? Progress => TotalBytes is > 0 ? Math.Clamp((double)ReceivedBytes / TotalBytes.Value, 0, 1) : null;
     public string ProgressText => Progress is { } value ? $"{value:P0}" : "Size unknown";
     public string SizeText => TotalBytes is { } total

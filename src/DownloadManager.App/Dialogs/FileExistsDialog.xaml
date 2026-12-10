@@ -1,0 +1,39 @@
+<Window x:Class="DownloadManager.App.Dialogs.FileExistsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:theme="clr-namespace:DownloadManager.App.Theme"
+        Title="This file already exists" Width="600" SizeToContent="Height" ResizeMode="NoResize"
+        Background="{DynamicResource CanvasBrush}" Foreground="{DynamicResource InkBrush}"
+        FontFamily="{StaticResource TextFont}" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Topmost="True">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="40" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+    <Grid>
+        <theme:AuroraBackground/>
+        <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"/>
+        <StackPanel Margin="28,28,28,24">
+            <TextBlock Text="This file already exists" FontFamily="{StaticResource DisplayFont}" FontSize="22" FontWeight="SemiBold"/>
+            <TextBlock x:Name="PathText" Style="{StaticResource BodyCopy}" Margin="0,6,0,0"/>
+            <Border Style="{StaticResource GlassCard}" Margin="0,16,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="ON DISK" Style="{StaticResource Eyebrow}"/>
+                        <TextBlock x:Name="ExistingText" Margin="0,4,0,0"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="NEW DOWNLOAD" Style="{StaticResource Eyebrow}"/>
+                        <TextBlock x:Name="NewText" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <TextBlock x:Name="RenameText" Style="{StaticResource BodyCopy}" FontSize="12" Margin="0,10,0,0"/>
+            <CheckBox x:Name="ApplyToAllBox" Content="Do this for every file in this batch" Margin="0,14,0,0"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,22,0,0">
+                <Button Content="Skip" IsCancel="True" Margin="0,0,8,0" Click="Skip_Click"/>
+                <Button Content="Overwrite" Style="{StaticResource DangerButton}" Margin="0,0,8,0" Click="Overwrite_Click"/>
+                <Button Content="Keep both" Style="{StaticResource PrimaryButton}" IsDefault="True" Click="KeepBoth_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

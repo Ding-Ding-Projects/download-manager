@@ -24,6 +24,8 @@ public sealed record UserSettings
     public ExtractionSettings Extraction { get; init; } = new();
     public IReadOnlyList<LinkFilterRule> LinkFilters { get; init; } = [];
     public bool FolderWatchEnabled { get; init; } = true;
+    public FileExistsPolicy FileExists { get; init; } = FileExistsPolicy.Ask;
+    public IReadOnlyList<ScheduleEntry> Schedule { get; init; } = [];
     public string? FolderWatchPath { get; init; }
 
     public string EffectiveFolderWatchPath => string.IsNullOrWhiteSpace(FolderWatchPath)

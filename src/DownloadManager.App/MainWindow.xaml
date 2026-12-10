@@ -192,9 +192,47 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="18"/>
                             <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="14"/>
+                            <RowDefinition Height="Auto"/>
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
+                        <Grid Grid.Row="3" Margin="0,10,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <WrapPanel VerticalAlignment="Center">
+                                <Button Style="{StaticResource PrimaryButton}" MinHeight="32" Padding="12,3" Margin="0,0,6,0" Click="StartAll_Click" ToolTip="Resume paused downloads and retry failed ones">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE768;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,6,0"/>
+                                        <TextBlock Text="Start all"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button MinHeight="32" Padding="12,3" Margin="0,0,6,0" Click="PauseAll_Click">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE769;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,6,0"/>
+                                        <TextBlock Text="Pause all"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button MinHeight="32" Padding="12,3" Margin="0,0,6,0" Click="StopAfterCurrent_Click"
+                                        ToolTip="Let running downloads finish and hold the ones that have not started">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE71A;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,6,0"/>
+                                        <TextBlock Text="Stop after current"/>
+                                    </StackPanel>
+                                </Button>
+                            </WrapPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="When all finish" Style="{StaticResource BodyCopy}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="FinishActionBox" Width="150" MinHeight="32" SelectionChanged="FinishAction_Changed" AutomationProperties.Name="When all downloads finish"/>
+                            </StackPanel>
+                        </Grid>
+                        <Border x:Name="FinishBanner" Grid.Row="3" Visibility="Collapsed" CornerRadius="12" Background="{DynamicResource WarmSoftBrush}" Padding="12,6" Margin="0,10,0,10">
+                            <Grid>
+                                <TextBlock x:Name="FinishBannerText" Foreground="{DynamicResource WarmBrush}" FontWeight="SemiBold" VerticalAlignment="Center"
+                                           AutomationProperties.LiveSetting="Assertive"/>
+                                <Button Content="Cancel" HorizontalAlignment="Right" MinHeight="30" Padding="12,2" Click="CancelFinishAction_Click"/>
+                            </Grid>
+                        </Border>
                         <Grid Grid.Row="0">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
@@ -261,7 +299,28 @@
                         <Grid Grid.Row="4">
                             <DataGrid x:Name="QueueGrid" ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
                                       IsReadOnly="True" CanUserSortColumns="True" EnableRowVirtualization="True" RowHeight="64"
-                                      LoadingRow="QueueGrid_LoadingRow" MouseDoubleClick="QueueGrid_DoubleClick" AutomationProperties.Name="Download queue">
+                                      LoadingRow="QueueGrid_LoadingRow" MouseDoubleClick="QueueGrid_DoubleClick" AutomationProperties.Name="Download queue"
+                                      KeyDown="QueueGrid_KeyDown" PreviewMouseRightButtonDown="QueueGrid_RightButtonDown">
+                                <DataGrid.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="Move to top" InputGestureText="Alt+Home" Click="MoveTop_Click"/>
+                                        <MenuItem Header="Move up" InputGestureText="Alt+Up" Click="MoveUp_Click"/>
+                                        <MenuItem Header="Move down" InputGestureText="Alt+Down" Click="MoveDown_Click"/>
+                                        <MenuItem Header="Move to bottom" InputGestureText="Alt+End" Click="MoveBottom_Click"/>
+                                        <Separator/>
+                                        <MenuItem Header="Priority">
+                                            <MenuItem Header="Highest" Tag="Highest" Click="Priority_Click"/>
+                                            <MenuItem Header="High" Tag="High" Click="Priority_Click"/>
+                                            <MenuItem Header="Normal" Tag="Normal" Click="Priority_Click"/>
+                                            <MenuItem Header="Low" Tag="Low" Click="Priority_Click"/>
+                                        </MenuItem>
+                                        <Separator/>
+                                        <MenuItem Header="Retry" Click="Retry_Click"/>
+                                        <MenuItem Header="Open folder" Click="OpenFolder_Click"/>
+                                        <MenuItem Header="Copy address" InputGestureText="Ctrl+C" Click="CopyAddress_Click"/>
+                                        <MenuItem Header="Remove from list" InputGestureText="Delete" Click="RemoveItem_Click"/>
+                                    </ContextMenu>
+                                </DataGrid.ContextMenu>
                                 <DataGrid.Columns>
                                     <DataGridTemplateColumn Header="FILE" Width="2.3*" MinWidth="220" SortMemberPath="FileName">
                                         <DataGridTemplateColumn.CellTemplate>
@@ -279,7 +338,16 @@
                                             </DataTemplate>
                                         </DataGridTemplateColumn.CellTemplate>
                                     </DataGridTemplateColumn>
-                                    <DataGridTextColumn Header="CATEGORY" Binding="{Binding Category}" Width="110" ElementStyle="{StaticResource CellText}"/>
+                                    <DataGridTextColumn Header="CATEGORY" Binding="{Binding Category}" Width="100" ElementStyle="{StaticResource CellText}"/>
+                                    <DataGridTemplateColumn Header="PRIORITY" Width="90" SortMemberPath="Priority">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Border HorizontalAlignment="Left" CornerRadius="8" Padding="8,1" Background="{DynamicResource ButtonBrush}">
+                                                    <TextBlock Text="{Binding Priority}" FontSize="11" FontWeight="SemiBold"/>
+                                                </Border>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
                                     <DataGridTemplateColumn Header="PROGRESS" Width="1.9*" MinWidth="220" SortMemberPath="State">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
@@ -473,6 +541,46 @@
                                  Visibility="Collapsed" TextChanged="Extraction_Changed" AutomationProperties.Name="Archive passwords, one per line"
                                  ToolTip="One password per line. Each is tried when an archive needs a password."/>
                         <TextBlock Text="ZIP, 7z, RAR (including part1.rar and .r00 sets), TAR and GZip." Style="{StaticResource BodyCopy}" FontSize="12" Margin="0,6,0,0"/>
+                    </StackPanel>
+                    <StackPanel x:Name="FileExistsSection" Margin="0,22,0,0">
+                        <TextBlock Text="IF A FILE EXISTS" Style="{StaticResource Eyebrow}" Margin="0,0,0,10"/>
+                        <ComboBox x:Name="FileExistsBox" Width="200" HorizontalAlignment="Left" SelectionChanged="FileExists_Changed" AutomationProperties.Name="If a file exists"/>
+                        <TextBlock Text="Ask shows both files and lets you overwrite, keep both under a numbered name, or skip. A destination another download is still writing is never overwritten."
+                                   Style="{StaticResource BodyCopy}" FontSize="12" Margin="0,6,0,0"/>
+                    </StackPanel>
+                    <StackPanel x:Name="SchedulerSection" Margin="0,22,0,0">
+                        <Grid>
+                            <TextBlock Text="SCHEDULER" Style="{StaticResource Eyebrow}" VerticalAlignment="Center"/>
+                            <Button HorizontalAlignment="Right" Content="Add entry" Style="{StaticResource GhostButton}" MinHeight="30" Padding="10,3" Click="AddSchedule_Click"/>
+                        </Grid>
+                        <ItemsControl x:Name="ScheduleList" IsTabStop="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource GlassCard}" Margin="0,6,0,0" Padding="10">
+                                        <StackPanel>
+                                            <WrapPanel>
+                                                <CheckBox IsChecked="{Binding Enabled}" VerticalAlignment="Center" Margin="0,0,8,0" AutomationProperties.Name="Entry on"/>
+                                                <TextBox Width="70" Text="{Binding TimeText, UpdateSourceTrigger=PropertyChanged}" MinHeight="32" FontSize="12" AutomationProperties.Name="Time, HH:mm"/>
+                                                <ComboBox Width="110" Margin="6,0,0,0" ItemsSource="{Binding Repeats}" SelectedIndex="{Binding RepeatIndex}" MinHeight="32" AutomationProperties.Name="Repeat"/>
+                                                <ComboBox Width="110" Margin="6,0,0,0" ItemsSource="{Binding Days}" SelectedIndex="{Binding DayIndex}" MinHeight="32" AutomationProperties.Name="Day for weekly entries"/>
+                                                <Button Style="{StaticResource DangerButton}" MinHeight="32" Padding="10,2" Margin="6,0,0,0" Click="RemoveSchedule_Click" Tag="{Binding}" AutomationProperties.Name="Remove entry">
+                                                    <TextBlock Text="&#xE74D;" Style="{StaticResource Icon}" FontSize="12"/>
+                                                </Button>
+                                            </WrapPanel>
+                                            <WrapPanel Margin="0,6,0,0">
+                                                <ComboBox Width="250" ItemsSource="{Binding Actions}" SelectedIndex="{Binding ActionIndex}" MinHeight="32" AutomationProperties.Name="Action"/>
+                                                <TextBox Width="60" Margin="6,0,0,0" Text="{Binding ValueText, UpdateSourceTrigger=PropertyChanged}" MinHeight="32" FontSize="12" AutomationProperties.Name="Value"/>
+                                            </WrapPanel>
+                                            <TextBlock Text="{Binding Next}" Style="{StaticResource BodyCopy}" FontSize="12" Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <Button Content="Save schedule" Style="{StaticResource PrimaryButton}" MinHeight="32" Padding="12,3" Click="SaveSchedule_Click"/>
+                            <TextBlock x:Name="ScheduleStatus" Style="{StaticResource BodyCopy}" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0" TextWrapping="Wrap" MaxWidth="360"/>
+                        </StackPanel>
                     </StackPanel>
                     <StackPanel x:Name="FolderWatchSection" Margin="0,22,0,0">
                         <TextBlock Text="FOLDER WATCH" Style="{StaticResource Eyebrow}" Margin="0,0,0,10"/>

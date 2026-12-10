@@ -109,7 +109,7 @@ public sealed class DownloadCoordinator : IDisposable
     {
         lock (_controls)
         {
-            if (_controls.TryGetValue(item.Id, out var control) && item.State == DownloadState.Downloading)
+            if (_controls.TryGetValue(item.Id, out var control) && item.State is DownloadState.Downloading or DownloadState.Queued)
             {
                 control.Pause();
                 item.State = DownloadState.Paused;
@@ -124,11 +124,93 @@ public sealed class DownloadCoordinator : IDisposable
         {
             if (_controls.TryGetValue(item.Id, out var control) && item.State == DownloadState.Paused)
             {
-                item.State = DownloadState.Downloading;
+                item.State = control.Started ? DownloadState.Downloading : DownloadState.Queued;
                 control.Resume();
             }
         }
         _ = PersistAsync();
+    }
+
+    /// <summary>Starts a failed or canceled download again from its partial file.</summary>
+    public void Retry(DownloadItem item)
+    {
+        if (item.State is not (DownloadState.Failed or DownloadState.Canceled)) return;
+        lock (_controls) _controls[item.Id] = new TransferControl();
+        item.Error = null;
+        item.Verification = null;
+        item.State = DownloadState.Queued;
+        _ = PersistAsync();
+        StartTransfer(item);
+    }
+
+    /// <summary>Resumes every paused download and retries every failed one.</summary>
+    public void StartAll()
+    {
+        foreach (var item in Snapshot())
+        {
+            if (item.State == DownloadState.Paused) Resume(item);
+            else if (item.State == DownloadState.Failed) Retry(item);
+        }
+    }
+
+    /// <summary>Pauses every running and waiting download.</summary>
+    public void StopAll()
+    {
+        foreach (var item in Snapshot().Where(item => item.State is DownloadState.Downloading or DownloadState.Queued))
+            Pause(item);
+    }
+
+    /// <summary>Lets running downloads finish and holds every download that has not started.</summary>
+    public int HoldWaiting()
+    {
+        var held = 0;
+        lock (_controls)
+            foreach (var item in Snapshot().Where(item => item.State == DownloadState.Queued))
+                if (_controls.TryGetValue(item.Id, out var control) && !control.Started)
+                {
+                    control.Pause();
+                    item.State = DownloadState.Paused;
+                    held++;
+                }
+        _ = PersistAsync();
+        return held;
+    }
+
+    public void SetPriority(DownloadItem item, DownloadPriority priority)
+    {
+        item.Priority = priority;
+        _ = PersistAsync();
+    }
+
+    /// <summary>Moves an item in the list: -2 top, -1 up, 1 down, 2 bottom.</summary>
+    public void Move(DownloadItem item, int direction)
+    {
+        lock (_itemsSync)
+        {
+            var index = Items.IndexOf(item);
+            if (index < 0) return;
+            var target = direction switch
+            {
+                -2 => 0,
+                -1 => Math.Max(0, index - 1),
+                1 => Math.Min(Items.Count - 1, index + 1),
+                _ => Items.Count - 1
+            };
+            if (target != index) Items.Move(index, target);
+        }
+        _ = PersistAsync();
+    }
+
+    public void Remove(DownloadItem item)
+    {
+        if (item.State is DownloadState.Downloading or DownloadState.Queued or DownloadState.Paused or DownloadState.Deferred) Cancel(item);
+        lock (_itemsSync) Items.Remove(item);
+        _ = PersistAsync();
+    }
+
+    private DownloadItem[] Snapshot()
+    {
+        lock (_itemsSync) return Items.ToArray();
     }
 
     public void Cancel(DownloadItem item)
@@ -157,8 +239,16 @@ public sealed class DownloadCoordinator : IDisposable
                 _ = PersistAsync();
                 await Task.Delay(notBefore - DateTimeOffset.Now, control.Token).ConfigureAwait(false);
             }
-            await _slotGate.WaitAsync(control.Token).ConfigureAwait(false);
+            // A paused item gives up its place; priority decides which waiting item takes a free slot.
+            while (true)
+            {
+                await control.WaitIfPausedAsync(control.Token).ConfigureAwait(false);
+                await _slotGate.WaitAsync(control.Token, (int)item.Priority).ConfigureAwait(false);
+                if (!control.IsPaused) break;
+                _slotGate.Release();
+            }
             slotAcquired = true;
+            control.Started = true;
             hostGate = HostGate(item.Source.Host);
             await hostGate.WaitAsync(control.Token).ConfigureAwait(false);
             hostAcquired = true;
@@ -170,6 +260,18 @@ public sealed class DownloadCoordinator : IDisposable
                 try
                 {
                     await TransferAttemptAsync(item, control, temporaryPath).ConfigureAwait(false);
+                    item.RetryStatus = "Checking the file";
+                    var checksum = await ChecksumVerifier.VerifyAsync(item.Destination, control.Token).ConfigureAwait(false);
+                    item.Verification = checksum?.Message;
+                    if (checksum is { Matches: false })
+                    {
+                        item.RetryStatus = null;
+                        item.BytesPerSecond = 0;
+                        item.Error = checksum.Message;
+                        item.State = DownloadState.Failed;
+                        _ = PersistAsync();
+                        return;
+                    }
                     item.RetryStatus = null;
                     item.BytesPerSecond = 0;
                     item.State = DownloadState.Completed;
@@ -517,6 +619,11 @@ public sealed class DownloadCoordinator : IDisposable
         }
         public void CancelByUser() { CanceledByUser = true; _source.Cancel(); Resume(); }
         public void StopForShutdown() { _source.Cancel(); Resume(); }
+        public bool Started { get; set; }
+        public bool IsPaused
+        {
+            get { lock (_sync) return !_resumeGate.Task.IsCompleted; }
+        }
         public void Dispose() => _source.Dispose();
 
         private static TaskCompletionSource CompletedGate()

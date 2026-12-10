@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings — Scheduler</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1018}
+.dm{position:relative;overflow:hidden;font-family:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;font-size:13px;line-height:1.4;box-sizing:border-box}
+.dm *{box-sizing:border-box}
+.dm button,.dm input{font-family:inherit}
+.dm button{cursor:pointer}
+.dm button:focus-visible,.dm [tabindex]:focus-visible{outline:2px solid #2DD4BF;outline-offset:2px}
+.dm .fld:focus-within{box-shadow:0 0 0 3px rgba(45,212,191,0.35)}
+.dm input::placeholder{color:currentColor;opacity:0.66}
+.dm .ttl{font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;letter-spacing:-0.01em}
+.dm .ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dm .i{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dm .b{padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap}
+.dm .lb{font-size:11px;font-weight:600;letter-spacing:0.06em}
+.dm .kb{font-size:11px;line-height:16px;padding:1px 6px;border-radius:6px;white-space:nowrap}
+.dm .in{flex:1;min-width:0;height:100%;border:0;background:transparent;font-size:13px;outline:none}
+.dm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dm .aur{position:absolute;border-radius:50%;filter:blur(56px);pointer-events:none}
+.dm .a1{animation:dmA 26s ease-in-out infinite alternate}
+.dm .a2{animation:dmB 30s ease-in-out infinite alternate}
+.dm .a3{animation:dmC 19s ease-in-out infinite alternate}
+@keyframes dmA{to{transform:translate(150px,90px) scale(1.12)}}
+@keyframes dmB{to{transform:translate(-170px,-70px) scale(0.9)}}
+@keyframes dmC{to{transform:translate(-90px,120px) scale(1.2)}}
+.dm .sheen{position:relative;overflow:hidden}
+.dm .sheen::after{content:"";position:absolute;inset:0;transform:translateX(-110%);background:linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent);animation:dmSheen 1.9s cubic-bezier(.45,0,.1,1) infinite}
+@keyframes dmSheen{to{transform:translateX(110%)}}
+.dm .pulse{animation:dmPulse 1.6s ease-in-out infinite}
+@keyframes dmPulse{50%{opacity:0.35;transform:scale(0.8)}}
+.dm .rise{animation:dmRise 0.8s cubic-bezier(.25,.8,.25,1) both}
+@keyframes dmRise{from{opacity:0;transform:translateY(10px)}}
+.dm .wc:hover{background:rgba(127,127,127,0.16)!important}
+.dm .wx:hover{background:#C42B1C!important;color:#FFFFFF!important}
+.dm .hv{transition:filter .15s,background-color .2s,color .2s}
+.dm .hv:hover{filter:brightness(1.1)}
+.mo-off *,.mo-off *::before,.mo-off *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.dm *,.dm *::before,.dm *::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="{{t.mo}}" style="width:760px;height:760px;background:{{t.ground}};color:{{t.text}}">
+<div class="aur a1" style="width:380px;height:380px;left:-91px;top:-228px;background:{{t.b1g}}"></div><div class="aur a2" style="width:342px;height:342px;left:456px;top:266px;background:{{t.b2g}}"></div><div class="aur a3" style="width:266px;height:266px;left:228px;top:418px;background:{{t.b3g}}"></div>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column"><div style="height:40px;flex:none;display:flex;align-items:center;gap:10px;padding-left:16px;border-bottom:1px solid {{t.line}};background:{{t.glass}};position:relative"><span aria-hidden="true" style="width:24px;height:24px;border-radius:8px;background:{{t.accent}};color:#06121A;display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="14" height="14" viewBox="0 0 24 24" stroke-width="2.25" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></span><span style="font-size:13px;font-weight:600;white-space:nowrap">Settings</span><div style="flex:1"></div><button class="wc wx" aria-label="Close" style="width:46px;height:100%;border:0;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div style="flex:1;min-height:0;padding:16px 24px 20px;display:flex;flex-direction:column;gap:12px"><div class="fld" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:12px;background:{{t.field}};border:1px solid {{t.border}};color:{{t.muted}};height:38px;padding:0 4px 0 12px"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><label for="bq" class="sr">Search scheduler entries</label><input id="bq" type="search" value="{{bq}}" onInput="{{onBq}}" placeholder="Search scheduler entries" class="in" style="color:{{t.text}}"></input><span style="font-size:12px;white-space:nowrap;{{bqFoundStyle}}">{{bqFound}}</span><button aria-label="Regular expression" aria-pressed="{{bqRx}}" title="Regular expression" onClick="{{toggleBqRx}}" style="{{bqRxStyle}}">.*</button></div><div><div class="ttl" style="font-size:24px;font-weight:700">Scheduler</div><div style="font-size:13px;color:{{t.muted}};margin-top:2px">Run queue actions at set times. Times are local to this PC.</div></div><div style="flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px"><sc-for list="{{entries}}" as="e" hint-placeholder-count="4"><div role="group" aria-label="{{e.label}}" class="{{e.cls}}" style="{{e.style}}"><div style="display:flex;align-items:center;gap:8px"><button role="switch" aria-checked="{{e.on}}" aria-label="Entry on" onClick="{{e.flip}}" style="{{e.sw}}"><span style="{{e.knob}}"></span></button><div class="fld" style="width:70px;display:flex;align-items:center;height:32px;padding:0 8px;border-radius:10px;background:{{t.field}};{{e.timeBorder}}"><input aria-label="Time, HH:mm" value="{{e.time}}" onInput="{{e.onTime}}" class="in" style="color:{{t.text}};font-variant-numeric:tabular-nums"></input></div><select aria-label="Repeat" value="{{e.rep}}" onChange="{{e.onRep}}" style="height:32px;width:104px;padding:0 6px;border-radius:10px;border:1px solid {{t.border}};background:{{t.field}};color:{{t.text}};font-size:12px;font-family:inherit"><option value="Once" style="background:{{t.solid}};color:{{t.text}}">Once</option><option value="Daily" style="background:{{t.solid}};color:{{t.text}}">Daily</option><option value="Weekdays" style="background:{{t.solid}};color:{{t.text}}">Weekdays</option><option value="Weekly" style="background:{{t.solid}};color:{{t.text}}">Weekly</option></select><sc-if value="{{e.weekly}}" hint-placeholder-val="{{ false }}"><select aria-label="Day" value="{{e.day}}" onChange="{{e.onDay}}" style="height:32px;width:64px;padding:0 6px;border-radius:10px;border:1px solid {{t.border}};background:{{t.field}};color:{{t.text}};font-size:12px;font-family:inherit"><option value="Mon" style="background:{{t.solid}};color:{{t.text}}">Mon</option><option value="Tue" style="background:{{t.solid}};color:{{t.text}}">Tue</option><option value="Wed" style="background:{{t.solid}};color:{{t.text}}">Wed</option><option value="Thu" style="background:{{t.solid}};color:{{t.text}}">Thu</option><option value="Fri" style="background:{{t.solid}};color:{{t.text}}">Fri</option><option value="Sat" style="background:{{t.solid}};color:{{t.text}}">Sat</option><option value="Sun" style="background:{{t.solid}};color:{{t.text}}">Sun</option></select></sc-if><select aria-label="Action" value="{{e.act}}" onChange="{{e.onAct}}" style="height:32px;width:220px;padding:0 6px;border-radius:10px;border:1px solid {{t.border}};background:{{t.field}};color:{{t.text}};font-size:12px;font-family:inherit"><option value="Start all" style="background:{{t.solid}};color:{{t.text}}">Start all</option><option value="Pause all" style="background:{{t.solid}};color:{{t.text}}">Pause all</option><option value="Stop all" style="background:{{t.solid}};color:{{t.text}}">Stop all</option><option value="Set global speed limit" style="background:{{t.solid}};color:{{t.text}}">Set global speed limit</option><option value="Remove speed limit" style="background:{{t.solid}};color:{{t.text}}">Remove speed limit</option><option value="Set downloads at the same time" style="background:{{t.solid}};color:{{t.text}}">Set downloads at the same time</option></select><sc-if value="{{e.hasVal}}" hint-placeholder-val="{{ false }}"><div class="fld" style="width:96px;display:flex;align-items:center;gap:4px;height:32px;padding:0 8px;border-radius:10px;background:{{t.field}};border:1px solid {{t.border}}"><input aria-label="Value" value="{{e.val}}" onInput="{{e.onVal}}" class="in" style="color:{{t.text}}"></input><span style="font-size:11px;color:{{t.muted}}">{{e.unit}}</span></div></sc-if><span style="flex:1"></span><button aria-label="Remove entry" onClick="{{e.remove}}" style="width:30px;height:30px;border:0;border-radius:9px;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></div><div style="display:flex;align-items:center;gap:6px;margin:6px 0 0 48px;font-size:12px;{{e.nextStyle}}"><svg class="i" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>{{e.next}}</div></div></sc-for><sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><div style="padding:20px;text-align:center;color:{{t.muted}}">No entry matches. Clear the search to see every entry.</div></sc-if></div><div><button class="hv" onClick="{{addEntry}}" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>Add entry</button></div><div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:auto"><span role="status" style="flex:1;font-size:12px;color:{{t.muted}}">{{status}}</span><button class="hv b" style="height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}}">Cancel</button><button class="hv" onClick="{{save}}" style="padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap;height:{{t.ctl}};padding:0 16px;border:1px solid transparent;background:{{t.accent}};color:#06121A">Save settings</button></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#38BDF8","#F59E0B","#FB7185"]},"motion":{"editor":"boolean","default":true},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"density":{"editor":"enum","options":["comfortable","compact"],"default":"comfortable"},"itemCount":{"editor":"int","default":4,"min":1,"max":6},"$preview":{"width":760,"height":760}}'>
+class Component extends DCLogic {
+  base() {
+    const p = this.props || {}, s = this.state || {};
+    const accent = s.accent ?? p.accent ?? '#2DD4BF';
+    const theme = s.theme ?? p.theme ?? 'dark';
+    const motion = s.motion ?? p.motion ?? true;
+    const density = s.density ?? p.density ?? 'comfortable';
+    const dark = theme !== 'light', compact = density === 'compact';
+    const h = String(accent).replace('#', '');
+    const r = parseInt(h.slice(0, 2), 16) || 0, g = parseInt(h.slice(2, 4), 16) || 0, b = parseInt(h.slice(4, 6), 16) || 0;
+    const hx = (k) => '#' + [r, g, b].map(v => Math.round(v * k).toString(16).padStart(2, '0')).join('');
+    const rgba = (a) => 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+    const t = dark ? {ground:'#0B1018',glass:'rgba(255,255,255,0.06)',glass2:'rgba(255,255,255,0.09)',glass3:'rgba(255,255,255,0.14)',border:'rgba(255,255,255,0.12)',line:'rgba(255,255,255,0.08)',text:'#EEF3F8',muted:'#9AA8B8',field:'rgba(4,8,14,0.38)',scrim:'rgba(5,8,13,0.6)',solid:'#141C27',success:'#4ADE80',warning:'#F59E0B',danger:'#FB7185',warnSoft:'rgba(245,158,11,0.14)',dangerSoft:'rgba(251,113,133,0.14)',successSoft:'rgba(74,222,128,0.14)',b1:'rgba(20,184,166,0.42)',b2:'rgba(56,189,248,0.30)',b3:'rgba(245,158,11,0.20)',shadow:'0 30px 70px rgba(0,0,0,0.5)'}
+      : {ground:'#EEF2F6',glass:'rgba(255,255,255,0.7)',glass2:'rgba(255,255,255,0.88)',glass3:'rgba(15,23,42,0.08)',border:'rgba(15,23,42,0.08)',line:'rgba(15,23,42,0.08)',text:'#0F172A',muted:'#475569',field:'rgba(255,255,255,0.92)',scrim:'rgba(226,232,240,0.6)',solid:'#FFFFFF',success:'#15803D',warning:'#B45309',danger:'#BE123C',warnSoft:'rgba(245,158,11,0.16)',dangerSoft:'rgba(251,113,133,0.16)',successSoft:'rgba(74,222,128,0.2)',b1:'rgba(20,184,166,0.26)',b2:'rgba(56,189,248,0.22)',b3:'rgba(245,158,11,0.16)',shadow:'0 30px 70px rgba(15,23,42,0.18)'};
+    t.accent = accent; t.accentInk = dark ? accent : hx(0.5); t.accentSoft = rgba(dark ? 0.16 : 0.14); t.accentLine = rgba(0.5); t.accentGlow = rgba(0.35);
+    t.mo = motion ? 'dm' : 'dm mo-off'; t.dark = dark; t.compact = compact;
+    t.ctl = compact ? '32px' : '36px'; t.rowH = compact ? '48px' : '62px'; t.pad = compact ? '14px' : '20px'; t.gap = compact ? '10px' : '16px';
+    t.b1g = 'radial-gradient(circle,' + t.b1 + ' 0%,rgba(20,184,166,0) 68%)';
+    t.b2g = 'radial-gradient(circle,' + t.b2 + ' 0%,rgba(56,189,248,0) 68%)';
+    t.b3g = 'radial-gradient(circle,' + t.b3 + ' 0%,rgba(245,158,11,0) 68%)';
+    return t;
+  }
+  search(t, extra) {
+    const s = this.state || {};
+    const q = s.bq ?? '', rx = !!s.bqRx;
+    let re = null, bad = false;
+    if (rx && q) { try { re = new RegExp(q, 'i'); } catch (e) { bad = true; } }
+    const hit = (txt) => !q || bad || (re ? re.test(txt) : txt.toLowerCase().indexOf(q.toLowerCase()) >= 0);
+    return {hit, q, bad, bq:q, bqRx:rx ? 'true' : 'false', onBq:(e) => this.setState({bq:e.target.value}), toggleBqRx:() => this.setState({bqRx:!rx}),
+      bqRxStyle:'width:30px;height:28px;flex:none;border-radius:8px;padding:0;font-family:Consolas,monospace;font-size:12px;font-weight:700;border:1px solid ' + (rx ? t.accentLine : 'transparent') + ';background:' + (rx ? t.accentSoft : 'transparent') + ';color:' + (rx ? t.accentInk : t.muted),
+      bqFoundStyle:'color:' + (bad ? t.danger : t.muted)};
+  }
+  renderVals() {
+    const t = this.base(); const p = this.props || {}, s = this.state || {};
+    const sw = (on) => 'position:relative;width:40px;height:22px;flex:none;border-radius:11px;padding:0;border:1px solid ' + (on ? 'transparent' : t.border) + ';background:' + (on ? t.accent : t.glass3) + ';transition:background-color .2s';
+    const knob = (on) => 'position:absolute;top:2px;left:' + (on ? '20px' : '2px') + ';width:16px;height:16px;border-radius:50%;background:' + (on ? '#06121A' : t.text) + ';transition:left .2s cubic-bezier(.25,.8,.25,1)';
+    const n = Math.max(1, Math.min(6, p.itemCount ?? 4));
+    const D = [{time:'08:00', rep:'Weekdays', act:'Pause all', on:true}, {time:'18:30', rep:'Weekdays', act:'Start all', on:true},
+      {time:'23:00', rep:'Daily', act:'Set global speed limit', val:'2', on:true}, {time:'07:00', rep:'Daily', act:'Remove speed limit', on:true},
+      {time:'01:00', rep:'Once', act:'Set downloads at the same time', val:'8', on:true}, {time:'10:00', rep:'Weekly', day:'Sat', act:'Stop all', on:false}];
+    const all = s.entries || D.slice(0, n);
+    const set = (i, patch) => { const a = all.map(x => Object.assign({}, x)); Object.assign(a[i], patch); this.setState({entries:a}); };
+    const now = {dow:3, min:15 * 60 + 40};
+    const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], LONG = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+    const dates = ['11','12','13','14','15','16','17'];
+    const nextRun = x => { const m = /^(\d{1,2}):(\d{2})$/.exec(x.time); if (!m || +m[1] > 23 || +m[2] > 59) return null; const tm = +m[1] * 60 + +m[2];
+      for (let k = 0; k < 8; k++) { const d = (now.dow + k) % 7; if (k === 0 && tm <= now.min) continue;
+        const ok = x.rep === 'Daily' || x.rep === 'Once' || (x.rep === 'Weekdays' && d < 5) || (x.rep === 'Weekly' && DAYS[d] === (x.day || 'Mon'));
+        if (ok) return (k === 0 ? 'Today' : (k === 1 ? 'Tomorrow' : LONG[d] + ' ' + (10 + k) + ' Dec')) + ', ' + x.time; } return null; };
+    const S = this.search(t);
+    const entries = all.map((x, i) => { const nr = nextRun(x); const unit = x.act === 'Set global speed limit' ? 'MiB/s' : 'at once';
+      const label = x.time + ' ' + x.rep + ' ' + x.act;
+      return {match:S.hit(label), label, time:x.time, rep:x.rep, day:x.day || 'Sat', act:x.act, val:x.val || (unit === 'MiB/s' ? '2' : '4'), unit, weekly:x.rep === 'Weekly',
+        hasVal:x.act === 'Set global speed limit' || x.act === 'Set downloads at the same time', on:x.on ? 'true' : 'false', sw:sw(x.on), knob:knob(x.on), cls:x.added ? 'rise' : '',
+        next:!x.on ? 'Off' : (nr ? 'Next run: ' + nr + (x.rep === 'Once' ? ', then the entry turns off' : '') : 'Enter the time as HH:mm'),
+        nextStyle:'color:' + (x.on && !nr ? t.danger : t.muted), timeBorder:'border:1px solid ' + (nr ? t.border : t.danger),
+        style:'padding:10px 12px;border-radius:14px;background:' + t.glass + ';border:1px solid ' + t.border + ';opacity:' + (x.on ? '1' : '0.75'),
+        flip:() => set(i, {on:!x.on}), onTime:(e) => set(i, {time:e.target.value}), onRep:(e) => set(i, {rep:e.target.value}), onDay:(e) => set(i, {day:e.target.value}),
+        onAct:(e) => set(i, {act:e.target.value}), onVal:(e) => set(i, {val:e.target.value}), remove:() => this.setState({entries:all.filter((y, k) => k !== i)})}; }).filter(e => e.match);
+    return Object.assign(S, {t, accent:t.accent, entries, none:entries.length === 0,
+      addEntry:() => this.setState({entries:all.concat([{time:'12:00', rep:'Daily', act:'Pause all', on:true, added:true}])}),
+      bqFound:S.bad ? 'Pattern cannot be read' : (S.q ? entries.length + ' of ' + all.length + ' entries' : ''),
+      status:s.status || '', save:() => this.setState({status:'Saved.'}), openPalette:() => {}});
+  }
+}
+</script>
+</body>
+</html>

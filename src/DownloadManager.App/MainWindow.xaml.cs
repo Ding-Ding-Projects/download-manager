@@ -34,6 +34,9 @@ public partial class MainWindow : Window
     private TrayIcon? _tray;
     private FolderWatcher? _folderWatcher;
     private readonly ObservableCollection<FilterRuleRow> _filterRows = [];
+    private readonly ObservableCollection<SchedulerRow> _scheduleRows = [];
+    private readonly System.Windows.Threading.DispatcherTimer _scheduleTimer = new() { Interval = TimeSpan.FromSeconds(15) };
+    private DateTime _scheduleCheckedAt = DateTime.Now;
     private bool _exiting;
     private bool _trayHintShown;
     private readonly bool _startHidden;
@@ -50,6 +53,8 @@ public partial class MainWindow : Window
         WindowFrame.ApplyAccent(_settings.Current.AccentHex);
         Motion.Initialize(_settings.Current.MotionEnabled);
         LoadAppearanceControls();
+        FinishActionBox.ItemsSource = new[] { "Do nothing", "Close the app", "Sleep", "Hibernate", "Shut down" };
+        FinishActionBox.SelectedIndex = 0;
         _downloads = new DownloadCoordinator();
         _downloads.BrotherMode = _settings.Current.BrotherMode;
         _downloads.BrotherModeStartedAt = DateTimeOffset.Now;
@@ -83,6 +88,8 @@ public partial class MainWindow : Window
             var count = grabber.AddCrawlJob(job, source);
             Notify($"Folder watch: {source} · {count} link{(count == 1 ? "" : "s")}" + (job.AutoStart || job.AutoConfirm ? " started." : " in the LinkGrabber."));
         }, Notify);
+        _scheduleTimer.Tick += (_, _) => RunDueSchedule();
+        _scheduleTimer.Start();
         _folderWatcher.Configure(_settings.Current.FolderWatchEnabled, _settings.Current.EffectiveFolderWatchPath);
         UpdateQueueSummary();
         UpdateBrotherButton();
@@ -184,7 +191,13 @@ public partial class MainWindow : Window
             return false;
         }
 
-        var item = _downloads.Enqueue(dialog.Request);
+        FileExistsPolicy? batch = null;
+        if (ResolveExisting(dialog.Request, ref batch) is not { } request)
+        {
+            Notify("The download was skipped because the file already exists.");
+            return false;
+        }
+        var item = _downloads.Enqueue(request);
         Motion.Ripple(MarkPulse, 1.9, 900);
         ShowProgressWindow(item);
         Notify(item.Request.NotBefore is { } later
@@ -255,10 +268,12 @@ public partial class MainWindow : Window
     private void Item_PropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName != nameof(DownloadItem.State)) return;
+        if (sender is DownloadItem { State: DownloadState.Completed }) _completedThisSession = true;
         Dispatcher.BeginInvoke(() =>
         {
             _itemsView.Refresh();
             UpdateQueueSummary();
+            CheckFinished();
         });
     }
 
@@ -406,6 +421,7 @@ public partial class MainWindow : Window
         _tray?.Dispose();
         _tray = null;
         _folderWatcher?.Dispose();
+        _scheduleTimer.Stop();
         if (_grabber is not null)
         {
             _grabber.AllowClose = true;
@@ -434,13 +450,17 @@ public partial class MainWindow : Window
         DownloadsSection.Visibility = downloads ? Visibility.Visible : Visibility.Collapsed;
         var extract = search.Matches("extract archives unpack zip 7z rar tar gzip password delete subfolder");
         ExtractionSection.Visibility = extract ? Visibility.Visible : Visibility.Collapsed;
+        var exists = search.Matches("file exists already overwrite keep both skip rename ask");
+        FileExistsSection.Visibility = exists ? Visibility.Visible : Visibility.Collapsed;
+        var scheduler = search.Matches("scheduler schedule time daily weekly start pause speed limit");
+        SchedulerSection.Visibility = scheduler ? Visibility.Visible : Visibility.Collapsed;
         var watch = search.Matches("folder watch crawljob jobs folderwatch added");
         FolderWatchSection.Visibility = watch ? Visibility.Visible : Visibility.Collapsed;
         var filters = search.Matches("linkgrabber filters rules skip sample sfv nfo regex size unchecked");
         FiltersSection.Visibility = filters ? Visibility.Visible : Visibility.Collapsed;
         AccentSection.Visibility = accent ? Visibility.Visible : Visibility.Collapsed;
         MotionSection.Visibility = motion ? Visibility.Visible : Visibility.Collapsed;
-        SettingsSearchEmpty.Visibility = accent || motion || startup || downloads || extract || watch || filters ? Visibility.Collapsed : Visibility.Visible;
+        SettingsSearchEmpty.Visibility = accent || motion || startup || downloads || extract || watch || filters || exists || scheduler ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private void QueueGrid_LoadingRow(object? sender, DataGridRowEventArgs e)
@@ -511,6 +531,12 @@ public partial class MainWindow : Window
         _filterRows.Clear();
         foreach (var rule in _settings.Current.LinkFilters) _filterRows.Add(FilterRuleRow.From(rule));
         FilterList.ItemsSource = _filterRows;
+        FileExistsBox.ItemsSource ??= new[] { "Ask", "Overwrite", "Keep both", "Skip" };
+        FileExistsBox.SelectedIndex = (int)_settings.Current.FileExists;
+        _scheduleRows.Clear();
+        foreach (var entry in _settings.Current.Schedule) _scheduleRows.Add(SchedulerRow.From(entry));
+        ScheduleList.ItemsSource = _scheduleRows;
+        UpdateScheduleNext();
         UpdatePasswordSummary();
         var accent = _settings.Current.AccentHex;
         foreach (var swatch in new[] { AccentTeal, AccentSky, AccentAmber, AccentCoral })
@@ -874,9 +900,303 @@ public partial class MainWindow : Window
 
     private void AddFromGrabber(IReadOnlyList<DownloadRequest> requests)
     {
-        foreach (var request in requests) _downloads.Enqueue(request);
+        FileExistsPolicy? batch = null;
+        var skipped = 0;
+        foreach (var original in requests)
+        {
+            if (ResolveExisting(original, ref batch) is { } request) _downloads.Enqueue(request);
+            else skipped++;
+        }
+        if (skipped > 0) Notify(skipped == 1 ? "1 file already existed and was skipped." : $"{skipped} files already existed and were skipped.");
         Motion.Ripple(MarkPulse, 1.9, 900);
         Notify(requests.Count == 1 ? "1 download added from the LinkGrabber." : $"{requests.Count} downloads added from the LinkGrabber.");
+    }
+
+    // File-exists policy
+
+    /// <summary>
+    /// Applies the file-exists setting to a new download: overwrite, keep both under a numbered name,
+    /// skip (returns null), or ask. A choice made "for every file" holds for the rest of the batch.
+    /// </summary>
+    private DownloadRequest? ResolveExisting(DownloadRequest request, ref FileExistsPolicy? batchChoice)
+    {
+        var busy = Items.Any(item => string.Equals(item.Destination, request.Destination, StringComparison.OrdinalIgnoreCase) &&
+                                     item.State is not (DownloadState.Completed or DownloadState.Canceled or DownloadState.Failed));
+        if (!File.Exists(request.Destination) && !busy) return request;
+        var renamed = UniquePath(request.Destination);
+        var policy = batchChoice ?? _settings.Current.FileExists;
+        if (policy == FileExistsPolicy.Ask)
+        {
+            var dialog = new FileExistsDialog(request.Destination, request.ExpectedBytes, renamed) { Owner = IsVisible ? this : null };
+            policy = dialog.ShowDialog() == true ? dialog.Choice : FileExistsPolicy.Skip;
+            if (dialog.ApplyToAll) batchChoice = policy;
+        }
+        // Two downloads into one file would corrupt it, so a busy destination is never overwritten.
+        if (busy && policy == FileExistsPolicy.Overwrite) policy = FileExistsPolicy.KeepBoth;
+        return policy switch
+        {
+            FileExistsPolicy.Overwrite => request,
+            FileExistsPolicy.KeepBoth => request with { Destination = renamed, FileName = Path.GetFileName(renamed) },
+            _ => null
+        };
+    }
+
+    private string UniquePath(string path)
+    {
+        var folder = Path.GetDirectoryName(path) ?? string.Empty;
+        var stem = Path.GetFileNameWithoutExtension(path);
+        var extension = Path.GetExtension(path);
+        for (var number = 2; ; number++)
+        {
+            var candidate = Path.Combine(folder, $"{stem} ({number}){extension}");
+            if (!File.Exists(candidate) && !Items.Any(item => string.Equals(item.Destination, candidate, StringComparison.OrdinalIgnoreCase)))
+                return candidate;
+        }
+    }
+
+    // Scheduler
+
+    private void FileExists_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (_applyingSettings || FileExistsBox.SelectedIndex < 0) return;
+        _settings.Save(_settings.Current with { FileExists = (FileExistsPolicy)FileExistsBox.SelectedIndex });
+    }
+
+    private void AddSchedule_Click(object sender, RoutedEventArgs e) => _scheduleRows.Add(new SchedulerRow());
+
+    private void RemoveSchedule_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: SchedulerRow row }) _scheduleRows.Remove(row);
+    }
+
+    private void SaveSchedule_Click(object sender, RoutedEventArgs e)
+    {
+        var entries = new List<ScheduleEntry>();
+        foreach (var row in _scheduleRows)
+        {
+            if (row.TryBuild(out var problem) is not { } entry)
+            {
+                ScheduleStatus.Text = problem;
+                return;
+            }
+            entries.Add(entry);
+        }
+        _settings.Save(_settings.Current with { Schedule = entries });
+        _scheduleCheckedAt = DateTime.Now;
+        UpdateScheduleNext();
+        ScheduleStatus.Text = entries.Count == 1 ? "1 entry saved." : $"{entries.Count} entries saved.";
+    }
+
+    private void UpdateScheduleNext()
+    {
+        var now = DateTime.Now;
+        foreach (var row in _scheduleRows)
+        {
+            var entry = _settings.Current.Schedule.FirstOrDefault(item => item.Id == row.Id);
+            row.Next = entry?.NextRun(now) is { } next ? $"Next: {next:ddd d MMM, HH:mm} · {entry.Describe()}" : entry is null ? "Not saved yet" : "Will not run again";
+        }
+    }
+
+    /// <summary>Runs every scheduler entry whose time passed since the last check.</summary>
+    private void RunDueSchedule()
+    {
+        var now = DateTime.Now;
+        var since = _scheduleCheckedAt;
+        _scheduleCheckedAt = now;
+        var entries = _settings.Current.Schedule;
+        var changed = false;
+        var updated = entries.ToList();
+        foreach (var entry in entries)
+        {
+            if (entry.NextRun(since) is not { } due || due > now) continue;
+            RunScheduleAction(entry);
+            if (entry.Repeat == ScheduleRepeat.Once)
+            {
+                updated[updated.IndexOf(entry)] = entry with { Enabled = false };
+                changed = true;
+            }
+        }
+        if (changed)
+        {
+            _settings.Save(_settings.Current with { Schedule = updated });
+            LoadAppearanceControls();
+        }
+    }
+
+    private void RunScheduleAction(ScheduleEntry entry)
+    {
+        var limits = _settings.Current.Limits;
+        switch (entry.Action)
+        {
+            case ScheduleAction.StartAll: _downloads.StartAll(); break;
+            case ScheduleAction.PauseAll: _downloads.StopAll(); break;
+            case ScheduleAction.StopAfterCurrent: _downloads.HoldWaiting(); break;
+            case ScheduleAction.SetGlobalSpeedLimit: limits = limits with { GlobalSpeedLimitBytesPerSecond = (long)Math.Round(entry.Value * 1048576) }; break;
+            case ScheduleAction.RemoveGlobalSpeedLimit: limits = limits with { GlobalSpeedLimitBytesPerSecond = 0 }; break;
+            case ScheduleAction.SetParallelDownloads: limits = limits with { MaxParallelDownloads = Math.Clamp((int)entry.Value, 1, 20) }; break;
+        }
+        if (limits != _settings.Current.Limits)
+        {
+            _settings.Save(_settings.Current with { Limits = limits });
+            _downloads.Limits = limits;
+            LoadAppearanceControls();
+        }
+        Notify($"Scheduler: {entry.Describe()}.");
+    }
+
+    // Queue control
+
+    private void StartAll_Click(object sender, RoutedEventArgs e) { _downloads.StartAll(); Notify("Starting every paused and failed download."); }
+    private void PauseAll_Click(object sender, RoutedEventArgs e) => PauseAll();
+
+    private void StopAfterCurrent_Click(object sender, RoutedEventArgs e)
+    {
+        var held = _downloads.HoldWaiting();
+        Notify(held == 0 ? "No waiting downloads to hold." : $"Running downloads will finish; {held} waiting download{(held == 1 ? " is" : "s are")} on hold.");
+    }
+
+    private void QueueGrid_RightButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        var element = e.OriginalSource as DependencyObject;
+        while (element is not null and not DataGridRow) element = System.Windows.Media.VisualTreeHelper.GetParent(element);
+        if (element is DataGridRow row) row.IsSelected = true;
+    }
+
+    private void QueueGrid_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (SelectedItem is not { } item) return;
+        var alt = Keyboard.Modifiers == ModifierKeys.Alt;
+        var key = e.Key == Key.System ? e.SystemKey : e.Key;
+        switch (key)
+        {
+            case Key.Home when alt: _downloads.Move(item, -2); break;
+            case Key.Up when alt: _downloads.Move(item, -1); break;
+            case Key.Down when alt: _downloads.Move(item, 1); break;
+            case Key.End when alt: _downloads.Move(item, 2); break;
+            case Key.Delete: _downloads.Remove(item); break;
+            case Key.C when Keyboard.Modifiers == ModifierKeys.Control: CopyAddress_Click(sender, e); break;
+            default: return;
+        }
+        e.Handled = true;
+    }
+
+    private void MoveTop_Click(object sender, RoutedEventArgs e) { if (SelectedItem is { } item) _downloads.Move(item, -2); }
+    private void MoveUp_Click(object sender, RoutedEventArgs e) { if (SelectedItem is { } item) _downloads.Move(item, -1); }
+    private void MoveDown_Click(object sender, RoutedEventArgs e) { if (SelectedItem is { } item) _downloads.Move(item, 1); }
+    private void MoveBottom_Click(object sender, RoutedEventArgs e) { if (SelectedItem is { } item) _downloads.Move(item, 2); }
+
+    private void Priority_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedItem is { } item && sender is FrameworkElement { Tag: string tag } && Enum.TryParse<DownloadPriority>(tag, out var priority))
+            _downloads.SetPriority(item, priority);
+    }
+
+    private void Retry_Click(object sender, RoutedEventArgs e) { if (SelectedItem is { } item) _downloads.Retry(item); }
+
+    private void OpenFolder_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedItem is not { } item) return;
+        var target = File.Exists(item.Destination) ? $"/select,\"{item.Destination}\"" : $"\"{Path.GetDirectoryName(item.Destination)}\"";
+        try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", target) { UseShellExecute = true }); }
+        catch (Exception exception) when (exception is System.ComponentModel.Win32Exception or InvalidOperationException) { Notify($"The folder could not be opened: {exception.Message}"); }
+    }
+
+    private void CopyAddress_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedItem is not { } item) return;
+        try { Clipboard.SetText(item.Source.AbsoluteUri); Notify("Address copied."); }
+        catch (System.Runtime.InteropServices.COMException) { Notify("The clipboard is busy. Try again."); }
+    }
+
+    private void RemoveItem_Click(object sender, RoutedEventArgs e) { if (SelectedItem is { } item) _downloads.Remove(item); }
+
+    // When all downloads finish
+
+    private FinishAction _finishAction = FinishAction.DoNothing;
+    private bool _completedThisSession;
+    private System.Windows.Threading.DispatcherTimer? _finishTimer;
+    private int _finishCountdown;
+
+    private void FinishAction_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (FinishActionBox.SelectedIndex < 0) return;
+        _finishAction = (FinishAction)FinishActionBox.SelectedIndex;
+        CheckFinished();
+    }
+
+    private void CheckFinished()
+    {
+        if (_finishAction == FinishAction.DoNothing || !_completedThisSession || _finishTimer is not null) return;
+        if (Items.Any(item => item.State is DownloadState.Downloading or DownloadState.Queued or DownloadState.Deferred)) return;
+        _finishCountdown = 60;
+        _finishTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+        _finishTimer.Tick += (_, _) =>
+        {
+            _finishCountdown--;
+            UpdateFinishBanner();
+            if (_finishCountdown > 0) return;
+            StopFinishCountdown();
+            RunFinishAction();
+        };
+        FinishBanner.Visibility = Visibility.Visible;
+        UpdateFinishBanner();
+        _finishTimer.Start();
+        if (!IsVisible) _tray?.Notify("All downloads finished", $"{FinishLabel(_finishAction)} in 60 seconds. Open the app to cancel.");
+    }
+
+    private void UpdateFinishBanner() =>
+        FinishBannerText.Text = $"All downloads finished · {FinishLabel(_finishAction)} in 0:{_finishCountdown:00}";
+
+    private static string FinishLabel(FinishAction action) => action switch
+    {
+        FinishAction.CloseApp => "Closing the app",
+        FinishAction.Sleep => "Sleeping",
+        FinishAction.Hibernate => "Hibernating",
+        FinishAction.ShutDown => "Shutting down",
+        _ => "Nothing"
+    };
+
+    private void StopFinishCountdown()
+    {
+        _finishTimer?.Stop();
+        _finishTimer = null;
+        FinishBanner.Visibility = Visibility.Collapsed;
+    }
+
+    private void CancelFinishAction_Click(object sender, RoutedEventArgs e)
+    {
+        StopFinishCountdown();
+        FinishActionBox.SelectedIndex = 0;
+        Notify("The finish action was canceled.");
+    }
+
+    private void RunFinishAction()
+    {
+        var action = _finishAction;
+        FinishActionBox.SelectedIndex = 0;
+        switch (action)
+        {
+            case FinishAction.CloseApp:
+                ExitApplication();
+                break;
+            case FinishAction.Sleep:
+                System.Windows.Forms.Application.SetSuspendState(System.Windows.Forms.PowerState.Suspend, false, false);
+                break;
+            case FinishAction.Hibernate:
+                System.Windows.Forms.Application.SetSuspendState(System.Windows.Forms.PowerState.Hibernate, false, false);
+                break;
+            case FinishAction.ShutDown:
+                try
+                {
+                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("shutdown.exe", "/s /t 0") { CreateNoWindow = true, UseShellExecute = false });
+                    ExitApplication();
+                }
+                catch (Exception exception) when (exception is System.ComponentModel.Win32Exception or InvalidOperationException)
+                {
+                    Notify($"Windows could not be shut down: {exception.Message}");
+                }
+                break;
+        }
     }
 
     private sealed record PaletteEntry(string Glyph, string Title, string Hint, string Shortcut, Action Run);
