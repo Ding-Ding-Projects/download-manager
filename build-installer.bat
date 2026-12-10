@@ -4,7 +4,7 @@ cd /d "%~dp0"
 if /I "%SILENT%"=="1" (set "SILENT=1") else set "SILENT=0"
 set "NO_PUBLISH=0"
 for /f "delims=" %%T in ('powershell.exe -NoProfile -Command "(Get-Date).ToUniversalTime().ToString('o')"') do set "BUILD_STARTED_UTC=%%T"
-for /f "delims=" %%T in ('powershell.exe -NoProfile -Command "(Get-Date).ToUniversalTime().ToString('yyyyMMddHHmmss')"') do set "UTC_STAMP=%%T"
+for /f "delims=" %%T in ('powershell.exe -NoProfile -File "%~dp0packaging\get-version.ps1"') do set "UTC_STAMP=%%T"
 for %%A in (%*) do (
   if /I "%%~A"=="/s" set "SILENT=1"
   if /I "%%~A"=="--silent" set "SILENT=1"
@@ -23,10 +23,12 @@ set "VERSION=%DOWNLOAD_MANAGER_VERSION%"
 if not defined VERSION set "VERSION=1.0.%UTC_STAMP%"
 set "PACKAGE_VERSION=%VERSION%"
 echo [1/4] Preparing the self-contained Squirrel.Windows package %PACKAGE_VERSION%...
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0packaging\stage-installer.ps1" -Root "%~dp0" -Artifacts "%ARTIFACTS%"
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0packaging\stage-installer.ps1" -Root "%~dp0." -Artifacts "%ARTIFACTS%"
 if errorlevel 1 exit /b 1
 
-dotnet pack "%~dp0packaging\DownloadManager.Package.csproj" -c Release -p:PackageVersion=%PACKAGE_VERSION% -p:PackagePayload="%ARTIFACTS%\installer-stage" -p:PackageOutputPath="%ARTIFACTS%\nuget"
+dotnet restore "%~dp0packaging\DownloadManager.Package.csproj" --packages "%ARTIFACTS%\nuget-cache"
+if errorlevel 1 exit /b 1
+dotnet pack "%~dp0packaging\DownloadManager.Package.csproj" -c Release --no-restore -p:PackageVersion=%PACKAGE_VERSION% -p:PackagePayload="%ARTIFACTS%\installer-stage" -p:PackageOutputPath="%ARTIFACTS%\nuget"
 if errorlevel 1 exit /b 1
 if not exist "%ARTIFACTS%\nuget-cache\squirrel.windows\2.0.1\tools\Squirrel.exe" (
   echo [installer] Squirrel.Windows 2.0.1 was not restored to the project-local NuGet package cache.
@@ -34,8 +36,14 @@ if not exist "%ARTIFACTS%\nuget-cache\squirrel.windows\2.0.1\tools\Squirrel.exe"
 )
 set "SQUIRREL=%ARTIFACTS%\nuget-cache\squirrel.windows\2.0.1\tools\Squirrel.exe"
 echo [2/4] Creating Setup.exe, RELEASES, and complete NuGet packages with Squirrel.Windows...
-"%SQUIRREL%" --releasify "%ARTIFACTS%\nuget\DownloadManager.%PACKAGE_VERSION%.nupkg" --releaseDir "%RELEASES%" --mainExe DownloadManager.App.exe
-if errorlevel 1 exit /b 1
+set "SQUIRREL_LOG=%ARTIFACTS%\releasify.log"
+"%SQUIRREL%" --releasify="%ARTIFACTS%\nuget\DownloadManager.%PACKAGE_VERSION%.nupkg" --releaseDir="%RELEASES%" --no-msi > "%SQUIRREL_LOG%" 2>&1
+set "SQUIRREL_EXIT=%ERRORLEVEL%"
+if exist "%SQUIRREL_LOG%" type "%SQUIRREL_LOG%"
+if not "%SQUIRREL_EXIT%"=="0" (
+  echo [installer] Squirrel.Windows exited with code %SQUIRREL_EXIT%. See "%SQUIRREL_LOG%" for captured output.
+  exit /b %SQUIRREL_EXIT%
+)
 if not exist "%RELEASES%\Setup.exe" exit /b 1
 if not exist "%RELEASES%\RELEASES" exit /b 1
 for %%F in ("%RELEASES%\*.nupkg") do if not exist "%%~fF" exit /b 1
