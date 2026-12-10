@@ -31,3 +31,20 @@ This is a first slice of JDownloader LinkGrabber parity. Deep decryption of cont
 ## Prestart
 
 **Start selected now** does not wait for checks: links that are still being checked start right away with everything else that is selected and not offline. Prestart is always on: a multi-part set that has started keeps collecting its late parts. When a later paste, drop or clipboard change finds another part of that set (for example `name.part4.rar` after parts 1 to 3 started), the part goes straight to the queue in the same folder instead of waiting in the list, so the set is not left unfinished. Packages grouped only by host never start new links on their own. A package with started parts shows a **Prestarted** chip. **Clear list** forgets prestarted sets.
+
+## Deep crawl and site rules
+
+**Deep crawl pages** (on by default) handles links that turn out to be web pages: the page is read (up to 4 MB) and every link on it that points to a file, by extension, or that a site rule understands, is collected instead of the page. The status line says how many were found.
+
+Site rules resolve share pages from these hosts to direct files before the check, following the behaviour of the matching JDownloader plugins for public items:
+
+| Host | What the rule does |
+| --- | --- |
+| Dropbox | `/s/` and `/scl/fi/` share links download with `dl=1` |
+| Google Drive | file links download by id through the usercontent endpoint |
+| OneDrive | `1drv.ms` and `onedrive.live.com` sharing links download through the shares API |
+| Pixeldrain | `/u/` links download through the file API |
+| MediaFire | the file page's download button is followed |
+| GitHub | a `releases`, `releases/latest` or `releases/tag/<name>` page expands into that release's assets |
+
+Resolved rows carry a chip with the rule's name. The download uses the direct address and sends the share page as its referrer. Folders, password-protected items and account features of these hosts are not supported yet.

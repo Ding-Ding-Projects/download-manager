@@ -52,6 +52,7 @@ public sealed class DownloadItem : INotifyPropertyChanged
     private string? _error;
     private string? _retryStatus;
     private IReadOnlyList<double> _chunkProgress = [];
+    private string? _extractionStatus;
 
     public DownloadItem(DownloadRequest request, Guid? id = null, DateTimeOffset? createdAt = null,
         DownloadState state = DownloadState.Queued, long receivedBytes = 0, long? totalBytes = null, string? error = null)
@@ -83,6 +84,8 @@ public sealed class DownloadItem : INotifyPropertyChanged
     public string? RetryStatus { get => _retryStatus; internal set => Set(ref _retryStatus, value); }
     /// <summary>Completion of each byte-range chunk from 0 to 1; empty when the transfer uses one connection.</summary>
     public IReadOnlyList<double> ChunkProgress { get => _chunkProgress; internal set => Set(ref _chunkProgress, value); }
+    /// <summary>What automatic extraction is doing with this file, or null when it is not an archive.</summary>
+    public string? ExtractionStatus { get => _extractionStatus; internal set => Set(ref _extractionStatus, value); }
     public double? Progress => TotalBytes is > 0 ? Math.Clamp((double)ReceivedBytes / TotalBytes.Value, 0, 1) : null;
     public string ProgressText => Progress is { } value ? $"{value:P0}" : "Size unknown";
     public string SizeText => TotalBytes is { } total

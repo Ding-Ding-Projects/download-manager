@@ -42,7 +42,7 @@ The older public mirror at `f274b29897aad2e0ff0d4fd148e42aadf8b622fa`, dated 202
 
 ## Current status
 
-The pinned source snapshot is present, and the two oversized files have a size- and hash-checked restoration route. The source-derived hoster and decrypter class inventory is complete for the pinned annotation set. The C# product has partial implementations for `DirectHTTP`, public `AnotepadCom` notes, and public `Paste2Org` pastes; the remaining 1,789 plugin classes are not ported. Product feature parity remains incomplete; see the [plugin port-status inventory](jdownloader-plugin-inventory.md). No capability is counted as implemented solely because its upstream source is present.
+The pinned source snapshot is present, and the two oversized files have a size- and hash-checked restoration route. The source-derived hoster and decrypter class inventory is complete for the pinned annotation set. The C# product has partial implementations for `DirectHTTP`, public `AnotepadCom` notes, public `Paste2Org` pastes, and LinkGrabber site rules for `DropboxCom`, `GoogleDrive`, `OneDriveLiveCom`, `PixeldrainCom` and `MediafireCom` public links; the remaining 1,784 plugin classes are not ported. Product-level JDownloader features now present in source include the LinkGrabber with deep page crawling and prestart, multiple speed schedules, configurable parallel downloads, chunks, per-host limits and a global speed limit, and automatic extraction of ZIP, 7z, RAR, TAR and GZip archives with a password list. Product feature parity remains incomplete; see the [plugin port-status inventory](jdownloader-plugin-inventory.md). No capability is counted as implemented solely because its upstream source is present.
 
 ## Sources
 

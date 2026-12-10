@@ -8,6 +8,7 @@ This directory organizes the product around user tasks. The current documents de
 - [Brother Mode and scheduled limits](downloads/brother-mode.md)
 - [LinkGrabber](downloads/link-grabber.md)
 - [Download machines](downloads/download-machines.md)
+- [Download settings and extraction](downloads/download-settings.md)
 
 ## Interface
 

@@ -8,7 +8,8 @@ namespace DownloadManager.Core.Downloads;
 /// <summary>Runs a bounded, resumable set of byte ranges without exposing a partial destination.</summary>
 internal sealed class SegmentedDownloadTransfer
 {
-    private const int MaximumSegments = 4;
+    private readonly int _maximumSegments;
+    private readonly GlobalRateLimiter _globalLimiter;
     private const int BufferSize = 64 * 1024;
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
@@ -32,11 +33,14 @@ internal sealed class SegmentedDownloadTransfer
     private readonly Stopwatch _persistClock = Stopwatch.StartNew();
 
     public SegmentedDownloadTransfer(HttpClient client, DownloadItem item, BrotherModeSettings brotherMode,
+        int maximumSegments, GlobalRateLimiter globalLimiter,
         DateTimeOffset brotherModeStartedAt, CancellationToken token,
         Func<CancellationToken, Task> waitIfPaused, Action<long?> totalChanged, Action<long> receivedChanged,
         Action<double> rateChanged, Action persist)
     {
         _client = client;
+        _maximumSegments = Math.Clamp(maximumSegments, 1, 20);
+        _globalLimiter = globalLimiter;
         _item = item;
         _brotherMode = brotherMode;
         _brotherModeStartedAt = brotherModeStartedAt;
@@ -57,7 +61,7 @@ internal sealed class SegmentedDownloadTransfer
         var probe = await ProbeAsync().ConfigureAwait(false);
         if (probe is null) return false;
 
-        var segmentCount = (int)Math.Min(MaximumSegments, probe.Length);
+        var segmentCount = (int)Math.Min(_maximumSegments, probe.Length);
         if (segmentCount < 2) return false;
         TotalBytes = probe.Length;
         _totalChanged(probe.Length);
@@ -278,6 +282,7 @@ internal sealed class SegmentedDownloadTransfer
                 if (wait > TimeSpan.FromMilliseconds(10)) await Task.Delay(wait, token).ConfigureAwait(false);
             }
             await output.WriteAsync(bytes, token).ConfigureAwait(false);
+            await _globalLimiter.ConsumeAsync(bytes.Length, token).ConfigureAwait(false);
             Interlocked.Add(ref _received, bytes.Length);
             Interlocked.Add(ref _chunkDone[chunk], bytes.Length);
             lock (_progressSync)

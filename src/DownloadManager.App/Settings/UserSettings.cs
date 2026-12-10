@@ -2,6 +2,7 @@ using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using DownloadManager.Core.Downloads;
+using DownloadManager.Core.Extraction;
 using DownloadManager.Core.Machines;
 
 namespace DownloadManager.App.Settings;
@@ -18,6 +19,8 @@ public sealed record UserSettings
     public bool StartMinimized { get; init; } = true;
     public bool CloseToTray { get; init; } = true;
     public IReadOnlyList<DownloadMachine> Machines { get; init; } = [];
+    public DownloadLimits Limits { get; init; } = new();
+    public ExtractionSettings Extraction { get; init; } = new();
 
     public string FolderFor(DownloadCategory category) => CategoryFolders.TryGetValue(category, out var folder)
         ? folder

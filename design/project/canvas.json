@@ -2,7 +2,7 @@
  "v": 3,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-10T11:25:16Z"
+  "at": "2026-12-10T11:35:57Z"
  },
  "title": "Download Manager redesign",
  "launch": {
@@ -41,6 +41,10 @@
   {
    "id": "grabber",
    "name": "LinkGrabber"
+  },
+  {
+   "id": "parity",
+   "name": "JDownloader parity"
   },
   {
    "id": "site",
@@ -300,6 +304,42 @@
    "page": "grabber",
    "is_interactive": true
   },
+  "CrawlerDeep.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1260,
+   "h": 780,
+   "title": "Deep crawl in LinkGrabber",
+   "page": "parity",
+   "is_interactive": true
+  },
+  "ExtractionSettings.dc.html": {
+   "x": 1680,
+   "y": 0,
+   "w": 760,
+   "h": 760,
+   "title": "Settings — Extract archives",
+   "page": "parity",
+   "is_interactive": true
+  },
+  "ExtractionProgress.dc.html": {
+   "x": 2860,
+   "y": 0,
+   "w": 660,
+   "h": 600,
+   "title": "Package window — extraction",
+   "page": "parity",
+   "is_interactive": true
+  },
+  "DownloadSettings.dc.html": {
+   "x": 3940,
+   "y": 0,
+   "w": 760,
+   "h": 760,
+   "title": "Settings — Downloads",
+   "page": "parity",
+   "is_interactive": true
+  },
   "SiteHome.dc.html": {
    "x": 0,
    "y": 0,
@@ -375,6 +415,10 @@
   "GrabberChecking.dc.html",
   "GrabberPrestart.dc.html",
   "GrabberEmpty.dc.html",
+  "CrawlerDeep.dc.html",
+  "ExtractionSettings.dc.html",
+  "ExtractionProgress.dc.html",
+  "DownloadSettings.dc.html",
   "SiteHome.dc.html",
   "SiteGuide.dc.html",
   "SiteFeatures.dc.html",
@@ -669,6 +713,46 @@
    "kind": "title1",
    "maxW": 8320,
    "page": "grabber"
+  },
+  "n_CrawlerDeep": {
+   "x": 1300,
+   "y": 0,
+   "w": 300,
+   "text": "Deep crawl: the Add links card holds a page URL with the Deep crawl pages switch (pages that are not files are searched for links to files). A crawler job row reads Looking for files on example.org/downloads · 14 found with progress; found files rise into a package, and Site rules chips mark Dropbox, Google Drive, OneDrive, Pixeldrain, GitHub release and MediaFire links. Try stage crawling/done, itemCount (1-9), Stop, the switch, search. Tweaks: accent, motion, theme, density. In source: LinkCrawler.CrawlPageAsync and SiteRules (Dropbox, Google Drive, OneDrive, Pixeldrain, MediaFire, GitHub release); the crawler job row with Stop is design only. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "parity"
+  },
+  "n_ExtractionSettings": {
+   "x": 2480,
+   "y": 0,
+   "w": 300,
+   "text": "Extract archives settings with search: Extract archives when a package finishes (on), Delete archives after successful extraction (off), Extract to same folder or a subfolder named after the archive, a password list with search, add, remove and masked values with a show toggle, and supported formats ZIP, 7z, RAR, TAR, GZip. Try itemCount (passwords 0-6), the switches, adding a password. Tweaks: accent, motion, theme, density. Not built: no extraction exists in the app. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "parity"
+  },
+  "n_ExtractionProgress": {
+   "x": 3560,
+   "y": 0,
+   "w": 300,
+   "text": "Package window for movie (3 RAR parts downloaded): Extracting movie.part1.rar · 62% with the password from the list, then Extracted 3 files to D:\\Downloads\\Video\\movie with Open folder, or a error panel when no saved password works. Try stage extracting/done/password. Tweaks: accent, motion, theme, density. Not built. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "parity"
+  },
+  "n_DownloadSettings": {
+   "x": 4740,
+   "y": 0,
+   "w": 300,
+   "text": "Downloads settings with search: steppers for Downloads at the same time (1-20, default 4), Chunks per file (1-20, default 4) and Per host downloads at the same time (0 = no limit), plus a Global speed limit switch with MiB/s. A live summary shows the most connections at once as a dot grid. Try the steppers, the switch, search. Tweaks: accent, motion, theme, density. In source: DownloadLimits with steppers as number boxes; the dot grid summary is a text line in the app. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "parity"
+  },
+  "t_parity": {
+   "x": 0,
+   "y": -300,
+   "text": "JDownloader parity — JDownloader parity slice for the app: deep crawl of web pages with site rules, archive extraction with a password list, and download concurrency settings. All four are now in source; boards show the intended look, and differences are named on each note.",
+   "kind": "title1",
+   "maxW": 5040,
+   "page": "parity"
   },
   "n_SiteHome": {
    "x": 1480,

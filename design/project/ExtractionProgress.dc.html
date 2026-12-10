@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Package progress — extraction</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1018}
+.dm{position:relative;overflow:hidden;font-family:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;font-size:13px;line-height:1.4;box-sizing:border-box}
+.dm *{box-sizing:border-box}
+.dm button,.dm input{font-family:inherit}
+.dm button{cursor:pointer}
+.dm button:focus-visible,.dm [tabindex]:focus-visible{outline:2px solid #2DD4BF;outline-offset:2px}
+.dm .fld:focus-within{box-shadow:0 0 0 3px rgba(45,212,191,0.35)}
+.dm input::placeholder{color:currentColor;opacity:0.66}
+.dm .ttl{font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;letter-spacing:-0.01em}
+.dm .ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dm .i{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dm .b{padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap}
+.dm .lb{font-size:11px;font-weight:600;letter-spacing:0.06em}
+.dm .kb{font-size:11px;line-height:16px;padding:1px 6px;border-radius:6px;white-space:nowrap}
+.dm .in{flex:1;min-width:0;height:100%;border:0;background:transparent;font-size:13px;outline:none}
+.dm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dm .aur{position:absolute;border-radius:50%;filter:blur(56px);pointer-events:none}
+.dm .a1{animation:dmA 26s ease-in-out infinite alternate}
+.dm .a2{animation:dmB 30s ease-in-out infinite alternate}
+.dm .a3{animation:dmC 19s ease-in-out infinite alternate}
+@keyframes dmA{to{transform:translate(150px,90px) scale(1.12)}}
+@keyframes dmB{to{transform:translate(-170px,-70px) scale(0.9)}}
+@keyframes dmC{to{transform:translate(-90px,120px) scale(1.2)}}
+.dm .sheen{position:relative;overflow:hidden}
+.dm .sheen::after{content:"";position:absolute;inset:0;transform:translateX(-110%);background:linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent);animation:dmSheen 1.9s cubic-bezier(.45,0,.1,1) infinite}
+@keyframes dmSheen{to{transform:translateX(110%)}}
+.dm .pulse{animation:dmPulse 1.6s ease-in-out infinite}
+@keyframes dmPulse{50%{opacity:0.35;transform:scale(0.8)}}
+.dm .rise{animation:dmRise 0.8s cubic-bezier(.25,.8,.25,1) both}
+@keyframes dmRise{from{opacity:0;transform:translateY(10px)}}
+.dm .wc:hover{background:rgba(127,127,127,0.16)!important}
+.dm .wx:hover{background:#C42B1C!important;color:#FFFFFF!important}
+.dm .hv{transition:filter .15s,background-color .2s,color .2s}
+.dm .hv:hover{filter:brightness(1.1)}
+.mo-off *,.mo-off *::before,.mo-off *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.dm *,.dm *::before,.dm *::after{animation:none!important;transition:none!important}}
+.dm .shake{animation:dmShake 5s cubic-bezier(.36,.07,.19,.97) infinite}
+@keyframes dmShake{0%{transform:translateX(0)}2%{transform:translateX(-8px)}4%{transform:translateX(7px)}6%{transform:translateX(-5px)}8%{transform:translateX(3px)}10%,100%{transform:translateX(0)}}
+</style>
+</helmet>
+<div class="{{t.mo}}" style="width:660px;height:600px;background:{{t.ground}};color:{{t.text}}">
+<div class="aur a1" style="width:330px;height:330px;left:-79px;top:-180px;background:{{t.b1g}}"></div><div class="aur a2" style="width:297px;height:297px;left:396px;top:210px;background:{{t.b2g}}"></div><div class="aur a3" style="width:230px;height:230px;left:198px;top:330px;background:{{t.b3g}}"></div>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column"><div style="height:40px;flex:none;display:flex;align-items:center;gap:10px;padding-left:16px;border-bottom:1px solid {{t.line}};background:{{t.glass}};position:relative"><span aria-hidden="true" style="width:24px;height:24px;border-radius:8px;background:{{t.accent}};color:#06121A;display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="14" height="14" viewBox="0 0 24 24" stroke-width="2.25" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></span><span style="font-size:13px;font-weight:600;white-space:nowrap">Package progress</span><div style="flex:1"></div><button class="wc wx" aria-label="Close" style="width:46px;height:100%;border:0;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div style="flex:1;min-height:0;padding:20px 24px 24px;display:flex;flex-direction:column;gap:16px"><div style="display:flex;align-items:center;gap:12px"><div style="flex:1"><div class="ttl" style="font-size:22px;font-weight:700">Package details</div><div role="status" style="font-size:13px;color:{{t.muted}};margin-top:4px">{{stateText}}</div></div><span style="padding:6px 12px;border-radius:12px;background:{{t.accentSoft}};color:{{t.accentInk}};font-weight:600">Video</span></div><div style="flex:1;min-height:0;background:{{t.glass}};border:1px solid {{t.border}};backdrop-filter:blur(24px) saturate(140%);border-radius:20px;padding:{{t.pad}};display:flex;flex-direction:column;gap:14px"><div style="display:flex;gap:12px;align-items:center"><span aria-hidden="true" style="width:44px;height:44px;flex:none;border-radius:12px;background:{{t.glass2}};border:1px solid {{t.border}};color:{{t.muted}};font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">RAR</span><div style="min-width:0"><div style="font-size:17px;font-weight:600">movie</div><div style="font-size:12px;color:{{t.muted}}">3 parts · 2.4 GB · D:\Downloads\Video</div></div></div><div style="display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:{{t.glass}};border:1px solid {{t.border}}"><div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="display:inline-flex;color:{{t.success}}"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg></span><span class="ell" style="flex:1">movie.part1.rar</span><span style="color:{{t.muted}}">Downloaded</span></div><div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="display:inline-flex;color:{{t.success}}"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg></span><span class="ell" style="flex:1">movie.part2.rar</span><span style="color:{{t.muted}}">Downloaded</span></div><div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="display:inline-flex;color:{{t.success}}"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg></span><span class="ell" style="flex:1">movie.part3.rar</span><span style="color:{{t.muted}}">Downloaded</span></div></div><sc-if value="{{isRun}}" hint-placeholder-val="{{ true }}"><div><div style="display:flex;gap:8px"><span style="flex:1;font-weight:600">Extracting movie.part1.rar</span><span style="font-weight:600">62%</span></div><div role="progressbar" aria-label="Extraction" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" style="height:10px;border-radius:5px;background:{{t.glass3}};overflow:hidden;margin-top:8px"><div class="sheen" style="height:100%;width:62%;border-radius:5px;background:{{t.accent}}"></div></div><div style="display:flex;justify-content:space-between;font-size:12px;color:{{t.muted}};margin-top:6px"><span>movie.mkv · 1.4 GB of 2.3 GB</span><span>Password from your list: Movie club</span></div></div></sc-if><sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}"><div class="rise" style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:{{t.successSoft}}"><span style="display:inline-flex;color:{{t.success}}"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg></span><div><div style="font-weight:600">Extracted 3 files to D:\Downloads\Video\movie</div><div style="font-size:12px;color:{{t.muted}}">movie.mkv, movie.srt, cover.jpg · the archives were kept</div></div></div></sc-if><sc-if value="{{isPw}}" hint-placeholder-val="{{ false }}"><div role="alert" class="shake" style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:{{t.dangerSoft}};border:1px solid rgba(251,113,133,0.4)"><span style="display:inline-flex;color:{{t.danger}}"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></span><div style="flex:1"><div style="font-weight:600;color:{{t.danger}}">The archive needs a password</div><div style="font-size:12px;margin-top:2px">None of the 4 saved passwords worked.</div></div><button class="hv b" style="height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}}">Enter password</button></div></sc-if></div><div style="display:flex;align-items:center;gap:8px"><span style="flex:1;font-size:12px;color:{{t.muted}}">Closing this window does not stop extraction.</span><sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}"><button class="hv b" style="height:{{t.ctl}};padding:0 16px;border:1px solid transparent;background:{{t.accent}};color:#06121A"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg>Open folder</button></sc-if><sc-if value="{{isRun}}" hint-placeholder-val="{{ true }}"><button class="hv b" style="height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}}">Stop extraction</button></sc-if><button class="hv b" style="height:{{t.ctl}};border:1px solid {{t.border}};background:{{t.glass2}};color:{{t.text}}">Close</button></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#38BDF8","#F59E0B","#FB7185"]},"motion":{"editor":"boolean","default":true},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"density":{"editor":"enum","options":["comfortable","compact"],"default":"comfortable"},"stage":{"editor":"enum","options":["extracting","done","password"],"default":"extracting"},"$preview":{"width":660,"height":600}}'>
+class Component extends DCLogic {
+  base() {
+    const p = this.props || {}, s = this.state || {};
+    const accent = s.accent ?? p.accent ?? '#2DD4BF';
+    const theme = s.theme ?? p.theme ?? 'dark';
+    const motion = s.motion ?? p.motion ?? true;
+    const density = s.density ?? p.density ?? 'comfortable';
+    const dark = theme !== 'light', compact = density === 'compact';
+    const h = String(accent).replace('#', '');
+    const r = parseInt(h.slice(0, 2), 16) || 0, g = parseInt(h.slice(2, 4), 16) || 0, b = parseInt(h.slice(4, 6), 16) || 0;
+    const hx = (k) => '#' + [r, g, b].map(v => Math.round(v * k).toString(16).padStart(2, '0')).join('');
+    const rgba = (a) => 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+    const t = dark ? {ground:'#0B1018',glass:'rgba(255,255,255,0.06)',glass2:'rgba(255,255,255,0.09)',glass3:'rgba(255,255,255,0.14)',border:'rgba(255,255,255,0.12)',line:'rgba(255,255,255,0.08)',text:'#EEF3F8',muted:'#9AA8B8',field:'rgba(4,8,14,0.38)',scrim:'rgba(5,8,13,0.6)',solid:'#141C27',success:'#4ADE80',warning:'#F59E0B',danger:'#FB7185',warnSoft:'rgba(245,158,11,0.14)',dangerSoft:'rgba(251,113,133,0.14)',successSoft:'rgba(74,222,128,0.14)',b1:'rgba(20,184,166,0.42)',b2:'rgba(56,189,248,0.30)',b3:'rgba(245,158,11,0.20)',shadow:'0 30px 70px rgba(0,0,0,0.5)'}
+      : {ground:'#EEF2F6',glass:'rgba(255,255,255,0.7)',glass2:'rgba(255,255,255,0.88)',glass3:'rgba(15,23,42,0.08)',border:'rgba(15,23,42,0.08)',line:'rgba(15,23,42,0.08)',text:'#0F172A',muted:'#475569',field:'rgba(255,255,255,0.92)',scrim:'rgba(226,232,240,0.6)',solid:'#FFFFFF',success:'#15803D',warning:'#B45309',danger:'#BE123C',warnSoft:'rgba(245,158,11,0.16)',dangerSoft:'rgba(251,113,133,0.16)',successSoft:'rgba(74,222,128,0.2)',b1:'rgba(20,184,166,0.26)',b2:'rgba(56,189,248,0.22)',b3:'rgba(245,158,11,0.16)',shadow:'0 30px 70px rgba(15,23,42,0.18)'};
+    t.accent = accent; t.accentInk = dark ? accent : hx(0.5); t.accentSoft = rgba(dark ? 0.16 : 0.14); t.accentLine = rgba(0.5); t.accentGlow = rgba(0.35);
+    t.mo = motion ? 'dm' : 'dm mo-off'; t.dark = dark; t.compact = compact;
+    t.ctl = compact ? '32px' : '36px'; t.rowH = compact ? '48px' : '62px'; t.pad = compact ? '14px' : '20px'; t.gap = compact ? '10px' : '16px';
+    t.b1g = 'radial-gradient(circle,' + t.b1 + ' 0%,rgba(20,184,166,0) 68%)';
+    t.b2g = 'radial-gradient(circle,' + t.b2 + ' 0%,rgba(56,189,248,0) 68%)';
+    t.b3g = 'radial-gradient(circle,' + t.b3 + ' 0%,rgba(245,158,11,0) 68%)';
+    return t;
+  }
+  renderVals() {
+    const t = this.base(); const p = this.props || {}, s = this.state || {};
+    const st = s.stage ?? p.stage ?? 'extracting';
+    return {t, accent:t.accent, isRun:st === 'extracting', isDone:st === 'done', isPw:st === 'password',
+      stateText:{extracting:'Download complete · extracting', done:'Extraction complete', password:'Extraction is waiting for a password'}[st], openPalette:() => {}};
+  }
+}
+</script>
+</body>
+</html>

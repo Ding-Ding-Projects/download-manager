@@ -84,6 +84,12 @@
                             <TextBlock x:Name="BytesText" Text="Waiting for transfer" Style="{StaticResource BodyCopy}"/>
                             <TextBlock x:Name="RemainingText" Text="Time remaining unknown" Style="{StaticResource BodyCopy}" HorizontalAlignment="Right"/>
                         </Grid>
+                        <Border x:Name="ExtractionPanel" Style="{StaticResource GlassCard}" Margin="0,16,0,0" Visibility="Collapsed">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xF012;" Style="{StaticResource Icon}" FontSize="14" Foreground="{DynamicResource WarmBrush}" Margin="0,0,10,0"/>
+                                <TextBlock x:Name="ExtractionText" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                            </StackPanel>
+                        </Border>
                         <StackPanel x:Name="ChunkPanel" Margin="0,20,0,0" Visibility="Collapsed">
                             <Grid>
                                 <TextBlock Text="CHUNKS" Style="{StaticResource Eyebrow}"/>

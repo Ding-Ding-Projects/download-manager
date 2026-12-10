@@ -51,6 +51,8 @@ public partial class MainWindow : Window
         _downloads = new DownloadCoordinator();
         _downloads.BrotherMode = _settings.Current.BrotherMode;
         _downloads.BrotherModeStartedAt = DateTimeOffset.Now;
+        _downloads.Limits = _settings.Current.Limits;
+        _downloads.Extraction = _settings.Current.Extraction;
         _downloads.MachineResolver = id => _settings.Current.Machines.FirstOrDefault(machine => machine.Id == id);
         _itemsView = CollectionViewSource.GetDefaultView(Items);
         _itemsView.Filter = MatchesCurrentFilter;
@@ -418,9 +420,13 @@ public partial class MainWindow : Window
         var motion = search.Matches("motion animations transitions reduce movement");
         var startup = search.Matches("startup start with windows minimized tray notification area close protection exit");
         StartupSection.Visibility = startup ? Visibility.Visible : Visibility.Collapsed;
+        var downloads = search.Matches("downloads at the same time parallel chunks connections per host global speed limit");
+        DownloadsSection.Visibility = downloads ? Visibility.Visible : Visibility.Collapsed;
+        var extract = search.Matches("extract archives unpack zip 7z rar tar gzip password delete subfolder");
+        ExtractionSection.Visibility = extract ? Visibility.Visible : Visibility.Collapsed;
         AccentSection.Visibility = accent ? Visibility.Visible : Visibility.Collapsed;
         MotionSection.Visibility = motion ? Visibility.Visible : Visibility.Collapsed;
-        SettingsSearchEmpty.Visibility = accent || motion || startup ? Visibility.Collapsed : Visibility.Visible;
+        SettingsSearchEmpty.Visibility = accent || motion || startup || downloads || extract ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private void QueueGrid_LoadingRow(object? sender, DataGridRowEventArgs e)
@@ -474,6 +480,19 @@ public partial class MainWindow : Window
         StartWithWindowsSwitch.IsChecked = _settings.Current.StartWithWindows;
         StartMinimizedSwitch.IsChecked = _settings.Current.StartMinimized;
         CloseToTraySwitch.IsChecked = _settings.Current.CloseToTray;
+        var limits = _settings.Current.Limits;
+        ParallelBox.Text = limits.MaxParallelDownloads.ToString();
+        ChunksBox.Text = limits.ChunksPerFile.ToString();
+        PerHostBox.Text = limits.MaxParallelPerHost.ToString();
+        GlobalLimitSwitch.IsChecked = limits.GlobalSpeedLimitBytesPerSecond > 0;
+        GlobalLimitBox.Text = limits.GlobalSpeedLimitBytesPerSecond > 0
+            ? (limits.GlobalSpeedLimitBytesPerSecond / 1048576d).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) : "10";
+        var extraction = _settings.Current.Extraction;
+        ExtractSwitch.IsChecked = extraction.Enabled;
+        ExtractSubfolderSwitch.IsChecked = extraction.ExtractIntoSubfolder;
+        ExtractDeleteSwitch.IsChecked = extraction.DeleteArchivesAfterExtraction;
+        PasswordsBox.Text = string.Join(Environment.NewLine, extraction.Passwords);
+        UpdatePasswordSummary();
         var accent = _settings.Current.AccentHex;
         foreach (var swatch in new[] { AccentTeal, AccentSky, AccentAmber, AccentCoral })
             swatch.IsChecked = string.Equals(swatch.Tag as string, accent, StringComparison.OrdinalIgnoreCase);
@@ -508,6 +527,58 @@ public partial class MainWindow : Window
         };
         _settings.Save(updated);
         if (StartupRegistration.Apply(updated.StartWithWindows) is { } error) Notify(error);
+    }
+
+    private void Limits_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_applyingSettings || GlobalLimitBox is null || PerHostBox is null || ChunksBox is null || ParallelBox is null) return;
+        var culture = System.Globalization.CultureInfo.InvariantCulture;
+        if (!int.TryParse(ParallelBox.Text, out var parallel) || parallel is < 1 or > 20 ||
+            !int.TryParse(ChunksBox.Text, out var chunks) || chunks is < 1 or > 20 ||
+            !int.TryParse(PerHostBox.Text, out var perHost) || perHost is < 0 or > 20)
+        {
+            LimitsStatus.Text = "Use whole numbers: 1 to 20 downloads and chunks, 0 to 20 per host.";
+            return;
+        }
+        long global = 0;
+        if (GlobalLimitSwitch.IsChecked == true)
+        {
+            if (!double.TryParse(GlobalLimitBox.Text, System.Globalization.NumberStyles.AllowDecimalPoint, culture, out var mib) || mib < 0.01)
+            {
+                LimitsStatus.Text = "Enter a global speed of at least 0.01 MiB/s.";
+                return;
+            }
+            global = (long)Math.Round(mib * 1048576);
+        }
+        var limits = new DownloadLimits { MaxParallelDownloads = parallel, ChunksPerFile = chunks, MaxParallelPerHost = perHost, GlobalSpeedLimitBytesPerSecond = global };
+        _settings.Save(_settings.Current with { Limits = limits });
+        _downloads.Limits = limits;
+        LimitsStatus.Text = $"Saved. At most {parallel * chunks} connections at once.";
+    }
+
+    private void Extraction_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_applyingSettings || PasswordsBox is null) return;
+        var extraction = new DownloadManager.Core.Extraction.ExtractionSettings
+        {
+            Enabled = ExtractSwitch.IsChecked == true,
+            ExtractIntoSubfolder = ExtractSubfolderSwitch.IsChecked == true,
+            DeleteArchivesAfterExtraction = ExtractDeleteSwitch.IsChecked == true,
+            Passwords = PasswordsBox.Text.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None)
+                .Select(line => line.Trim()).Where(line => line.Length > 0).Distinct(StringComparer.Ordinal).ToArray()
+        };
+        _settings.Save(_settings.Current with { Extraction = extraction });
+        _downloads.Extraction = extraction;
+        UpdatePasswordSummary();
+    }
+
+    private void ShowPasswords_Changed(object sender, RoutedEventArgs e) =>
+        PasswordsBox.Visibility = ShowPasswordsToggle.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+
+    private void UpdatePasswordSummary()
+    {
+        var count = _settings.Current.Extraction.Passwords.Count;
+        PasswordSummary.Text = count switch { 0 => "No saved archive passwords", 1 => "1 saved archive password", _ => $"{count} saved archive passwords" };
     }
 
     // Overlays

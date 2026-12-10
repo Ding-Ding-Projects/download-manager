@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Text.Json;
+using DownloadManager.Core.Extraction;
 using DownloadManager.Core.Machines;
 using DownloadManager.Core.Plugins;
 
@@ -22,7 +23,11 @@ public sealed class DownloadCoordinator : IDisposable
     });
 
     private readonly Dictionary<Guid, TransferControl> _controls = [];
-    private readonly SemaphoreSlim _slotGate = new(4, 4);
+    private readonly ResizableGate _slotGate = new(4);
+    private readonly Dictionary<string, ResizableGate> _hostGates = new(StringComparer.OrdinalIgnoreCase);
+    private readonly GlobalRateLimiter _globalLimiter = new();
+    private DownloadLimits _limits = new();
+    private readonly HashSet<string> _extracting = new(StringComparer.OrdinalIgnoreCase);
     private readonly SemaphoreSlim _persistenceGate = new(1, 1);
     private readonly DownloadQueueStore _store;
     private readonly List<Task> _transfers = [];
@@ -46,6 +51,37 @@ public sealed class DownloadCoordinator : IDisposable
     public DateTimeOffset BrotherModeStartedAt { get; set; } = DateTimeOffset.Now;
     /// <summary>Finds a configured download machine by id; set by the app from its settings.</summary>
     public Func<string, DownloadMachine?>? MachineResolver { get; set; }
+
+    /// <summary>Automatic extraction of finished archives.</summary>
+    public ExtractionSettings Extraction { get; set; } = new();
+
+    public DownloadLimits Limits
+    {
+        get => _limits;
+        set
+        {
+            _limits = value with
+            {
+                MaxParallelDownloads = Math.Clamp(value.MaxParallelDownloads, 1, 20),
+                ChunksPerFile = Math.Clamp(value.ChunksPerFile, 1, 20),
+                MaxParallelPerHost = Math.Clamp(value.MaxParallelPerHost, 0, 20)
+            };
+            _slotGate.SetLimit(_limits.MaxParallelDownloads);
+            _globalLimiter.SetLimit(_limits.GlobalSpeedLimitBytesPerSecond);
+            lock (_hostGates)
+                foreach (var gate in _hostGates.Values) gate.SetLimit(_limits.MaxParallelPerHost == 0 ? 1000 : _limits.MaxParallelPerHost);
+        }
+    }
+
+    private ResizableGate HostGate(string host)
+    {
+        lock (_hostGates)
+        {
+            if (!_hostGates.TryGetValue(host, out var gate))
+                _hostGates[host] = gate = new ResizableGate(_limits.MaxParallelPerHost == 0 ? 1000 : _limits.MaxParallelPerHost);
+            return gate;
+        }
+    }
     public string? PersistenceError { get; private set; }
     public event EventHandler<DownloadItem>? ItemAdded;
     public event Action<string>? PersistenceFailed;
@@ -111,6 +147,8 @@ public sealed class DownloadCoordinator : IDisposable
         var control = _controls[item.Id];
         var temporaryPath = item.Destination + ".download-manager-part";
         var slotAcquired = false;
+        var hostAcquired = false;
+        ResizableGate? hostGate = null;
         try
         {
             if (item.Request.NotBefore is { } notBefore && notBefore > DateTimeOffset.Now)
@@ -121,6 +159,9 @@ public sealed class DownloadCoordinator : IDisposable
             }
             await _slotGate.WaitAsync(control.Token).ConfigureAwait(false);
             slotAcquired = true;
+            hostGate = HostGate(item.Source.Host);
+            await hostGate.WaitAsync(control.Token).ConfigureAwait(false);
+            hostAcquired = true;
             item.State = DownloadState.Downloading;
             item.Error = null;
             _ = PersistAsync();
@@ -133,6 +174,7 @@ public sealed class DownloadCoordinator : IDisposable
                     item.BytesPerSecond = 0;
                     item.State = DownloadState.Completed;
                     _ = PersistAsync();
+                    _ = ExtractIfReadyAsync(item);
                     return;
                 }
                 catch (Exception ex)
@@ -172,6 +214,7 @@ public sealed class DownloadCoordinator : IDisposable
         }
         finally
         {
+            if (hostAcquired) hostGate?.Release();
             if (slotAcquired) _slotGate.Release();
         }
     }
@@ -190,7 +233,7 @@ public sealed class DownloadCoordinator : IDisposable
         }
         if (!HosterPluginRegistry.Default.CanHandle(item.Source))
         {
-            var segmented = new SegmentedDownloadTransfer(RangeClient, item, BrotherMode,
+            var segmented = new SegmentedDownloadTransfer(RangeClient, item, BrotherMode, _limits.ChunksPerFile, _globalLimiter,
                 BrotherModeStartedAt, control.Token, control.WaitIfPausedAsync,
                 value => item.TotalBytes = value,
                 value => item.ReceivedBytes = value,
@@ -241,6 +284,7 @@ public sealed class DownloadCoordinator : IDisposable
             { throw new TransientDownloadException(null); }
             if (read == 0) break;
             await output.WriteAsync(buffer.AsMemory(0, read), control.Token).ConfigureAwait(false);
+            await _globalLimiter.ConsumeAsync(read, control.Token).ConfigureAwait(false);
             item.ReceivedBytes += read;
             windowBytes += read;
 
@@ -273,6 +317,46 @@ public sealed class DownloadCoordinator : IDisposable
             throw new InvalidDataException("The received length did not match the expected download size; the partial file was preserved.");
         output.Close();
         File.Move(temporaryPath, item.Destination, overwrite: true);
+    }
+
+    /// <summary>
+    /// Extracts the archive set this finished file belongs to once every volume is on disk and no part of
+    /// it is still downloading. Each set is extracted once.
+    /// </summary>
+    private async Task ExtractIfReadyAsync(DownloadItem item)
+    {
+        var settings = Extraction;
+        if (!settings.Enabled || !ArchiveExtractor.IsArchive(item.Destination)) return;
+        bool StillDownloading(string path)
+        {
+            lock (_itemsSync)
+                return Items.Any(other => other.State is not (DownloadState.Completed or DownloadState.Canceled or DownloadState.Failed) &&
+                                          string.Equals(other.Destination, path, StringComparison.OrdinalIgnoreCase));
+        }
+        IReadOnlyList<FileInfo>? volumes;
+        try { volumes = ArchiveExtractor.VolumesFor(item.Destination, StillDownloading); }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException) { return; }
+        if (volumes is null)
+        {
+            item.ExtractionStatus = "Waiting for the other parts before extracting.";
+            return;
+        }
+        var key = volumes[0].FullName;
+        lock (_extracting)
+            if (!_extracting.Add(key)) return;
+        try
+        {
+            item.ExtractionStatus = "Extracting…";
+            var progress = new Progress<double>(value => item.ExtractionStatus = $"Extracting {volumes[0].Name} · {value:P0}");
+            var result = await ArchiveExtractor.ExtractAsync(volumes, settings, progress, CancellationToken.None).ConfigureAwait(false);
+            item.ExtractionStatus = result.Message;
+            if (!result.Success) lock (_extracting) _extracting.Remove(key);
+        }
+        catch (Exception exception)
+        {
+            item.ExtractionStatus = $"Extraction failed: {exception.Message}";
+            lock (_extracting) _extracting.Remove(key);
+        }
     }
 
     private static async Task WaitForRetryAsync(TransferControl control, TimeSpan delay)
@@ -405,7 +489,6 @@ public sealed class DownloadCoordinator : IDisposable
             foreach (var control in _controls.Values) control.Dispose();
             _controls.Clear();
         }
-        _slotGate.Dispose();
     }
 
     private sealed class TransferControl : IDisposable

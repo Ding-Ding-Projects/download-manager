@@ -1,6 +1,6 @@
 # JDownloader hoster plugin inventory
 
-Complete source-derived list: 1132 annotated classes from SVN revision `54297`. It contains 3 partial port and 1129 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
+Complete source-derived list: 1132 annotated classes from SVN revision `54297`. It contains 8 partial port and 1124 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
 
 | Class | Source path | Declared aliases | Port status |
 | --- | --- | --- | --- |
@@ -196,7 +196,7 @@ Complete source-derived list: 1132 annotated classes from SVN revision `54297`. 
 | `DownupSpace` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DownupSpace.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DownupSpace.java) | None declared | Not ported |
 | `DrFarfarNet` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DrFarfarNet.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DrFarfarNet.java) | None declared | Not ported |
 | `DriveSgpediaCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DriveSgpediaCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DriveSgpediaCom.java) | None declared | Not ported |
-| `DropboxCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DropboxCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DropboxCom.java) | `dropbox.com` | Not ported |
+| `DropboxCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DropboxCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DropboxCom.java) | `dropbox.com` | Partially ported |
 | `DroploadIo` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DroploadIo.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DroploadIo.java) | None declared | Not ported |
 | `DropmefilesCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DropmefilesCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DropmefilesCom.java) | `dropmefiles.com` | Not ported |
 | `DropmefilesComUa` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DropmefilesComUa.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/DropmefilesComUa.java) | None declared | Not ported |
@@ -382,7 +382,7 @@ Complete source-derived list: 1132 annotated classes from SVN revision `54297`. 
 | `GloriaTv` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GloriaTv.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GloriaTv.java) | `gloria.tv` | Not ported |
 | `GofileIo` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GofileIo.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GofileIo.java) | `gofile.io` | Not ported |
 | `GoodstreamUno` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GoodstreamUno.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GoodstreamUno.java) | None declared | Not ported |
-| `GoogleDrive` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GoogleDrive.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GoogleDrive.java) | None declared | Not ported |
+| `GoogleDrive` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GoogleDrive.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GoogleDrive.java) | None declared | Partially ported |
 | `GoogleDriveDirectoryIndex` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GoogleDriveDirectoryIndex.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GoogleDriveDirectoryIndex.java) | None declared | Not ported |
 | `GoogleGroups` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GoogleGroups.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GoogleGroups.java) | `googlegroups.com` | Not ported |
 | `GooglePhotos` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GooglePhotos.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/GooglePhotos.java) | `photos.google.com` | Not ported |
@@ -552,7 +552,7 @@ Complete source-derived list: 1132 annotated classes from SVN revision `54297`. 
 | `MediaCm` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/MediaCm.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/MediaCm.java) | None declared | Not ported |
 | `MediadeliveryNet` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/MediadeliveryNet.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/MediadeliveryNet.java) | None declared | Not ported |
 | `MediafilesCc` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/MediafilesCc.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/MediafilesCc.java) | None declared | Not ported |
-| `MediafireCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/MediafireCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/MediafireCom.java) | None declared | Not ported |
+| `MediafireCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/MediafireCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/MediafireCom.java) | None declared | Partially ported |
 | `MediasetplayMediasetIt` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/MediasetplayMediasetIt.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/MediasetplayMediasetIt.java) | None declared | Not ported |
 | `Mega4upCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/Mega4upCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/Mega4upCom.java) | None declared | Not ported |
 | `MegaCrypter` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/MegaCrypter.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/MegaCrypter.java) | `megacrypter.noestasinvitado.com` | Not ported |
@@ -646,7 +646,7 @@ Complete source-derived list: 1132 annotated classes from SVN revision `54297`. 
 | `OldGamesCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/OldGamesCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/OldGamesCom.java) | `old-games.com` | Not ported |
 | `OmfoSpace` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/OmfoSpace.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/OmfoSpace.java) | None declared | Not ported |
 | `OneCloudfileCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/OneCloudfileCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/OneCloudfileCom.java) | None declared | Not ported |
-| `OneDriveLiveCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/OneDriveLiveCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/OneDriveLiveCom.java) | `onedrive.live.com` | Not ported |
+| `OneDriveLiveCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/OneDriveLiveCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/OneDriveLiveCom.java) | `onedrive.live.com` | Partially ported |
 | `OneFichierCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/OneFichierCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/OneFichierCom.java) | None declared | Not ported |
 | `OneFilesharingCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/OneFilesharingCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/OneFilesharingCom.java) | None declared | Not ported |
 | `OneHundretSixteenPanXyz` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/OneHundretSixteenPanXyz.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/OneHundretSixteenPanXyz.java) | None declared | Not ported |
@@ -687,7 +687,7 @@ Complete source-derived list: 1132 annotated classes from SVN revision `54297`. 
 | `PimpandhostCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PimpandhostCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PimpandhostCom.java) | None declared | Not ported |
 | `PinterestCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PinterestCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PinterestCom.java) | None declared | Not ported |
 | `PixaBayCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PixaBayCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PixaBayCom.java) | `pixabay.com` | Not ported |
-| `PixeldrainCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PixeldrainCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PixeldrainCom.java) | None declared | Not ported |
+| `PixeldrainCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PixeldrainCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PixeldrainCom.java) | None declared | Partially ported |
 | `PixhostTo` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PixhostTo.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PixhostTo.java) | None declared | Not ported |
 | `PixivNet` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PixivNet.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PixivNet.java) | None declared | Not ported |
 | `PlayhydraxCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PlayhydraxCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/PlayhydraxCom.java) | None declared | Not ported |

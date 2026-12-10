@@ -66,6 +66,8 @@ public partial class DownloadProgressWindow : Window
         CancelButton.IsEnabled = active;
         CancelButton.Visibility = active ? Visibility.Visible : Visibility.Collapsed;
         UpdateChunks();
+        ExtractionPanel.Visibility = string.IsNullOrEmpty(_item.ExtractionStatus) ? Visibility.Collapsed : Visibility.Visible;
+        ExtractionText.Text = _item.ExtractionStatus ?? string.Empty;
         ApplyStateVisuals();
     }
 

@@ -27,6 +27,8 @@ public sealed class GrabbedLink : INotifyPropertyChanged
     private bool _selected = true;
     private bool _visible = true;
     private string? _contentType;
+    private Uri? _directUri;
+    private string? _rule;
 
     public GrabbedLink(Uri source, string fileName)
     {
@@ -47,6 +49,14 @@ public sealed class GrabbedLink : INotifyPropertyChanged
     public bool Selected { get => _selected; set => Set(ref _selected, value); }
     public bool Visible { get => _visible; set => Set(ref _visible, value); }
     public string? ContentType { get => _contentType; set => Set(ref _contentType, value); }
+    /// <summary>The direct file address a site rule found; null when the link itself is the file.</summary>
+    public Uri? DirectUri { get => _directUri; set => Set(ref _directUri, value); }
+    /// <summary>The site rule that resolved this link, such as "Dropbox".</summary>
+    public string? Rule { get => _rule; set { Set(ref _rule, value); Raise(nameof(HasRule)); } }
+    public bool HasRule => !string.IsNullOrEmpty(_rule);
+    /// <summary>True when the check found a web page rather than a file.</summary>
+    public bool IsPage => Status is LinkStatus.Online or LinkStatus.Unknown && ContentType is "text/html" or "application/xhtml+xml" && DirectUri is null;
+    public Uri DownloadUri => DirectUri ?? Source;
 
     public string SizeText => Size is { } bytes ? FormatBytes(bytes) : "Size unknown";
     public string StatusText => Status switch
@@ -119,6 +129,54 @@ public static class LinkCrawler
         return links;
     }
 
+    private static readonly Regex HrefPattern = new(@"(?:href|src)\s*=\s*[""']([^""'#]+)[""']",
+        RegexOptions.IgnoreCase | RegexOptions.Compiled, TimeSpan.FromSeconds(2));
+
+    private static readonly HashSet<string> FileExtensions = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ".zip", ".7z", ".rar", ".tar", ".gz", ".tgz", ".bz2", ".xz", ".iso", ".img", ".dmg", ".exe", ".msi", ".msix", ".apk",
+        ".deb", ".rpm", ".appimage", ".mp4", ".mkv", ".webm", ".mov", ".avi", ".m4v", ".mp3", ".flac", ".wav", ".m4a", ".ogg",
+        ".opus", ".pdf", ".epub", ".mobi", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".txt", ".csv", ".json",
+        ".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg", ".psd", ".torrent", ".bin", ".cue"
+    };
+
+    /// <summary>
+    /// Deep crawl: reads a web page (up to 4 MB) and returns links on it that point to files, or that a
+    /// site rule understands. Links are made absolute against the page address.
+    /// </summary>
+    public static async Task<IReadOnlyList<Uri>> CrawlPageAsync(Uri page, CancellationToken token)
+    {
+        using var response = await Client.GetAsync(page, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode) return [];
+        var baseUri = response.RequestMessage?.RequestUri ?? page;
+        await using var stream = await response.Content.ReadAsStreamAsync(token).ConfigureAwait(false);
+        var buffer = new byte[4 * 1024 * 1024];
+        var length = 0;
+        int read;
+        while (length < buffer.Length && (read = await stream.ReadAsync(buffer.AsMemory(length), token).ConfigureAwait(false)) > 0) length += read;
+        var html = System.Text.Encoding.UTF8.GetString(buffer, 0, length);
+        var found = new List<Uri>();
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        try
+        {
+            foreach (Match match in HrefPattern.Matches(html))
+            {
+                var value = System.Net.WebUtility.HtmlDecode(match.Groups[1].Value.Trim());
+                if (!Uri.TryCreate(baseUri, value, out var uri) || uri.Scheme is not ("http" or "https")) continue;
+                var isFile = FileExtensions.Contains(Path.GetExtension(uri.AbsolutePath));
+                if (!isFile && SiteRules.RuleFor(uri) is null) continue;
+                if (seen.Add(uri.AbsoluteUri)) found.Add(uri);
+            }
+        }
+        catch (RegexMatchTimeoutException)
+        {
+        }
+        foreach (var uri in ExtractLinks(html))
+            if ((FileExtensions.Contains(Path.GetExtension(uri.AbsolutePath)) || SiteRules.RuleFor(uri) is not null) && seen.Add(uri.AbsoluteUri))
+                found.Add(uri);
+        return found;
+    }
+
     /// <summary>The file name a link suggests before it is checked.</summary>
     public static string SuggestFileName(Uri source)
     {
@@ -143,14 +201,14 @@ public static class LinkCrawler
         link.Status = LinkStatus.Checking;
         try
         {
-            if (HosterPluginRegistry.Default.CanHandle(link.Source))
+            if (link.DirectUri is null && HosterPluginRegistry.Default.CanHandle(link.Source))
             {
                 link.Status = LinkStatus.Unknown;
                 link.StatusDetail = "Handled by a site plugin when the download starts.";
                 return;
             }
 
-            using var head = new HttpRequestMessage(HttpMethod.Head, link.Source);
+            using var head = new HttpRequestMessage(HttpMethod.Head, link.DownloadUri);
             using var response = await Client.SendAsync(head, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
             if (response.StatusCode is HttpStatusCode.MethodNotAllowed or HttpStatusCode.NotImplemented or HttpStatusCode.Forbidden)
             {
@@ -172,7 +230,7 @@ public static class LinkCrawler
 
     private static async Task CheckWithRangeAsync(GrabbedLink link, CancellationToken token)
     {
-        using var request = new HttpRequestMessage(HttpMethod.Get, link.Source);
+        using var request = new HttpRequestMessage(HttpMethod.Get, link.DownloadUri);
         request.Headers.Range = new RangeHeaderValue(0, 0);
         using var response = await Client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
         Apply(link, response, response.Content.Headers.ContentRange?.Length ?? response.Content.Headers.ContentLength);
@@ -192,6 +250,9 @@ public static class LinkCrawler
             link.FileName = Path.GetFileName(headerName.Trim('"'));
         link.ContentType = response.Content.Headers.ContentType?.MediaType;
         link.Size = size is > 0 ? size : null;
+        if (string.IsNullOrWhiteSpace(headerName) && link.DirectUri is not null && response.RequestMessage?.RequestUri is { } finalUri &&
+            Path.HasExtension(finalUri.AbsolutePath))
+            link.FileName = Uri.UnescapeDataString(Path.GetFileName(finalUri.AbsolutePath));
         link.Category = DownloadClassifier.From(new DownloadCandidate(link.Source, link.FileName, link.ContentType, link.Size));
         link.Status = link.Size is null ? LinkStatus.Unknown : LinkStatus.Online;
         link.StatusDetail = link.Size is null ? "Online, but the server did not say how large the file is." : null;

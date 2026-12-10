@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.IO;
+using System.Net.Http;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -94,7 +95,9 @@ public partial class LinkGrabberWindow : Window
     {
         var name = Path.GetFileName(link.FileName);
         if (string.IsNullOrWhiteSpace(name)) name = "download";
-        return new DownloadRequest(link.Source, name, Path.Combine(folder, name), link.Category, null, link.Size, null, machineId);
+        // A link resolved by a site rule downloads from its direct address and keeps the share page as referrer.
+        return new DownloadRequest(link.DownloadUri, name, Path.Combine(folder, name), link.Category,
+            link.DirectUri is null ? null : link.Source.AbsoluteUri, link.Size, null, machineId);
     }
 
     private void RefreshMachines()
@@ -123,7 +126,7 @@ public partial class LinkGrabberWindow : Window
         try
         {
             await _checkGate.WaitAsync(_closing.Token);
-            try { await LinkCrawler.CheckAsync(link, _closing.Token); }
+            try { await ResolveAndCheckAsync(link, _closing.Token); }
             finally { _checkGate.Release(); }
         }
         catch (OperationCanceledException)
@@ -135,6 +138,63 @@ public partial class LinkGrabberWindow : Window
             Interlocked.Decrement(ref _checking);
         }
         if (!_closing.IsCancellationRequested) UpdateSummary();
+    }
+
+    /// <summary>Applies a site rule, checks the link, and deep-crawls it when it turns out to be a web page.</summary>
+    private async Task ResolveAndCheckAsync(GrabbedLink link, CancellationToken token)
+    {
+        if (SiteRules.RuleFor(link.Source) is { } ruleName)
+        {
+            link.Rule = ruleName;
+            ResolvedLink? resolved = null;
+            try { resolved = await SiteRules.ResolveAsync(link.Source, token); }
+            catch (Exception exception) when (exception is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException)
+            {
+                link.StatusDetail = $"{ruleName}: {exception.Message}";
+            }
+            if (resolved is { Expanded.Count: > 0 })
+            {
+                RemoveLink(link);
+                var added = AddFromText(string.Join("\n", resolved.Expanded));
+                FoundText.Text = $"{ruleName} expanded into {added} link{(added == 1 ? "" : "s")}.";
+                return;
+            }
+            if (resolved?.Direct is { } direct)
+            {
+                link.DirectUri = direct;
+                if (!string.IsNullOrWhiteSpace(resolved.FileName)) link.FileName = resolved.FileName;
+            }
+        }
+        await LinkCrawler.CheckAsync(link, token);
+        if (DeepCrawlSwitch.IsChecked != true || !link.IsPage) return;
+        link.StatusDetail = "Looking for files on this page…";
+        IReadOnlyList<Uri> found;
+        try { found = await LinkCrawler.CrawlPageAsync(link.Source, token); }
+        catch (Exception exception) when (exception is HttpRequestException or TaskCanceledException)
+        {
+            link.StatusDetail = $"The page could not be read: {exception.Message}";
+            return;
+        }
+        if (found.Count == 0)
+        {
+            link.StatusDetail = "This is a web page and it links to no files.";
+            return;
+        }
+        RemoveLink(link);
+        var count = AddFromText(string.Join("\n", found));
+        FoundText.Text = $"Deep crawl found {found.Count} file link{(found.Count == 1 ? "" : "s")} on {link.Host} · {count} new.";
+    }
+
+    private void RemoveLink(GrabbedLink link)
+    {
+        foreach (var package in _packages.ToArray())
+        {
+            if (!package.Links.Remove(link)) continue;
+            if (package.Links.Count == 0) _packages.Remove(package);
+            break;
+        }
+        UpdateSummary();
+        LinkCountChanged?.Invoke(LinkCount);
     }
 
     private void UpdateSummary()
@@ -289,7 +349,7 @@ public partial class LinkGrabberWindow : Window
             var any = false;
             foreach (var link in package.Links)
             {
-                link.Visible = _search.Matches(link.FileName, link.Host, package.Name, link.StatusText, link.Category.ToString());
+                link.Visible = _search.Matches(link.FileName, link.Host, package.Name, link.StatusText, link.Category.ToString(), link.Rule);
                 any |= link.Visible;
             }
             package.Visible = any;

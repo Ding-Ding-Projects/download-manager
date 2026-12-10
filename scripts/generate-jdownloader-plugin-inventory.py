@@ -18,6 +18,26 @@ PORT_STATUS_OVERRIDES = {
     ('hoster', 'Paste2Org'): (
         'partially ported',
         'The C# plugin downloads public Paste2Org code-block text through the transfer queue. Crawler extraction of embedded URLs and password-protected pastes remain incomplete.'
+    ),
+    ('hoster', 'DropboxCom'): (
+        'partially ported',
+        'The LinkGrabber site rule turns public /s/ and /scl/fi/ share links into direct downloads with dl=1. Folder links, password-protected links, and account features remain incomplete.'
+    ),
+    ('hoster', 'GoogleDrive'): (
+        'partially ported',
+        'The LinkGrabber site rule downloads public files by id through the usercontent endpoint with confirm=t. Folders, Docs exports, quota handling, and account downloads remain incomplete.'
+    ),
+    ('hoster', 'OneDriveLiveCom'): (
+        'partially ported',
+        'The LinkGrabber site rule downloads public single-file sharing links through the OneDrive shares API. Folders, password-protected shares, and account features remain incomplete.'
+    ),
+    ('hoster', 'PixeldrainCom'): (
+        'partially ported',
+        'The LinkGrabber site rule downloads public /u/ and /api/file/ links through the file API. Lists, filesystem links, and account features remain incomplete.'
+    ),
+    ('hoster', 'MediafireCom'): (
+        'partially ported',
+        'The LinkGrabber site rule reads the public file page and follows its download button. Folders, password-protected files, and premium features remain incomplete.'
     )
 }
 ANNOTATION_START = re.compile(r'@(HostPlugin|DecrypterPlugin)\s*\(')

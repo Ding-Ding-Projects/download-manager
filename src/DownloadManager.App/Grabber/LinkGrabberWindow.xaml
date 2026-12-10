@@ -111,7 +111,9 @@
                     </StackPanel>
                     <StackPanel Grid.Column="2" VerticalAlignment="Bottom">
                         <CheckBox x:Name="WatchClipboardSwitch" Content="Watch clipboard" Checked="WatchClipboard_Changed" Unchecked="WatchClipboard_Changed"
-                                  Margin="0,0,0,12" ToolTip="Collect links whenever you copy text that contains them"/>
+                                  Margin="0,0,0,10" ToolTip="Collect links whenever you copy text that contains them"/>
+                        <CheckBox x:Name="DeepCrawlSwitch" Content="Deep crawl pages" IsChecked="True" Margin="0,0,0,12"
+                                  ToolTip="Pages that are not files are searched for links to files"/>
                         <Button Click="PasteClipboard_Click" Margin="0,0,0,8" HorizontalAlignment="Stretch">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE77F;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0"/>
@@ -211,7 +213,13 @@
                                                                        FontSize="14" Foreground="{DynamicResource MutedBrush}"/>
                                                             <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="6,0,8,0">
                                                                 <TextBlock Text="{Binding FileName}" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
-                                                                <TextBlock Text="{Binding Host}" Style="{StaticResource CellText}" FontSize="11"/>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Border CornerRadius="6" Padding="6,0" Margin="0,0,6,0" Background="{DynamicResource AccentSoftBrush}"
+                                                                            Visibility="{Binding HasRule, Converter={StaticResource Visible}}" ToolTip="A site rule found the direct file">
+                                                                        <TextBlock Text="{Binding Rule}" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}"/>
+                                                                    </Border>
+                                                                    <TextBlock Text="{Binding Host}" Style="{StaticResource CellText}" FontSize="11"/>
+                                                                </StackPanel>
                                                             </StackPanel>
                                                             <TextBlock Grid.Column="3" Text="{Binding SizeText}" Style="{StaticResource CellText}"/>
                                                             <TextBlock Grid.Column="4" Text="{Binding Category}" Style="{StaticResource CellText}"/>

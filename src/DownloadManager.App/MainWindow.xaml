@@ -388,8 +388,9 @@
 
         <!-- Settings -->
         <Grid x:Name="SettingsOverlay" Visibility="Collapsed" Background="{DynamicResource ScrimBrush}" MouseDown="Overlay_MouseDown">
-            <Border x:Name="SettingsCard" Width="520" HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource GlassPanel}"
-                    Background="{DynamicResource PopupBrush}" Padding="28" MouseDown="Card_MouseDown">
+            <Border x:Name="SettingsCard" Width="560" HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource GlassPanel}"
+                    Background="{DynamicResource PopupBrush}" Padding="28,24,12,24" MouseDown="Card_MouseDown" MaxHeight="700">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,16,0">
                 <StackPanel>
                     <Grid>
                         <TextBlock Text="Settings" Style="{StaticResource SectionTitle}"/>
@@ -438,7 +439,43 @@
                         <TextBlock Text="When closing does not minimize, the app asks before it stops running downloads. Use Exit in the tray menu to quit."
                                    Style="{StaticResource BodyCopy}" FontSize="12" Margin="56,6,0,0"/>
                     </StackPanel>
+                    <StackPanel x:Name="DownloadsSection" Margin="0,22,0,0">
+                        <TextBlock Text="DOWNLOADS" Style="{StaticResource Eyebrow}" Margin="0,0,0,10"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="90"/></Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <TextBlock Text="Downloads at the same time (1–20)" VerticalAlignment="Center"/>
+                            <TextBox x:Name="ParallelBox" Grid.Column="1" Margin="0,3" HorizontalContentAlignment="Right" TextChanged="Limits_Changed" AutomationProperties.Name="Downloads at the same time"/>
+                            <TextBlock Grid.Row="1" Text="Chunks per file (1–20)" VerticalAlignment="Center"/>
+                            <TextBox x:Name="ChunksBox" Grid.Row="1" Grid.Column="1" Margin="0,3" HorizontalContentAlignment="Right" TextChanged="Limits_Changed" AutomationProperties.Name="Chunks per file"/>
+                            <TextBlock Grid.Row="2" Text="Downloads per host at the same time (0 = no limit)" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                            <TextBox x:Name="PerHostBox" Grid.Row="2" Grid.Column="1" Margin="0,3" HorizontalContentAlignment="Right" TextChanged="Limits_Changed" AutomationProperties.Name="Downloads per host at the same time"/>
+                        </Grid>
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="90"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <CheckBox x:Name="GlobalLimitSwitch" Content="Global speed limit" Checked="Limits_Changed" Unchecked="Limits_Changed"/>
+                            <TextBox x:Name="GlobalLimitBox" Grid.Column="1" HorizontalContentAlignment="Right" TextChanged="Limits_Changed" AutomationProperties.Name="Global speed limit in MiB per second"/>
+                            <TextBlock Grid.Column="2" Text="MiB/s" Style="{StaticResource BodyCopy}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                        </Grid>
+                        <TextBlock x:Name="LimitsStatus" Style="{StaticResource BodyCopy}" FontSize="12" Margin="0,6,0,0" AutomationProperties.LiveSetting="Polite"/>
+                    </StackPanel>
+                    <StackPanel x:Name="ExtractionSection" Margin="0,22,0,0">
+                        <TextBlock Text="EXTRACT ARCHIVES" Style="{StaticResource Eyebrow}" Margin="0,0,0,10"/>
+                        <CheckBox x:Name="ExtractSwitch" Content="Extract archives when all their parts finish" Checked="Extraction_Changed" Unchecked="Extraction_Changed" Margin="0,0,0,10"/>
+                        <CheckBox x:Name="ExtractSubfolderSwitch" Content="Extract into a folder named after the archive" Checked="Extraction_Changed" Unchecked="Extraction_Changed" Margin="0,0,0,10"/>
+                        <CheckBox x:Name="ExtractDeleteSwitch" Content="Delete archives after successful extraction" Checked="Extraction_Changed" Unchecked="Extraction_Changed" Margin="0,0,0,10"/>
+                        <Grid>
+                            <TextBlock x:Name="PasswordSummary" Style="{StaticResource BodyCopy}" VerticalAlignment="Center"/>
+                            <ToggleButton x:Name="ShowPasswordsToggle" Style="{StaticResource ChipToggle}" FontFamily="{StaticResource TextFont}" Content="Show and edit passwords"
+                                          HorizontalAlignment="Right" Checked="ShowPasswords_Changed" Unchecked="ShowPasswords_Changed"/>
+                        </Grid>
+                        <TextBox x:Name="PasswordsBox" AcceptsReturn="True" TextWrapping="NoWrap" Height="110" VerticalContentAlignment="Top" Margin="0,8,0,0"
+                                 Visibility="Collapsed" TextChanged="Extraction_Changed" AutomationProperties.Name="Archive passwords, one per line"
+                                 ToolTip="One password per line. Each is tried when an archive needs a password."/>
+                        <TextBlock Text="ZIP, 7z, RAR (including part1.rar and .r00 sets), TAR and GZip." Style="{StaticResource BodyCopy}" FontSize="12" Margin="0,6,0,0"/>
+                    </StackPanel>
                 </StackPanel>
+                </ScrollViewer>
             </Border>
         </Grid>
     </Grid>
