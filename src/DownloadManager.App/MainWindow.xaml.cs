@@ -26,6 +26,7 @@ public partial class MainWindow : Window
     private QueueFilter _filter;
     private readonly HashSet<Guid> _freshItems = [];
     private bool _applyingSettings;
+    private SearchMatcher _queueSearch = SearchMatcher.Everything;
 
     public ObservableCollection<DownloadItem> Items => _downloads.Items;
     public DownloadItem? SelectedItem { get; set; }
@@ -191,6 +192,7 @@ public partial class MainWindow : Window
     private bool MatchesCurrentFilter(object value)
     {
         if (value is not DownloadItem item) return false;
+        if (!_queueSearch.Matches(item.FileName, item.SourceHost, item.Destination, item.Category.ToString())) return false;
         return _filter switch
         {
             QueueFilter.Active => item.State is DownloadState.Downloading or DownloadState.Paused or DownloadState.Queued or DownloadState.Deferred,
@@ -223,6 +225,8 @@ public partial class MainWindow : Window
         QueueSummaryText.Text = Items.Count == 0
             ? "No transfers yet"
             : $"{active} active · {completed} complete · {failed} need attention";
+        if (!_queueSearch.IsEmpty)
+            QueueSummaryText.Text = _queueSearch.Error ?? $"{_itemsView?.Cast<object>().Count() ?? 0} of {Items.Count} shown for this search · Esc clears it";
         AllCount.Text = Items.Count.ToString();
         ActiveCount.Text = active.ToString();
         CompletedCount.Text = completed.ToString();
@@ -297,6 +301,24 @@ public partial class MainWindow : Window
     {
         _captureServer.Dispose();
         _downloads.Dispose();
+    }
+
+    private void QueueSearch_Changed(object sender, RoutedEventArgs e)
+    {
+        if (QueueSearchBox is null || QueueRegexToggle is null || _itemsView is null) return;
+        _queueSearch = SearchMatcher.Create(QueueSearchBox.Text, QueueRegexToggle.IsChecked == true);
+        _itemsView.Refresh();
+        UpdateQueueSummary();
+    }
+
+    private void SettingsSearch_Changed(object sender, RoutedEventArgs e)
+    {
+        var search = SearchMatcher.Create(SettingsSearchBox.Text, false);
+        var accent = search.Matches("accent colour color teal sky amber coral theme");
+        var motion = search.Matches("motion animations transitions reduce movement");
+        AccentSection.Visibility = accent ? Visibility.Visible : Visibility.Collapsed;
+        MotionSection.Visibility = motion ? Visibility.Visible : Visibility.Collapsed;
+        SettingsSearchEmpty.Visibility = accent || motion ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private void QueueGrid_LoadingRow(object? sender, DataGridRowEventArgs e)
@@ -415,6 +437,11 @@ public partial class MainWindow : Window
             CloseOverlays();
             e.Handled = true;
         }
+        else if (e.Key == Key.Escape && QueueSearchBox.IsKeyboardFocusWithin && QueueSearchBox.Text.Length > 0)
+        {
+            QueueSearchBox.Clear();
+            e.Handled = true;
+        }
     }
 
     // Command palette
@@ -431,6 +458,7 @@ public partial class MainWindow : Window
         yield return new("\uE711", "Cancel the selected download", "Transfer", "", () => CancelSelected_Click(this, new RoutedEventArgs()));
         yield return new("\uE7E8", _settings.Current.BrotherMode.Enabled ? "Turn Brother Mode off" : "Turn Brother Mode on", "Brother Mode", "", () => BrotherMode_Click(this, new RoutedEventArgs()));
         yield return new("\uE9E9", "Tune Brother Mode limits", "Brother Mode", "", () => BrotherModeSettings_Click(this, new RoutedEventArgs()));
+        yield return new("\uE721", "Search downloads", "Queue search", "", () => QueueSearchBox.Focus());
         yield return new("\uE713", "Open settings", "Settings", "", () => ShowOverlay(SettingsOverlay, SettingsCard, MotionSwitch));
         yield return new("\uE916", Motion.UserEnabled ? "Turn animations off" : "Turn animations on", "Settings · Motion", "", () => MotionSwitch.IsChecked = !Motion.UserEnabled);
         foreach (var swatch in new[] { AccentTeal, AccentSky, AccentAmber, AccentCoral })

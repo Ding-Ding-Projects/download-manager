@@ -11,3 +11,11 @@ The WPF source contains an editable Brother Mode settings dialog and local persi
 ## Duration units
 
 Each timeline period (time before he comes downstairs, shouting, return to his room, and how long he stays mad) takes a whole number and a unit: seconds, minutes, hours, days, months or years. A month counts as 30 days and a year as 365 days, and each period can be up to 100 years. The daily scheduled window takes seconds, minutes or hours, up to 24 hours. Values are saved in seconds (`ApproachSeconds`, `ShoutingSeconds`, `ReturnToRoomSeconds`, `BrotherMadSeconds`, `ScheduledDurationSeconds`). Settings saved before this change keep their whole-minute values until they are saved again. The dialog shows each value in the largest unit that divides it evenly, and the timeline caption describes the result in words. Runtime behavior of the new units is unverified.
+
+## Speed schedules
+
+Brother Mode keeps a list of named daily schedules. Each has an on/off switch, a start time, a length from 1 second to 24 hours, its own speed, and optional days of the week (no days means every day). Schedules can be added and removed in the dialog. When more than one schedule is active at the same moment, the slowest speed applies. Outside every schedule the Brother Mode speed applies. Settings saved before this change appear as one schedule built from the earlier single window. Runtime behavior is unverified.
+
+## Search
+
+A search field at the top of the Brother Mode dialog filters its sections and schedules by name. The `.*` toggle switches the field to a regular expression.

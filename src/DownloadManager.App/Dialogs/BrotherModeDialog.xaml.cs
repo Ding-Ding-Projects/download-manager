@@ -10,23 +10,32 @@ public partial class BrotherModeDialog : Window
 {
     public BrotherModeSettings? UpdatedSettings { get; private set; }
 
+    private readonly BrotherModeSettings _original;
+    private readonly System.Collections.ObjectModel.ObservableCollection<ScheduleRow> _schedules = [];
+    private readonly System.ComponentModel.ICollectionView _scheduleView;
+    private SearchMatcher _search = SearchMatcher.Everything;
+
     public BrotherModeDialog(BrotherModeSettings settings)
     {
         InitializeComponent();
         WindowFrame.Attach(this);
+        _original = settings;
+        foreach (var schedule in settings.EffectiveSchedules) _schedules.Add(ScheduleRow.From(schedule));
+        _scheduleView = System.Windows.Data.CollectionViewSource.GetDefaultView(_schedules);
+        _scheduleView.Filter = item => item is ScheduleRow row && _search.Matches(row.Name, "schedule speed window time days");
+        ScheduleList.ItemsSource = _scheduleView;
+        _schedules.CollectionChanged += (_, _) => UpdateScheduleEmptyState();
+        UpdateScheduleEmptyState();
         EnabledCheckBox.IsChecked = settings.Enabled;
         ShowDuration(ApproachMinutesBox, ApproachUnitBox, settings.Approach, Units.Length);
         ShowDuration(ShoutingMinutesBox, ShoutingUnitBox, settings.Shouting, Units.Length);
         ShowDuration(ReturnMinutesBox, ReturnUnitBox, settings.ReturnToRoom, Units.Length);
         ShowDuration(MadMinutesBox, MadUnitBox, settings.BrotherMad, Units.Length);
         SpeedLimitBox.Text = ToMib(settings.SpeedLimitBytesPerSecond);
-        ScheduledSpeedBox.Text = ToMib(settings.ScheduledSpeedLimitBytesPerSecond);
         SmallFileBox.Text = ToMib(settings.SmallDownloadExemptionBytes);
         BurstCheckBox.IsChecked = settings.DownloadABitThenWait;
         ImmediateBytesBox.Text = ToMib(settings.ImmediateBytes);
         ResumeAtBox.Text = settings.ResumeAt.ToString("HH:mm", CultureInfo.InvariantCulture);
-        ScheduledStartBox.Text = settings.ScheduledStart.ToString("HH:mm", CultureInfo.InvariantCulture);
-        ShowDuration(ScheduledDurationBox, ScheduledDurationUnitBox, settings.ScheduledDuration, WindowUnitCount);
         foreach (var box in new[] { ApproachMinutesBox, ShoutingMinutesBox, ReturnMinutesBox, MadMinutesBox })
             box.TextChanged += (_, _) => UpdateTimeline();
         foreach (var unit in new[] { ApproachUnitBox, ShoutingUnitBox, ReturnUnitBox, MadUnitBox })
@@ -74,24 +83,27 @@ public partial class BrotherModeDialog : Window
             ValidationMessage.Text = "Enter whole numbers for each period. Each period can be up to 100 years.";
             return;
         }
-        if (!TryDuration(ScheduledDurationBox, ScheduledDurationUnitBox, out var scheduledDuration, 24 * 60 * 60) || scheduledDuration < 1)
+        var schedules = new List<SpeedSchedule>();
+        foreach (var row in _schedules)
         {
-            ValidationMessage.Text = "The scheduled window must be at least 1 second and at most 24 hours.";
-            return;
+            if (row.TryBuild(out var problem) is not { } schedule)
+            {
+                ValidationMessage.Text = problem ?? "Check the speed schedules.";
+                return;
+            }
+            schedules.Add(schedule);
         }
 
         if (!TryMib(SpeedLimitBox.Text, out var speed) ||
-            !TryMib(ScheduledSpeedBox.Text, out var scheduledSpeed) ||
             !TryMib(SmallFileBox.Text, out var smallLimit, allowZero: true) ||
             !TryMib(ImmediateBytesBox.Text, out var initialBytes) ||
-            !TimeOnly.TryParse(ResumeAtBox.Text, CultureInfo.InvariantCulture, out var resumeAt) ||
-            !TimeOnly.TryParse(ScheduledStartBox.Text, CultureInfo.InvariantCulture, out var scheduledStart))
+            !TimeOnly.TryParse(ResumeAtBox.Text, CultureInfo.InvariantCulture, out var resumeAt))
         {
-            ValidationMessage.Text = "Check the speed and size values, then enter both times as HH:mm.";
+            ValidationMessage.Text = "Check the speed and size values, then enter the resume time as HH:mm.";
             return;
         }
 
-        UpdatedSettings = new BrotherModeSettings
+        UpdatedSettings = _original with
         {
             Enabled = EnabledCheckBox.IsChecked == true,
             ApproachSeconds = approach,
@@ -102,9 +114,7 @@ public partial class BrotherModeDialog : Window
             DownloadABitThenWait = BurstCheckBox.IsChecked == true,
             ImmediateBytes = initialBytes,
             ResumeAt = resumeAt,
-            ScheduledSpeedLimitBytesPerSecond = scheduledSpeed,
-            ScheduledStart = scheduledStart,
-            ScheduledDurationSeconds = scheduledDuration,
+            Schedules = schedules,
             SmallDownloadExemptionBytes = smallLimit
         };
         DialogResult = true;
@@ -115,7 +125,59 @@ public partial class BrotherModeDialog : Window
     [
         ("seconds", 1), ("minutes", 60), ("hours", 3_600), ("days", 86_400), ("months", 2_592_000), ("years", 31_536_000)
     ];
-    private const int WindowUnitCount = 3;
+
+    private void AddSchedule_Click(object sender, RoutedEventArgs e)
+    {
+        SearchBox.Text = string.Empty;
+        var row = new ScheduleRow { Name = $"Schedule {_schedules.Count + 1}" };
+        _schedules.Add(row);
+        Dispatcher.BeginInvoke(() =>
+        {
+            if (ScheduleList.ItemContainerGenerator.ContainerFromItem(row) is FrameworkElement container)
+            {
+                container.BringIntoView();
+                Motion.Entrance(container, 0, 16);
+            }
+        }, System.Windows.Threading.DispatcherPriority.Loaded);
+    }
+
+    private void RemoveSchedule_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: ScheduleRow row }) _schedules.Remove(row);
+    }
+
+    private void UpdateScheduleEmptyState() =>
+        ScheduleEmptyText.Visibility = _schedules.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+
+    private void Search_Changed(object sender, RoutedEventArgs e)
+    {
+        if (SearchBox is null || SearchRegexToggle is null || _scheduleView is null) return;
+        _search = SearchMatcher.Create(SearchBox.Text, SearchRegexToggle.IsChecked == true);
+        var sections = new (FrameworkElement Panel, string Words)[]
+        {
+            (EnablePanel, "enable brother mode on off grace period"),
+            (TimelinePanel, "room timeline approach downstairs shouting return room mad duration seconds minutes hours days months years"),
+            (SpeedPanel, "speed limits brother mode speed small downloads exemption mib"),
+            (BurstPanel, "download a bit now continue later initial budget resume time"),
+        };
+        var shown = 0;
+        foreach (var (panel, words) in sections)
+        {
+            var match = _search.Matches(words);
+            panel.Visibility = match ? Visibility.Visible : Visibility.Collapsed;
+            if (match) shown++;
+        }
+        _scheduleView.Refresh();
+        var scheduleMatches = _schedules.Count(row => _search.Matches(row.Name, "schedule speed window time days"));
+        var schedulesShown = _search.IsEmpty || scheduleMatches > 0 || _search.Matches("speed schedules add schedule");
+        SchedulesPanel.Visibility = schedulesShown ? Visibility.Visible : Visibility.Collapsed;
+        if (schedulesShown) shown++;
+
+        SearchStatusText.Visibility = _search.IsEmpty ? Visibility.Collapsed : Visibility.Visible;
+        SearchStatusText.Text = _search.Error ?? (shown == 0
+            ? "Nothing matches. Try fewer words."
+            : $"{shown} of 5 sections shown · {scheduleMatches} of {_schedules.Count} schedules match");
+    }
 
     private static void ShowDuration(TextBox box, ComboBox unit, TimeSpan value, int unitCount)
     {

@@ -46,19 +46,34 @@
 
             <StackPanel Grid.Row="1" Margin="26,0,26,18">
                 <TextBlock Text="Brother Mode" FontFamily="{StaticResource DisplayFont}" FontSize="30" FontWeight="SemiBold" Foreground="{DynamicResource WarmBrush}"/>
-                <TextBlock Text="Set the quiet window, speed schedule, and small-download exception." Style="{StaticResource BodyCopy}" Margin="0,4,0,0"/>
+                <TextBlock Text="Set the quiet window, speed schedules, and small-download exception." Style="{StaticResource BodyCopy}" Margin="0,4,0,0"/>
+                <Border CornerRadius="14" Background="{DynamicResource FieldBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" Padding="4" Margin="0,14,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" Foreground="{DynamicResource MutedBrush}" Margin="10,0,2,0"/>
+                        <TextBox x:Name="SearchBox" Grid.Column="1" Style="{StaticResource BareTextBox}" FontSize="14" TextChanged="Search_Changed"
+                                 AutomationProperties.Name="Search Brother Mode settings" ToolTip="Search Brother Mode settings and schedules"/>
+                        <ToggleButton x:Name="SearchRegexToggle" Grid.Column="2" Style="{StaticResource ChipToggle}" Content=".*" Margin="0,0,4,0"
+                                      Checked="Search_Changed" Unchecked="Search_Changed" AutomationProperties.Name="Regular expression search"/>
+                    </Grid>
+                </Border>
+                <TextBlock x:Name="SearchStatusText" Style="{StaticResource BodyCopy}" FontSize="12" Margin="4,6,0,0" Visibility="Collapsed"/>
             </StackPanel>
 
             <ScrollViewer x:Name="FormScroll" Grid.Row="2" Margin="26,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel>
-                    <Border Style="{StaticResource GlassPanel}" Margin="0,0,0,14">
+                    <Border x:Name="EnablePanel" Style="{StaticResource GlassPanel}" Margin="0,0,0,14">
                         <StackPanel>
                             <CheckBox x:Name="EnabledCheckBox" Content="Enable Brother Mode" FontSize="16" FontWeight="SemiBold"/>
                             <TextBlock Text="When enabled, downloads get a grace period before the speed limit applies. Scheduled limits and the small-file exception still follow the values below." Style="{StaticResource BodyCopy}" Margin="56,6,6,0"/>
                         </StackPanel>
                     </Border>
 
-                    <Border Style="{StaticResource GlassPanel}" Margin="0,0,0,14">
+                    <Border x:Name="TimelinePanel" Style="{StaticResource GlassPanel}" Margin="0,0,0,14">
                         <StackPanel>
                             <TextBlock Text="The room timeline" Style="{StaticResource SectionTitle}" FontSize="17"/>
                             <TextBlock Text="These durations run in order. Pick any unit, from seconds to years. The speed limit begins after the approach, shouting, and return periods, and ends when the mad period expires. A month counts as 30 days and a year as 365 days." Style="{StaticResource BodyCopy}" Margin="0,0,0,14"/>
@@ -97,7 +112,7 @@
                         </StackPanel>
                     </Border>
 
-                    <Border Style="{StaticResource GlassPanel}" Margin="0,0,0,14">
+                    <Border x:Name="SpeedPanel" Style="{StaticResource GlassPanel}" Margin="0,0,0,14">
                         <StackPanel>
                             <TextBlock Text="Speed limits" Style="{StaticResource SectionTitle}" FontSize="17" Margin="0,0,0,10"/>
                         <Grid>
@@ -106,17 +121,14 @@
                             <TextBlock Grid.Row="0" Text="Brother Mode speed" Style="{StaticResource FieldLabel}"/>
                             <TextBox Grid.Row="0" Grid.Column="1" x:Name="SpeedLimitBox" Style="{StaticResource ValueBox}" AutomationProperties.Name="Brother Mode speed"/>
                             <TextBlock Grid.Row="0" Grid.Column="2" Text="MiB/s" Style="{StaticResource UnitLabel}"/>
-                            <TextBlock Grid.Row="1" Text="Scheduled speed" Style="{StaticResource FieldLabel}"/>
-                            <TextBox Grid.Row="1" Grid.Column="1" x:Name="ScheduledSpeedBox" Style="{StaticResource ValueBox}" AutomationProperties.Name="Scheduled speed"/>
-                            <TextBlock Grid.Row="1" Grid.Column="2" Text="MiB/s" Style="{StaticResource UnitLabel}"/>
-                            <TextBlock Grid.Row="2" Text="Small downloads under" Style="{StaticResource FieldLabel}"/>
-                            <TextBox Grid.Row="2" Grid.Column="1" x:Name="SmallFileBox" Style="{StaticResource ValueBox}" AutomationProperties.Name="Small downloads under"/>
-                            <TextBlock Grid.Row="2" Grid.Column="2" Text="MiB have no added limit" Style="{StaticResource UnitLabel}"/>
+                            <TextBlock Grid.Row="1" Text="Small downloads under" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Grid.Row="1" Grid.Column="1" x:Name="SmallFileBox" Style="{StaticResource ValueBox}" AutomationProperties.Name="Small downloads under"/>
+                            <TextBlock Grid.Row="1" Grid.Column="2" Text="MiB have no added limit" Style="{StaticResource UnitLabel}"/>
                         </Grid>
                         </StackPanel>
                     </Border>
 
-                    <Border Style="{StaticResource GlassPanel}" Margin="0,0,0,14">
+                    <Border x:Name="BurstPanel" Style="{StaticResource GlassPanel}" Margin="0,0,0,14">
                         <StackPanel>
                             <CheckBox x:Name="BurstCheckBox" Content="Download a bit now, then continue later" FontWeight="SemiBold"/>
                             <TextBlock Text="After the initial byte budget, the partial file waits until the resume time. The transfer then continues from its saved progress when the server supports resuming." Style="{StaticResource BodyCopy}" Margin="56,6,6,12"/>
@@ -133,20 +145,54 @@
                         </StackPanel>
                     </Border>
 
-                    <Border Style="{StaticResource GlassPanel}">
+                    <Border x:Name="SchedulesPanel" Style="{StaticResource GlassPanel}">
                         <StackPanel>
-                            <TextBlock Text="Scheduled speed window" Style="{StaticResource SectionTitle}" FontSize="17"/>
-                            <TextBlock Text="A separate daily window can use its own speed, for up to 24 hours. Outside that window, the Brother Mode speed applies." Style="{StaticResource BodyCopy}" Margin="0,0,0,12"/>
-                        <Grid>
-                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="120"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                            <TextBlock Grid.Row="0" Text="Window starts" Style="{StaticResource FieldLabel}"/>
-                            <TextBox Grid.Row="0" Grid.Column="1" x:Name="ScheduledStartBox" Style="{StaticResource ValueBox}" AutomationProperties.Name="Window starts"/>
-                            <TextBlock Grid.Row="0" Grid.Column="2" Text="local time, HH:mm" Style="{StaticResource UnitLabel}"/>
-                            <TextBlock Grid.Row="1" Text="Window length" Style="{StaticResource FieldLabel}"/>
-                            <TextBox Grid.Row="1" Grid.Column="1" x:Name="ScheduledDurationBox" Style="{StaticResource ValueBox}" AutomationProperties.Name="Window length"/>
-                            <ComboBox Grid.Row="1" Grid.Column="2" x:Name="ScheduledDurationUnitBox" Width="130" Margin="10,4,0,4" AutomationProperties.Name="Unit"/>
-                        </Grid>
+                            <Grid>
+                                <TextBlock Text="Speed schedules" Style="{StaticResource SectionTitle}" FontSize="17"/>
+                                <Button HorizontalAlignment="Right" Style="{StaticResource PrimaryButton}" Click="AddSchedule_Click" AutomationProperties.Name="Add schedule">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE710;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0"/>
+                                        <TextBlock Text="Add schedule"/>
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+                            <TextBlock Text="Each schedule is a daily window with its own speed. When schedules overlap, the slowest speed wins. Pick no days to repeat every day. Outside every schedule, the Brother Mode speed applies." Style="{StaticResource BodyCopy}" Margin="0,4,0,6"/>
+                            <TextBlock x:Name="ScheduleEmptyText" Text="No schedules yet. Add one to slow downloads at set times." Style="{StaticResource BodyCopy}" Margin="0,8,0,0" Visibility="Collapsed"/>
+                            <ItemsControl x:Name="ScheduleList" IsTabStop="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource GlassCard}" Margin="0,8,0,0">
+                                            <StackPanel>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <CheckBox IsChecked="{Binding Enabled}" VerticalAlignment="Center" AutomationProperties.Name="Schedule on"/>
+                                                    <TextBox Grid.Column="1" Margin="12,0,8,0" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Schedule name"/>
+                                                    <Button Grid.Column="2" Style="{StaticResource DangerButton}" Click="RemoveSchedule_Click" Tag="{Binding}" ToolTip="Remove this schedule" AutomationProperties.Name="Remove schedule">
+                                                        <TextBlock Text="&#xE74D;" Style="{StaticResource Icon}" FontSize="13"/>
+                                                    </Button>
+                                                </Grid>
+                                                <WrapPanel Margin="0,10,0,0">
+                                                    <TextBlock Text="Starts" Style="{StaticResource UnitLabel}" Margin="0,0,8,0"/>
+                                                    <TextBox Width="84" Margin="0,4,10,4" Text="{Binding StartText, UpdateSourceTrigger=PropertyChanged}" ToolTip="Local time, HH:mm" AutomationProperties.Name="Start time"/>
+                                                    <TextBlock Text="for" Style="{StaticResource UnitLabel}" Margin="0,0,8,0"/>
+                                                    <TextBox Width="64" Margin="0,4,6,4" Text="{Binding LengthText, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right" AutomationProperties.Name="Length"/>
+                                                    <ComboBox Width="116" Margin="0,4,10,4" ItemsSource="{Binding Units}" SelectedIndex="{Binding UnitIndex}" AutomationProperties.Name="Length unit"/>
+                                                    <TextBlock Text="at" Style="{StaticResource UnitLabel}" Margin="0,0,8,0"/>
+                                                    <TextBox Width="76" Margin="0,4,6,4" Text="{Binding SpeedText, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right" AutomationProperties.Name="Speed in MiB per second"/>
+                                                    <TextBlock Text="MiB/s" Style="{StaticResource UnitLabel}" Margin="0,0,0,0"/>
+                                                </WrapPanel>
+                                                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                                    <ToggleButton Style="{StaticResource ChipToggle}" FontFamily="{StaticResource TextFont}" Content="Mo" Margin="0,0,4,0" IsChecked="{Binding Monday}" AutomationProperties.Name="Monday"/><ToggleButton Style="{StaticResource ChipToggle}" FontFamily="{StaticResource TextFont}" Content="Tu" Margin="0,0,4,0" IsChecked="{Binding Tuesday}" AutomationProperties.Name="Tuesday"/><ToggleButton Style="{StaticResource ChipToggle}" FontFamily="{StaticResource TextFont}" Content="We" Margin="0,0,4,0" IsChecked="{Binding Wednesday}" AutomationProperties.Name="Wednesday"/><ToggleButton Style="{StaticResource ChipToggle}" FontFamily="{StaticResource TextFont}" Content="Th" Margin="0,0,4,0" IsChecked="{Binding Thursday}" AutomationProperties.Name="Thursday"/><ToggleButton Style="{StaticResource ChipToggle}" FontFamily="{StaticResource TextFont}" Content="Fr" Margin="0,0,4,0" IsChecked="{Binding Friday}" AutomationProperties.Name="Friday"/><ToggleButton Style="{StaticResource ChipToggle}" FontFamily="{StaticResource TextFont}" Content="Sa" Margin="0,0,4,0" IsChecked="{Binding Saturday}" AutomationProperties.Name="Saturday"/><ToggleButton Style="{StaticResource ChipToggle}" FontFamily="{StaticResource TextFont}" Content="Su" Margin="0,0,4,0" IsChecked="{Binding Sunday}" AutomationProperties.Name="Sunday"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
                         </StackPanel>
                     </Border>
                 </StackPanel>

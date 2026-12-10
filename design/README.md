@@ -9,7 +9,7 @@ This folder holds the Signal glass redesign for the Windows app and the document
 | Front door: queue window | `Main`, `QueueEmpty`, `QueueLoading`, `QueueOffline` |
 | Capture and start | `StartDownload`, `CaptureArrive`, `StartInvalid` |
 | Transfer windows | `ProgressActive`, `ProgressPaused`, `ProgressFailed`, `ProgressDone` |
-| Brother Mode | `BrotherSettings`, `BrotherActive` |
+| Brother Mode | `BrotherSettings`, `BrotherSchedules`, `BrotherActive` |
 | Palette, settings and notifications | `CommandPalette`, `SettingsPanel`, `Notifications` |
 | Documentation website | `SiteHome`, `SiteGuide`, `SiteFeatures`, `SiteSettings`, `SitePhone` |
 

@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace DownloadManager.Core.Downloads;
 
 public sealed record BrotherModeSettings
@@ -24,13 +26,30 @@ public sealed record BrotherModeSettings
     public long? BrotherMadSeconds { get; init; }
     public long? ScheduledDurationSeconds { get; init; }
 
+    /// <summary>
+    /// Named daily speed schedules. When the list is empty the single legacy window above is used,
+    /// so settings saved by earlier versions keep working.
+    /// </summary>
+    public IReadOnlyList<SpeedSchedule> Schedules { get; init; } = [];
+
+    /// <summary>The schedules that apply: the saved list, or one schedule built from the legacy window.</summary>
+    [JsonIgnore]
+    public IReadOnlyList<SpeedSchedule> EffectiveSchedules => Schedules.Count > 0
+        ? Schedules
+        : [new SpeedSchedule("Scheduled window", true, ScheduledStart, (long)ScheduledDuration.TotalSeconds, ScheduledSpeedLimitBytesPerSecond, [])];
+
     /// <summary>The longest duration any Brother Mode period may use: one hundred 365-day years.</summary>
     public const long MaximumDurationSeconds = 100L * 365 * 24 * 60 * 60;
 
+    [JsonIgnore]
     public TimeSpan Approach => Duration(ApproachSeconds, ApproachMinutes);
+    [JsonIgnore]
     public TimeSpan Shouting => Duration(ShoutingSeconds, ShoutingMinutes);
+    [JsonIgnore]
     public TimeSpan ReturnToRoom => Duration(ReturnToRoomSeconds, ReturnToRoomMinutes);
+    [JsonIgnore]
     public TimeSpan BrotherMad => Duration(BrotherMadSeconds, BrotherMadMinutes);
+    [JsonIgnore]
     public TimeSpan ScheduledDuration => Duration(ScheduledDurationSeconds, ScheduledDurationMinutes);
 
     private static TimeSpan Duration(long? seconds, int minutes) =>
@@ -44,10 +63,12 @@ public sealed record BrotherModeSettings
         var grace = Approach + Shouting + ReturnToRoom;
         if (elapsed < grace || elapsed >= BrotherMad) return null;
 
-        var scheduledStart = now.Date + ScheduledStart.ToTimeSpan();
-        var windowStart = now < scheduledStart ? scheduledStart.AddDays(-1) : scheduledStart;
-        if (now >= windowStart && now < windowStart.Add(ScheduledDuration))
-            return Math.Max(1, ScheduledSpeedLimitBytesPerSecond);
+        // When several schedules are active at once, the slowest speed wins.
+        long? scheduled = null;
+        foreach (var schedule in EffectiveSchedules)
+            if (schedule.IsActive(now) && (scheduled is null || schedule.SpeedLimitBytesPerSecond < scheduled))
+                scheduled = schedule.SpeedLimitBytesPerSecond;
+        if (scheduled is { } limit) return Math.Max(1, limit);
 
         return Math.Max(1, SpeedLimitBytesPerSecond);
     }
@@ -58,5 +79,27 @@ public sealed record BrotherModeSettings
         var localNow = TimeOnly.FromDateTime(now.LocalDateTime);
         if (localNow >= ResumeAt) return null;
         return new DateTimeOffset(now.Year, now.Month, now.Day, ResumeAt.Hour, ResumeAt.Minute, 0, now.Offset);
+    }
+}
+
+/// <summary>A named daily window with its own speed limit. An empty day list means every day.</summary>
+public sealed record SpeedSchedule(
+    string Name,
+    bool Enabled,
+    TimeOnly Start,
+    long DurationSeconds,
+    long SpeedLimitBytesPerSecond,
+    IReadOnlyList<DayOfWeek> Days)
+{
+    public const long MaximumDurationSeconds = 24 * 60 * 60;
+
+    public bool IsActive(DateTimeOffset now)
+    {
+        if (!Enabled || DurationSeconds <= 0) return false;
+        var length = TimeSpan.FromSeconds(Math.Min(DurationSeconds, MaximumDurationSeconds));
+        var todayStart = now.Date + Start.ToTimeSpan();
+        var windowStart = now < todayStart ? todayStart.AddDays(-1) : todayStart;
+        if (now < windowStart || now >= windowStart.Add(length)) return false;
+        return Days is not { Count: > 0 } || Days.Contains(windowStart.DayOfWeek);
     }
 }

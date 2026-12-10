@@ -2,7 +2,7 @@
  "v": 3,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-10T10:49:34Z"
+  "at": "2026-12-10T10:56:58Z"
  },
  "title": "Download Manager redesign",
  "launch": {
@@ -139,13 +139,22 @@
    "x": 0,
    "y": 0,
    "w": 760,
-   "h": 720,
+   "h": 1020,
    "title": "Brother Mode settings",
    "page": "brother",
    "is_interactive": true
   },
-  "BrotherActive.dc.html": {
+  "BrotherSchedules.dc.html": {
    "x": 1180,
+   "y": 0,
+   "w": 780,
+   "h": 760,
+   "title": "Brother Mode speed schedules",
+   "page": "brother",
+   "is_interactive": true
+  },
+  "BrotherActive.dc.html": {
+   "x": 2380,
    "y": 0,
    "w": 1260,
    "h": 780,
@@ -239,6 +248,7 @@
   "ProgressFailed.dc.html",
   "ProgressDone.dc.html",
   "BrotherSettings.dc.html",
+  "BrotherSchedules.dc.html",
   "BrotherActive.dc.html",
   "CommandPalette.dc.html",
   "SettingsPanel.dc.html",
@@ -254,7 +264,7 @@
    "x": 1300,
    "y": 0,
    "w": 300,
-   "text": "Main window, 6 transfers in mixed states; the top row slides in and pushes the rest down. Downloading rows show 4 sky chunk bars for parallel range chunks. Try: stage (populated/empty/loading), itemCount, filter rail, click a row then Pause/Resume/Cancel, Brother is mad. Tweaks: accent, motion, theme, density. Stands for MainWindow.xaml: filters, URL box, DataGrid, footer status. Frameless title bar and palette search are new. Design only; Windows runtime unverified.",
+   "text": "Main window, 6 transfers in mixed states; the top row slides in and pushes the rest down. Downloading rows show 4 sky chunk bars for parallel range chunks. Header search with a .* chip filters file, source and folder. Try: stage (populated/searching/empty/loading; searching shows 3 of 6 with matches marked), typing in search, itemCount, filter rail, click a row then Pause/Resume/Cancel, Brother is mad. Tweaks: accent, motion, theme, density. Stands for MainWindow.xaml: filters, URL box, DataGrid, footer status. Frameless title bar and palette search are new. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "front"
   },
@@ -262,7 +272,7 @@
    "x": 2980,
    "y": 0,
    "w": 300,
-   "text": "Empty queue: \"Your queue is clear\" with breathing ring and two entry hints. Tweaks: accent, motion, theme, density. Stands for the real EmptyState border shown when Items is empty. Design only; Windows runtime unverified.",
+   "text": "Empty queue: \"Your queue is clear\" with breathing ring and two entry hints; the queue search stays in the header. Tweaks: accent, motion, theme, density. Stands for the real EmptyState border shown when Items is empty. Design only; Windows runtime unverified.",
    "fill": "gray",
    "page": "front"
   },
@@ -270,7 +280,7 @@
    "x": 4660,
    "y": 0,
    "w": 300,
-   "text": "Skeleton rows while saved transfers restore; capture status shows the real \"Waiting for the browser bridge\". Try itemCount (1-8). Tweaks: accent, motion, theme, density. Stands for startup before StartRestoredTransfers. A loading state does not exist in the app today. Design only; Windows runtime unverified.",
+   "text": "Skeleton rows while saved transfers restore; capture status shows the real \"Waiting for the browser bridge\". The header queue search is present but idle. Try itemCount (1-8). Tweaks: accent, motion, theme, density. Stands for startup before StartRestoredTransfers. A loading state does not exist in the app today. Design only; Windows runtime unverified.",
    "fill": "gray",
    "page": "front"
   },
@@ -278,7 +288,7 @@
    "x": 6340,
    "y": 0,
    "w": 300,
-   "text": "Browser capture unavailable banner; pasted URLs still work. Try stage offline/reconnecting/online or press Retry connection. Tweaks: accent, motion, theme, density. Stands for BridgeStatusText and the native pipe server. The banner, retry and \"not responding\" text are proposed, not built. Design only; Windows runtime unverified.",
+   "text": "Browser capture unavailable banner; pasted URLs still work. Try stage offline/reconnecting/online, Retry connection, or the header queue search. Tweaks: accent, motion, theme, density. Stands for BridgeStatusText and the native pipe server. The banner, retry and \"not responding\" text are proposed, not built. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "front"
   },
@@ -366,24 +376,32 @@
    "x": 800,
    "y": 0,
    "w": 300,
-   "text": "Settings with the room timeline filling in sequence; each period is a whole number plus a unit (seconds to years, window seconds to hours) and a live caption says when the limit starts and how long it lasts. Try stage (Now marker), editing values, the two switches, Save settings to see validation (up to 100 years; window 1 second to 24 hours). Tweaks: accent, motion, theme, density. Stands for BrotherModeDialog.xaml; example values, not defaults. Design only; Windows runtime unverified.",
+   "text": "Settings with a search bar that filters sections and schedules, the room timeline (any unit, seconds to years) with a live caption, speed limits, download a bit now, and a Speed schedules list (2 shown here). Try search and .*, stage (Now marker), editing values, schedule switches and day chips, Add schedule, Save settings for validation. Tweaks: accent, motion, theme, density. Stands for BrotherModeDialog.xaml; the single scheduled window became a list. Example values, not defaults. Drawn 1020 tall. Design only; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "brother"
+  },
+  "n_BrotherSchedules": {
+   "x": 2000,
+   "y": 0,
+   "w": 300,
+   "text": "Speed schedules: each row has a switch, name, start, length (seconds to hours, max 24 h), speed, Mon-Sun chips (none means every day) and remove. Movie night and Night window overlap; the slower one shows Slowest wins. The last row slides in; Add schedule adds another. Try scheduleCount (1-6), search and .*, editing, day chips, Add. Tweaks: accent, motion, theme, density. Proposed: the app has one scheduled window today. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "brother"
   },
   "n_BrotherActive": {
-   "x": 2480,
+   "x": 3680,
    "y": 0,
    "w": 300,
-   "text": "Brother Mode banner with timeline, throttled rows in amber with their chunk bars, a single-connection small file marked exempt. Try stage grace/limited/window and Turn off. Tweaks: accent, motion, theme, density. Stands for GetSpeedLimit and the \"Brother is mad · On\" button. Banner and per-row limit labels are proposed. Design only; Windows runtime unverified.",
+   "text": "Brother Mode banner with timeline, throttled rows in amber with their chunk bars, a single-connection small file marked exempt, queue search in the header. Try stage grace/limited/window, Turn off, searching. Tweaks: accent, motion, theme, density. Stands for GetSpeedLimit and the \"Brother is mad · On\" button. Banner and per-row limit labels are proposed. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "brother"
   },
   "t_brother": {
    "x": 0,
    "y": -300,
-   "text": "Brother Mode — Brother Mode settings with the room timeline, and the queue while the limit is active. Durations take any unit from seconds to years.",
+   "text": "Brother Mode — Brother Mode settings with the room timeline, and the queue while the limit is active. Durations take any unit from seconds to years; several speed schedules can run, and where they overlap the slowest speed wins. Search bars keep each surface uncluttered.",
    "kind": "title1",
-   "maxW": 2780,
+   "maxW": 3980,
    "page": "brother"
   },
   "n_CommandPalette": {
@@ -398,7 +416,7 @@
    "x": 2680,
    "y": 0,
    "w": 300,
-   "text": "Appearance settings: theme, accent, motion switch, density, language mode (English, Cantonese-style, bilingual) with live preview. Every control restyles this board. Tweaks: accent, motion, theme, density. No Settings window exists; UserSettings.cs holds only download data. Cantonese copy needs a native reviewer. Design only; Windows runtime unverified.",
+   "text": "Settings window with a search bar at the top that filters the rows. Appearance settings: theme, accent, motion switch, density, language mode (English, Cantonese-style, bilingual) with live preview. Every control restyles this board. Tweaks: accent, motion, theme, density. No Settings window exists; UserSettings.cs holds only download data. Cantonese copy needs a native reviewer. Design only; Windows runtime unverified.",
    "fill": "teal",
    "page": "palette"
   },

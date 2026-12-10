@@ -184,6 +184,22 @@
                                 <TextBlock x:Name="QueueSummaryText" Text="No transfers yet" Style="{StaticResource BodyCopy}"/>
                             </StackPanel>
                             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border CornerRadius="12" Background="{DynamicResource FieldBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"
+                                        Padding="2" Margin="0,0,12,0" Width="250">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="10,0,0,0"/>
+                                        <TextBox x:Name="QueueSearchBox" Grid.Column="1" Style="{StaticResource BareTextBox}" FontSize="13" MinHeight="34" Padding="8,4"
+                                                 TextChanged="QueueSearch_Changed" ToolTip="Search by file, host or destination"
+                                                 AutomationProperties.Name="Search downloads"/>
+                                        <ToggleButton x:Name="QueueRegexToggle" Grid.Column="2" Style="{StaticResource ChipToggle}" Content=".*" Margin="0,0,3,0"
+                                                      Checked="QueueSearch_Changed" Unchecked="QueueSearch_Changed" AutomationProperties.Name="Regular expression search"/>
+                                    </Grid>
+                                </Border>
                                 <Button Click="PauseSelected_Click" Margin="0,0,8,0" ToolTip="Pause the selected transfer" AutomationProperties.Name="Pause selected">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE769;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0"/>
@@ -359,8 +375,21 @@
                         <Button Style="{StaticResource CaptionButton}" Width="36" Height="36" Content="&#xE8BB;" HorizontalAlignment="Right"
                                 Click="CloseOverlays_Click" AutomationProperties.Name="Close settings"/>
                     </Grid>
-                    <TextBlock Text="Changes apply right away and are saved on this computer." Style="{StaticResource BodyCopy}" Margin="0,0,0,20"/>
+                    <TextBlock Text="Changes apply right away and are saved on this computer." Style="{StaticResource BodyCopy}" Margin="0,0,0,14"/>
+                    <Border CornerRadius="12" Background="{DynamicResource FieldBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" Padding="2" Margin="0,0,0,18">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="10,0,0,0"/>
+                            <TextBox x:Name="SettingsSearchBox" Grid.Column="1" Style="{StaticResource BareTextBox}" FontSize="13" MinHeight="34" Padding="8,4"
+                                     TextChanged="SettingsSearch_Changed" AutomationProperties.Name="Search settings"/>
+                        </Grid>
+                    </Border>
+                    <TextBlock x:Name="SettingsSearchEmpty" Text="Nothing matches. Try fewer words." Style="{StaticResource BodyCopy}" Visibility="Collapsed"/>
 
+                    <StackPanel x:Name="AccentSection">
                     <TextBlock Text="ACCENT" Style="{StaticResource Eyebrow}" Margin="0,0,0,10"/>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,22">
                         <RadioButton x:Name="AccentTeal" GroupName="Accent" Style="{StaticResource Swatch}" Background="#2DD4BF" Tag="#2DD4BF"
@@ -373,10 +402,13 @@
                                      Checked="Accent_Checked" AutomationProperties.Name="Coral accent"/>
                     </StackPanel>
 
+                    </StackPanel>
+                    <StackPanel x:Name="MotionSection">
                     <TextBlock Text="MOTION" Style="{StaticResource Eyebrow}" Margin="0,0,0,10"/>
                     <CheckBox x:Name="MotionSwitch" Content="Animations and transitions" Checked="MotionSwitch_Changed" Unchecked="MotionSwitch_Changed"/>
                     <TextBlock Text="When off, every animation stops and surfaces appear in place. Windows' own animation setting is also respected."
                                Style="{StaticResource BodyCopy}" FontSize="12" Margin="56,6,0,0"/>
+                    </StackPanel>
                 </StackPanel>
             </Border>
         </Grid>
