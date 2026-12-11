@@ -1,6 +1,6 @@
 # JDownloader decrypter plugin inventory
 
-Complete source-derived list: 660 annotated classes from SVN revision `54297`. It contains 3 partial port and 657 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
+Complete source-derived list: 660 annotated classes from SVN revision `54297`. It contains 4 partial port and 656 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
 
 | Class | Source path | Declared aliases | Port status |
 | --- | --- | --- | --- |
@@ -554,7 +554,7 @@ Complete source-derived list: 660 annotated classes from SVN revision `54297`. I
 | `SuicidegirlsComCrawler` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/SuicidegirlsComCrawler.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/SuicidegirlsComCrawler.java) | `suicidegirls.com` | Not ported |
 | `SweetpornOrg` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/SweetpornOrg.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/SweetpornOrg.java) | None declared | Not ported |
 | `SwiftuploadsComFolder` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/SwiftuploadsComFolder.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/SwiftuploadsComFolder.java) | None declared | Not ported |
-| `SwisstransferComFolder` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/SwisstransferComFolder.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/SwisstransferComFolder.java) | None declared | Not ported |
+| `SwisstransferComFolder` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/SwisstransferComFolder.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/SwisstransferComFolder.java) | None declared | Partially ported |
 | `SwrMediathekDeDecrypter` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/SwrMediathekDeDecrypter.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/SwrMediathekDeDecrypter.java) | `swrmediathek.de` | Not ported |
 | `SxrNt` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/SxrNt.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/SxrNt.java) | None declared | Not ported |
 | `SxypixCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/SxypixCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/decrypter/SxypixCom.java) | None declared | Not ported |

@@ -75,6 +75,8 @@ Site rules resolve share pages from these hosts to direct files before the check
 | Yandex Disk | a public `/d/` or `/i/` link downloads through the public API; a folder downloads as one ZIP |
 | RedGIFs | a `/watch/` page downloads the HD video through the public API with a temporary guest token |
 | Vidyard | a `/watch/` page downloads the best MP4 rendition, named after the video |
+| SwissTransfer | a `/d/<id>` transfer expands into one download per file |
+| Filemail | a `/d/<id>` transfer downloads its one file, or all files as one ZIP |
 
 Resolved rows carry a chip with the rule's name. The download uses the direct address and sends the share page as its referrer. Folders, password-protected items and account features of these hosts are not supported yet.
 

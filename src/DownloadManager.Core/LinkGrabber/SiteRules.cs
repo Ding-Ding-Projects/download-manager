@@ -76,6 +76,9 @@ public static class SiteRules
     private static readonly Regex RedgifsWatch = new(@"^/watch/([A-Za-z0-9]+)", RegexOptions.Compiled);
     private static readonly Regex VidyardWatch = new(@"^/watch/([A-Za-z0-9_-]+)", RegexOptions.Compiled);
 
+    private static readonly Regex SwissTransferLink = new(@"^/d/([a-f0-9-]{36})/?$", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    private static readonly Regex FilemailTransfer = new(@"^/d/([A-Za-z0-9]+)/?$", RegexOptions.Compiled);
+
     private static readonly Regex MediaFireButton = new(
         @"href\s*=\s*""(https?://download\d*\.mediafire\.com/[^""]+)""", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
@@ -116,6 +119,8 @@ public static class SiteRules
         if (host is "yadi.sk" or "disk.yandex.ru" or "disk.yandex.com" or "disk.yandex.by" or "disk.yandex.kz" or "disk.yandex.com.tr" && YandexPublic.IsMatch(link.AbsolutePath)) return "Yandex Disk";
         if (host is "redgifs.com" or "www.redgifs.com" or "v3.redgifs.com" && RedgifsWatch.IsMatch(link.AbsolutePath)) return "RedGIFs";
         if ((host == "vidyard.com" || host.EndsWith(".vidyard.com", StringComparison.Ordinal)) && VidyardWatch.IsMatch(link.AbsolutePath)) return "Vidyard";
+        if (host is "swisstransfer.com" or "www.swisstransfer.com" && SwissTransferLink.IsMatch(link.AbsolutePath)) return "SwissTransfer";
+        if (host is "filemail.com" or "www.filemail.com" && FilemailTransfer.IsMatch(link.AbsolutePath)) return "Filemail";
         if (host is "imgur.com" or "www.imgur.com" or "i.imgur.com" or "m.imgur.com" && ImgurImage.IsMatch(link.AbsolutePath)) return "Imgur";
         return null;
     }
@@ -154,6 +159,8 @@ public static class SiteRules
             "Streamable" => await StreamableAsync(link, token).ConfigureAwait(false),
             "Imgur" => await ImgurAsync(link, token).ConfigureAwait(false),
             "Giphy" => Giphy(link),
+            "SwissTransfer" => await SwissTransferAsync(link, token).ConfigureAwait(false),
+            "Filemail" => await FilemailAsync(link, token).ConfigureAwait(false),
             "RedGIFs" => await RedgifsAsync(link, token).ConfigureAwait(false),
             "Vidyard" => await VidyardAsync(link, token).ConfigureAwait(false),
             "ImgBB" => await ImgbbAsync(link, token).ConfigureAwait(false),
@@ -599,6 +606,52 @@ public static class SiteRules
                 if (string.IsNullOrEmpty(address)) continue;
                 return new ResolvedLink("Vidyard", new Uri(address), SafeName(string.IsNullOrWhiteSpace(title) ? id : title) + ".mp4", []);
             }
+        return null;
+    }
+
+    private static async Task<ResolvedLink?> SwissTransferAsync(Uri link, CancellationToken token)
+    {
+        // The link API names the download host and the files; each file downloads from that host, as in SwisstransferComFolder.
+        var uuid = SwissTransferLink.Match(link.AbsolutePath).Groups[1].Value;
+        using var response = await Client.GetAsync($"https://www.swisstransfer.com/api/links/{uuid}", token).ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode) return null;
+        using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync(token).ConfigureAwait(false));
+        if (!document.RootElement.TryGetProperty("data", out var data)) return null;
+        if (data.TryGetProperty("type", out var type) && type.GetString() is "need_password" or "wrong_password" or "expired") return null;
+        if (!data.TryGetProperty("downloadHost", out var hostValue) || hostValue.GetString() is not { Length: > 0 } downloadHost) return null;
+        if (!data.TryGetProperty("container", out var container) || !container.TryGetProperty("files", out var files) || files.ValueKind != JsonValueKind.Array) return null;
+        var links = new List<Uri>();
+        foreach (var file in files.EnumerateArray())
+            if (file.TryGetProperty("UUID", out var id) && id.GetString() is { Length: > 0 } fileId)
+                links.Add(new Uri($"https://{downloadHost}/api/download/{uuid}/{fileId}"));
+        if (links.Count == 0) return null;
+        if (links.Count == 1)
+        {
+            var name = files[0].TryGetProperty("fileName", out var fileName) ? fileName.GetString() : null;
+            return new ResolvedLink("SwissTransfer", links[0], name is null ? null : SafeName(name), []);
+        }
+        return new ResolvedLink("SwissTransfer", null, null, links);
+    }
+
+    private static async Task<ResolvedLink?> FilemailAsync(Uri link, CancellationToken token)
+    {
+        // One file downloads directly; a transfer with several files downloads as the ZIP Filemail builds, as FilemailCom does.
+        var id = FilemailTransfer.Match(link.AbsolutePath).Groups[1].Value;
+        using var request = new HttpRequestMessage(HttpMethod.Get, $"https://www.filemail.com/api/transfer/get?filesLimit=100&skipreg=false&transferid={id}");
+        request.Headers.Accept.ParseAdd("application/json");
+        using var response = await Client.SendAsync(request, token).ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode) return null;
+        using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync(token).ConfigureAwait(false));
+        if (!document.RootElement.TryGetProperty("transfer", out var transfer)) return null;
+        if (transfer.TryGetProperty("isexpired", out var expired) && expired.ValueKind == JsonValueKind.True) return null;
+        if (transfer.TryGetProperty("files", out var files) && files.ValueKind == JsonValueKind.Array && files.GetArrayLength() == 1)
+        {
+            var file = files[0];
+            if (file.TryGetProperty("downloadurl", out var url) && url.GetString() is { Length: > 0 } address)
+                return new ResolvedLink("Filemail", new Uri(address), file.TryGetProperty("filename", out var name) ? name.GetString() : null, []);
+        }
+        if (transfer.TryGetProperty("compressedfileurl", out var zip) && zip.GetString() is { Length: > 0 } zipAddress)
+            return new ResolvedLink("Filemail", new Uri(zipAddress), id + ".zip", []);
         return null;
     }
 

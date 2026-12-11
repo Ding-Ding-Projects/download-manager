@@ -1,6 +1,6 @@
 # JDownloader hoster plugin inventory
 
-Complete source-derived list: 1132 annotated classes from SVN revision `54297`. It contains 23 partial port and 1109 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
+Complete source-derived list: 1132 annotated classes from SVN revision `54297`. It contains 24 partial port and 1108 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
 
 | Class | Source path | Declared aliases | Port status |
 | --- | --- | --- | --- |
@@ -293,7 +293,7 @@ Complete source-derived list: 1132 annotated classes from SVN revision `54297`. 
 | `FilekeeperNet` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FilekeeperNet.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FilekeeperNet.java) | None declared | Not ported |
 | `FileknotIo` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FileknotIo.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FileknotIo.java) | None declared | Not ported |
 | `FilelandIo` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FilelandIo.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FilelandIo.java) | None declared | Not ported |
-| `FilemailCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FilemailCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FilemailCom.java) | `filemail.com` | Not ported |
+| `FilemailCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FilemailCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FilemailCom.java) | `filemail.com` | Partially ported |
 | `FileMeTop` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FileMeTop.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FileMeTop.java) | None declared | Not ported |
 | `FilemirageCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FilemirageCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FilemirageCom.java) | None declared | Not ported |
 | `FilepvCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FilepvCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/FilepvCom.java) | None declared | Not ported |

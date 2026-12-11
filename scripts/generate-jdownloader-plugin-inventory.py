@@ -107,6 +107,14 @@ PORT_STATUS_OVERRIDES = {
         'partially ported',
         'The LinkGrabber site rule reads the public player description and downloads the best MP4 rendition, named after the video. Password-protected videos and playlists remain incomplete.'
     ),
+    ('decrypter', 'SwisstransferComFolder'): (
+        'partially ported',
+        'The LinkGrabber site rule reads the public link API and expands a transfer into one download per file from its download host. Password-protected transfers, the single ZIP option and download credit handling remain incomplete.'
+    ),
+    ('hoster', 'FilemailCom'): (
+        'partially ported',
+        'The LinkGrabber site rule reads the transfer API: one file downloads directly, several download as the ZIP Filemail builds. Password-protected transfers, MD5 checks and account features remain incomplete.'
+    ),
     ('decrypter', 'MtLnk'): (
         'partially ported',
         'Metalink 3 and 4 files load one link per file with its name, size, mirrors in priority order and the strongest hash, which is verified after download. Piece hashes, signatures and remote Metalink links remain incomplete.'
