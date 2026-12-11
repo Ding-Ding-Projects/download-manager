@@ -131,7 +131,7 @@ class Component extends DCLogic {
     const deep = s.deep ?? true;
     const data = [['manual-v2.pdf','example.org','4.1 MB',''],['report-final.docx','dropbox.com','2.3 MB','Dropbox · direct link'],
       ['dataset-sample.csv','drive.google.com','120 MB','Google Drive · direct link'],['slides-week7.pptx','onedrive.live.com','9.6 MB','OneDrive · direct link'],['trailer-4k.mp4','pixeldrain.com','820 MB','Pixeldrain · direct link'],
-      ['tool-v1.8.0-win-x64.zip','github.com','31 MB','GitHub release · latest asset'],['soundpack.7z','mediafire.com','210 MB','MediaFire · direct link'],['firmware-3.2.bin','example.org','18 MB',''],['screenshots.zip','example.org','46 MB','']];
+      ['tool-v1.8.0-win-x64.zip','github.com','31 MB','GitHub release · latest asset'],['soundpack.7z','mediafire.com','210 MB','MediaFire · direct link'],['launch-teaser.mp4','streamable.com','64 MB','Streamable · direct link'],['team-photo.jpg','ibb.co','3.2 MB','ImgBB · direct link']];
     const done = stage === 'done';
     const shown = data.slice(0, n).filter(d => !v.match || v.match(d[0]) || v.match(d[1]));
     const skyInk = t.dark ? '#38BDF8' : '#0369A1';

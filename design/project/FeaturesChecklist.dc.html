@@ -121,7 +121,7 @@ class Component extends DCLogic {
     return Object.assign(sv, chipBar(cnt), {t, accent:t.accent, bars, ids, noIds:ids.length === 0, surfOpts,
       matchLine:list.length + ' of ' + D.length + ' · hover an id for its exact state; dotted ids have boards elsewhere on the canvas',
       honest:(D.some(r => r.cat === 'done') ? D.filter(r => r.cat === 'done').length + ' features are marked Done. ' : 'No feature is marked Done in the inventory yet. ') + 'Partial means source exists for part of the surfaces; nothing here is runtime verified on Windows. ' + cnt.notStarted + ' of ' + cnt.all + ' shown are not started or not verified.',
-      sub:D.length + ' features in ' + S.length + ' sections, generated from docs/features/completeness/inventory.md (last changed in 054226b, read at 054226b). Tweaks: state, surface.'});
+      sub:D.length + ' features in ' + S.length + ' sections, generated from docs/features/completeness/inventory.md (last changed in 054226b, read at 04ddce0). Tweaks: state, surface.'});
   }
 }
 </script>
