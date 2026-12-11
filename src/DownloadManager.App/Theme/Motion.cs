@@ -13,11 +13,20 @@ public static class Motion
 {
     private static bool _userEnabled = true;
     private static bool _listening;
+    private static bool _lowStimulation;
 
     public static event EventHandler? Changed;
 
     public static bool UserEnabled => _userEnabled;
-    public static bool Enabled => _userEnabled && SystemParameters.ClientAreaAnimation;
+    public static bool Enabled => _userEnabled && !_lowStimulation && SystemParameters.ClientAreaAnimation;
+
+    /// <summary>Low stimulation mode stops motion without changing the user's own animation setting.</summary>
+    public static void SetLowStimulation(bool on)
+    {
+        if (_lowStimulation == on) return;
+        _lowStimulation = on;
+        Apply();
+    }
 
     public static void Initialize(bool userEnabled)
     {

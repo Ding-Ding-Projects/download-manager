@@ -16,6 +16,26 @@ public enum FinishedCleanup
     AtStartup
 }
 
+/// <summary>
+/// Interface accommodations for attention, each switched on separately and all off by default.
+/// </summary>
+public sealed record AttentionModes
+{
+    /// <summary>Dims everything except the selected download and the queue.</summary>
+    public bool Focus { get; init; }
+    /// <summary>No motion and no pop-up messages except warnings and problems.</summary>
+    public bool LowStimulation { get; init; }
+    /// <summary>Shows how long the app has been open and how long since anything changed.</summary>
+    public bool TimeAwareness { get; init; }
+    /// <summary>Shows one next action that the user chose.</summary>
+    public bool OneThing { get; init; }
+    public string? NextAction { get; init; }
+    /// <summary>A quiet reminder when waiting downloads have not moved for a while.</summary>
+    public bool Momentum { get; init; }
+    public int MomentumMinutes { get; init; } = 20;
+    public DateTimeOffset? MomentumSnoozedUntil { get; init; }
+}
+
 public sealed record UserSettings
 {
     public string DownloadRoot { get; init; } = Path.Combine(
@@ -23,6 +43,7 @@ public sealed record UserSettings
     public Dictionary<DownloadCategory, string> CategoryFolders { get; init; } = [];
     public BrotherModeSettings BrotherMode { get; init; } = new();
     public bool MotionEnabled { get; init; } = true;
+    public AttentionModes Attention { get; init; } = new();
     public string AccentHex { get; init; } = "#2DD4BF";
     public bool StartWithWindows { get; init; } = true;
     public bool StartMinimized { get; init; } = true;

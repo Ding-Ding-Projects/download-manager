@@ -497,8 +497,14 @@
 
             <Grid Grid.Row="2" Margin="24,0">
                 <TextBlock x:Name="FooterText" Text="Ready" Style="{StaticResource BodyCopy}" VerticalAlignment="Center"/>
-                <TextBlock Text="Close a progress window to hide it; the transfer keeps running." Style="{StaticResource BodyCopy}"
-                           HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                <StackPanel x:Name="NextActionBar" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
+                    <TextBlock Text="NEXT" Style="{StaticResource Eyebrow}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBlock x:Name="NextActionText" FontWeight="SemiBold" VerticalAlignment="Center" MaxWidth="420" TextTrimming="CharacterEllipsis"
+                               AutomationProperties.Name="Your next action"/>
+                    <Button Content="Change…" Style="{StaticResource GhostButton}" MinHeight="26" Padding="8,0" Margin="10,0,0,0" Click="EditNextAction_Click"/>
+                </StackPanel>
+                <TextBlock x:Name="FooterHint" Text="Close a progress window to hide it; the transfer keeps running." Style="{StaticResource BodyCopy}"
+                           HorizontalAlignment="Right" VerticalAlignment="Center" AutomationProperties.LiveSetting="Off"/>
             </Grid>
         </Grid>
 
@@ -595,6 +601,16 @@
                     <CheckBox x:Name="MotionSwitch" Content="Animations and transitions" Checked="MotionSwitch_Changed" Unchecked="MotionSwitch_Changed"/>
                     <TextBlock Text="When off, every animation stops and surfaces appear in place. Windows' own animation setting is also respected."
                                Style="{StaticResource BodyCopy}" FontSize="12" Margin="56,6,0,0"/>
+                    </StackPanel>
+                    <StackPanel x:Name="AttentionSection" Margin="0,22,0,0">
+                        <TextBlock Text="ATTENTION MODES" Style="{StaticResource Eyebrow}" Margin="0,0,0,10"/>
+                        <CheckBox x:Name="FocusModeSwitch" Content="Focus: dim everything except the queue and the selected download" Checked="Attention_Changed" Unchecked="Attention_Changed" Margin="0,0,0,8"/>
+                        <CheckBox x:Name="LowStimulationSwitch" Content="Low stimulation: no motion, and pop-ups only for warnings and problems" Checked="Attention_Changed" Unchecked="Attention_Changed" Margin="0,0,0,8"/>
+                        <CheckBox x:Name="TimeAwarenessSwitch" Content="Time awareness: show how long the app has been open and since anything changed" Checked="Attention_Changed" Unchecked="Attention_Changed" Margin="0,0,0,8"/>
+                        <CheckBox x:Name="OneThingSwitch" Content="One thing at a time: show the next action I choose" Checked="Attention_Changed" Unchecked="Attention_Changed" Margin="0,0,0,8"/>
+                        <CheckBox x:Name="MomentumSwitch" Content="Momentum: mention waiting downloads that have not moved for 20 minutes" Checked="Attention_Changed" Unchecked="Attention_Changed"/>
+                        <TextBlock Text="Each mode is separate and off unless you turn it on. They change how the window looks, never what it can do."
+                                   Style="{StaticResource BodyCopy}" FontSize="12" Margin="0,6,0,0" TextWrapping="Wrap"/>
                     </StackPanel>
                     <StackPanel x:Name="StartupSection" Margin="0,22,0,0">
                         <TextBlock Text="STARTUP AND TRAY" Style="{StaticResource Eyebrow}" Margin="0,0,0,10"/>

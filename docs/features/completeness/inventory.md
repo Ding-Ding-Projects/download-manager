@@ -18,7 +18,7 @@ The product surfaces are the Windows desktop app, the Chrome extension, the publ
 | action-sound-effects | Windows app · Chrome extension | Not implemented or not verified at this documentation snapshot. |
 | scheduled-settings | Windows app · documentation website | Not implemented or not verified at this documentation snapshot. |
 | display-name | Windows app | Not implemented or not verified at this documentation snapshot. |
-| adhd-modes | Windows app · documentation website | Not implemented or not verified at this documentation snapshot. |
+| adhd-modes | Windows app · documentation website | Partial. In source, the Windows app has five separate attention modes, all off by default and saved across restarts: Focus (dims the rail and unselected rows, restored on hover), Low stimulation (no motion, pop-ups only for warnings and problems, history kept), Time awareness (time open and since the last change in the footer), One thing at a time (a chosen next action in the footer) and Momentum (one factual reminder about waiting downloads, then quiet for an hour). They are in Settings with an explanation and in the command palette. The documentation website has none; language modes and funny-level styling of their copy are not done. Runtime proof is unverified. |
 | celebration-content | Windows app · documentation website | Not implemented or not verified at this documentation snapshot. |
 | celebration-content-photo-source | Windows app · documentation website · repository | Not implemented or not verified at this documentation snapshot. |
 

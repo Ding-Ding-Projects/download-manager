@@ -130,6 +130,7 @@ public partial class MainWindow : Window
             wait.Start();
         }
         ProvenanceText.Text = Provenance.FrontLine;
+        StartAttentionModes();
         AddSettingExplanations();
         Notifications.NotificationCenter.Instance.PropertyChanged += (_, _) => Dispatcher.BeginInvoke(UpdateNotificationBadge);
         UpdateNotificationBadge();
@@ -498,6 +499,8 @@ public partial class MainWindow : Window
             matched || (SettingExplanations.BySection.TryGetValue(section, out var explanation) && search.Matches(explanation.AllText));
         var accent = Explained("AccentSection", search.Matches("accent colour color teal sky amber coral theme"));
         var motion = Explained("MotionSection", search.Matches("motion animations transitions reduce movement"));
+        var attention = Explained("AttentionSection", search.Matches("attention adhd focus low stimulation calm time awareness one thing next action momentum reminder"));
+        AttentionSection.Visibility = attention ? Visibility.Visible : Visibility.Collapsed;
         var startup = Explained("StartupSection", search.Matches("startup start with windows minimized tray notification area close protection exit"));
         StartupSection.Visibility = startup ? Visibility.Visible : Visibility.Collapsed;
         var downloads = Explained("DownloadsSection", search.Matches("downloads at the same time parallel chunks connections per host global speed limit"));
@@ -518,7 +521,7 @@ public partial class MainWindow : Window
         FiltersSection.Visibility = filters ? Visibility.Visible : Visibility.Collapsed;
         AccentSection.Visibility = accent ? Visibility.Visible : Visibility.Collapsed;
         MotionSection.Visibility = motion ? Visibility.Visible : Visibility.Collapsed;
-        SettingsSearchEmpty.Visibility = accent || motion || startup || downloads || extract || watch || clickNLoad || eventActions || filters || exists || scheduler ? Visibility.Collapsed : Visibility.Visible;
+        SettingsSearchEmpty.Visibility = attention || accent || motion || startup || downloads || extract || watch || clickNLoad || eventActions || filters || exists || scheduler ? Visibility.Collapsed : Visibility.Visible;
     }
 
     /// <summary>Puts an info button with the plain-language explanation beside every settings heading.</summary>
@@ -557,6 +560,111 @@ public partial class MainWindow : Window
         }
     }
 
+    // Attention modes
+
+    private readonly DateTimeOffset _openedAt = DateTimeOffset.Now;
+    private DateTimeOffset _lastChange = DateTimeOffset.Now;
+    private DateTimeOffset _lastProgress = DateTimeOffset.Now;
+    private System.Windows.Threading.DispatcherTimer? _attentionTimer;
+    private Style? _plainRowStyle;
+
+    private void StartAttentionModes()
+    {
+        _plainRowStyle = QueueGrid.RowStyle;
+        Items.CollectionChanged += (_, _) => _lastChange = DateTimeOffset.Now;
+        QueueGrid.SelectionChanged += (_, _) => ApplyFocus();
+        RailPanel.MouseEnter += (_, _) => ApplyFocus();
+        RailPanel.MouseLeave += (_, _) => ApplyFocus();
+        _attentionTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(30) };
+        _attentionTimer.Tick += (_, _) => AttentionTick();
+        _attentionTimer.Start();
+        ApplyAttentionModes();
+    }
+
+    private void ApplyAttentionModes()
+    {
+        var modes = _settings.Current.Attention;
+        Motion.SetLowStimulation(modes.LowStimulation);
+        NextActionBar.Visibility = modes.OneThing ? Visibility.Visible : Visibility.Collapsed;
+        NextActionText.Text = string.IsNullOrWhiteSpace(modes.NextAction) ? "Not chosen yet" : modes.NextAction;
+        ApplyFocus();
+        AttentionTick();
+    }
+
+    /// <summary>Focus dims the side rail and the rows that are not selected; pointing at them brings them back to full strength.</summary>
+    private void ApplyFocus()
+    {
+        var on = _settings.Current.Attention.Focus;
+        RailPanel.Opacity = on && !RailPanel.IsMouseOver ? 0.45 : 1;
+        if (!on)
+        {
+            QueueGrid.RowStyle = _plainRowStyle;
+            return;
+        }
+        var style = new Style(typeof(DataGridRow), _plainRowStyle);
+        style.Setters.Add(new Setter(OpacityProperty, 0.55));
+        var selected = new Trigger { Property = DataGridRow.IsSelectedProperty, Value = true };
+        selected.Setters.Add(new Setter(OpacityProperty, 1.0));
+        var hover = new Trigger { Property = IsMouseOverProperty, Value = true };
+        hover.Setters.Add(new Setter(OpacityProperty, 1.0));
+        style.Triggers.Add(selected);
+        style.Triggers.Add(hover);
+        QueueGrid.RowStyle = QueueGrid.SelectedItem is null ? _plainRowStyle : style;
+    }
+
+    private void AttentionTick()
+    {
+        var modes = _settings.Current.Attention;
+        var now = DateTimeOffset.Now;
+        if (Items.Any(item => item.State == DownloadState.Downloading)) _lastProgress = now;
+        FooterHint.Text = modes.TimeAwareness
+            ? $"Open {Span(now - _openedAt)} · last change {Span(now - _lastChange)} ago"
+            : "Close a progress window to hide it; the transfer keeps running.";
+        if (!modes.Momentum || (modes.MomentumSnoozedUntil is { } until && until > now)) return;
+        var waiting = Items.Count(item => item.State is DownloadState.Paused or DownloadState.Queued or DownloadState.Failed);
+        if (waiting == 0 || now - _lastProgress < TimeSpan.FromMinutes(Math.Max(5, modes.MomentumMinutes))) return;
+        // Said once, then quiet for an hour.
+        _settings.Save(_settings.Current with { Attention = modes with { MomentumSnoozedUntil = now.AddHours(1) } });
+        Notify($"Nothing has downloaded for {Span(now - _lastProgress)}. {waiting} download{(waiting == 1 ? " is" : "s are")} waiting. This reminder stays quiet for an hour.");
+    }
+
+    private static string Span(TimeSpan span) => span.TotalMinutes < 1
+        ? "under a minute"
+        : span.TotalHours < 1 ? $"{(int)span.TotalMinutes} min" : $"{(int)span.TotalHours} h {span.Minutes} min";
+
+    private void Attention_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_applyingSettings) return;
+        var modes = _settings.Current.Attention with
+        {
+            Focus = FocusModeSwitch.IsChecked == true,
+            LowStimulation = LowStimulationSwitch.IsChecked == true,
+            TimeAwareness = TimeAwarenessSwitch.IsChecked == true,
+            OneThing = OneThingSwitch.IsChecked == true,
+            Momentum = MomentumSwitch.IsChecked == true
+        };
+        _settings.Save(_settings.Current with { Attention = modes });
+        ApplyAttentionModes();
+    }
+
+    private void EditNextAction_Click(object sender, RoutedEventArgs e) => EditNextAction();
+
+    private void EditNextAction()
+    {
+        var dialog = new TextPromptDialog("Next action", "One thing to do next. It stays here until you change it.",
+            _settings.Current.Attention.NextAction ?? string.Empty, "Save", value => value.Length > 200 ? "Keep it under 200 characters." : null) { Owner = this };
+        if (dialog.ShowDialog() != true) return;
+        _settings.Save(_settings.Current with { Attention = _settings.Current.Attention with { NextAction = dialog.Value.Trim() } });
+        ApplyAttentionModes();
+    }
+
+    private void ToggleAttention(Func<AttentionModes, AttentionModes> change)
+    {
+        _settings.Save(_settings.Current with { Attention = change(_settings.Current.Attention) });
+        LoadAppearanceControls();
+        ApplyAttentionModes();
+    }
+
     private void QueueGrid_LoadingRow(object? sender, DataGridRowEventArgs e)
     {
         if (e.Row.Item is DownloadItem item && _freshItems.Remove(item.Id))
@@ -578,7 +686,10 @@ public partial class MainWindow : Window
     private void Notify(string message, Notifications.NoticeKind kind)
     {
         FooterText.Text = message;
+        _lastChange = DateTimeOffset.Now;
         var notice = Notifications.NotificationCenter.Instance.Add(message, kind);
+        // Low stimulation keeps every message in the history but pops up only warnings and problems.
+        if (_settings.Current.Attention.LowStimulation && !notice.Persistent) return;
         var tone = (System.Windows.Media.Brush)FindResource(kind switch
         {
             Notifications.NoticeKind.Error => "WarmBrush",
@@ -650,6 +761,12 @@ public partial class MainWindow : Window
     {
         _applyingSettings = true;
         MotionSwitch.IsChecked = _settings.Current.MotionEnabled;
+        var attention = _settings.Current.Attention;
+        FocusModeSwitch.IsChecked = attention.Focus;
+        LowStimulationSwitch.IsChecked = attention.LowStimulation;
+        TimeAwarenessSwitch.IsChecked = attention.TimeAwareness;
+        OneThingSwitch.IsChecked = attention.OneThing;
+        MomentumSwitch.IsChecked = attention.Momentum;
         StartWithWindowsSwitch.IsChecked = _settings.Current.StartWithWindows;
         StartMinimizedSwitch.IsChecked = _settings.Current.StartMinimized;
         CloseToTraySwitch.IsChecked = _settings.Current.CloseToTray;
@@ -940,6 +1057,13 @@ public partial class MainWindow : Window
         yield return new("\uE74D", "Delete the selected download from disk", "Transfer · Behind the super confirmation; files go to the Recycle Bin", "", () => DeleteFromDisk(QueueGrid));
         yield return new("\uE721", "Search downloads", "Queue search", "", () => QueueSearchBox.Focus());
         yield return new("\uE713", "Open settings", "Settings", "", () => ShowOverlay(SettingsOverlay, SettingsCard, MotionSwitch));
+        var attention = _settings.Current.Attention;
+        yield return new("\uE7B3", attention.Focus ? "Turn Focus mode off" : "Turn Focus mode on", "Attention modes", "", () => ToggleAttention(m => m with { Focus = !m.Focus }));
+        yield return new("\uE7B3", attention.LowStimulation ? "Turn Low stimulation off" : "Turn Low stimulation on", "Attention modes", "", () => ToggleAttention(m => m with { LowStimulation = !m.LowStimulation }));
+        yield return new("\uE916", attention.TimeAwareness ? "Turn Time awareness off" : "Turn Time awareness on", "Attention modes", "", () => ToggleAttention(m => m with { TimeAwareness = !m.TimeAwareness }));
+        yield return new("\uE7B3", attention.OneThing ? "Turn One thing at a time off" : "Turn One thing at a time on", "Attention modes", "", () => ToggleAttention(m => m with { OneThing = !m.OneThing }));
+        yield return new("\uE70F", "Set the next action", "Attention modes · One thing at a time", "", EditNextAction);
+        yield return new("\uE7B3", attention.Momentum ? "Turn Momentum off" : "Turn Momentum on", "Attention modes", "", () => ToggleAttention(m => m with { Momentum = !m.Momentum }));
         yield return new("\uE916", Motion.UserEnabled ? "Turn animations off" : "Turn animations on", "Settings · Motion", "", () => MotionSwitch.IsChecked = !Motion.UserEnabled);
         foreach (var swatch in new[] { AccentTeal, AccentSky, AccentAmber, AccentCoral })
         {
