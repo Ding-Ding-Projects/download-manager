@@ -73,6 +73,8 @@ Site rules resolve share pages from these hosts to direct files before the check
 | ImgBB | an `ibb.co` image page downloads the original file from its download button |
 | Soundgasm | an audio page downloads its audio, named after the title |
 | Yandex Disk | a public `/d/` or `/i/` link downloads through the public API; a folder downloads as one ZIP |
+| RedGIFs | a `/watch/` page downloads the HD video through the public API with a temporary guest token |
+| Vidyard | a `/watch/` page downloads the best MP4 rendition, named after the video |
 
 Resolved rows carry a chip with the rule's name. The download uses the direct address and sends the share page as its referrer. Folders, password-protected items and account features of these hosts are not supported yet.
 

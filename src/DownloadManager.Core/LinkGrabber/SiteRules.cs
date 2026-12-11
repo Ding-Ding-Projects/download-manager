@@ -73,6 +73,9 @@ public static class SiteRules
     private static readonly Regex SoundgasmTitle = new(@"""title""\s*>\s*(.*?)\s*<", RegexOptions.Compiled);
     private static readonly Regex YandexPublic = new(@"^/(?:d|i)/[A-Za-z0-9_-]+", RegexOptions.Compiled);
 
+    private static readonly Regex RedgifsWatch = new(@"^/watch/([A-Za-z0-9]+)", RegexOptions.Compiled);
+    private static readonly Regex VidyardWatch = new(@"^/watch/([A-Za-z0-9_-]+)", RegexOptions.Compiled);
+
     private static readonly Regex MediaFireButton = new(
         @"href\s*=\s*""(https?://download\d*\.mediafire\.com/[^""]+)""", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
@@ -111,6 +114,8 @@ public static class SiteRules
         if (host is "ibb.co" or "imgbb.com" && ImgbbPage.IsMatch(link.AbsolutePath)) return "ImgBB";
         if (host is "soundgasm.net" or "www.soundgasm.net" && SoundgasmPage.IsMatch(link.AbsolutePath)) return "Soundgasm";
         if (host is "yadi.sk" or "disk.yandex.ru" or "disk.yandex.com" or "disk.yandex.by" or "disk.yandex.kz" or "disk.yandex.com.tr" && YandexPublic.IsMatch(link.AbsolutePath)) return "Yandex Disk";
+        if (host is "redgifs.com" or "www.redgifs.com" or "v3.redgifs.com" && RedgifsWatch.IsMatch(link.AbsolutePath)) return "RedGIFs";
+        if ((host == "vidyard.com" || host.EndsWith(".vidyard.com", StringComparison.Ordinal)) && VidyardWatch.IsMatch(link.AbsolutePath)) return "Vidyard";
         if (host is "imgur.com" or "www.imgur.com" or "i.imgur.com" or "m.imgur.com" && ImgurImage.IsMatch(link.AbsolutePath)) return "Imgur";
         return null;
     }
@@ -149,6 +154,8 @@ public static class SiteRules
             "Streamable" => await StreamableAsync(link, token).ConfigureAwait(false),
             "Imgur" => await ImgurAsync(link, token).ConfigureAwait(false),
             "Giphy" => Giphy(link),
+            "RedGIFs" => await RedgifsAsync(link, token).ConfigureAwait(false),
+            "Vidyard" => await VidyardAsync(link, token).ConfigureAwait(false),
             "ImgBB" => await ImgbbAsync(link, token).ConfigureAwait(false),
             "Soundgasm" => await SoundgasmAsync(link, token).ConfigureAwait(false),
             "Yandex Disk" => await YandexDiskAsync(link, token).ConfigureAwait(false),
@@ -539,6 +546,60 @@ public static class SiteRules
         using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync(token).ConfigureAwait(false));
         if (!document.RootElement.TryGetProperty("href", out var href) || href.GetString() is not { Length: > 0 } address) return null;
         return new ResolvedLink("Yandex Disk", new Uri(address), SafeName(name) + (folder ? ".zip" : string.Empty), []);
+    }
+
+    private static async Task<ResolvedLink?> RedgifsAsync(Uri link, CancellationToken token)
+    {
+        // The API needs a temporary guest token; the video file itself downloads without one.
+        var id = RedgifsWatch.Match(link.AbsolutePath).Groups[1].Value.ToLowerInvariant();
+        using var tokenRequest = new HttpRequestMessage(HttpMethod.Get, "https://api.redgifs.com/v2/auth/temporary");
+        tokenRequest.Headers.Referrer = new Uri("https://www.redgifs.com/");
+        tokenRequest.Headers.TryAddWithoutValidation("Origin", "https://www.redgifs.com");
+        using var tokenResponse = await Client.SendAsync(tokenRequest, token).ConfigureAwait(false);
+        if (!tokenResponse.IsSuccessStatusCode) return null;
+        using var tokenJson = JsonDocument.Parse(await tokenResponse.Content.ReadAsStringAsync(token).ConfigureAwait(false));
+        if (!tokenJson.RootElement.TryGetProperty("token", out var guest) || guest.GetString() is not { Length: > 0 } bearer) return null;
+        using var request = new HttpRequestMessage(HttpMethod.Get, $"https://api.redgifs.com/v2/gifs/{id}");
+        request.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", bearer);
+        request.Headers.Referrer = new Uri("https://www.redgifs.com/");
+        request.Headers.TryAddWithoutValidation("Origin", "https://www.redgifs.com");
+        using var response = await Client.SendAsync(request, token).ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode) return null;
+        using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync(token).ConfigureAwait(false));
+        if (!document.RootElement.TryGetProperty("gif", out var gif) || !gif.TryGetProperty("urls", out var urls)) return null;
+        foreach (var quality in new[] { "hd", "sd" })
+            if (urls.TryGetProperty(quality, out var url) && url.GetString() is { Length: > 0 } address)
+                return new ResolvedLink("RedGIFs", new Uri(address), id + Path.GetExtension(new Uri(address).AbsolutePath), []);
+        return null;
+    }
+
+    private static async Task<ResolvedLink?> VidyardAsync(Uri link, CancellationToken token)
+    {
+        // The player description lists MP4 renditions by profile; the best one is taken, as JDownloader's VidyardCom does.
+        var id = VidyardWatch.Match(link.AbsolutePath).Groups[1].Value;
+        using var response = await Client.GetAsync($"https://play.vidyard.com/player/{id}.json", token).ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode) return null;
+        using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync(token).ConfigureAwait(false));
+        if (!document.RootElement.TryGetProperty("payload", out var payload)) return null;
+        string? title = null;
+        JsonElement files = default;
+        if (payload.TryGetProperty("chapters", out var chapters) && chapters.ValueKind == JsonValueKind.Array && chapters.GetArrayLength() > 0)
+        {
+            var chapter = chapters[0];
+            title = chapter.TryGetProperty("name", out var name) ? name.GetString() : null;
+            if (chapter.TryGetProperty("sources", out var sources) && sources.TryGetProperty("mp4", out var mp4)) files = mp4;
+        }
+        if (files.ValueKind != JsonValueKind.Array) return null;
+        foreach (var quality in new[] { "full_hd", "hd", "720p", "480p", "360p", "sd" })
+            foreach (var file in files.EnumerateArray())
+            {
+                if (!file.TryGetProperty("profile", out var profile) || profile.GetString() != quality) continue;
+                var address = file.TryGetProperty("url", out var url) ? url.GetString() : null;
+                if (string.IsNullOrEmpty(address) && file.TryGetProperty("unsecure_url", out var plain)) address = plain.GetString();
+                if (string.IsNullOrEmpty(address)) continue;
+                return new ResolvedLink("Vidyard", new Uri(address), SafeName(string.IsNullOrWhiteSpace(title) ? id : title) + ".mp4", []);
+            }
+        return null;
     }
 
     private static string SafeName(string name)

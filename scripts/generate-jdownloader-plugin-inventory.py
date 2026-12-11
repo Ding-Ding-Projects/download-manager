@@ -99,6 +99,14 @@ PORT_STATUS_OVERRIDES = {
         'partially ported',
         'The LinkGrabber site rule asks the public resources API for the name and a download address; a public folder downloads as one ZIP. Single files inside folders, quota handling and account features remain incomplete.'
     ),
+    ('hoster', 'RedGifsCom'): (
+        'partially ported',
+        'The LinkGrabber site rule takes a temporary guest token, reads the clip from the API and downloads the HD (or SD) video. Galleries, user pages and image posts remain incomplete.'
+    ),
+    ('hoster', 'VidyardCom'): (
+        'partially ported',
+        'The LinkGrabber site rule reads the public player description and downloads the best MP4 rendition, named after the video. Password-protected videos and playlists remain incomplete.'
+    ),
     ('decrypter', 'MtLnk'): (
         'partially ported',
         'Metalink 3 and 4 files load one link per file with its name, size, mirrors in priority order and the strongest hash, which is verified after download. Piece hashes, signatures and remote Metalink links remain incomplete.'

@@ -1,6 +1,6 @@
 # JDownloader hoster plugin inventory
 
-Complete source-derived list: 1132 annotated classes from SVN revision `54297`. It contains 21 partial port and 1111 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
+Complete source-derived list: 1132 annotated classes from SVN revision `54297`. It contains 23 partial port and 1109 not-ported entries. The exact URL regular expressions, annotation values, and port-status reasons are in the [machine-readable manifest](jdownloader-plugin-inventory.json).
 
 | Class | Source path | Declared aliases | Port status |
 | --- | --- | --- | --- |
@@ -770,7 +770,7 @@ Complete source-derived list: 1132 annotated classes from SVN revision `54297`. 
 | `RecTubeCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/RecTubeCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/RecTubeCom.java) | `rec-tube.com` | Not ported |
 | `RecurbateCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/RecurbateCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/RecurbateCom.java) | None declared | Not ported |
 | `RedditCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/RedditCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/RedditCom.java) | None declared | Not ported |
-| `RedGifsCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/RedGifsCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/RedGifsCom.java) | None declared | Not ported |
+| `RedGifsCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/RedGifsCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/RedGifsCom.java) | None declared | Partially ported |
 | `RedTubeCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/RedTubeCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/RedTubeCom.java) | `redtube.com` | Not ported |
 | `RepackcloudCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/RepackcloudCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/RepackcloudCom.java) | None declared | Not ported |
 | `ResearchgateNet` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ResearchgateNet.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/ResearchgateNet.java) | `researchgate.net` | Not ported |
@@ -1023,7 +1023,7 @@ Complete source-derived list: 1132 annotated classes from SVN revision `54297`. 
 | `VidsMySpaceCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VidsMySpaceCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VidsMySpaceCom.java) | None declared | Not ported |
 | `VidsonicNet` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VidsonicNet.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VidsonicNet.java) | None declared | Not ported |
 | `VidsSt` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VidsSt.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VidsSt.java) | None declared | Not ported |
-| `VidyardCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VidyardCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VidyardCom.java) | `vidyard.com` | Not ported |
+| `VidyardCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VidyardCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VidyardCom.java) | `vidyard.com` | Partially ported |
 | `VidzyOrg` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VidzyOrg.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VidzyOrg.java) | None declared | Not ported |
 | `VikingfileCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VikingfileCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VikingfileCom.java) | None declared | Not ported |
 | `VimeoCom` | [`vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VimeoCom.java`](../../../vendor/jdownloader/JDownloader/src/jd/plugins/hoster/VimeoCom.java) | `vimeo.com` | Not ported |
