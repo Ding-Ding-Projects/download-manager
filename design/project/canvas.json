@@ -2,7 +2,7 @@
  "v": 3,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-10T23:51:56Z"
+  "at": "2026-12-11T00:08:15Z"
  },
  "title": "Download Manager redesign",
  "launch": {
@@ -663,7 +663,7 @@
    "x": 4540,
    "y": 0,
    "w": 760,
-   "h": 1640,
+   "h": 1730,
    "title": "Site rules reference",
    "page": "packages",
    "is_interactive": true
@@ -1664,7 +1664,7 @@
    "x": 5920,
    "y": 900,
    "w": 300,
-   "text": "LinkGrabber list after checking five pasted share links: launch-teaser.mp4 (Streamable chip), Holiday photos.zip from disk.yandex.com (Yandex Disk chip, with the note Public Yandex Disk folder · downloads as one ZIP through the public API), party-dance.gif (Giphy) and evening-ambience.m4a (Soundgasm) are Online; release-notes.pdf from uploads.example-host.net has no site rule and shows Needs your browser, unchecked, with Open 1 in browser. Try Open 1 in browser (stage opened), selecting rows, the package. Tweaks: accent, motion, theme, density, stage. Built: the Sendspace, Streamable, Imgur, Giphy, ImgBB, Soundgasm and Yandex Disk rules in Core/LinkGrabber/SiteRules.cs (81a8712, 04ddce0), the rule chip and the needs-browser state in LinkGrabberWindow; file names and sizes are samples. Runtime unverified. Design board; Windows runtime unverified.",
+   "text": "LinkGrabber list after checking six pasted share links: launch-teaser.mp4 (Streamable chip), Holiday photos.zip from disk.yandex.com (Yandex Disk chip, with the note Public Yandex Disk folder · downloads as one ZIP through the public API), party-dance.gif (Giphy) and evening-ambience.m4a (Soundgasm) and Product walkthrough.mp4 (Vidyard) are Online; release-notes.pdf from uploads.example-host.net has no site rule and shows Needs your browser, unchecked, with Open 1 in browser. Try Open 1 in browser (stage opened), selecting rows, the package. Tweaks: accent, motion, theme, density, stage. Built: the Sendspace, Streamable, Imgur, Giphy, ImgBB, Soundgasm, Yandex Disk, RedGIFs and Vidyard rules in Core/LinkGrabber/SiteRules.cs (81a8712, 04ddce0, f85c63c), the rule chip and the needs-browser state in LinkGrabberWindow; file names and sizes are samples. Runtime unverified. Design board; Windows runtime unverified.",
    "fill": "teal",
    "page": "grabber"
   },
@@ -1680,7 +1680,7 @@
    "x": 1300,
    "y": 0,
    "w": 300,
-   "text": "Deep crawl: the Add links card holds a page URL with the Deep crawl pages switch (pages that are not files are searched for links to files). A crawler job row reads Looking for files on example.org/downloads · 14 found with progress; found files rise into a package, and Site rules chips mark Dropbox, Google Drive, OneDrive, Pixeldrain, GitHub release, MediaFire, Streamable and ImgBB links (two of the seven rules added at 81a8712 and 04ddce0). Try stage crawling/done, itemCount (1-9), Stop, the switch, search. Tweaks: accent, motion, theme, density. Source: deep crawl in LinkCrawler.cs and the 31 rules in SiteRules.cs. Design board; Windows runtime unverified.",
+   "text": "Deep crawl: the Add links card holds a page URL with the Deep crawl pages switch (pages that are not files are searched for links to files). A crawler job row reads Looking for files on example.org/downloads · 14 found with progress; found files rise into a package, and Site rules chips mark Dropbox, Google Drive, OneDrive, Pixeldrain, GitHub release, MediaFire, Streamable and ImgBB links (two of the nine rules added at 81a8712, 04ddce0 and f85c63c). Try stage crawling/done, itemCount (1-9), Stop, the switch, search. Tweaks: accent, motion, theme, density. Source: deep crawl in LinkCrawler.cs and the 33 rules in SiteRules.cs. Design board; Windows runtime unverified.",
    "fill": "teal",
    "page": "parity"
   },
@@ -1832,14 +1832,14 @@
    "x": 5340,
    "y": 0,
    "w": 300,
-   "text": "Reference card for all 31 site rules, worded as in docs/features/downloads/link-grabber.md, with search (.* and highlights): Dropbox, Google Drive, OneDrive, Pixeldrain, MediaFire, GitHub, GitHub file, GitLab file, Internet Archive, Pastebin, SourceForge, WeTransfer, Google Docs, Filebin, Hugging Face, Codeberg, Bitbucket, PyPI, npm, crates.io, Zenodo, Vocaroo, Clyp, Free transfert, and new since 81a8712 and 04ddce0: Sendspace, Streamable, Imgur, Giphy, ImgBB, Soundgasm, Yandex Disk. Partial port pills mark the 21 rules that follow a JDownloader plugin; the rest say Built-in rule. The plugin inventory now counts 24 of 1,792 JDownloader plugin classes partially ported and 1,768 not ported (docs/features/parity/jdownloader-plugin-inventory.md). Generic glyphs, no brand marks. Board is 760x1640 to fit every row. Tweaks: accent, motion, theme, density. Built: Core/LinkGrabber/SiteRules.cs; runtime unverified. Design board; Windows runtime unverified.",
+   "text": "Reference card for all 33 site rules, worded as in docs/features/downloads/link-grabber.md, with search (.* and highlights): Dropbox, Google Drive, OneDrive, Pixeldrain, MediaFire, GitHub, GitHub file, GitLab file, Internet Archive, Pastebin, SourceForge, WeTransfer, Google Docs, Filebin, Hugging Face, Codeberg, Bitbucket, PyPI, npm, crates.io, Zenodo, Vocaroo, Clyp, Free transfert, and new since 81a8712, 04ddce0 and f85c63c: Sendspace, Streamable, Imgur, Giphy, ImgBB, Soundgasm, Yandex Disk, RedGIFs, Vidyard. Partial port pills mark the 23 rules that follow a JDownloader plugin; the rest say Built-in rule. The plugin inventory now counts 26 of 1,792 JDownloader plugin classes partially ported and 1,766 not ported (docs/features/parity/jdownloader-plugin-inventory.md). Generic glyphs, no brand marks. Board is 760x1730 to fit every row. Tweaks: accent, motion, theme, density. Built: Core/LinkGrabber/SiteRules.cs; runtime unverified. Design board; Windows runtime unverified.",
    "fill": "teal",
    "page": "packages"
   },
   "t_packages": {
    "x": 0,
    "y": -300,
-   "text": "Packages and Packagizer — Packages in the queue, Packagizer rules, a live speed graph and the site-rule reference for the app. Site rules are in source (LinkGrabber/SiteRules.cs, 31 rules, runtime unverified). Package grouping, the Packagizer and the speed graph are design, implementation next.",
+   "text": "Packages and Packagizer — Packages in the queue, Packagizer rules, a live speed graph and the site-rule reference for the app. Site rules are in source (LinkGrabber/SiteRules.cs, 33 rules, runtime unverified). Package grouping, the Packagizer and the speed graph are design, implementation next.",
    "kind": "title1",
    "maxW": 5640,
    "page": "packages"
