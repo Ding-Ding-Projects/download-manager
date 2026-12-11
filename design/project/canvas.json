@@ -2,7 +2,7 @@
  "v": 3,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-11T00:24:53Z"
+  "at": "2026-12-11T00:44:17Z"
  },
  "title": "Download Manager redesign",
  "launch": {
@@ -85,6 +85,10 @@
   {
    "id": "safety-search",
    "name": "Regex builder and super confirmation"
+  },
+  {
+   "id": "attention",
+   "name": "Attention modes"
   },
   {
    "id": "site",
@@ -1073,6 +1077,51 @@
    "page": "safety-search",
    "is_interactive": true
   },
+  "AttentionSettings.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1020,
+   "h": 680,
+   "title": "Settings — Attention modes",
+   "page": "attention",
+   "is_interactive": true
+  },
+  "AttentionFocus.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 1260,
+   "h": 780,
+   "title": "Queue — Focus",
+   "page": "attention",
+   "is_interactive": true
+  },
+  "AttentionFooter.dc.html": {
+   "x": 3120,
+   "y": 0,
+   "w": 1260,
+   "h": 780,
+   "title": "Queue — Time awareness and next action",
+   "page": "attention",
+   "is_interactive": true
+  },
+  "AttentionLowStim.dc.html": {
+   "x": 4800,
+   "y": 0,
+   "w": 1260,
+   "h": 780,
+   "title": "Queue — Low stimulation",
+   "page": "attention",
+   "is_interactive": true
+  },
+  "AttentionMomentum.dc.html": {
+   "x": 6480,
+   "y": 0,
+   "w": 1260,
+   "h": 780,
+   "title": "Queue — Momentum",
+   "page": "attention",
+   "is_interactive": true
+  },
   "SiteHome.dc.html": {
    "x": 0,
    "y": 0,
@@ -1229,6 +1278,11 @@
   "SuperConfirmDone.dc.html",
   "SuperConfirmGrabber.dc.html",
   "QueueDeleteMenu.dc.html",
+  "AttentionSettings.dc.html",
+  "AttentionFocus.dc.html",
+  "AttentionFooter.dc.html",
+  "AttentionLowStim.dc.html",
+  "AttentionMomentum.dc.html",
   "SiteHome.dc.html",
   "SiteGuide.dc.html",
   "SiteFeatures.dc.html",
@@ -1248,7 +1302,7 @@
    "x": 2940,
    "y": 0,
    "w": 300,
-   "text": "Language, voice, and personalization: 13 features — 0 done, 0 partial, 12 not started, 1 not applicable. Each card shows the id, surface chips (a bordered chip has a scope note on hover), the state pill, the exact state text (three lines, More shows all) and no link, because no board elsewhere covers these yet. Try the count chips, surface chips, search, More. Tweaks: accent, motion, theme, density, state, surface. Generated from the inventory; states are the inventory text, not runtime verification.",
+   "text": "Language, voice, and personalization: 13 features — 0 done, 1 partial, 11 not started, 1 not applicable. Each card shows the id, surface chips (a bordered chip has a scope note on hover), the state pill, the exact state text (three lines, More shows all) and links to other pages for adhd-modes (attention). Try the count chips, surface chips, search, More. Tweaks: accent, motion, theme, density, state, surface. Generated from the inventory; states are the inventory text, not runtime verification.",
    "fill": "teal",
    "page": "features"
   },
@@ -2259,6 +2313,54 @@
    "kind": "title1",
    "maxW": 6640,
    "page": "safety-search"
+  },
+  "n_AttentionSettings": {
+   "x": 1060,
+   "y": 0,
+   "w": 300,
+   "text": "Settings at ATTENTION MODES with the five checkboxes, labelled exactly as in MainWindow.xaml (Focus: dim everything except the queue and the selected download; Low stimulation: no motion, and pop-ups only for warnings and problems; Time awareness: …; One thing at a time: show the next action I choose; Momentum: mention waiting downloads that have not moved for 20 minutes), all off by default, the line Each mode is separate and off unless you turn it on, and the info button card quoted from SettingExplanations.cs (AttentionSection). Try the checkboxes and the info button; stage allOff/infoOpen/someOn. Tweaks: accent, motion, theme, density, stage. Built in source at eba3b45; runtime unverified. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "attention"
+  },
+  "n_AttentionFocus": {
+   "x": 2740,
+   "y": 0,
+   "w": 300,
+   "text": "Main window with Focus on: the side rail at 0.45 opacity and every queue row except the selected one at 0.55; the selected row stays at full strength. Stage hover shows the pointer over the rail, which comes back to full strength; nothing is hidden or disabled. Click rows to move the full-strength row. Tweaks: accent, motion, theme, density, stage. Opacity values from ApplyFocus in MainWindow.xaml.cs. Built in source at eba3b45; runtime unverified. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "attention"
+  },
+  "n_AttentionFooter": {
+   "x": 4420,
+   "y": 0,
+   "w": 300,
+   "text": "Footer with Time awareness (bottom right: Open 1 h 20 min · last change 12 min ago, updated every 30 seconds) and One thing at a time (centred: NEXT  Rename the holiday photos  Change…). Stage prompt opens the Next action dialog: One thing to do next. It stays here until you change it., Save and Cancel; more than 200 characters gives Keep it under 200 characters. Try Change…, editing, Save. Tweaks: accent, motion, theme, density, stage. Times are samples. Built in source at eba3b45; runtime unverified. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "attention"
+  },
+  "n_AttentionLowStim": {
+   "x": 6100,
+   "y": 0,
+   "w": 300,
+   "text": "Low stimulation on: the Info message Download added to the queue. shows no pop-up (it appears only in the footer and in Notifications, where the bell counts it), while the warning toast about free space on D: still appears with its dismiss button. A dashed board note explains this; it is not part of the app. Motion is also stopped in the app; use the Motion Tweak to preview that. Stage off shows both toasts for comparison. Tweaks: accent, motion, theme, density, stage. Rule from Notify in MainWindow.xaml.cs. Built in source at eba3b45; runtime unverified. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "attention"
+  },
+  "n_AttentionMomentum": {
+   "x": 7780,
+   "y": 0,
+   "w": 300,
+   "text": "Momentum: nothing is downloading and three downloads wait (two paused, one failed), so one info toast says Nothing has downloaded for 24 min. 3 downloads are waiting. This reminder stays quiet for an hour. Stage quiet shows the hour of silence after it. Try dismissing the toast. Tweaks: accent, motion, theme, density, stage. Message from AttentionTick in MainWindow.xaml.cs; the 24 min is a sample. Built in source at eba3b45; runtime unverified. Design board; Windows runtime unverified.",
+   "fill": "teal",
+   "page": "attention"
+  },
+  "t_attention": {
+   "x": 0,
+   "y": -300,
+   "text": "Attention modes — Five separate attention modes in the app (Settings › Attention modes, all off by default): Focus, Low stimulation, Time awareness, One thing at a time and Momentum. They change how the window looks and what it says, never what it can do. Built in source at commit eba3b45 (AttentionSection in MainWindow.xaml, the footer NextActionBar and FooterHint, docs/features/interface/attention-modes.md); runtime unverified on Windows.",
+   "kind": "title1",
+   "maxW": 8080,
+   "page": "attention"
   },
   "n_SiteHome": {
    "x": 1480,

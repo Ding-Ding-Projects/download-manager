@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings — Attention modes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1018}
+.dm{position:relative;overflow:hidden;font-family:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;font-size:13px;line-height:1.4;box-sizing:border-box}
+.dm *{box-sizing:border-box}
+.dm button,.dm input{font-family:inherit}
+.dm button{cursor:pointer}
+.dm button:focus-visible,.dm [tabindex]:focus-visible{outline:2px solid #2DD4BF;outline-offset:2px}
+.dm .fld:focus-within{box-shadow:0 0 0 3px rgba(45,212,191,0.35)}
+.dm input::placeholder{color:currentColor;opacity:0.66}
+.dm .ttl{font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;letter-spacing:-0.01em}
+.dm .ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dm .i{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dm .b{padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;white-space:nowrap}
+.dm .lb{font-size:11px;font-weight:600;letter-spacing:0.06em}
+.dm .kb{font-size:11px;line-height:16px;padding:1px 6px;border-radius:6px;white-space:nowrap}
+.dm .in{flex:1;min-width:0;height:100%;border:0;background:transparent;font-size:13px;outline:none}
+.dm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dm .aur{position:absolute;border-radius:50%;filter:blur(56px);pointer-events:none}
+.dm .a1{animation:dmA 26s ease-in-out infinite alternate}
+.dm .a2{animation:dmB 30s ease-in-out infinite alternate}
+.dm .a3{animation:dmC 19s ease-in-out infinite alternate}
+@keyframes dmA{to{transform:translate(150px,90px) scale(1.12)}}
+@keyframes dmB{to{transform:translate(-170px,-70px) scale(0.9)}}
+@keyframes dmC{to{transform:translate(-90px,120px) scale(1.2)}}
+.dm .sheen{position:relative;overflow:hidden}
+.dm .sheen::after{content:"";position:absolute;inset:0;transform:translateX(-110%);background:linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent);animation:dmSheen 1.9s cubic-bezier(.45,0,.1,1) infinite}
+@keyframes dmSheen{to{transform:translateX(110%)}}
+.dm .pulse{animation:dmPulse 1.6s ease-in-out infinite}
+@keyframes dmPulse{50%{opacity:0.35;transform:scale(0.8)}}
+.dm .rise{animation:dmRise 0.8s cubic-bezier(.25,.8,.25,1) both}
+@keyframes dmRise{from{opacity:0;transform:translateY(10px)}}
+.dm .wc:hover{background:rgba(127,127,127,0.16)!important}
+.dm .wx:hover{background:#C42B1C!important;color:#FFFFFF!important}
+.dm .hv{transition:filter .15s,background-color .2s,color .2s}
+.dm .hv:hover{filter:brightness(1.1)}
+.mo-off *,.mo-off *::before,.mo-off *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.dm *,.dm *::before,.dm *::after{animation:none!important;transition:none!important}}
+.dm .icard{animation:dmIc .3s cubic-bezier(.25,.8,.25,1) both}
+@keyframes dmIc{from{opacity:0;transform:translateY(-6px)}}
+</style>
+</helmet>
+<div class="{{t.mo}}" style="width:1020px;height:680px;background:{{t.ground}};color:{{t.text}}">
+<div class="aur a1" style="width:510px;height:510px;left:-122px;top:-204px;background:{{t.b1g}}"></div><div class="aur a2" style="width:459px;height:459px;left:612px;top:237px;background:{{t.b2g}}"></div><div class="aur a3" style="width:357px;height:357px;left:306px;top:374px;background:{{t.b3g}}"></div>
+<div style="position:absolute;left:30px;top:30px;width:960px;height:620px;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:{{t.glass}};border:1px solid {{t.border}};backdrop-filter:blur(24px) saturate(140%);border-radius:16px;box-shadow:{{t.shadow}}"><div style="height:44px;flex:none;display:flex;align-items:center;gap:10px;padding-left:16px;border-bottom:1px solid {{t.line}};background:{{t.glass}};position:relative"><span aria-hidden="true" style="width:24px;height:24px;border-radius:8px;background:{{t.accent}};color:#06121A;display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="14" height="14" viewBox="0 0 24 24" stroke-width="2.25" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></span><span style="font-size:13px;font-weight:600;white-space:nowrap">Settings</span><div style="flex:1"></div><button class="wc wx" aria-label="Close" style="width:46px;height:100%;border:0;background:transparent;color:{{t.muted}};display:inline-flex;align-items:center;justify-content:center;flex:none"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div style="padding:14px 16px 0"><div class="fld" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:12px;background:{{t.field}};border:1px solid {{t.border}};color:{{t.muted}}"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><input aria-label="Search settings" placeholder="Search settings" title="Search setting names and their explanations" class="in" style="color:{{t.text}}"></input><span style="font-family:Consolas,monospace;font-weight:700;font-size:12px;padding:0 6px">.*</span><svg class="i" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path></svg></div></div><div style="flex:1;min-height:0;display:flex;gap:16px;padding:12px 16px 16px"><nav aria-label="Settings sections" style="width:200px;flex:none;background:{{t.glass}};border:1px solid {{t.border}};backdrop-filter:blur(24px) saturate(140%);border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:2px"><button aria-current="{{cur0}}" style="{{nav0}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>Appearance</button><button aria-current="{{cur1}}" style="{{nav1}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>Attention modes</button><button aria-current="{{cur2}}" style="{{nav2}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10"></path><path d="M18.4 6.6a9 9 0 1 1-12.77.04"></path></svg>Startup and tray</button><button aria-current="{{cur3}}" style="{{nav3}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>Downloads</button><button aria-current="{{cur4}}" style="{{nav4}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>Scheduler</button><button aria-current="{{cur5}}" style="{{nav5}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>Notifications</button><button aria-current="{{cur6}}" style="{{nav6}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>About and help</button></nav><section aria-label="Attention modes" style="flex:1;min-width:0;background:{{t.glass}};border:1px solid {{t.border}};backdrop-filter:blur(24px) saturate(140%);border-radius:20px;padding:22px 24px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center;gap:8px"><div class="lb" style="color:{{t.muted}}">ATTENTION MODES</div><button aria-label="About Attention modes" aria-expanded="{{infoOpenS}}" title="What Attention modes does" onClick="{{toggleInfo}}" style="{{infoBtn}}"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg></button></div><button role="checkbox" aria-checked="{{c_focus}}" onClick="{{f_focus}}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:12px;border:1px solid {{t.border}};background:{{t.glass}};color:{{t.text}};font-size:13px;text-align:left"><span style="{{b_focus}}"><svg class="i" width="12" height="12" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span>Focus: dim everything except the queue and the selected download</span></button><button role="checkbox" aria-checked="{{c_low}}" onClick="{{f_low}}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:12px;border:1px solid {{t.border}};background:{{t.glass}};color:{{t.text}};font-size:13px;text-align:left"><span style="{{b_low}}"><svg class="i" width="12" height="12" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span>Low stimulation: no motion, and pop-ups only for warnings and problems</span></button><button role="checkbox" aria-checked="{{c_time}}" onClick="{{f_time}}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:12px;border:1px solid {{t.border}};background:{{t.glass}};color:{{t.text}};font-size:13px;text-align:left"><span style="{{b_time}}"><svg class="i" width="12" height="12" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span>Time awareness: show how long the app has been open and since anything changed</span></button><button role="checkbox" aria-checked="{{c_one}}" onClick="{{f_one}}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:12px;border:1px solid {{t.border}};background:{{t.glass}};color:{{t.text}};font-size:13px;text-align:left"><span style="{{b_one}}"><svg class="i" width="12" height="12" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span>One thing at a time: show the next action I choose</span></button><button role="checkbox" aria-checked="{{c_mom}}" onClick="{{f_mom}}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:12px;border:1px solid {{t.border}};background:{{t.glass}};color:{{t.text}};font-size:13px;text-align:left"><span style="{{b_mom}}"><svg class="i" width="12" height="12" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span>Momentum: mention waiting downloads that have not moved for 20 minutes</span></button><div style="font-size:12px;color:{{t.muted}};margin-top:4px">Each mode is separate and off unless you turn it on. They change how the window looks, never what it can do.</div><div role="status" style="margin-top:auto;font-size:12px;color:{{t.accentInk}}">{{status}}</div></section></div></div><sc-if value="{{infoOpen}}" hint-placeholder-val="{{ false }}"><div role="dialog" aria-label="Attention modes" class="icard" style="position:absolute;left:430px;top:208px;width:400px;padding:14px;border-radius:16px;background:{{t.popup}};border:1px solid {{t.border}};box-shadow:{{t.shadow}}"><div style="font-size:14px;font-weight:600;margin-bottom:6px">Attention modes</div><div style="font-size:12px;line-height:1.45;margin-bottom:6px"><b>What it does: </b>Five separate interface accommodations: Focus dims everything except the queue and the selected download; Low stimulation stops motion and pop-ups except warnings; Time awareness shows how long the app has been open and since anything changed; One thing at a time shows a next action you choose; Momentum quietly mentions waiting downloads that have not moved for a while.</div><div style="font-size:12px;line-height:1.45;margin-bottom:6px"><b>Default: </b>All off.</div><div style="font-size:12px;line-height:1.45;margin-bottom:6px"><b>Example: </b>Turn on only Time awareness to see 'Open 1 h 20 min · last change 12 min ago' at the bottom of the window.</div><div style="font-size:12px;line-height:1.45;margin-bottom:6px"><b>Watch out: </b>Nothing is hidden: dimmed parts work as usual and come back to full strength when you point at them. Momentum's 'Not now' keeps it quiet for an hour.</div></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#38BDF8","#F59E0B","#FB7185"]},"motion":{"editor":"boolean","default":true},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"density":{"editor":"enum","options":["comfortable","compact"],"default":"comfortable"},"stage":{"editor":"enum","options":["allOff","infoOpen","someOn"],"default":"allOff"},"$preview":{"width":1020,"height":680}}'>
+class Component extends DCLogic {
+  base() {
+    const p = this.props || {}, s = this.state || {};
+    const accent = s.accent ?? p.accent ?? '#2DD4BF';
+    const theme = s.theme ?? p.theme ?? 'dark';
+    const motion = s.motion ?? p.motion ?? true;
+    const density = s.density ?? p.density ?? 'comfortable';
+    const dark = theme !== 'light', compact = density === 'compact';
+    const h = String(accent).replace('#', '');
+    const r = parseInt(h.slice(0, 2), 16) || 0, g = parseInt(h.slice(2, 4), 16) || 0, b = parseInt(h.slice(4, 6), 16) || 0;
+    const hx = (k) => '#' + [r, g, b].map(v => Math.round(v * k).toString(16).padStart(2, '0')).join('');
+    const rgba = (a) => 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+    const t = dark ? {ground:'#0B1018',glass:'rgba(255,255,255,0.06)',glass2:'rgba(255,255,255,0.09)',glass3:'rgba(255,255,255,0.14)',border:'rgba(255,255,255,0.12)',line:'rgba(255,255,255,0.08)',text:'#EEF3F8',muted:'#9AA8B8',field:'rgba(4,8,14,0.38)',scrim:'rgba(5,8,13,0.6)',solid:'#141C27',success:'#4ADE80',warning:'#F59E0B',danger:'#FB7185',warnSoft:'rgba(245,158,11,0.14)',dangerSoft:'rgba(251,113,133,0.14)',successSoft:'rgba(74,222,128,0.14)',b1:'rgba(20,184,166,0.42)',b2:'rgba(56,189,248,0.30)',b3:'rgba(245,158,11,0.20)',shadow:'0 30px 70px rgba(0,0,0,0.5)'}
+      : {ground:'#EEF2F6',glass:'rgba(255,255,255,0.7)',glass2:'rgba(255,255,255,0.88)',glass3:'rgba(15,23,42,0.08)',border:'rgba(15,23,42,0.08)',line:'rgba(15,23,42,0.08)',text:'#0F172A',muted:'#475569',field:'rgba(255,255,255,0.92)',scrim:'rgba(226,232,240,0.6)',solid:'#FFFFFF',success:'#15803D',warning:'#B45309',danger:'#BE123C',warnSoft:'rgba(245,158,11,0.16)',dangerSoft:'rgba(251,113,133,0.16)',successSoft:'rgba(74,222,128,0.2)',b1:'rgba(20,184,166,0.26)',b2:'rgba(56,189,248,0.22)',b3:'rgba(245,158,11,0.16)',shadow:'0 30px 70px rgba(15,23,42,0.18)'};
+    t.accent = accent; t.accentInk = dark ? accent : hx(0.5); t.accentSoft = rgba(dark ? 0.16 : 0.14); t.accentLine = rgba(0.5); t.accentGlow = rgba(0.35);
+    t.mo = motion ? 'dm' : 'dm mo-off'; t.dark = dark; t.compact = compact;
+    t.ctl = compact ? '32px' : '36px'; t.rowH = compact ? '48px' : '62px'; t.pad = compact ? '14px' : '20px'; t.gap = compact ? '10px' : '16px';
+    t.b1g = 'radial-gradient(circle,' + t.b1 + ' 0%,rgba(20,184,166,0) 68%)';
+    t.b2g = 'radial-gradient(circle,' + t.b2 + ' 0%,rgba(56,189,248,0) 68%)';
+    t.b3g = 'radial-gradient(circle,' + t.b3 + ' 0%,rgba(245,158,11,0) 68%)';
+    return t;
+  }
+  renderVals() {
+    const t = this.base(); const p = this.props || {}, s = this.state || {};
+    t.popup = t.dark ? 'rgba(20,28,39,0.97)' : 'rgba(255,255,255,0.98)';
+    const stage = p.stage ?? 'allOff';
+    const seed = stage === 'someOn' ? {focus:true, time:true} : {};
+    const on = Object.assign({focus:false, low:false, time:false, one:false, mom:false}, seed, s.on || {});
+    const info = s.info ?? stage === 'infoOpen';
+    const NAMES = {focus:'Focus', low:'Low stimulation', time:'Time awareness', one:'One thing at a time', mom:'Momentum'};
+    const r = {t, accent:t.accent, infoOpen:info, infoOpenS:String(info), toggleInfo:() => this.setState({info:!info}),
+      infoBtn:'width:24px;height:24px;border-radius:7px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid ' + (info ? t.accentLine : 'transparent') + ';background:' + (info ? t.accentSoft : 'transparent') + ';color:' + (info ? t.accentInk : t.muted),
+      status:s.status ?? (Object.keys(on).filter(k => on[k]).length ? 'On: ' + Object.keys(on).filter(k => on[k]).map(k => NAMES[k]).join(', ') + '. Saved; it stays on after a restart.' : 'All five modes are off.')};
+    Object.keys(on).forEach(k => { const v = on[k]; r['c_' + k] = String(v);
+      r['f_' + k] = () => { const o = Object.assign({}, on, {[k]:!v}); this.setState({on:o, status:null}); };
+      r['b_' + k] = 'width:20px;height:20px;flex:none;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid ' + (v ? t.accent : t.muted) + ';background:' + (v ? t.accent : 'transparent') + ';color:' + (v ? '#06121A' : 'transparent'); });
+    for (let i = 0; i < 7; i++) { const a = i === 1; r['cur' + i] = a ? 'page' : 'false';
+      r['nav' + i] = 'display:flex;align-items:center;gap:10px;height:38px;padding:0 12px;border-radius:12px;border:0;font-size:13px;text-align:left;font-weight:' + (a ? 600 : 400) + ';background:' + (a ? t.accentSoft : 'transparent') + ';color:' + (a ? t.accentInk : t.text); }
+    return r;
+  }
+}
+</script>
+</body>
+</html>
