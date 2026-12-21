@@ -28,3 +28,9 @@ The interactive documentation website source exists, but it has not been built o
 ## Licensing
 
 The imported source preserves its upstream license and notice files. The adjacent manifest records the official SVN revisions, file paths, sizes, and SHA-256 values, including the two externally restored binaries. Any source-derived changes must retain the applicable notices and identify copied or modified files. See [the source parity article](docs/features/parity/jdownloader-source.md).
+
+## Dim Sum condition
+
+The dim sum code (the dim sum surprise, its switch and the dim sum release code
+names) can never be turned off and may not be modified, removed or bypassed
+without written permission. See `LICENSE`.
